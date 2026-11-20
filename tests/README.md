@@ -28,7 +28,7 @@ godot --headless --path . res://tests/test_suite.tscn -- campaign_save regressio
 - `fe8_item_catalog`：138 件原版资源全量加载、九类运输队、逐件 JSON 存档往返、模板实例隔离及背包上限。
 - `shop`：三店默认货单、买入/取消/出售确认、余额、耐久折价、满包寄送与满仓失败原子性。
 - `party_funds`：共用钱包存档往返、章节继承与旧存档兼容；`deferred_items`：未实现道具不误消耗、特殊法杖不误入治疗。
-- 在编辑器打开 `tests/shop_demo.tscn` 按 F6，按 1/2/3 切换三类商店，使用独立钱包与仓库。方向键选择、Z 确认、X 返回、S 查看说明，Enter 跳过对话。
+- 在编辑器打开 `tests/shop_demo.tscn` 按 F6，按 1/2/3 切换三类商店，使用独立钱包与仓库。直接在 `tests/test_shop.tscn` 按 F6 也会进入同一预览。方向键选择、Z 确认、X 返回、S 查看说明，Enter 跳过对话。自动化可用 `--headless` 单独运行 `tests/test_shop.tscn`，或通过测试套件执行 `shop`。
 - `tests/shop_capture.tscn` 为非 headless 视觉检查入口，截图写入 `tests/.runtime_saves/shop_*.png`；需作为普通场景启动，以便先初始化 autoload。
 
 若 Mono 在扫描脚本之前报 `.NET: Assemblies not found` 并原生崩溃，说明本次没有完成测试，不能视为通过；本机受限启动环境曾阻止依赖加载，需在能访问引擎依赖的环境运行，并确认完整的 `SUITE ALL PASSED` 标记和无脚本错误日志。

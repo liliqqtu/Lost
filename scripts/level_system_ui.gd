@@ -8,6 +8,7 @@ extends RefCounted
 const ITEMSBOX_SCENE := preload("res://scene/ui/itemsbox.tscn")
 const CURSOR_HAND_SCENE := preload("res://scene/ui/cursorhand.tscn")
 const MAP_MENU_SCRIPT := preload("res://scripts/map_menu.gd")
+const SHOP_SCENE := preload("res://scene/ui/shop.tscn")
 
 var _level: Node2D
 var _bm: BattleManager
@@ -23,6 +24,8 @@ var _confirm_cursor: Control = null
 var _confirm_btn_yes: Label = null
 var _confirm_btn_no: Label = null
 var _defeat_dialog := false
+var _shop: ShopPanel
+var _shop_traded := false
 
 
 func _init(level: Node2D, bm: BattleManager, canvas: CanvasLayer, cam: Camera2D, cursor: Node2D, font: LabelSettings) -> void:
@@ -33,6 +36,26 @@ func _init(level: Node2D, bm: BattleManager, canvas: CanvasLayer, cam: Camera2D,
 	_cursor_node = cursor
 	_label_setting = font
 	_setup_map_menu()
+	_bm.interaction.shop_opener = _open_shop
+
+func _open_shop(unit: Unit, store: Interactable) -> void:
+	if _shop == null:
+		_shop = SHOP_SCENE.instantiate()
+		_shop.capture_input = false
+		_canvas_layer.add_child(_shop)
+		_shop.transaction_completed.connect(func(_kind, _item): _shop_traded = true)
+		_shop.closed.connect(_on_shop_closed)
+	_bm.commands.action_menu.close()
+	_bm.state = BattleManager.State.SHOP
+	_cursor_node.set_process(false)
+	_shop_traded = false
+	_shop.open_stock_ids(unit, store.stock_ids, store.shop_type)
+
+func _on_shop_closed() -> void:
+	if _shop_traded:
+		_bm.end_action()
+	else:
+		_bm.commands.show_action_menu()
 
 
 func _setup_map_menu() -> void:
@@ -52,7 +75,7 @@ func _on_map_menu_requested() -> void:
 		return
 	_cursor_node.set_process(false)
 	var screen_x: float = _cursor_node.global_position.x - _camera.get_screen_center_position().x + 120.0
-	var menu_x: float = 12.0 if screen_x >= 120.0 else 176.0
+	var menu_x: float = 12.0 if screen_x >= 120.0 else 150.0
 	map_menu.open(Vector2(menu_x, 24.0))
 
 
@@ -177,6 +200,10 @@ func _update_confirm_cursor() -> void:
 
 
 func handle_input(event: InputEvent) -> bool:
+	if _shop != null and _shop.visible:
+		_shop.handle_input(event)
+		_level.get_viewport().set_input_as_handled()
+		return true
 	if _confirm_dialog != null and _confirm_dialog.visible:
 		_handle_confirm_dialog_input(event)
 		return true

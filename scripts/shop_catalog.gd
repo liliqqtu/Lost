@@ -29,8 +29,11 @@ static func dialogue(key: String, shop_type: int) -> String:
 	return LINES.get(key, LINES["again"])[clampi(shop_type, 0, 2)]
 
 static func default_stock(shop_type: int) -> Array[Item]:
+	return stock_for_ids(DEFAULT_STOCK[clampi(shop_type, 0, 2)])
+
+static func stock_for_ids(ids: Array) -> Array[Item]:
 	var result: Array[Item] = []
-	for item_id in DEFAULT_STOCK[clampi(shop_type, 0, 2)]:
+	for item_id in ids:
 		var path := "res://data/items/fe8/%s.tres" % item_id
 		if ResourceLoader.exists(path):
 			var item := load(path) as Item

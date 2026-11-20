@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "scope": "TileSet metadata only; runtime movement/interaction readers are not connected yet",
+  "fields": [
+    {
+      "name": "Name",
+      "godot_variant_type": 4
+    },
+    {
+      "name": "地形ID",
+      "godot_variant_type": 4
+    },
+    {
+      "name": "图块ID",
+      "godot_variant_type": 4
+    },
+    {
+      "name": "状态",
+      "godot_variant_type": 4
+    },
+    {
+      "name": "对应图块ID",
+      "godot_variant_type": 4
+    },
+    {
+      "name": "地面规则",
+      "godot_variant_type": 4
+    },
+    {
+      "name": "飞行可通行",
+      "godot_variant_type": 1
+    }
+  ],
+  "name_to_id": {
+    "平原": "plains",
+    "道路": "road",
+    "地板": "floor",
+    "森林": "forest",
+    "山地": "mountain",
+    "高山": "peak",
+    "柱子": "pillar",
+    "墙壁": "wall",
+    "可破坏墙壁": "breakable_wall",
+    "河流": "river",
+    "湖泊": "lake",
+    "桥梁": "bridge",
+    "要塞": "fort",
+    "民居": "house",
+    "村庄": "village",
+    "武器店": "armory",
+    "道具店": "vendor",
+    "斗技场": "arena",
+    "宝箱": "chest",
+    "楼梯": "stairs",
+    "逃脱口": "escape",
+    "门": "door",
+    "宝座": "throne",
+    "建筑": "building",
+    "遗迹": "ruins",
+    "无效": "void"
+  },
+  "legacy_names": {
+    "河": "河流",
+    "湖": "湖泊",
+    "山": "山地",
+    "峰": "高山",
+    "桥": "桥梁",
+    "宝箱开": "宝箱"
+  },
+  "terrain_rules": {
+    "plains": {
+      "name": "平原",
+      "ground_rule": "正常",
+      "flying_passable": true
+    },
+    "road": {
+      "name": "道路",
+      "ground_rule": "正常",
+      "flying_passable": true
+    },
+    "floor": {
+      "name": "地板",
+      "ground_rule": "正常",
+      "flying_passable": true
+    },
+    "forest": {
+      "name": "森林",
+      "ground_rule": "正常",
+      "flying_passable": true
+    },
+    "mountain": {
+      "name": "山地",
+      "ground_rule": "按兵种",
+      "flying_passable": true
+    },
+    "peak": {
+      "name": "高山",
+      "ground_rule": "按兵种",
+      "flying_passable": true
+    },
+    "pillar": {
+      "name": "柱子",
+      "ground_rule": "正常",
+      "flying_passable": true
+    },
+    "wall": {
+      "name": "墙壁",
+      "ground_rule": "禁止",
+      "flying_passable": false
+    },
+    "breakable_wall": {
+      "name": "可破坏墙壁",
+      "ground_rule": "禁止",
+      "flying_passable": false
+    },
+    "river": {
+      "name": "河流",
+      "ground_rule": "按兵种",
+      "flying_passable": true
+    },
+    "lake": {
+      "name": "湖泊",
+      "ground_rule": "按兵种",
+      "flying_passable": true
+    },
+    "bridge": {
+      "name": "桥梁",
+      "ground_rule": "正常",
+      "flying_passable": true
+    },
+    "fort": {
+      "name": "要塞",
+      "ground_rule": "正常",
+      "flying_passable": true
+    },
+    "house": {
+      "name": "民居",
+      "ground_rule": "正常",
+      "flying_passable": true
+    },
+    "village": {
+      "name": "村庄",
+      "ground_rule": "正常",
+      "flying_passable": true
+    },
+    "armory": {
+      "name": "武器店",
+      "ground_rule": "正常",
+      "flying_passable": true
+    },
+    "vendor": {
+      "name": "道具店",
+      "ground_rule": "正常",
+      "flying_passable": true
+    },
+    "arena": {
+      "name": "斗技场",
+      "ground_rule": "正常",
+      "flying_passable": true
+    },
+    "chest": {
+      "name": "宝箱",
+      "ground_rule": "正常",
+      "flying_passable": true
+    },
+    "stairs": {
+      "name": "楼梯",
+      "ground_rule": "正常",
+      "flying_passable": true
+    },
+    "escape": {
+      "name": "逃脱口",
+      "ground_rule": "正常",
+      "flying_passable": true
+    },
+    "door": {
+      "name": "门",
+      "ground_rule": "禁止",
+      "flying_passable": false
+    },
+    "throne": {
+      "name": "宝座",
+      "ground_rule": "正常",
+      "flying_passable": true
+    },
+    "building": {
+      "name": "建筑",
+      "ground_rule": "禁止",
+      "flying_passable": true
+    },
+    "ruins": {
+      "name": "遗迹",
+      "ground_rule": "正常",
+      "flying_passable": true
+    },
+    "void": {
+      "name": "无效",
+      "ground_rule": "禁止",
+      "flying_passable": false
+    }
+  },
+  "states": {
+    "": "default",
+    "关闭": "closed",
+    "开启": "open"
+  }
+}

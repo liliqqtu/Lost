@@ -43,6 +43,11 @@ static func decode(value: Variant) -> Variant:
 		if value.has("_cell"):
 			return Vector2i(int(value._cell[0]), int(value._cell[1]))
 		if value.has("_item"):
+			var fields: Dictionary = value.get("fields", {})
+			if value._item == "item" and fields.get("item_id") == "vulnerary" and int(fields.get("original_id", 0)) == 108:
+				var potion: Consumable = preload("res://data/items/fe8/vulnerary.tres").duplicate()
+				potion.durability = clampi(int(fields.get("remaining_uses", 3)), 0, potion.max_durability)
+				return potion
 			var item: Item
 			match value._item:
 				"weapon": item = Weapon.new()
@@ -85,6 +90,11 @@ static func apply_unit(unit: Unit, data: Dictionary) -> void:
 			for type in value:
 				xp[int(type)] = int(value[type])
 			value = xp
+		elif key == "move_table" and value is Dictionary:
+			# 旧档只覆盖自己记录过的地形，保留场景后来新增的兵种通行项。
+			var costs := unit.move_table.duplicate()
+			costs.merge(value, true)
+			value = costs
 		_assign(unit, key, value)
 	unit.restore_inventory(decode(data.get("inventory", [])), int(data.get("equipped", -1)))
 	unit.update_hp_bar()

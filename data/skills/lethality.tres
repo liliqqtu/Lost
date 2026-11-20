@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Skill" format=3 uid="uid://cgkwmv2x76vk5"]
+
+[ext_resource type="Script" uid="uid://ya11tcahbnio" path="res://scripts/skill.gd" id="1_skill"]
+[ext_resource type="Texture2D" uid="uid://cgfdbmv0slvox" path="res://assets/graphics/skill/瞬杀.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_skill")
+skill_id = &"lethality"
+display_name = "瞬杀"
+icon = ExtResource("2_icon")
+description = "刺客专属。命中时有（技术÷2）%的概率直接击杀目标。"
+strike_effect = 2
+strike_chance_per_skl = 0.5

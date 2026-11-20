@@ -27,7 +27,7 @@ var _menu_attack_ready := false
 ##行动菜单附加上下文项（5E：访问/开启/对话；5F：救援/放下/交接/交换），与菜单动态项一一对应
 var _extra_actions: Array[String] = []
 ##目标选择阶段的可攻击目标列表与当前索引（方向键循环切换）
-var _target_list: Array[Unit] = []
+var _target_cells: Array[Vector2i] = []
 var _target_index := 0
 
 
@@ -137,7 +137,7 @@ func _on_menu_confirmed(index: int) -> void:
 			"跳舞", "奏乐":
 				if bm.dance_mgr != null:
 					bm.dance_mgr.enter_select(bm.selected_unit)
-			"访问", "开启":
+			"访问", "开启", "武器店", "道具店", "神秘商店":
 				bm.interaction.do_interaction()
 			"对话":
 				bm.interaction.do_talk()
@@ -234,15 +234,15 @@ func _enter_target_select() -> void:
 	bm.range_drawer.draw_attack_range(bm.attack_range, bm.high_light_layer)
 	bm.cursor.restrict_to = {}
 	_forecast_cursor_cell = Vector2i(-9999, -9999)
-	_target_list.clear()
+	_target_cells.clear()
 	for cell in bm.attack_range:
 		var unit := bm.get_unit_at(cell)
-		if unit and BattleCalculator.is_hostile(bm.selected_unit, unit):
-			_target_list.append(unit)
-	_target_list.sort_custom(func(a: Unit, b: Unit): return a.cell < b.cell)
+		if (unit and BattleCalculator.is_hostile(bm.selected_unit, unit)) or bm.interaction.wall_at(cell) != null:
+			_target_cells.append(cell)
+	_target_cells.sort()
 	_target_index = 0
-	if not _target_list.is_empty():
-		bm.cursor.set_cell(_target_list[0].cell)
+	if not _target_cells.is_empty():
+		bm.cursor.set_cell(_target_cells[0])
 
 
 ##处理目标选择输入：方向键在攻击目标间循环切换，确认攻击，取消返回武器选择/行动菜单
@@ -268,6 +268,11 @@ func handle_target_select_input(event: InputEvent) -> void:
 			bm.mark_attack_action()
 			await bm.combat.execute_attack(bm.selected_unit, target)
 			bm.end_action()
+		elif target == null:
+			var wall := bm.interaction.wall_at(cursor_cell)
+			if wall != null:
+				hide_forecast()
+				await bm.interaction.attack_wall(bm.selected_unit, wall)
 	elif event.is_action_pressed("no"):
 		##取消目标选择，优先返回武器选择界面；无武器选择界面时退回行动菜单
 		hide_forecast()
@@ -279,10 +284,10 @@ func handle_target_select_input(event: InputEvent) -> void:
 
 ##循环切换攻击目标：索引回绕，光标直接跳到目标格
 func _cycle_target(dir: int) -> void:
-	if _target_list.is_empty():
+	if _target_cells.is_empty():
 		return
-	_target_index = wrapi(_target_index + dir, 0, _target_list.size())
-	bm.cursor.set_cell(_target_list[_target_index].cell)
+	_target_index = wrapi(_target_index + dir, 0, _target_cells.size())
+	bm.cursor.set_cell(_target_cells[_target_index])
 
 
 ##攻击范围内是否存在敌方单位（无武器时永远不可攻击——装备武器可能被寄存进运输队）
@@ -291,7 +296,7 @@ func _has_enemy_in_attack_range() -> bool:
 		return false
 	for cell in bm.attack_range:
 		var unit := bm.get_unit_at(cell)
-		if unit and BattleCalculator.is_hostile(bm.selected_unit, unit):
+		if (unit and BattleCalculator.is_hostile(bm.selected_unit, unit)) or bm.interaction.wall_at(cell) != null:
 			return true
 	return false
 
@@ -362,6 +367,12 @@ func update_forecast() -> void:
 		hide_forecast()
 		return
 	var target := bm.get_unit_at(cursor_cell)
+	var wall := bm.interaction.wall_at(cursor_cell)
+	if target == null and wall != null:
+		forecast_panel.show_wall_forecast(bm.selected_unit, wall.wall_hp,
+			BattleCalculator.calculate_wall_damage(bm.selected_unit, wall.wall_defense, bm.units))
+		forecast_panel.update_side(bm.selected_unit, bm.camera)
+		return
 	if target == null or not BattleCalculator.is_hostile(bm.selected_unit, target):
 		hide_forecast()
 		return

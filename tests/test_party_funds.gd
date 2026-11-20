@@ -19,7 +19,7 @@ func _ready() -> void:
 	var old_directory := SaveManagerClass.storage_directory
 	SaveManagerClass.storage_directory = "res://tests/.runtime_saves/party_funds"
 	SaveManager.activate_game_data({})
-	check(SaveManager.party_funds.gold == 0, "legacy saves default to zero gold")
+	check(SaveManager.party_funds.gold == 5000, "saves without gold use starting funds")
 	SaveManager.party_funds.gold = 12345
 	var level = load("res://scene/level/level_0/level_0.tscn").instantiate()
 	level.set_script(QuietPrologue)
@@ -36,6 +36,6 @@ func _ready() -> void:
 	check(SaveManager.party_funds.gold == 0, "negative legacy gold is clamped")
 	SaveManager.party_funds.gold = 20
 	check(not SaveManager.start_new_game(3).is_empty(), "new game saves successfully")
-	check(SaveManager.party_funds.gold == 0, "new game resets shared wallet")
+	check(SaveManager.party_funds.gold == 5000, "new game initializes wallet with 5000 G")
 	SaveManagerClass.storage_directory = old_directory
 	quit(1 if failures else 0)

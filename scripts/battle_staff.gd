@@ -187,14 +187,14 @@ func execute_heal(caster: Unit, target: Unit, staff: Weapon) -> void:
 	])
 
 	var prev_state := bm.state
+	var full_scene := bm.combat.get_full_scene()
 	bm.state = BattleManager.State.BATTLE_ANIM
 
 	# 1. 播放战斗特写或治愈特效
-	if bm.combat.battle_scene != null and bm.combat.battle_scene.has_method("play_staff_heal"):
-		await bm.combat.battle_scene.play_staff_heal(caster, target, staff, actual_heal)
+	if full_scene != null and full_scene.has_method("play_staff_heal"):
+		await full_scene.play_staff_heal(caster, target, staff, actual_heal)
 	else:
-		# 无战斗特写兜底：短暂停留并刷新血量
-		await bm.get_tree().create_timer(0.4).timeout
+		await bm.combat.play_map_text(target, "+%d" % actual_heal, Color("#a0f6ab"))
 
 	# 真实血量统一结算，演出只负责显示。
 	target.hp += actual_heal
@@ -210,8 +210,8 @@ func execute_heal(caster: Unit, target: Unit, staff: Weapon) -> void:
 		await bm.combat.award_exp(caster, exp_gain)
 
 	# 4. 关闭特写并收尾行动
-	if bm.combat.battle_scene != null and bm.combat.battle_scene.visible:
-		await bm.combat.battle_scene.close()
+	if full_scene != null and full_scene.visible:
+		await full_scene.close()
 
 	bm.state = prev_state
 

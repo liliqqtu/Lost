@@ -312,13 +312,13 @@ func play_idle_animation() -> void: $MapSprite2D.play("idle")
 func play_selected_animation() -> void: $MapSprite2D.play("idle_selected")
 @onready var hp_bar: ProgressBar = get_node_or_null("hp")
 var _hp_fill_style: StyleBoxFlat
-
 func _ready() -> void:
 	_own_inventory()
 	_setup_hp_bar()
 	update_hp_bar()
 	update_team_palette()
-
+	if has_node("MapSprite2D"):
+		add_child(preload("res://scene/character/units/unit_map_badge.gd").new())
 func _own_inventory() -> void:
 	var equipped_index := inventory.find(current_weapon)
 	for i in inventory.size():

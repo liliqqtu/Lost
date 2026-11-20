@@ -14,7 +14,7 @@ const ITEMSBOX_SCENE := preload("res://scene/ui/itemsbox.tscn")
 const CURSOR_HAND_SCENE := preload("res://scene/ui/cursorhand.tscn")
 const LABEL_SETTING_TRES := preload("res://assets/graphics/UI/label_settings.tres")
 
-const PANEL_WIDTH := 52.0
+const PANEL_WIDTH := 78.0
 const ROW_HEIGHT := 13.0
 const PATCH_MARGIN := 13.0
 
@@ -45,12 +45,12 @@ func _build_ui() -> void:
 	_vbox.add_theme_constant_override("separation", 0)
 	_panel.add_child(_vbox)
 
-	var options := ["结束", "保存", "主菜单"]
+	var options := ["结束", "保存", "主菜单", _battle_mode_text()]
 	for text in options:
 		var lbl := Label.new()
 		lbl.text = text
 		lbl.label_settings = LABEL_SETTING_TRES.duplicate()
-		lbl.custom_minimum_size = Vector2(26, 10)
+		lbl.custom_minimum_size = Vector2(52, 10)
 		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_vbox.add_child(lbl)
 		_labels.append(lbl)
@@ -113,9 +113,15 @@ func _on_confirm() -> void:
 			save_selected.emit()
 		"主菜单":
 			return_to_title_selected.emit()
+		"战斗：特写", "战斗：地图":
+			Global.map_battle_enabled = not Global.map_battle_enabled
+
+func _battle_mode_text() -> String:
+	return "战斗：地图" if Global.map_battle_enabled else "战斗：特写"
 
 
 func _refresh() -> void:
+	_labels[-1].text = _battle_mode_text()
 	for i in _labels.size():
 		var col := COLOR_SELECTED if i == _selected else COLOR_NORMAL
 		_labels[i].add_theme_color_override("font_color", col)

@@ -87,6 +87,13 @@ func _run() -> void:
 	assert(scene.player_display_hp == player.hp)
 	print("未命中不掉血 OK")
 
+	# 战斗特写中的日耀恢复要同步血条和数字，两侧共用同一接口。
+	player.hp -= 3
+	await scene.show_skill_activation(player, preload("res://data/skills/sol.tres"))
+	await scene.show_skill_recovery(player, 2)
+	assert(scene.player_display_hp == player.hp and scene.player_health_bar.value == player.hp)
+	assert(scene.player_hp_label.text == str(player.hp))
+
 	##--- 击杀：血量归零防御方淡出 ---
 	await scene.play_strike(player, true, false, 999)
 	assert(scene.enemy_display_hp == 0)

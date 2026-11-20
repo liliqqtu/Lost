@@ -2,6 +2,7 @@ class_name BattleAnimationFX
 extends RefCounted
 
 const Actions = preload("res://scripts/battle_animation_actions.gd")
+const MAP_FX := preload("res://scripts/map_combat_fx.gd")
 
 
 ## 战斗画面附加特效与辅助特写（自 battle_animation.gd 分包，严格保持单文件 500 行以内）：
@@ -17,6 +18,10 @@ const EXP_STAY := 0.3
 
 var _exp_box: Control = null
 var _grade_up: Control = null
+
+func show_skill_caption(parent: Node2D, sprite: Node2D, caption: String, color: Color) -> void:
+	var position := sprite.global_position - Vector2(0, 24)
+	await MAP_FX.float_text(parent, position, caption, color)
 
 
 ## 挂载全屏 UI 覆盖层到 CanvasLayer
@@ -118,10 +123,11 @@ func play_staff_heal(ba: Node2D, caster: Unit, target: Unit, _staff: Weapon, hea
 		ba.player_anim.frame = 0
 		ba.player_anim.play()
 
-	# 2. 目标处播放治愈光效
+	# 2. 目标处播放治愈光效（目标在右侧，需水平翻转对齐目标同伴脚下）
 	if ba.magic_anim.sprite_frames != null and ba.magic_anim.sprite_frames.has_animation(&"heal"):
 		ba.magic_anim.animation = &"heal"
 		ba.magic_anim.frame = 0
+		ba.magic_anim.flip_h = true
 		ba.magic_anim.visible = true
 		ba.magic_anim.play()
 		await ba.get_tree().create_timer(0.35).timeout
@@ -134,6 +140,7 @@ func play_staff_heal(ba: Node2D, caster: Unit, target: Unit, _staff: Weapon, hea
 	if ba.magic_anim.visible and ba.magic_anim.is_playing():
 		await ba.magic_anim.animation_finished
 	ba.magic_anim.visible = false
+	ba.magic_anim.flip_h = false
 
 	if ba.player_anim.is_playing() and not ba.player_anim.sprite_frames.get_animation_loop(ba.player_anim.animation):
 		await ba.player_anim.animation_finished

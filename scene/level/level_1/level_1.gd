@@ -91,6 +91,21 @@ const BOSS_DEFEAT_BRETT: Array = [
 
 @onready var enemy_node: Node2D = $Units/Enemy
 
+func get_tile_objects() -> Dictionary:
+	return {
+		Vector2i(5, 7): {
+			"shop_type": ShopPanel.ShopType.ARMORY,
+			"stock": ["iron_sword", "iron_lance", "iron_axe", "iron_bow", "javelin", "hand_axe", "vulnerary", "chest_key"],
+		},
+		Vector2i(12, 17): {"hp": 20, "defense": 4, "replacement": "fe8_mountainous_14_29_0"},
+		Vector2i(14, 17): {"reward": preload("res://data/items/fe8/steel_sword.tres")},
+		Vector2i(14, 19): {"reward": preload("res://data/items/fe8/vulnerary.tres")},
+	}
+
+func get_village_reward(cell: Vector2i) -> Item:
+	if cell == Vector2i(13, 9):
+		return preload("res://data/items/fe8/chest_key.tres")
+	return super.get_village_reward(cell)
 
 ##==================== 单位摆放 ====================
 

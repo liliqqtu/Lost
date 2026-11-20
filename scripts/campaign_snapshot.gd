@@ -33,13 +33,18 @@ static func capture(level: Node) -> Dictionary:
 	for event in bm.phases.map_events:
 		events.append(event.done)
 	var interactables = {}
+	var wall_health := {}
 	for node in level.get_tree().get_nodes_in_group("interactables"):
 		if level.is_ancestor_of(node):
-			interactables[str(level.get_path_to(node))] = node.used
+			var path := str(level.get_path_to(node))
+			interactables[path] = node.used
+			if node.kind == Interactable.Kind.WALL:
+				wall_health[path] = node.wall_hp
 	var id = chapter_id(level.scene_file_path)
 	var data = {"version": 2, "save_kind": "battle", "chapter_id": id,
 		"chapter_scene": level.scene_file_path, "chapter_name": CHAPTERS.get(id, {}).get("title", id),
 		"turn_count": bm.turn, "units": records, "events": events, "interactables": interactables,
+		"wall_health": wall_health,
 		"boss_quotes": bm._boss_quotes_played.duplicate(), "cursor": CODEC.encode(bm.cursor.cell),
 		"selection": bm.save_selection_context(unit_key(level, bm.selected_unit) if is_instance_valid(bm.selected_unit) else ""), "convoy": CODEC.encode(ConvoyStore.items),
 		"support": SupportStore.export_state(), "fallen": SaveManager.fallen_units.duplicate(),
@@ -62,7 +67,7 @@ static func next_chapter(level: Node) -> Dictionary:
 	for record in data.units:
 		if int(record.fields.team) == 0:
 			data.party.append(record)
-	for field in ["units", "events", "interactables", "boss_quotes", "selection"]:
+	for field in ["units", "events", "interactables", "wall_health", "boss_quotes", "selection"]:
 		data.erase(field)
 	return data
 
@@ -110,6 +115,9 @@ static func restore(level: Node, data: Dictionary) -> bool:
 		var node = level.get_node_or_null(NodePath(path))
 		if node is Interactable:
 			node.used = data.interactables[path]
+			if node.kind == Interactable.Kind.WALL:
+				var health: Dictionary = data.get("wall_health", {})
+				node.wall_hp = clampi(int(health.get(path, node.wall_hp)), 0, node.wall_hp)
 	bm._boss_quotes_played = data.get("boss_quotes", {}).duplicate()
 	bm.turn = int(data.turn_count)
 	bm.cursor.set_cell(CODEC.decode(data.cursor))

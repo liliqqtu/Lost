@@ -22,7 +22,7 @@ const WEAPON_SELECT_MENU_SCRIPT := preload("res://scripts/weapon_select_menu.gd"
 const ITEM_MENU_SCRIPT := preload("res://scripts/item_menu.gd")
 const TRADE_MENU_SCRIPT := preload("res://scripts/trade_menu.gd")
 const TALK_SCENE := preload("res://scene/ui/talk.tscn")
-const INTERACTABLE_SCRIPT := preload("res://scripts/interactable.gd")
+const MAP_TILE_OBJECTS := preload("res://scripts/map_tile_objects.gd")
 const CONVOY_SCENE := preload("res://scene/ui/convoy.tscn")
 const BATTLE_ANIMATION_SCENE := preload("res://scene/ui/battle_animation.tscn")
 const UNIT_INFO_PANEL_SCENE := preload("res://scene/ui/unit_info_panel.tscn")
@@ -294,21 +294,12 @@ func get_next_chapter_title() -> String:
 
 ##==================== 可交互物 ====================
 
-##初始化可交互物（阶段五 5E）：扫描地形为"民居"的瓦片生成村庄门
-##宝箱暂无对应瓦片，后续可在编辑器摆 Interactable 节点或加地形层
-##奖励物品由 get_village_reward 提供（默认伤药，关卡可 override）
 func _setup_interactables() -> void:
-	var container := Node2D.new()
-	container.name = "Interactables"
-	add_child(container)
-	for cell in tile_map.get_used_cells():
-		if Pathfinder.get_terrain_name(tile_map, cell) == "民居":
-			var door: Interactable = INTERACTABLE_SCRIPT.new()
-			door.kind = Interactable.Kind.VILLAGE
-			door.reward = get_village_reward(cell)
-			door.position = Vector2(cell) * Global.TILE_SIZE
-			container.add_child(door)
+	MAP_TILE_OBJECTS.setup(self, get_tile_objects())
 
+## 关卡按格子配置宝箱奖励、墙壁耐久与替换图块、商店类型与货单。
+func get_tile_objects() -> Dictionary:
+	return {}
 
 ##村庄门奖励（虚方法）：默认伤药；关卡可按格子返回不同奖励，null = 无奖励
 func get_village_reward(_cell: Vector2i) -> Item:

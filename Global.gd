@@ -2,6 +2,8 @@ extends Node
 
 ##瓦片大小设置
 const TILE_SIZE = 16
+## 战斗演出选项，由地图菜单切换，在当前游戏进程内沿用。
+var map_battle_enabled := false
 ## 四个方向（上下左右）
 const directions := [
 		Vector2i(0, -1), Vector2i(0, 1),
@@ -16,10 +18,14 @@ const TERRAIN_BONUS := {
 	"宝箱":  {"def": 0, "avoid": 0},
 	"森林":  {"def": 1, "avoid": 20},
 	"山":    {"def": 1, "avoid": 30},
+	"山地":  {"def": 1, "avoid": 30},
 	"峰":    {"def": 2, "avoid": 40},
+	"高山":  {"def": 2, "avoid": 40},
 	"河":    {"def": 0, "avoid": 10},
+	"河流":  {"def": 0, "avoid": 10},
 	"湖":    {"def": 0, "avoid": 10},
 	"民居":  {"def": 0, "avoid": 10},
+	"村庄":  {"def": 0, "avoid": 10},
 	"道具店": {"def": 0, "avoid": 10},
 	"武器店": {"def": 0, "avoid": 10},
 	"斗技场": {"def": 0, "avoid": 10},
