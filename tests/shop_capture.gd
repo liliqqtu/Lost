@@ -8,8 +8,14 @@ func _run() -> void:
 	_demo = load("res://tests/shop_demo.tscn").instantiate()
 	get_tree().root.add_child(_demo)
 	var panel: ShopPanel = _demo.get_node("Shop")
+	assert(panel.visible and panel.shop_type == ShopPanel.ShopType.ARMORY)
+	await _capture("shop_initial")
 	for kind in 3:
-		_demo._open_shop(kind)
+		var event := InputEventKey.new()
+		event.keycode = KEY_1 + kind
+		event.pressed = true
+		get_viewport().push_input(event)
+		assert(panel.visible and panel.shop_type == kind)
 		_press(panel, "start")
 		if kind == 0:
 			await _capture("shop_0_mode")

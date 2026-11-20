@@ -125,14 +125,14 @@ func _confirm_dance() -> void:
 	print("%s 为 %s 献上 %s，唤醒同伴重新行动！" % [dancer.unit_name, target.unit_name, _action_label])
 
 	var prev_state := bm.state
+	var full_scene := bm.combat.get_full_scene()
 	bm.state = BattleManager.State.BATTLE_ANIM
 
 	# 1. 播放跳舞战斗动画演出
-	if bm.combat.battle_scene != null and bm.combat.battle_scene.has_method("play_dance_refresh"):
-		await bm.combat.battle_scene.play_dance_refresh(dancer, target, _action_label)
+	if full_scene != null and full_scene.has_method("play_dance_refresh"):
+		await full_scene.play_dance_refresh(dancer, target, _action_label)
 	else:
-		# 无战斗特写兜底：短暂停留
-		await bm.get_tree().create_timer(0.4).timeout
+		await bm.combat.play_map_text(target, "再次行动", Color("#b9edff"))
 
 	# 2. 核心规则：恢复目标行动状态并解除灰色
 	target.has_acted = false
@@ -146,8 +146,8 @@ func _confirm_dance() -> void:
 		await bm.combat.award_exp(dancer, exp_gain)
 
 	# 4. 关闭特写并收尾行动
-	if bm.combat.battle_scene != null and bm.combat.battle_scene.visible:
-		await bm.combat.battle_scene.close()
+	if full_scene != null and full_scene.visible:
+		await full_scene.close()
 
 	bm.state = prev_state
 	bm.end_action(false)

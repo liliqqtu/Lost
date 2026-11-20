@@ -414,6 +414,16 @@ func _reset_flash(sprite: AnimatedSprite2D) -> void:
 func _get_display_hp(unit: Unit) -> int:
 	return player_display_hp if unit == player_unit else enemy_display_hp
 
+func show_skill_activation(unit: Unit, skill: Skill) -> void:
+	var sprite := player_anim if unit == player_unit else enemy_anim
+	_flash_white(sprite, 2)
+	await fx.show_skill_caption(self, sprite, skill.display_name, Color("#f9db84"))
+
+func show_skill_recovery(unit: Unit, healing: int) -> void:
+	_set_display_hp(unit, unit.hp)
+	var sprite := player_anim if unit == player_unit else enemy_anim
+	await fx.show_skill_caption(self, sprite, "+%d" % healing, Color("#a0f6ab"))
+
 ##"""战后经验条演出（委托 fx）"""
 func show_exp(old_exp: int, new_exp: int) -> void:
 	await fx.show_exp(self, old_exp, new_exp)

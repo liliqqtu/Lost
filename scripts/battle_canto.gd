@@ -66,8 +66,7 @@ func _on_canto_move_complete() -> void:
 		destination = bm.current_path[-1]
 		var used := 0
 		for i in range(1, bm.current_path.size()):
-			var terrain := Pathfinder.get_terrain_name(bm.tile_map, bm.current_path[i])
-			used += bm.selected_unit.move_table.get(terrain, 1)
+			used += Pathfinder.get_terrain_cost(bm.tile_map, bm.current_path[i], bm.selected_unit.move_table)
 		bm.selected_unit.canto_remaining = maxi(bm.selected_unit.canto_remaining - used, 0)
 	_finish_canto(destination)
 

@@ -1,0 +1,9 @@
+荒沙驿站外景·日
+镜头：屋檐、拴马桩和半掩的门
+模型：内置 ImageGen
+
+生成提示词
+Use case: stylized-concept. Original environmental pixel artwork for a portable fantasy strategy game's dialogue background. 3:2 landscape, designed as a 240x160 logical pixel image, full bleed opaque. Scene: exterior of a weathered roadside waystation in a vast sandy desert, daytime. Eye-level, medium-wide establishing shot looking obliquely along an original low sun-baked adobe inn, with a projecting timber-and-clay eave, clearly silhouetted wooden hitching post in front, and a single dark wooden door unmistakably ajar in the shaded doorway. Eave across upper right, doorway near center-right, hitching post lower center-left, open sandy path and distant dunes left. Low visual noise at both edges and along bottom for later portrait and dialogue overlays. Warm pale ochre sand and honey adobe, muted blue sky, deep cool umber in shade. Art direction: early handheld 16-bit era painterly pixel landscape, use carefully placed large pixel clusters with jagged pixel contours, restrained earthy palette, simple clustered highlights and broad colored shadow masses. No gradients, clean vector lines, photography, 3D, or smooth digital painting. All pixels part of scene, no border, no black footer, no text, no interface, no people, no animals. Original building and layout; don't reproduce any existing game background.
+
+从仓库根目录执行
+python -X utf8 -c "from PIL import Image, ImageOps; im = Image.open('tools/raw_assets/dialogue_bg/desert_waystation_exterior_day/source.png').convert('RGB'); ImageOps.fit(im, (240, 160), Image.Resampling.NEAREST).quantize(colors=64, dither=Image.Dither.NONE).convert('RGB').save('assets/graphics/cutscene/dialogue_bg/desert_waystation_exterior_day.png')"

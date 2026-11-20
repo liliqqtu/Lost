@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://b4bed3p3f55pd" path="res://scene/ui/shop.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://crx8mf5688a4j" path="res://assets/graphics/UI/物品栏.png" id="2"]
-[ext_resource type="Texture2D" uid="uid://b2gbqsuf0adep" path="res://assets/graphics/UI/shops/backgrounds/shop_interior_cg_240x160.png" id="2_ry37v"]
+[ext_resource type="Texture2D" uid="uid://btodvb21voh2w" path="res://assets/graphics/BG/vendor_cg.png" id="2_ccgmj"]
 [ext_resource type="PackedScene" uid="uid://cp43dv5l3pq8m" path="res://scene/ui/talk.tscn" id="3"]
-[ext_resource type="Texture2D" uid="uid://dlffleayrw2ev" path="res://assets/graphics/UI/shops/secret_shop/secret_shop_clerk_48x48_4x.png" id="3_ccgmj"]
+[ext_resource type="Texture2D" uid="uid://dlffleayrw2ev" path="res://assets/graphics/shops/secret_shop/secret_shop_clerk_48x48_4x.png" id="3_ccgmj"]
 [ext_resource type="Script" uid="uid://i7y2s0ot1tg2" path="res://scripts/shop_dialogue.gd" id="4"]
 [ext_resource type="PackedScene" uid="uid://hkvgn16en2gw" path="res://scene/ui/cursorhand.tscn" id="5"]
 
@@ -26,7 +26,7 @@ layout_mode = 0
 offset_right = 240.0
 offset_bottom = 160.0
 mouse_filter = 2
-texture = ExtResource("2_ry37v")
+texture = ExtResource("2_ccgmj")
 expand_mode = 1
 
 [node name="Portrait" type="TextureRect" parent="." unique_id=97488335]

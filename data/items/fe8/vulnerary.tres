@@ -1,20 +1,29 @@
-[gd_resource type="Resource" script_class="Item" format=3]
+[gd_resource type="Resource" script_class="Consumable" format=3 uid="uid://d1dvhals2hcah"]
 
-[ext_resource type="Script" path="res://scripts/item.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/graphics/Item Icons/fe8/Item/vulnerary.png" id="2_icon"]
+[ext_resource type="Script" uid="uid://dinxw31x6h4t7" path="res://scripts/consumable.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://dljay7vqgoryi" path="res://assets/graphics/Item Icons/fe8/Item/vulnerary.png" id="2_icon"]
 
 [resource]
 script = ExtResource("1_script")
-icon = ExtResource("2_icon")
+heal_hp = 10
+durability = 3
+max_durability = 3
 item_id = &"vulnerary"
 display_name = "伤药"
-description = "原版恢复10点生命，共3次。（使用或持有效果待实现）"
+description = "恢复10点生命，共3次。"
+icon = ExtResource("2_icon")
 buy_price = 300
-can_sell = true
 item_kind = &"consumable"
 effect_id = &"vulnerary"
-effect_implemented = false
+effect_implemented = true
 remaining_uses = 3
 max_uses = 3
 original_id = 108
-original_data = {"useDescTextId": "0x4d2", "weaponType": "ITYPE_ITEM", "maxUses": "3", "encodedRange": "0x11", "costPerUse": "100", "useEffectId": "33"}
+original_data = {
+"costPerUse": "100",
+"encodedRange": "0x11",
+"maxUses": "3",
+"useDescTextId": "0x4d2",
+"useEffectId": "33",
+"weaponType": "ITYPE_ITEM"
+}

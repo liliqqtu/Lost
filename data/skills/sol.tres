@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Skill" format=3 uid="uid://b0wtgi7v1sfgm"]
+
+[ext_resource type="Script" uid="uid://ya11tcahbnio" path="res://scripts/skill.gd" id="1_skill"]
+[ext_resource type="Texture2D" uid="uid://bit2oc4ounusd" path="res://assets/graphics/skill/日耀.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_skill")
+skill_id = &"sol"
+display_name = "日耀"
+icon = ExtResource("2_icon")
+description = "命中时有技术%概率发动，回复等同于该击实际造成伤害的生命。"
+strike_effect = 1

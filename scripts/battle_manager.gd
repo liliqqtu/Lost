@@ -31,6 +31,7 @@ enum State {
 	RESCUE_SELECT,
 	##交换界面（5F）
 	TRADE,
+	SHOP,
 }
 
 var state := State.CURSOR

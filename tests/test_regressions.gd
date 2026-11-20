@@ -57,6 +57,7 @@ func _ready() -> void:
 	attacker.str = 10
 	defender.spd = 0
 	defender.def_h = 0
+	defender.luk = 100
 	defender.hp = 200
 	var sword := Weapon.new()
 	sword.durability = 1

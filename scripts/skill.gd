@@ -11,6 +11,8 @@ enum SkillTrigger {
 	ACT_AGAIN,
 }
 
+enum StrikeEffect { NONE, SOL, LETHALITY, ASTRA }
+
 @export_group("技能信息")
 ## 唯一 ID（推荐用英文，如 &"flourish" &"lost" &"mitsein" &"relentless_advance"）
 @export var skill_id: StringName
@@ -58,6 +60,15 @@ enum SkillTrigger {
 @export var aura_targets: int = 0
 ## 勇者特性（连续攻击）
 @export var is_brave: bool = false
+
+@export_group("攻击触发")
+## 命中后可能发动的战斗效果。每次原始打击至多发动一个特技。
+@export var strike_effect: StrikeEffect = StrikeEffect.NONE
+## 每点有效技术提供的触发百分比。0.5 表示技术除以 2，向下取整。
+@export var strike_chance_per_skl := 1.0
+
+func strike_chance(skl: int) -> int:
+	return clampi(floori(skl * strike_chance_per_skl), 0, 100)
 
 
 ## 取特定属性的加成

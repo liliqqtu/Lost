@@ -11,8 +11,7 @@ var talk_scene: Node = null
 ##人物对话数据提供者（5E）：关卡侧注入 func(unit, target) -> Dictionary
 ##返回 {"lines": [{"speaker","text","side"}...], "portraits": {说话人: Texture2D}}，空字典=无对话
 var talk_provider: Callable
-##当前可交互的村庄/宝箱（gather_menu_extras 探测，do_interaction 消费）
-var _pending_interactable: Interactable = null
+var shop_opener: Callable
 
 
 ##行动菜单附加项探测：脚下村庄/宝箱（宝箱需背包有对应钥匙）+ 邻接对话目标 + 邻接支援目标
@@ -22,13 +21,14 @@ func gather_menu_extras(unit: Unit) -> Array[String]:
 	if unit == null:
 		return extras
 	##村庄直接可访问（5E bugfix：脚下方块判定，不是邻接）；宝箱需要背包里有对应钥匙
-	_pending_interactable = _standing_interactable(unit)
-	if _pending_interactable != null:
-		if _pending_interactable.kind == Interactable.Kind.VILLAGE:
+	var object := _standing_interactable(unit)
+	if object != null:
+		if object.kind == Interactable.Kind.VILLAGE:
 			extras.append("访问")
-		elif _pending_interactable.kind == Interactable.Kind.CHEST \
-				and _find_key(unit, _pending_interactable.key_id) != null:
+		elif object.kind == Interactable.Kind.CHEST and _find_key(unit, object.key_id) != null:
 			extras.append("开启")
+		elif object.kind == Interactable.Kind.SHOP and shop_opener.is_valid():
+			extras.append(ShopCatalog.TITLES[object.shop_type])
 	##对话目标按 talk 字段互指
 	if _adjacent_talk_target(unit) != null:
 		extras.append("对话")
@@ -42,7 +42,9 @@ func gather_menu_extras(unit: Unit) -> Array[String]:
 func _standing_interactable(unit: Unit) -> Interactable:
 	for node in bm.get_tree().get_nodes_in_group("interactables"):
 		var it := node as Interactable
-		if it == null or it.used:
+		if it == null or it.used or it.kind == Interactable.Kind.WALL:
+			continue
+		if bm.tile_map != null and not bm.tile_map.get_parent().is_ancestor_of(it):
 			continue
 		if unit.cell == it.cell:
 			return it
@@ -50,26 +52,31 @@ func _standing_interactable(unit: Unit) -> Interactable:
 
 
 ##单位背包里找能开指定宝箱的钥匙
-func _find_key(unit: Unit, key_id: String) -> Key:
+func _find_key(unit: Unit, key_id: String) -> Item:
 	if unit == null:
 		return null
 	for item in unit.inventory:
 		var k := item as Key
-		if k != null and k.key_id == key_id:
+		if k != null and k.key_id == key_id and k.remaining_uses > 0:
 			return k
+		if key_id.is_empty() and item != null and item.remaining_uses > 0 \
+				and item.effect_id in [&"chestkey", &"chestkey_bundle"]:
+			return item
 	return null
 
 
-##四邻接查找可对话单位（双方 talk 字段互指对方名字即触发）
+## 四邻接查找，talk 名字匹配且本章确有台词时才显示指令。
 func _adjacent_talk_target(unit: Unit) -> Unit:
+	if unit == null or not talk_provider.is_valid():
+		return null
 	for d in Global.directions:
 		var other := bm.get_unit_at(unit.cell + d)
 		if other == null or other == unit:
 			continue
-		if unit.talk != "" and unit.talk == other.unit_name:
-			return other
-		if other.talk != "" and other.talk == unit.unit_name:
-			return other
+		if (unit.talk != "" and unit.talk == other.unit_name) or (other.talk != "" and other.talk == unit.unit_name):
+			var data: Dictionary = talk_provider.call(unit, other)
+			if not data.get("lines", []).is_empty():
+				return other
 	return null
 
 
@@ -114,16 +121,32 @@ func do_support() -> void:
 
 ##访问村庄 / 开启宝箱：消耗钥匙（宝箱）、发放奖励（背包满进运输队）、对话框提示、结束行动
 func do_interaction() -> void:
-	if _pending_interactable == null or bm.selected_unit == null:
+	if bm.selected_unit == null:
 		return
-	bm.commands.action_menu.close()
-	var it := _pending_interactable
-	_pending_interactable = null
+	var it := _standing_interactable(bm.selected_unit)
+	if it == null:
+		return
+	if it.kind == Interactable.Kind.SHOP:
+		if shop_opener.is_valid():
+			shop_opener.call(bm.selected_unit, it)
+		return
+	var key: Item
 	if it.kind == Interactable.Kind.CHEST:
-		var key := _find_key(bm.selected_unit, it.key_id)
+		key = _find_key(bm.selected_unit, it.key_id)
 		if key == null:
 			return
-		bm.selected_unit.remove_item(key)
+	bm.commands.action_menu.close()
+	# 最后一把钥匙使用后会腾出背包格，可直接接收箱中物品。
+	var key_frees_slot := key != null and key.remaining_uses == 1
+	if it.reward != null and not key_frees_slot and bm.selected_unit.inventory.size() >= Unit.BAG_LIMIT \
+			and ConvoyStore.get_current_items() >= ConvoyStore.MAX_ITEMS:
+		await open_dialogue("", ["背包和运输队都满了。"])
+		bm.commands.show_action_menu()
+		return
+	if key != null:
+		key.remaining_uses -= 1
+		if key.remaining_uses == 0:
+			bm.selected_unit.remove_item(key)
 	it.used = true
 	var got := ""
 	if it.reward != null:
@@ -137,32 +160,63 @@ func do_interaction() -> void:
 		await open_dialogue("", ["空无一物……"])
 	bm.end_action()
 
+## 墙壁只作为地图攻击目标，不进入单位列表或胜负判定。
+func wall_at(cell: Vector2i) -> Interactable:
+	return find_wall(bm.tile_map, cell)
 
-##人物对话（5E 重构）：从关卡注入的 provider 取对话数据（lines+portraits）播放
-##对话过一次后清空双方 talk 字段（FE 惯例防重复触发；要反复测试就恢复 tscn 里的 talk 值）
-##测试问题1 修复：对话不消耗行动——播完回到行动菜单，单位可继续选择（攻击/物品/待机）；
-##非焕发单位本来就无法再次移动，焕发单位在攻击/用物品等行动结束后才按规则再移动
-func do_talk() -> void:
-	bm.commands.action_menu.close()
-	var target := _adjacent_talk_target(bm.selected_unit)
-	if target == null:
-		bm.end_action()
+static func find_wall(tile_map: TileMapLayer, cell: Vector2i) -> Interactable:
+	if tile_map == null or not tile_map.is_inside_tree():
+		return null
+	var container := tile_map.get_parent().get_node_or_null("Interactables")
+	if container == null:
+		return null
+	var wall := container.get_node_or_null("Tile_%d_%d" % [cell.x, cell.y]) as Interactable
+	if wall != null and wall.kind == Interactable.Kind.WALL and not wall.used:
+		return wall
+	return null
+
+func attack_wall(unit: Unit, wall: Interactable) -> void:
+	var weapon := unit.current_weapon
+	if wall.used or not unit.get_attack_range_for_weapon(bm.tile_map, [unit.cell], weapon).has(wall.cell):
 		return
-	bm.selected_unit.talk = ""
-	target.talk = ""
-	# talk_provider 该函数是否存在且可调用
-	if talk_provider.is_valid():
-		var data: Dictionary = talk_provider.call(bm.selected_unit, target)
-		if data != null and data.has("lines") and not data["lines"].is_empty():
-			await play_dialogue(data["lines"], data.get("portraits", {}))
-			if data.get("recruit", false) == true:
-				target.team = 0
-				if data.has("callback") and data["callback"] is Callable:
-					data["callback"].call()
-	##回到行动菜单继续行动（talk 已清空，"对话"项不会再出现）
-	##已执行过对话：此后行动菜单按 no 不再撤回移动，直接待机
+	var damage := BattleCalculator.calculate_wall_damage(unit, wall.wall_defense, bm.units)
+	bm.state = BattleManager.State.BATTLE_ANIM
+	bm.cursor.set_process(false)
+	await bm.combat.play_map_strike(unit, bm.tile_map.to_global(bm.tile_map.map_to_local(wall.cell)), null, true, damage)
+	unit.consume_weapon_durability()
+	wall.wall_hp = maxi(0, wall.wall_hp - damage)
+	if wall.wall_hp == 0:
+		wall.used = true
+		await bm.combat.play_wall_collapse(wall)
+	bm.state = BattleManager.State.TARGET_SELECT
+	bm.mark_attack_action()
+	bm.end_action()
+
+
+## 有焕发且有剩余移动力时，完成对话后进入非攻击再移动。
+func do_talk() -> void:
+	var actor := bm.selected_unit
+	var target := _adjacent_talk_target(actor)
+	if target == null:
+		bm.commands.show_action_menu()
+		return
+	var data: Dictionary = talk_provider.call(actor, target)
+	bm.commands.action_menu.close()
+	await play_dialogue(data["lines"], data.get("portraits", {}), data.get("bg"))
+	if actor.talk == target.unit_name:
+		actor.talk = ""
+	if target.talk == actor.unit_name:
+		target.talk = ""
+	if data.get("recruit", false):
+		target.team = 0
+		var callback: Callable = data.get("callback", Callable())
+		if callback.is_valid():
+			callback.call()
 	bm.mark_action_spent()
-	bm.commands.show_action_menu()
+	if actor.canto_remaining > 0 and actor.can_canto_after_non_attack():
+		bm.end_action()
+	else:
+		bm.commands.show_action_menu()
 
 
 ##简单对话/系统提示（无肖像）：转成 talk 场景格式播放（村庄宝箱发奖提示、事件对话用）

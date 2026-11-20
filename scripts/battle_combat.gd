@@ -1,6 +1,8 @@
 class_name BattleCombat
 extends RefCounted
 
+const MAP_FX := preload("res://scripts/map_combat_fx.gd")
+
 ##战斗结算执行（自 battle_manager.gd 分包）：
 ##读取战斗序列逐次掷骰结算（命中 -> 必杀 -> 伤害），阶段五 5A 结算期间切入战斗动画场景，
 ##打击节奏复用同一份序列数据（与预览同源，禁止重算）；每击的动画播放完毕后才对地图单位结算伤害；
@@ -10,6 +12,29 @@ extends RefCounted
 var bm: BattleManager
 ##战斗动画场景（阶段五 5A）
 var battle_scene: Node = null
+
+func get_full_scene() -> Node:
+	return null if Global.map_battle_enabled else battle_scene
+
+func play_map_strike(attacker: Unit, target_position: Vector2, target: Unit, hit: bool, damage: int, critical := false) -> void:
+	if bm.tile_map == null or not bm.tile_map.is_inside_tree() or not attacker.is_inside_tree():
+		return
+	var prior_focus := bm.cutscene_focus
+	bm.cutscene_focus = attacker
+	await MAP_FX.strike(bm.tile_map, attacker, target_position, target, hit, damage, critical)
+	bm.cutscene_focus = prior_focus
+
+func play_wall_collapse(wall: Interactable) -> void:
+	var tile_map := bm.tile_map
+	await MAP_FX.collapse(tile_map, tile_map.to_global(tile_map.map_to_local(wall.cell)))
+
+func play_map_text(unit: Unit, caption: String, color: Color) -> void:
+	if bm.tile_map == null or not bm.tile_map.is_inside_tree() or not unit.is_inside_tree():
+		return
+	var prior_focus := bm.cutscene_focus
+	bm.cutscene_focus = unit
+	await MAP_FX.float_text(bm.tile_map, unit.global_position + Vector2(8, 0), caption, color)
+	bm.cutscene_focus = prior_focus
 
 
 ##执行攻击：读取战斗序列，逐次掷骰结算（命中 -> 必杀 -> 伤害）
@@ -24,12 +49,13 @@ func execute_attack(attacker: Unit, defender: Unit) -> void:
 	print("攻击方: %s, 防御方: %s" % [attacker.unit_name, defender.unit_name])
 
 	var prev_state := bm.state
+	var full_scene := get_full_scene()
 	bm.state = BattleManager.State.BATTLE_ANIM
 	bm.cursor.set_process(false)
 
 	##开场：填充战斗画面标签/动画/地形背景
-	if battle_scene != null:
-		await battle_scene.play(attacker, defender, sequence,
+	if full_scene != null:
+		await full_scene.play(attacker, defender, sequence,
 				Pathfinder.get_terrain_name(bm.tile_map, attacker.cell),
 				Pathfinder.get_terrain_name(bm.tile_map, defender.cell))
 
@@ -50,38 +76,7 @@ func execute_attack(attacker: Unit, defender: Unit) -> void:
 		var d: Unit = strike["defender"]
 		if not BattleCalculator.can_attack(a, d) or a.current_weapon != strike.weapon:
 			continue
-		var label := "追击" if strike["is_double"] else ("反击" if strike["is_counter"] else "攻击")
-		##本击使用的武器（可能中途损坏，先取引用供武器经验结算）
-		var strike_weapon: Weapon = a.current_weapon
-
-		#命中判定：1-100随机数 <= 命中率
-		var hit_roll := randi_range(1, 100)
-		if hit_roll > strike["hit"]:
-			print("%s 的%s未命中（命中 %d%%，掷出 %d）" % [a.unit_name, label, strike["hit"], hit_roll])
-			if battle_scene != null:
-				await battle_scene.play_strike(a, false, false, 0)
-			_consume_weapon(a)
-			continue
-
-		#必杀判定：命中后单独掷骰，必杀伤害x3
-		var damage: int = strike["damage"]
-		var is_crit: bool = randi_range(1, 100) <= strike["crit"]
-		if is_crit:
-			damage *= 3
-
-		#动画播放完毕后结算伤害（画面血条也在动画结束时更新）
-		if battle_scene != null:
-			await battle_scene.play_strike(a, true, is_crit, damage)
-
-		_apply_damage(d, damage)
-		_consume_weapon(a)
-		##武器经验：玩家单位每次命中的打击 +武器.weapon_exp（未命中不给，升级系统）
-		if a.team == 0 and strike_weapon != null:
-			a.gain_weapon_exp(strike_weapon)
-		if damage > 0:
-			exp_stats[a]["damage"] = true
-		var crit_text := "，必杀！" if is_crit else ""
-		print("%s 的%s命中：伤害 %d%s（%d/%d）" % [a.unit_name, label, damage, crit_text, d.hp, d.max_hp])
+		await _resolve_strike(a, d, strike, exp_stats[a], full_scene)
 
 		if d.hp <= 0:
 			exp_stats[a]["kill"] = true
@@ -92,8 +87,12 @@ func execute_attack(attacker: Unit, defender: Unit) -> void:
 					if not defeat_quote.is_empty() and defeat_quote.has("lines") and not defeat_quote["lines"].is_empty():
 						await bm.play_dialogue(defeat_quote["lines"], defeat_quote.get("portraits", {}))
 				## 2. 播放 Boss 击破专属动画
-				if battle_scene != null and battle_scene.has_method("play_boss_defeat_fx"):
-					await battle_scene.play_boss_defeat_fx(d)
+				if full_scene != null and full_scene.has_method("play_boss_defeat_fx"):
+					await full_scene.play_boss_defeat_fx(d)
+			if full_scene == null and d.is_inside_tree():
+				var fade := d.create_tween()
+				fade.tween_property(d, "modulate:a", 0.0, 0.22)
+				await fade.finished
 			bm.remove_unit(d)
 			print("%s 被击败！" % d.unit_name)
 			break
@@ -102,12 +101,74 @@ func execute_attack(attacker: Unit, defender: Unit) -> void:
 	await _settle_exp(attacker, defender, exp_stats)
 
 	##收尾：淡出战斗画面回地图
-	if battle_scene != null:
-		await battle_scene.close()
+	if full_scene != null:
+		await full_scene.close()
 
 	bm.state = prev_state
 	bm.cursor.set_process(prev_state != BattleManager.State.ENEMY_TURN)
 
+## 先掷命中，再按生效特技顺序各掷一次。成功后只执行该特技。
+func _roll_strike_skill(unit: Unit) -> Skill:
+	var skl := unit.get_effective_skl(bm.units)
+	for skill in unit.get_all_active_skills():
+		if skill.strike_effect != Skill.StrikeEffect.NONE and randi_range(1, 100) <= skill.strike_chance(skl):
+			return skill
+	return null
+
+func _resolve_strike(attacker: Unit, defender: Unit, strike: Dictionary, stats: Dictionary, full_scene: Node) -> void:
+	var weapon: Weapon = strike.weapon
+	var hit: bool = randi_range(1, 100) <= strike.hit
+	var skill := _roll_strike_skill(attacker) if hit else null
+	var effect := skill.strike_effect if skill != null else Skill.StrikeEffect.NONE
+	if skill != null:
+		print("%s 发动【%s】" % [attacker.unit_name, skill.display_name])
+		if full_scene != null and full_scene.has_method("show_skill_activation"):
+			await full_scene.show_skill_activation(attacker, skill)
+		else:
+			await play_map_text(attacker, skill.display_name, Color("#f9db84"))
+
+	var strikes := 5 if effect == Skill.StrikeEffect.ASTRA else 1
+	for i in strikes:
+		if attacker.current_weapon != weapon or defender.hp <= 0:
+			break
+		var critical := false
+		var damage := 0
+		if hit:
+			match effect:
+				Skill.StrikeEffect.LETHALITY:
+					damage = defender.hp
+				Skill.StrikeEffect.ASTRA:
+					damage = floori(strike.damage * 0.5)
+				_:
+					critical = randi_range(1, 100) <= strike.crit
+					damage = strike.damage * (3 if critical else 1)
+		if full_scene != null:
+			await full_scene.play_strike(attacker, hit, critical, damage)
+		else:
+			await play_map_strike(attacker, defender.global_position, defender, hit, damage, critical)
+		_consume_weapon(attacker)
+		if hit:
+			var actual_damage := mini(defender.hp, damage)
+			_apply_damage(defender, actual_damage)
+			stats["damage"] = stats["damage"] or actual_damage > 0
+			if attacker.team == 0:
+				attacker.gain_weapon_exp(weapon)
+			if effect == Skill.StrikeEffect.SOL:
+				await _apply_sol(attacker, actual_damage, full_scene)
+			print("%s 命中：伤害 %d（%d/%d）" % [attacker.unit_name, actual_damage, defender.hp, defender.max_hp])
+		else:
+			print("%s 未命中（命中 %d%%）" % [attacker.unit_name, strike.hit])
+
+func _apply_sol(attacker: Unit, actual_damage: int, full_scene: Node) -> void:
+	var healing := mini(maxi(attacker.max_hp - attacker.hp, 0), actual_damage)
+	if healing <= 0:
+		return
+	attacker.hp += healing
+	attacker.update_hp_bar()
+	if full_scene != null and full_scene.has_method("show_skill_recovery"):
+		await full_scene.show_skill_recovery(attacker, healing)
+	else:
+		await play_map_text(attacker, "+%d" % healing, Color("#a0f6ab"))
 
 ##"""战后经验结算（升级系统）：参战的玩家单位（team 0）按 FE8 公式获得经验
 ##经验条逐段填充：填满 100 → grade_up 升级加点动画 → 继续填余下经验（可连升多级）
@@ -128,20 +189,25 @@ func _settle_exp(attacker: Unit, defender: Unit, stats: Dictionary) -> void:
 
 
 func award_exp(unit: Unit, gain: int) -> void:
+	var full_scene := get_full_scene()
+	if Global.map_battle_enabled and gain > 0 and unit.lv < Unit.LEVEL_CAP:
+		await play_map_text(unit, "EXP +%d" % gain, Color("#f8ec9d"))
 	var remaining := gain
 	while remaining > 0 and unit.lv < Unit.LEVEL_CAP:
 		var old_exp := unit.exp as int
 		var step := mini(100 - old_exp, remaining)
 		unit.gain_exp(step)
 		remaining -= step
-		if battle_scene != null:
-			await battle_scene.show_exp(old_exp, unit.exp)
+		if full_scene != null:
+			await full_scene.show_exp(old_exp, unit.exp)
 		if unit.exp >= 100:
 			var gains := BattleCalculator.roll_level_up(unit)
 			unit.level_up(gains)
 			print("%s 升级！Lv%d 加点：%s" % [unit.unit_name, unit.lv, str(gains)])
-			if battle_scene != null:
-				await battle_scene.show_level_up(unit, gains)
+			if full_scene != null:
+				await full_scene.show_level_up(unit, gains)
+			elif Global.map_battle_enabled:
+				await play_map_text(unit, "升级 Lv.%d" % unit.lv, Color("#f8ec9d"))
 
 
 ##消耗攻击方武器耐久（每次打击后调）；归零由 Unit.consume_weapon_durability 内部负责移除背包并卸装

@@ -1,0 +1,7 @@
+日耀由内置 ImageGen 生成。source.png 为原稿，preview.png 为成品最近邻放大预览。
+
+生成提示词
+Create one entirely original fantasy tactical RPG pixel-art skill emblem. Square, opaque full bleed dark background, no frame or border, no text. It will be point sampled at 16x16 and overlaid with a shared frame. Compose inside the central 12x12 logical pixels. Use large uniform square-pixel clusters, very simple readable silhouettes and 6 to 10 flat high contrast colors. No gradients or antialiasing. An amber solar disc with four simple gold rays and a large dark red droplet centered inside the disc with one pale red highlight. Opaque deep burnt umber background. Bold readable sun with the droplet clearly visible, signifying healing from damage. Original art.
+
+从仓库根目录执行
+python tools/scripts/prepare_skill_icon.py "tools/raw_assets/skill/sol/source.png" "assets/graphics/skill/日耀.png" --colors 8 --palette maximum --preview "tools/raw_assets/skill/sol/preview.png"

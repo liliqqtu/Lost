@@ -1,6 +1,9 @@
 extends "res://tests/test_case.gd"
-## 通过 tests/test_suite.tscn 或 test_shop.tscn 运行。
+## 自动化测试通过套件或 headless 运行本场景；F6 进入交互预览。
 func _ready() -> void:
+	if not get_meta("suite", false) and DisplayServer.get_name() != "headless":
+		get_tree().change_scene_to_file.call_deferred("res://tests/shop_demo.tscn")
+		return
 	_run.call_deferred()
 
 func _run() -> void:

@@ -229,7 +229,13 @@ func _can_weapon_attack(w: Weapon) -> bool:
 		return false
 	if not unit.can_equip(w):
 		return false
-	return not get_targets_for_weapon(w).is_empty()
+	if not get_targets_for_weapon(w).is_empty():
+		return true
+	if tile_map != null:
+		for cell in unit.get_attack_range_for_weapon(tile_map, [unit.cell], w):
+			if BattleMapInteraction.find_wall(tile_map, cell) != null:
+				return true
+	return false
 
 
 func get_targets_for_weapon(w: Weapon) -> Array[Unit]:

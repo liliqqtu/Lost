@@ -12,6 +12,7 @@ const CODEC = preload("res://scripts/save_codec.gd")
 signal slot_updated(slot_id: int)
 
 const MAX_SLOTS := 3
+const STARTING_GOLD := 5000
 const SAVE_PATH_TEMPLATE := "user://save_slot_%d.json"
 
 ##当前会话使用的槽位
@@ -21,7 +22,7 @@ var active_game_data: Dictionary = {}
 var pending_restore: Dictionary = {}
 var fallen_units: Array = []
 ## 全军共用资金；商店可持有此字典，测试可注入独立钱包。
-var party_funds: Dictionary = {"gold": 0}
+var party_funds: Dictionary = {"gold": STARTING_GOLD}
 var _play_base := 0
 var _play_started := Time.get_ticks_msec()
 ## 测试必须显式覆盖存储目录，避免读写玩家槽位。
@@ -134,7 +135,7 @@ func load_from_slot(slot_id: int) -> Dictionary:
 
 func activate_game_data(data: Dictionary) -> void:
 	pending_restore = data.duplicate(true)
-	party_funds = {"gold": maxi(0, int(data.get("gold", 0)))}
+	party_funds = {"gold": maxi(0, int(data.get("gold", STARTING_GOLD)))}
 	fallen_units = data.get("fallen", []).duplicate()
 	ConvoyStore.reset_state(CODEC.decode(data.get("convoy", [])))
 	SupportStore.reset_state(data.get("support", {}))
@@ -208,7 +209,7 @@ func start_new_game(slot_id: int) -> Dictionary:
 		"difficulty": "普通",
 		"party": [],
 		"convoy": [],
-		"gold": 0
+		"gold": STARTING_GOLD
 	}
 
 	if not save_to_slot(slot_id, initial_data):

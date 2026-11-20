@@ -69,7 +69,7 @@ func _drop_cells(unit: Unit) -> Array[Vector2i]:
 		var c := unit.cell + d as Vector2i
 		if bm.tile_map.get_cell_tile_data(c) == null:
 			continue
-		if unit.carried_unit.move_table.get(Pathfinder.get_terrain_name(bm.tile_map, c), 1) <= 0:
+		if Pathfinder.get_terrain_cost(bm.tile_map, c, unit.carried_unit.move_table) <= 0:
 			continue
 		if bm.get_unit_at(c) != null:
 			continue

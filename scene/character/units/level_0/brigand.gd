@@ -7,3 +7,4 @@ const BATTLE_FRAMES := preload("res://data/battle_animation_tres/Brigand_M_frame
 
 func _init() -> void:
 	battle_frames = BATTLE_FRAMES
+	move_table["高山"] = 3

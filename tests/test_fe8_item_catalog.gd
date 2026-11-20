@@ -38,6 +38,10 @@ func _ready() -> void:
 			item.consume_durability()
 			assert(item.durability == template.durability - 1)
 			assert(template.durability == template.max_durability)
+		elif item is Consumable:
+			assert(item.effect_implemented and restored is Consumable)
+			item.consume_durability()
+			assert(item.durability == template.durability - 1)
 		else:
 			assert(not item.is_consumable(), "Deferred item must not invoke existing healing logic")
 			item.remaining_uses -= 1

@@ -31,8 +31,10 @@ var _rows: Array[ItemRow] = []
 var _prices: Array[Label] = []
 
 func _ready() -> void:
-	$Portrait.texture = merchant_portrait
-	$Background.texture = background_texture
+	if merchant_portrait != null:
+		$Portrait.texture = merchant_portrait
+	if background_texture != null:
+		$Background.texture = background_texture
 	_talk.closed.connect(_on_dialogue_closed)
 	_build_rows()
 	info_viewer = InfoViewer.new()
@@ -53,6 +55,10 @@ func open(p_unit: Unit, stock: Array[Item], p_shop_type: int = ShopType.ARMORY, 
 	$ShopTitle.text = ShopCatalog.TITLES[shop_type]
 	_say(ShopCatalog.dialogue("welcome", shop_type), Phase.MODE)
 	_refresh()
+
+## 地图只提供店种和商品 ID，商店负责解析商品模板及展示信息。
+func open_stock_ids(p_unit: Unit, ids: Array, p_shop_type: int) -> void:
+	open(p_unit, ShopCatalog.stock_for_ids(ids), p_shop_type)
 
 func close() -> void:
 	if info_viewer.active:

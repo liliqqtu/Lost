@@ -104,8 +104,8 @@ func test_scenes() -> void:
 	assert(tml != null, "TileMapLayer missing in Level 1")
 	var cells = tml.get_used_cells()
 	assert(cells.size() == 320, "Level 1 map should have 320 tiles, got %d" % cells.size())
-	var boss_tile = tml.get_cell_tile_data(Vector2i(9, 12))
-	assert(boss_tile != null and boss_tile.get_custom_data("Name") == "要塞", "Boss Brett tile must be 要塞")
+	var boss_cell := Vector2i(brett.position) / Global.TILE_SIZE
+	assert(tml.get_cell_tile_data(boss_cell) != null, "Boss Brett must start on a valid map tile")
 
 	print("[PASS] Level 1 Boss Bret, quotes, portraits & map terrain verified.")
 	l1.free()

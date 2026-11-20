@@ -6,15 +6,17 @@
 [ext_resource type="Shader" uid="uid://ki7745dtojgg" path="res://data/shader/UnitShader.gdshader" id="2_wff78"]
 [ext_resource type="SpriteFrames" uid="uid://kaxa75drxet5" path="res://data/map_sprite_frames/Nomad_map_sprite.tres" id="3_fusbd"]
 [ext_resource type="Texture2D" uid="uid://c4o2gbtitd5ig" path="res://assets/graphics/Character Portrait/忒.png" id="4_gkwco"]
-[ext_resource type="Texture2D" path="res://assets/graphics/Class Card/忒_v1.png" id="5_3bg2x"]
+[ext_resource type="Texture2D" uid="uid://cpgiprf8hee02" path="res://assets/graphics/Class Card/忒_v1.png" id="5_3bg2x"]
 [ext_resource type="Script" uid="uid://ya11tcahbnio" path="res://scripts/skill.gd" id="6_i81gk"]
 [ext_resource type="Resource" uid="uid://b8f1lost00001" path="res://data/skills/lost.tres" id="6_lost"]
 [ext_resource type="Resource" uid="uid://b8f1nomad0001" path="res://data/class_data/te.tres" id="6_nomad"]
 [ext_resource type="Resource" uid="uid://b8f1ironbow01" path="res://data/items/weapon_iron_bow.tres" id="7_bow"]
+[ext_resource type="Resource" path="res://data/skills/sol.tres" id="8_i81gk"]
 [ext_resource type="Resource" uid="uid://b8f1potion001" path="res://data/items/consumable_potion.tres" id="8_potion"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_71hhi"]
 shader = ExtResource("2_wff78")
+shader_parameter/team = 0
 shader_parameter/grayscale = false
 shader_parameter/red_tint = false
 shader_parameter/remove_background = true
@@ -72,26 +74,28 @@ animations = [{
 
 [node name="Te" type="Node2D" unique_id=2028581135]
 script = ExtResource("1_h247d")
-move = 7
-inventory = Array[ExtResource("2_t1lsn")]([ExtResource("7_bow"), ExtResource("8_potion")])
-class_data = ExtResource("6_nomad")
-personal_skills = Array[ExtResource("6_i81gk")]([ExtResource("6_lost")])
-weapon_xp = {3: 251}
-unit_id = &"te"
 unit_name = "忒"
+unit_id = &"te"
 info = "迷茫之人，心处仿徨"
 has_convoy = true
-rank_bow = 5
+class_data = ExtResource("6_nomad")
+move = 7
 max_hp = 30
 hp = 30
 str = 6
 mag = 4
-skl = 12
+skl = 100
 spd = 12
 def_h = 8
 res = 4
 luk = 11
 con = 7
+inventory = Array[ExtResource("2_t1lsn")]([ExtResource("7_bow"), ExtResource("8_potion")])
+personal_skills = Array[ExtResource("6_i81gk")]([ExtResource("6_lost"), ExtResource("8_i81gk")])
+rank_bow = 5
+weapon_xp = {
+3: 251
+}
 talk = "伊萨尔"
 battle_frames = ExtResource("2_ja6hk")
 

@@ -170,6 +170,9 @@ static func _append_strike(sequence: Array[Dictionary], a: Unit, d: Unit, is_cou
 
 
 ##攻击力：魔法武器用魔力，物理武器用力量，无武器裸力量
+static func calculate_wall_damage(unit: Unit, defense: int, units: Array) -> int:
+	return maxi(1, _get_attack_power(unit, units) - defense)
+
 static func _get_attack_power(unit: Unit, units: Array = []) -> int:
 	var weapon := unit.current_weapon
 	var is_magic := weapon != null and (weapon.weapon_type == WeaponRef.WeaponType.ANIMA or weapon.weapon_type == WeaponRef.WeaponType.DARK or weapon.weapon_type == WeaponRef.WeaponType.LIGHT)

@@ -64,6 +64,17 @@ func show_forecast(attacker: Unit, sequence: Array[Dictionary]) -> void:
 	self.visible = true
 
 
+func show_wall_forecast(attacker: Unit, hp: int, damage: int) -> void:
+	set_player_name(attacker)
+	set_player_dph({"damage": damage, "hit": 100, "crit": 0}, attacker, false)
+	set_player_weapon(attacker)
+	_enemy_name.text = "墙壁"
+	_enemy_dph.text = "%d\n——\n——\n——" % hp
+	_enemy_weapon.texture = null
+	_enemy_weapon_name.text = ""
+	_update_chase(1, 0)
+	self.visible = true
+
 ##隐藏预览面板
 func hide_forecast() -> void:
 	if _chase_sprite != null and _chase_sprite.has_method("stop_animation"):

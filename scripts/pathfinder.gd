@@ -77,7 +77,7 @@ static func get_move_range(
 				continue
 
 			# 获取进入该格子的移动力消耗
-			var cost := _get_terrain_cost(tile_map, next_cell, move_table)
+			var cost := get_terrain_cost(tile_map, next_cell, move_table)
 			if cost < 0:  # 无法通行的地形
 				continue
 
@@ -159,7 +159,7 @@ static func find_path(
 				continue
 
 			# 获取进入该格子的移动力消耗
-			var cost := _get_terrain_cost(tile_map, next_cell, move_table)
+			var cost := get_terrain_cost(tile_map, next_cell, move_table)
 			if cost < 0:  # 无法通行的地形
 				continue
 
@@ -288,6 +288,8 @@ static func get_attack_range_union(
 
 ##"""获取地形名称（瓦片集自定义属性 Name），无瓦片或无数据返回空字符串"""
 static func get_terrain_name(tile_map: TileMapLayer, cell: Vector2i) -> String:
+	if tile_map == null:
+		return ""
 	var tile_data = tile_map.get_cell_tile_data(cell)
 	if tile_data == null:
 		return ""
@@ -300,12 +302,22 @@ static func get_terrain_name(tile_map: TileMapLayer, cell: Vector2i) -> String:
 ##   cell: 要检查的格子坐标
 ##   move_table: 地形移动力消耗表
 ## 返回值：移动力消耗值，-1表示无法通行
-static func _get_terrain_cost(tile_map: TileMapLayer, cell: Vector2i, move_table: Dictionary) -> int:
+static func get_terrain_cost(tile_map: TileMapLayer, cell: Vector2i, move_table: Dictionary) -> int:
 	var terrain := get_terrain_name(tile_map, cell)
 	if terrain == null or terrain == "":
 		return -1
 	# 从消耗表中查找对应的消耗值
-	return move_table.get(terrain, -1)
+	if move_table.has(terrain):
+		return move_table[terrain]
+	match terrain:
+		"桥梁": return move_table.get("桥", 1)
+		"山地": return move_table.get("山", -1)
+		"高山": return move_table.get("峰", -1)
+		"峰": return move_table.get("高山", -1)
+		"河流": return move_table.get("河", -1)
+		"村庄": return move_table.get("民居", 1)
+		"地板", "逃脱口", "楼梯": return 1
+	return -1
 
 
 ## 启发式函数：计算两个格子之间的曼哈顿距离

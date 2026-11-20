@@ -149,6 +149,13 @@ powershell -NoProfile -File tools/scripts/prepare_character_portrait.ps1 -Source
 
 ---
 
+### 3. 对话背景（Dialogue BG）
+
+* 成品放入 `res://assets/graphics/cutscene/dialogue_bg/`，使用英文 snake_case 文件名。每张为 **240×160 px、3:2、满幅不透明的 PNG**。
+* 用「BG 地点·时间」指定场景和光照，用「镜头 物件／构图」指定画面重点。留出立绘与对话框的叠放空间，背景本身仅绘制场景。
+* 原稿与生成提示词放入 `tools/raw_assets/dialogue_bg/<id>/`。缩图时等比裁切，在原生尺寸复核构图和像素边缘。复用流程见 `.agents/skills/lost-dialogue-bg/SKILL.md`。
+* 接入剧情时，沿现有对话流程将背景纹理传给 `Talk.open(lines, portraits, bg_texture)`。
+
 ## 四、图标与UI系统 (Icons & UI)
 
 | 资产类别 | 存放路径 | 尺寸标准 | 说明 |
@@ -224,7 +231,9 @@ python tools/scripts/prepare_skill_icon.py tools/raw_assets/skill/surge/source_o
 * 图像画幅：**$512 \times 512$ px**（由 $32 \times 32$ 个 $16 \times 16$ px 的地块组成）。
 * 自定义属性绑定：
   * 在 Godot `TileSet` 中必须开启 `custom_data_layer_0`，名称定义为 `"Name"`，类型为 `String`。
-  * 所有可通行与不可通行的地块必须登记符合引擎识别的地形名称（`平原`, `道路`, `山`, `峰`, `森林`, `河`, `桥`, `要塞`, `民居`）。
+  * `Name` 的值保持中文，统一为 `平原`、`道路`、`山地`、`高山`、`森林`、`河流`、`桥梁` 等实际地形名称；柱子、墙壁、建筑分别登记。
+  * 补充中文属性“地形ID”“图块ID”“状态”“对应图块ID”“地面规则”“飞行可通行”。英文映射见 `data/terrain/tileset_catalog.json`。
+  * 宝箱开关使用相同地形名“宝箱”，通过状态和成对图块ID区分外观。具体 schema、纠正记录与运行时接入边界见 [瓦片集属性规范](tileset_resources.md)。
 
 ---
 
