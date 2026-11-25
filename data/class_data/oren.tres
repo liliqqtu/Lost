@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="ClassData" format=3]
+
+[ext_resource type="Script" path="res://scripts/class_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/graphics/Character Portrait/oren.png" id="2_portrait"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_portrait"]
+atlas = ExtResource("2_portrait")
+region = Rect2(0, 0, 96, 80)
+filter_clip = true
+
+[resource]
+script = ExtResource("1")
+class_card = SubResource("AtlasTexture_portrait")
+job_name = "勇者"
+job_info = "孤身留守废神殿的老兵"
+is_promoted = true
+growths_hp = 70
+growths_str = 45
+growths_mag = 5
+growths_skl = 45
+growths_spd = 35
+growths_luk = 30
+growths_def_h = 35
+growths_res = 20
+mount_type = 0

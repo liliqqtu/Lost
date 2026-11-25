@@ -1,0 +1,232 @@
+extends RefCounted
+
+const FLOOR := Vector2i(14, 29)
+const WALL := Vector2i(6, 24)
+const EXIT_CELLS := [Vector2i(19, 14), Vector2i(20, 14)]
+const PROTECTED := {2: ["reyn", "wounded_a", "wounded_b"], 3: ["oren", "mason_a", "mason_b"], 6: ["cade"]}
+var level
+var bm: BattleManager
+var chapter: int
+var progress: Dictionary = {}
+
+func _init(owner, number: int) -> void:
+	level = owner
+	bm = level.battle_manager
+	chapter = number
+
+func unit(id: String) -> Unit:
+	for actor in bm.units:
+		if is_instance_valid(actor) and str(actor.unit_id) == id:
+			return actor
+	return null
+
+func outcome() -> int:
+	if progress.get("burnt", false):
+		bm.defeat_message = "渡船被烧毁了。"
+		return -1
+	if unit("te") == null and not progress.get("escaped_te", false):
+		bm.defeat_message = "忒倒下了。"
+		return -1
+	for id in PROTECTED.get(chapter, []):
+		if unit(id) == null and not progress.get("escaped_" + id, false):
+			bm.defeat_message = {2: "病房的伤员倒下了。", 3: "接应的友军倒下了。", 6: "凯德带铃撤离前倒下了。"}[chapter]
+			return -1
+	var enemies_left := bm.units.any(func(actor): return actor.team == 1)
+	match chapter:
+		2: return 1 if progress.get("defended", false) else 0
+		3: return 1 if progress.get("gate", false) and progress.get("escaped_oren", false) and not enemies_left else 0
+		4: return 1 if progress.get("gate", false) else 0
+		5: return 1 if progress.get("pier", false) else 0
+		6: return 1 if progress.get("escaped_te", false) else 0
+		_: return 0 if enemies_left else 1
+
+func withdraw_on_defeat(actor: Unit) -> bool:
+	var id := str(actor.unit_id)
+	if chapter == 1 and id in ["reyn", "vera"]:
+		progress["withdrew_" + id] = true
+		actor.hide()
+		return true
+	return false
+
+func after_defeat(id: StringName) -> void:
+	if chapter == 1 and id in [&"reyn", &"vera"]:
+		var other := "薇拉" if id == &"reyn" else "雷恩"
+		await level.play_chapter_dialogue(level.story.collect(["雷恩或薇拉退出战斗"], [other]))
+	elif chapter == 5 and id == &"torch":
+		await level.play_sections(["争渡中的地图事件/拦下火把手"])
+
+func restore_progress(saved: Dictionary) -> void:
+	progress = saved.duplicate(true)
+	if progress.get("ladder", false):
+		_tile(Vector2i(4, 10), FLOOR)
+	if progress.get("side_door", false):
+		_tile(Vector2i(14, 7), FLOOR)
+	if progress.get("gate", false):
+		if chapter == 3:
+			_tile(Vector2i(13, 2), WALL)
+		elif chapter == 4:
+			_tile(Vector2i(9, 2), WALL)
+			_tile(Vector2i(10, 2), WALL)
+
+func _tile(cell: Vector2i, atlas_cell: Vector2i) -> void:
+	# Each chapter has its own masonry; keep the historical FLOOR/WALL API while
+	# resolving event replacements to that chapter's actual texture and source.
+	var key := "story_floor" if atlas_cell == FLOOR else "story_wall" if atlas_cell == WALL else ""
+	if key != "" and bm.tile_map.tile_set.has_meta(key):
+		var entry: Vector3i = bm.tile_map.tile_set.get_meta(key)
+		bm.tile_map.set_cell(cell, entry.x, Vector2i(entry.y, entry.z))
+		return
+	bm.tile_map.set_cell(cell, 0, atlas_cell)
+
+func command_at(actor: Unit) -> String:
+	if actor == null or actor.team != 0:
+		return ""
+	var cell := actor.cell
+	match chapter:
+		3:
+			if cell == Vector2i(5, 7) and not progress.get("met_oren", false):
+				return "接应"
+			if cell == Vector2i(4, 9) and progress.get("met_oren", false) and not progress.get("ladder", false):
+				return "搭梯"
+			if cell == Vector2i(5, 6) and _workers_safe() and not progress.get("escaped_oren", false):
+				return "接替"
+			if cell == Vector2i(13, 3) and not progress.get("gate", false):
+				return "落闸"
+		4:
+			if cell == Vector2i(13, 7) and actor.unit_id == &"rohan" and not progress.get("side_door", false):
+				return "开门"
+			if cell == Vector2i(16, 3) and unit("chief") == null and not progress.get("gate", false):
+				return "落闸"
+		5:
+			if cell == Vector2i(6, 5) and not progress.get("oar", false):
+				return "调查"
+			if cell == Vector2i(11, 11) and unit("chief") == null and unit("torch") == null and not progress.get("burnt", false):
+				return "夺取"
+		6:
+			if cell in EXIT_CELLS and _can_escape(actor):
+				return "撤离"
+	return ""
+
+func perform_command(actor: Unit, command: String) -> void:
+	if command_at(actor) != command or command.is_empty():
+		return
+	bm.commands.action_menu.close()
+	match command:
+		"接应":
+			progress["met_oren"] = true
+			await level.play_sections([_reyn_branch("奥伦的请求")])
+		"搭梯":
+			progress["ladder"] = true
+			_tile(Vector2i(4, 10), FLOOR)
+			await level.play_sections(["搭过断阶"])
+		"接替":
+			_escape(unit("oren"))
+			await level.play_sections([_reyn_branch("接替守门")])
+		"开门":
+			progress["side_door"] = true
+			_tile(Vector2i(14, 7), FLOOR)
+			await level.play_sections(["检修小门"])
+		"落闸":
+			progress["gate"] = true
+			if chapter == 3:
+				_tile(Vector2i(13, 2), WALL)
+				await level.play_sections(["放下石闸"])
+			else:
+				_tile(Vector2i(9, 2), WALL)
+				_tile(Vector2i(10, 2), WALL)
+				await level.play_sections(["落下北门闸"])
+		"调查":
+			progress["oar"] = true
+			await level.play_sections(["争渡中的地图事件/找回船桨"])
+		"夺取":
+			progress["pier"] = true
+			var branch := "我方已找到船桨" if progress.get("oar", false) else "船桨尚在栈房"
+			await level.play_sections(["夺取栈桥/" + branch, "夺取栈桥/靠船"])
+		"撤离":
+			_escape(actor)
+			if actor.unit_id == &"cade":
+				await level.play_sections(["凯德过坡口"])
+			bm.finalize_action()
+			return
+	if outcome() > 0:
+		bm.end_action(false)
+	else:
+		bm.end_action()
+
+func _workers_safe() -> bool:
+	return progress.get("escaped_mason_a", false) and progress.get("escaped_mason_b", false)
+
+func _reyn_branch(heading: String) -> String:
+	return heading + ("/雷恩在场" if unit("reyn") != null else "/雷恩未出击或已离开战场")
+
+func _can_escape(actor: Unit) -> bool:
+	if actor.carried_unit != null:
+		return false
+	if actor.unit_id == &"cade":
+		return true
+	if not progress.get("escaped_cade", false):
+		return false
+	if actor.unit_id == &"te":
+		return not bm.units.any(func(other): return other != actor and other.team == 0)
+	return true
+
+func _escape(actor: Unit) -> void:
+	if actor == null:
+		return
+	progress["escaped_" + str(actor.unit_id)] = true
+	bm.units.erase(actor)
+	actor.hide()
+
+func end_round(turn: int) -> void:
+	if chapter == 2 and turn >= 6:
+		progress["defended"] = true
+	if chapter == 3 and progress.get("ladder", false):
+		for id in ["mason_a", "mason_b"]:
+			var worker := unit(id)
+			if worker == null or worker.carried_by != null:
+				continue
+			var exit := Vector2i(2, 13)
+			await _approach(worker, exit, 4)
+			if worker.cell == exit:
+				_escape(worker)
+				var text := "我能站。门边那位老人还等着，快去叫他。" if id == "mason_a" else "人齐了。我们都到坡下了。"
+				await bm.open_dialogue("", ["瓦匠　" + text])
+
+func handle_ai(actor: Unit) -> bool:
+	var id := str(actor.unit_id)
+	if (chapter == 2 and id in PROTECTED[2]) or (chapter == 3 and id in PROTECTED[3]) or (chapter == 4 and id == "rohan" and actor.team == 2):
+		actor.has_acted = true
+		return true
+	if chapter == 5 and id == "torch":
+		if not progress.get("torch_started", false):
+			progress["torch_started"] = true
+			var previous_focus := bm.cutscene_focus
+			bm.cutscene_focus = actor
+			await level.play_sections(["争渡中的地图事件/火把手起步"])
+			bm.cutscene_focus = previous_focus
+		var pier := Vector2i(10, 11)
+		await _approach(actor, pier, actor.move)
+		if actor.cell == pier:
+			progress["burnt"] = true
+			await bm.open_dialogue("", ["火把手　船着了！往山里走！"])
+		actor.has_acted = true
+		return true
+	return false
+
+func _approach(actor: Unit, goal: Vector2i, budget: int) -> void:
+	var path := Pathfinder.find_path(bm.tile_map, actor.cell, goal, actor.move_table, bm.get_blocked_cells(actor))
+	var destination := actor.cell
+	for index in range(1, path.size()):
+		var cell: Vector2i = path[index]
+		if cell in bm.get_blocked_cells(actor):
+			break
+		budget -= Pathfinder.get_terrain_cost(bm.tile_map, cell, actor.move_table)
+		if budget < 0:
+			break
+		if Pathfinder.can_stop_at(actor, cell, bm.units):
+			destination = cell
+	if destination != actor.cell:
+		var previous_focus := bm.cutscene_focus
+		bm.cutscene_focus = actor
+		await bm.move_unit(actor, destination)
+		bm.cutscene_focus = previous_focus

@@ -16,6 +16,7 @@ static func setup(level: Node, definitions: Dictionary) -> void:
 		if not _configure(object, map, cell, terrain, config, tiles):
 			object.free()
 			continue
+		object.enemy_target = config.get("enemy_target", false)
 		if object.kind == Interactable.Kind.VILLAGE:
 			object.reward = level.get_village_reward(cell)
 		else:
@@ -44,7 +45,9 @@ static func _configure(object: Interactable, map: TileMapLayer, cell: Vector2i, 
 			object.stock_ids = config["stock"]
 			return true
 		"民居", "村庄":
-			return true
+			object.replacement = tiles.get(config.get("replacement", ""), {})
+			if object.replacement.is_empty():
+				return true
 		_:
 			return false
 	if object.replacement.is_empty():

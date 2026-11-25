@@ -1,0 +1,58 @@
+蓝衣樱花 · 静态肖像试稿
+
+用内置 ImageGen 编辑项目中上一张原创原稿 tools/raw_assets/portrait/blue_hair_kanzashi_gba/source.png。采用浅暖肤色、琥珀棕眼睛与亮点、深靛长发和粉樱花簪，重画蓝色圆领服装。
+
+成品为 assets/graphics/Character Portrait/blue_hair_sakura_calm_trial.png。画布 128×112 RGBA，只使用左上角 96×80 静态主像。人物高 65 px，上方留 15 px，使用 15 种不透明色。preview.png 为主像四倍最近邻预览。
+
+生成提示词
+Edit the supplied ORIGINAL blue-haired fantasy RPG character art into a new static portrait of the same original woman, for her next design pass. Use only the supplied original portrait, not any existing game character. Keep the early handheld 96×80 logical grid, 3/4 bust turned toward screen left, transparent surroundings, modest size anchored to canvas bottom with generous room above, nearly-black indigo hair with cool blue highlights, and one cluster of pale pink cherry blossoms with two or three dangling petals on screen right. Refine the design substantially in these four areas:
+1. Give her a gentle attentive expression and very slight closed-mouth smile. Angle a relaxed curved brow and change both iris colors from burgundy to clear soft copper-amber, each with one well-defined ivory catchlight, visible after native 96x80 downsizing. Eye whites are one pale cluster, not huge. Keep her distinct face geometry, compact brow height, and tiny nose and mouth with few pixel clusters.
+2. Use much paler neutral warm ivory-peach skin than the reference, with a light cream plane on the cheek and a muted apricot shadow at the nose, under bangs, and at the jaw. Three skin colors. No flat orange tint, blush marks, or noisy texture.
+3. Refine the fringe into several softly rounded blunt sections across the brow and give the long smooth indigo hair fuller gently curving side locks which drape all the way down. Shape the outer head into broad small stepped pixel clusters. A single restrained slate-blue highlight band across the upper-left hair leaves most of the hair dark.
+4. Redesign the original neckline into a soft blue fantasy court dress with rounded open neckline, a very simple pale-periwinkle inset band and distinct royal blue draped shoulders. Small pale edging adds legibility; no scarf, cross collar, armor, choker, jewelry, or complicated brocade. Hair frames and partially overlaps the garment but an obvious royal blue shape remains on the chest and shoulders.
+Keep the flower placement, skin and eyes distinguishable by clusters of a few pixels. Make this look like a true hand-pixeled early handheld RPG conversation mug during actual play. Sparse chunky stepped forms, 1px dark plum outline, maximum roughly 15 opaque colors, no gradients, halftone, painterly rendering, stray colored pixels or glossy effects. Single composed eye-level bust on a transparent 6:5 canvas, hair and shoulders end at bottom edge, ample transparent top margin, no text, frame, mouth frames or alternate poses.
+
+从项目根目录运行（PowerShell + Pillow，输出路径需尚不存在）
+@'
+from pathlib import Path
+from PIL import Image
+
+raw = Path('tools/raw_assets/portrait/blue_hair_sakura_calm')
+output = Path('assets/graphics/Character Portrait/blue_hair_sakura_calm_trial.png')
+if output.exists():
+    raise FileExistsError(output)
+with Image.open(raw / 'source.png') as source:
+    art = source.convert('RGBA')
+bounds = art.getchannel('A').point(lambda a: 255 if a >= 128 else 0).getbbox()
+if bounds is None:
+    raise ValueError('Source has no opaque pixels.')
+bust = art.crop(bounds)
+width = round(bust.width * 65 / bust.height)
+bust = bust.resize((width, 65), Image.Resampling.NEAREST)
+
+# Shared opaque swatches for hair, garment, skin, amber irises and pink blossoms.
+swatches = (
+    '201833', '36305d', '50528e',
+    '292e70', '3e49a1', 'a5aad8',
+    'fbe3cc', 'edb596', 'af624e', '8a4856',
+    '492835', 'b67634', 'fff9ef',
+    'aa526d', 'ffb8cf',
+)
+palette = [tuple(bytes.fromhex(swatch)) for swatch in swatches]
+
+def quantize(pixel):
+    if pixel[3] < 128:
+        return (0, 0, 0, 0)
+    closest = min(palette, key=lambda color: sum(
+        (sample - swatch) ** 2 for sample, swatch in zip(pixel[:3], color)
+    ))
+    return (*closest, 255)
+
+bust.putdata([quantize(pixel) for pixel in bust.getdata()])
+main = Image.new('RGBA', (96, 80))
+main.paste(bust, ((96 - width) // 2, 15))
+sheet = Image.new('RGBA', (128, 112))
+sheet.paste(main, (0, 0))
+sheet.save(output)
+main.resize((384, 320), Image.Resampling.NEAREST).save(raw / 'preview.png')
+'@ | python -X utf8 -

@@ -8,6 +8,7 @@ extends Control
 signal end_turn_selected
 signal save_selected
 signal return_to_title_selected
+signal objectives_selected
 signal closed
 
 const ITEMSBOX_SCENE := preload("res://scene/ui/itemsbox.tscn")
@@ -27,6 +28,7 @@ var _hand: Control
 var _labels: Array[Label] = []
 var _selected: int = 0
 var _is_open: bool = false
+var show_objectives := false
 
 
 func _ready() -> void:
@@ -45,7 +47,10 @@ func _build_ui() -> void:
 	_vbox.add_theme_constant_override("separation", 0)
 	_panel.add_child(_vbox)
 
-	var options := ["结束", "保存", "主菜单", _battle_mode_text()]
+	var options := ["结束", "保存", "主菜单"]
+	if show_objectives:
+		options.append("作战目标")
+	options.append(_battle_mode_text())
 	for text in options:
 		var lbl := Label.new()
 		lbl.text = text
@@ -113,6 +118,8 @@ func _on_confirm() -> void:
 			save_selected.emit()
 		"主菜单":
 			return_to_title_selected.emit()
+		"作战目标":
+			objectives_selected.emit()
 		"战斗：特写", "战斗：地图":
 			Global.map_battle_enabled = not Global.map_battle_enabled
 

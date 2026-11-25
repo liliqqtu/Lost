@@ -98,10 +98,22 @@
 
 ## 三、人物半身像与职业卡 (Portraits & Class Cards)
 
-### 1. 人物半身像 (Character Portrait)
-* 存放目录：`res://assets/graphics/Character Portrait/`
-* 画幅尺寸：**$128 \times 112$ px**（标准 GBA 肖像画幅）。
-* 构图规范：人物头部位于上方中心，胸部/肩膀自然截断在画幅底边，背景为透明通道。
+### 1. 人物半身像与嘴型图集（Character Portrait）
+
+* 成品存放于 `res://assets/graphics/Character Portrait/`，使用 **128×112 RGBA PNG**。主肖像位于图集左上角 **96×80**，头顶略留空间，肩胸在主肖像底边自然截断。背景和空白帧位透明。
+* 参照项目中 `Ross.png` 和「忒」使用的嘴型切片位置。每块 **32×16**，下表坐标为图集上的左上角。
+
+  | 内容 | 左上角 | 尺寸 |
+  | :--- | :--- | :--- |
+  | 闭嘴主肖像 | (0, 0) | 96×80 |
+  | 张嘴 | (0, 80) | 32×16 |
+  | 半张嘴 | (32, 80) | 32×16 |
+  | 闭嘴 | (64, 80) | 32×16 |
+
+* **嘴型坐标**由角色自己的主肖像决定，从主肖像左上角量取，记在制作记录里。闭嘴块从主肖像直接裁下，另两块以同一闭嘴块为底，只替换嘴唇、口腔及其相邻阴影。三帧保持相同的脸颊、下颌、透明轮廓和光照。播放时以相同坐标替换这一块，按闭嘴→半张→张嘴→半张检查，避免脸部跳动。
+* 其余区域为小头像、眨眼和额外表情等扩展留位，只在制作了对应帧时使用。带嘴型的图集使用 `tools/scripts/pack_dialogue_portrait.py` 打包，可同时输出动画 GIF 检查。生成稿、局部修订稿、对齐后的切片和制作记录放在 `tools/raw_assets/portrait/{unit_id}/`。
+* 当前 `Talk.open()` 的肖像槽接收单张 `Texture2D`。静态显示时用 `AtlasTexture` 读取左上角 96×80。自动播放嘴型需要对话 UI 在说话时按上述坐标替换切片，图集本身只提供素材。
+* 复用流程见项目 Skill `$lost-character-portrait`。
 
 ### 2. 职业卡 (Class Card)
 * 存放目录：`res://assets/graphics/Class Card/`
@@ -234,6 +246,22 @@ python tools/scripts/prepare_skill_icon.py tools/raw_assets/skill/surge/source_o
   * `Name` 的值保持中文，统一为 `平原`、`道路`、`山地`、`高山`、`森林`、`河流`、`桥梁` 等实际地形名称；柱子、墙壁、建筑分别登记。
   * 补充中文属性“地形ID”“图块ID”“状态”“对应图块ID”“地面规则”“飞行可通行”。英文映射见 `data/terrain/tileset_catalog.json`。
   * 宝箱开关使用相同地形名“宝箱”，通过状态和成对图块ID区分外观。具体 schema、纠正记录与运行时接入边界见 [瓦片集属性规范](tileset_resources.md)。
+
+### 第二至第六章地图
+
+各章使用独立的 `data/terrain/chapter_{章号}_tileset.tres`，在原图集中引用实际图块：
+第二章为 Fort 石墙与 Plains 庭院；第三章为 Temple 废神殿与 Mountainous 山背；
+第四章为 Village 街屋与关城；第五章为 Village 渡口、木栈桥和水面；第六章为
+Fort 军库、窄廊及 Plains 堡外坡口。神殿墙不会复用于普通军库、街屋。
+
+`tools/scripts/build_story_maps.py` 配合 `story_map_layouts.py`、`story_map_tiles.py`
+可重复生成地图及 `tests/.runtime_saves/map_redesign/` 中的像素预览。生成器只替换
+关卡的地图数据和瓦片集引用；出击、增援、剧情交互坐标保持原样。各章通过瓦片集
+`story_floor` / `story_wall` 元数据定义事件替换图块，落闸、搭梯、检修门不再硬套
+第一章的图集坐标。原 `chapter_tileset.tres` 保留作为旧引用兼容资源。
+
+`story_maps` 校验所有绘制格的纹理、地形、空白切片和墙壁图集，并验证事件替换；
+`story_campaign` 验证剧情目标、伤员保护、通路、增援相关条件和撤离存档。
 
 ---
 

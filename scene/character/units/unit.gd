@@ -7,8 +7,8 @@ const move_animation := {
 	Vector2i.LEFT:  "move_left",
 	Vector2i.RIGHT: "move_left"
 }
-const HP_BAR_YELLOW := 0.5
-const HP_BAR_RED := 0.25
+const MAP_HP_BAR := preload("res://scene/character/units/unit_hp_bar.gd")
+enum AIMode { ADVANCE, HOLD, ALERT }
 
 @export_group("身份与阵营")
 ## 角色显示名：用于人物面板、对话匹配和支援表。
@@ -91,6 +91,11 @@ const LEVEL_CAP := 20
 @export var cmd := 0
 ## 战斗特写使用的 SpriteFrames；地图精灵动画另在 MapSprite2D 节点配置。
 @export var battle_frames: SpriteFrames
+@export_group("自动行动")
+## 主动寻找目标、原地攻击，或等敌方靠近后转为主动。
+@export_enum("主动进攻", "守位", "警戒") var ai_mode: int = AIMode.ADVANCE
+## 警戒触发距离，按地图上的曼哈顿格数计算。
+@export_range(1, 32, 1, "or_greater") var ai_alert_range := 4
 @export_group("运行状态与预留字段")
 ## 是否正被救援携带的运行标记；由救援流程维护，初始通常保持 false。
 @export var rescue := false
@@ -113,6 +118,7 @@ func can_use_weapon(type: int) -> bool:
 	return get_weapon_rank(type) >= Weapon.WeaponRank.E
 var cell: Vector2i = Vector2i.ZERO
 var has_acted := false
+var ai_alerted := false
 var canto_remaining: int = 0
 var relentless_advance_triggered_this_turn := false
 const OFF_MAP_CELL := Vector2i(9999, 9999)
@@ -311,10 +317,9 @@ func play_move_animation(direction: Vector2i) -> void:
 func play_idle_animation() -> void: $MapSprite2D.play("idle")
 func play_selected_animation() -> void: $MapSprite2D.play("idle_selected")
 @onready var hp_bar: ProgressBar = get_node_or_null("hp")
-var _hp_fill_style: StyleBoxFlat
 func _ready() -> void:
 	_own_inventory()
-	_setup_hp_bar()
+	MAP_HP_BAR.setup(hp_bar)
 	update_hp_bar()
 	update_team_palette()
 	if has_node("MapSprite2D"):
@@ -469,32 +474,5 @@ func level_up(gains: Dictionary) -> void:
 		set(k, get(k) + gains.get(k, 0))
 	update_hp_bar()
 
-func _setup_hp_bar() -> void:
-	if hp_bar == null:
-		return
-	hp_bar.min_value = 0
-	hp_bar.max_value = max_hp
-	hp_bar.value = hp
-	hp_bar.show_percentage = false
-	var bg := StyleBoxFlat.new()
-	bg.bg_color = Color.BLACK
-	hp_bar.add_theme_stylebox_override("background", bg)
-	_hp_fill_style = StyleBoxFlat.new()
-	hp_bar.add_theme_stylebox_override("fill", _hp_fill_style)
-
 func update_hp_bar() -> void:
-	if hp_bar == null:
-		return
-	hp_bar.max_value = max_hp
-	hp_bar.value = hp
-	if hp >= max_hp:
-		hp_bar.visible = false
-		return
-	hp_bar.visible = true
-	var ratio := float(hp) / float(max_hp)
-	if ratio <= HP_BAR_RED:
-		_hp_fill_style.bg_color = Color(0.9, 0.1, 0.1)
-	elif ratio <= HP_BAR_YELLOW:
-		_hp_fill_style.bg_color = Color(1, 0.85, 0.2)
-	else:
-		_hp_fill_style.bg_color = Color(0, 0.75, 0)
+	MAP_HP_BAR.update(hp_bar, hp, max_hp)

@@ -1,0 +1,63 @@
+蓝衣花簪 · GBA 对话肖像静态试稿
+
+生成方式为内置 ImageGen。Ninian Default.png 提供构图、神态和像素尺度参考。用户截图提供深靛长发和粉色花簪的造型参考。按要求采用蓝色交领衣，并在双眼保留单像素亮点。
+
+成品是 assets/graphics/Character Portrait/blue_hair_kanzashi_gba_trial.png。128×112 RGBA 图集里只放入左上角 96×80 静态主像。主像上方留 15 px，实际人物高 65 px，使用 15 种不透明颜色。preview.png 是主像的四倍最近邻预览。
+
+提示词
+Create one original 96x80-logical-pixel character mugshot for a handheld fantasy tactics game from the early 2000s. Two input images have different roles. Reference 1 is a small game sprite-sheet, only for STUDY of the large empty top margin, compact scale of facial features, restrained expression, crisp manual pixel clusters and 15-color budget in the main bust at top left. Do not trace, reuse, or recreate its face, silhouette, character design, hair, costume or other sheet pieces. Reference 2, the screenshot, informs the new woman's character details: waist-long dark indigo-blue hair with blunt bangs, dropping past shoulders; one small pink cluster of blossoms attached on the viewer-right side of the hair with a few tiny dangling blossoms; quiet, gentle expression. Design a new character from these details. Her garment MUST BE BLUE: deep cornflower-blue yukata-inspired crossed collar robe, muted pale-blue trim, navy fold shadows. Large readable blue areas on both shoulders and chest. Pink only on the hair ornament. A muted rosy-brown iris with at least one single solid ivory catchlight pixel in the nearer eye and, if visible, one in the farther eye. Both eyes open and softly attentive. Subtle closed-mouth smile, slightly relaxed eyelids, a modest nose and jaw. Original pose, head turned slightly toward screen-left, head almost upright. 
+MUST LOOK LIKE TRUE HAND-PLACED LOW RESOLUTION PIXEL ART: the head and top of the chest occupy the BOTTOM 65 pixels of a 96x80 canvas, leaving the upper roughly 14 pixels almost entirely transparent. Face about 24px wide and 29px tall, nearer eye about 5x3px, far eye about 3x3px; simple small brown mark for the mouth. Give one pixel a real job; broad hard color patches and just enough thin inner contours at the eyes and hair sections. Chin at y~61 and shoulders visible. Use a maximum of about 15 distinct opaque colors, shared across skin, hair and clothing: 3 warm golden peach skin tones, very dark blue-purple outline, 3 to 4 clearly separated indigo to muted blue colors, warm ivory pixel for gleams, pink and dark rose for the modest ornament. Use 1px stepped dark outlines; pick clusters of solid square pixels, no photo, no modern anime rendering, no gradients, no blur, no anti-aliased edges, no rim light, no glossy blooms, no tiny strands or unnecessary decorative detail. Silhouette flows into shoulders; no zoomed-in face. One portrait only, no open mouth, no sheet, no extra faces, no background scenery, no text, no border. Transparent outer background (true alpha). Aspect ratio 6:5. Behave as if exporting an exact 96x80 pixel-grid drawing at an integer nearest-neighbor enlargement.
+
+从仓库根目录运行（PowerShell + Pillow，需要选用尚不存在的输出路径）
+@'
+from pathlib import Path
+from PIL import Image
+
+raw = Path('tools/raw_assets/portrait/blue_hair_kanzashi_gba')
+target = Path('assets/graphics/Character Portrait/blue_hair_kanzashi_gba_trial.png')
+if target.exists():
+    raise FileExistsError(target)
+with Image.open(raw / 'source.png') as source:
+    art = source.convert('RGBA')
+bounds = art.getchannel('A').point(lambda alpha: 255 if alpha >= 128 else 0).getbbox()
+assert bounds is not None
+bust = art.crop(bounds)
+width = round(bust.width * 65 / bust.height)
+bust = bust.resize((width, 65), Image.Resampling.NEAREST)
+
+# Shared 15-color scale. The warm skin and pink blossoms need separate color ramps.
+swatches = (
+    '211c3e', '30346c', '444789', '293f82', '3957b6', 'a0b5d4',
+    'fedab6', 'efb787', 'bc7651', '79434b', '4f3041', 'a35c72',
+    'f0a7bd', 'ffc5d3', 'fff5eb',
+)
+palette = [tuple(bytes.fromhex(color)) for color in swatches]
+
+def sample_pixel(pixel):
+    if pixel[3] < 128:
+        return (0, 0, 0, 0)
+    color = min(palette, key=lambda swatch: sum(
+        (channel - entry) ** 2 for channel, entry in zip(pixel[:3], swatch)
+    ))
+    return (*color, 255)
+
+bust.putdata([sample_pixel(pixel) for pixel in bust.getdata()])
+main = Image.new('RGBA', (96, 80))
+main.paste(bust, ((96 - width) // 2, 15))
+sheet = Image.new('RGBA', (128, 112))
+sheet.paste(main, (0, 0))
+sheet.save(target)
+
+# Validate the actual deliverable, including the two modeled eye highlights.
+with Image.open(target) as verified:
+    assert (verified.format, verified.mode, verified.size) == ('PNG', 'RGBA', (128, 112))
+    assert set(verified.getchannel('A').getdata()) == {0, 255}
+    assert verified.crop((0, 80, 128, 112)).getbbox() is None
+    assert verified.crop((96, 0, 128, 80)).getbbox() is None
+    assert verified.getbbox()[1:] == (15, 81, 80)
+    assert [verified.getpixel(point) for point in ((34, 43), (47, 41))] == [(255, 245, 235, 255)] * 2
+    colors = len({pixel for pixel in verified.getdata() if pixel[3]})
+    assert colors <= 15
+    print(f'128x112 RGBA, bounds={verified.getbbox()}, {colors} opaque colors, both eye highlights retained')
+main.resize((384, 320), Image.Resampling.NEAREST).save(raw / 'preview.png')
+'@ | python -X utf8 -

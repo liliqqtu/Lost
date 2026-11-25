@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ClassData" format=3]
+
+[ext_resource type="Script" path="res://scripts/class_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+job_name = "袭击队长"
+job_info = "留下掩护盗铃同伙离开的袭击队首领"
+cap_hp = 42

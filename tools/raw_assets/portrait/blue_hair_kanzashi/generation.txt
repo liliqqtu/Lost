@@ -1,0 +1,38 @@
+深靛长发与粉色花簪 · 静态肖像试稿
+使用内置 ImageGen，以用户提供的截图作为人物造型参考。生成文件为 source.png。
+成品为 128×112 RGBA，静态主像位于左上角 96×80。preview.png 为主像四倍最近邻预览。
+
+提示词
+Transform the provided character screenshot into ONE new original low-resolution fantasy tactical RPG dialogue mugshot. The input image is CHARACTER APPEARANCE REFERENCE ONLY. Draw an entirely new pose, proportions, shading, and art treatment. Retain her very long nearly black indigo hair with blunt straight bangs and two heavy straight front sections, a prominent one-sided pink floral kanzashi ornament with a short trail of dangling blossoms on the viewer's right, dark burgundy eyes, a tiny restrained closed-mouth smile, and a dusty rose kimono-style crossed collar with a dark wine inner collar. She looks about 20, demure and grounded. Omit background, screen overlays, floating lights, anime glow and blush stripes. ART DIRECTION: looks like a real hand-drawn early-2000s Game Boy Advance tactical RPG conversation mug, at a genuine logical 96x80 pixels, not a modern anime avatar with pixel texture. Three-quarter head and shoulders turn toward screen-left, gently turned toward interlocutor. Human face proportions and a mature compact jaw: the nearer eye approximately 6 logical pixels wide and the far eye narrower, thin angular brows, a defined nose bridge and cheek plane, small understated mouth, sharp eyelids. Slight asymmetry between eyes and cheeks, strong warm key light from upper-left, a tawny peach highlight mass, terracotta/brown half-shadow on far cheek and under chin. Hard-edged contiguous angular color clusters and intentionally sparse pixels. Dark near-black plum 1px contours selectively broken by the light; indigo hair in three broad flat tones with a single desaturated blue highlight plane, no strand noise, rim light, smooth gradients, glossy eyes, or soft shading. Restrict the whole asset to roughly 15 shared opaque colors: deep plum outline, blue-violet hair ramps, golden peach skin ramps, dusty salmon rose flower and garment ramps, subdued warm cream highlight. Suggest each flower by two or three groups of pixels, preserving a recognizable floral cluster and a few dangling petals. Composition: single transparent 6:5 canvas, head top 1-2 logical pixels below top edge, shoulders and chest extend to bottom edge, most of long hair exits the bottom of the crop, no ornaments clipped, no alternate expression or tiles. Crisp 16-bit sprites and bold silhouette; preserve low resolution readability; true transparent alpha. No extra artwork and no text.
+
+从仓库根目录运行（PowerShell + Pillow）
+@'
+from pathlib import Path
+from PIL import Image, ImageOps
+
+raw = Path('tools/raw_assets/portrait/blue_hair_kanzashi')
+output = Path('assets/graphics/Character Portrait/blue_hair_kanzashi_trial.png')
+if output.exists():
+    raise FileExistsError(output)
+with Image.open(raw / 'source.png') as source:
+    native = ImageOps.fit(source.convert('RGBA'), (96, 80), Image.Resampling.NEAREST)
+alpha = native.getchannel('A').point(lambda value: 255 if value >= 128 else 0)
+rgb = Image.new('RGB', native.size, (38, 21, 47))
+rgb.paste(native.convert('RGB'), mask=alpha)
+paint = rgb.quantize(colors=24, method=Image.Quantize.MAXCOVERAGE,
+                     dither=Image.Dither.NONE).convert('RGBA')
+portrait = Image.new('RGBA', native.size)
+portrait.paste(paint, mask=alpha)
+sheet = Image.new('RGBA', (128, 112))
+sheet.paste(portrait, (0, 0))
+sheet.save(output)
+portrait.resize((384, 320), Image.Resampling.NEAREST).save(raw / 'preview.png')
+with Image.open(output) as result:
+    assert (result.format, result.size, result.mode) == ('PNG', (128, 112), 'RGBA')
+    assert set(result.getchannel('A').getdata()) == {0, 255}
+    assert result.crop((96, 0, 128, 112)).getbbox() is None
+    assert result.crop((0, 80, 96, 112)).getbbox() is None
+    assert result.crop((0, 0, 96, 80)).getbbox() is not None
+    print(f'Verified {output}: 128x112 RGBA; main pose {portrait.getbbox()} in 96x80; '
+          f'{len({pixel for pixel in portrait.getdata() if pixel[3]})} opaque colors.')
+'@ | python -X utf8 -

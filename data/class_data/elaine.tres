@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="ClassData" format=3]
+
+[ext_resource type="Script" path="res://scripts/class_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/graphics/Character Portrait/elaine.png" id="2_portrait"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_portrait"]
+atlas = ExtResource("2_portrait")
+region = Rect2(0, 0, 96, 80)
+filter_clip = true
+
+[resource]
+script = ExtResource("1")
+class_card = SubResource("AtlasTexture_portrait")
+job_name = "舞者"
+job_info = "风缘花亭的照料人"
+is_promoted = false
+growths_hp = 60
+growths_str = 20
+growths_mag = 25
+growths_skl = 25
+growths_spd = 55
+growths_luk = 65
+growths_def_h = 20
+growths_res = 45
+mount_type = 0

@@ -70,6 +70,7 @@ func execute_attack(attacker: Unit, defender: Unit) -> void:
 		attacker: {"damage": false, "kill": false},
 		defender: {"damage": false, "kill": false},
 	}
+	var defeated_id: StringName
 
 	for strike in sequence:
 		var a: Unit = strike["attacker"]
@@ -93,6 +94,7 @@ func execute_attack(attacker: Unit, defender: Unit) -> void:
 				var fade := d.create_tween()
 				fade.tween_property(d, "modulate:a", 0.0, 0.22)
 				await fade.finished
+			defeated_id = d.unit_id
 			bm.remove_unit(d)
 			print("%s 被击败！" % d.unit_name)
 			break
@@ -103,6 +105,8 @@ func execute_attack(attacker: Unit, defender: Unit) -> void:
 	##收尾：淡出战斗画面回地图
 	if full_scene != null:
 		await full_scene.close()
+	if bm.chapter_rules != null and defeated_id != &"":
+		await bm.chapter_rules.after_defeat(defeated_id)
 
 	bm.state = prev_state
 	bm.cursor.set_process(prev_state != BattleManager.State.ENEMY_TURN)

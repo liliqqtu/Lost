@@ -1,0 +1,21 @@
+蓝衣樱花 · 妮妮安风格（神态/脸型/眼睛）修正肖像
+
+参考对比：
+- 原参考：用户上传图片（深蓝长发、直刘海、粉色樱花发簪、蓝色和风交领）
+- 风格基准：E:\Dream\Lost\assets\graphics\Class Card\Ninian Default.png（烈火之剑 妮妮安）
+
+关键修改点：
+1. 神态（Demeanor）：由原图稍显平淡/冷冽的表情调整为妮妮安标志性的温婉、忧郁、内敛与楚楚可怜的神态。嘴角自然微闭，整体头肩呈现轻微含蓄的侧倾角度。
+2. 脸型（Face Shape）：去除原图尖锐的三角锥子下巴，改用妮妮安式柔和圆润的鹅蛋脸/温润瓜子脸，下颌线条平滑圆润收束，两颊比例自然。
+3. 眼睛与眉毛（Eyes & Brows）：
+   - 形状改为经典 GBA FE 垂目/大杏眼，增加纵向开阔度，上眼睑呈平滑深色弧线微下垂；
+   - 眉毛采用微下斜的八字平柔眉，传递内敛的楚楚柔弱感；
+   - 虹膜改用通透温暖的琥珀暖棕渐变，并在两眼左上方点亮清晰纯白高光点（Catchlight），眼神灵动清澈，眼白边界清晰。
+4. 原特征保留：保留深靛蓝长直发、齐刘海、右侧垂坠粉樱花发簪与天蓝领边的和风交领蓝衣。
+
+输出文件：
+- 原始生成透明稿：tools/raw_assets/portrait/ninian_refined/refined_source.png
+- 96×80 逻辑像素主像：tools/raw_assets/portrait/ninian_refined/portrait_96x80.png
+- 4× 最近邻放大预览：tools/raw_assets/portrait/ninian_refined/preview_4x.png
+- 三图对比图（原图 vs 妮妮安 vs 修改后）：tools/raw_assets/portrait/ninian_refined/comparison.png
+- 128×112 游戏图集试稿：assets/graphics/Character Portrait/blue_hair_sakura_ninian_trial.png

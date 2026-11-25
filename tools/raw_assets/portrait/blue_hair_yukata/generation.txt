@@ -1,0 +1,61 @@
+蓝发女孩 · 对话肖像示例
+
+原创角色约 20 岁，蓝色短发，单侧金色珠饰发簪，米白和靛蓝的浴衣式交领服装。
+内置 ImageGen 生成闭嘴主肖像和两个口型编辑稿。以 Ross.png 和忒.png 仅核对图集排布。
+主像 96×80，图集 128×112。嘴块 32×16，贴回主像左上角 (24, 36)，实际只修改 (37, 40) 至 (45, 46) 的半开像素范围。
+跟读时按闭嘴、半张、张嘴、半张循环。talking.gif 是四倍最近邻预览。
+
+闭嘴主肖像（source.png）
+Use case: stylized-concept. Create ONE completely original, hand-pixeled character dialogue portrait for an early handheld fantasy tactics RPG. Original young adult woman around age 20, quiet and composed. Deep cornflower-blue/navy hair, short loose bob tapering behind the neck with swept bangs; one small understated gold hairpin on the visible viewer-right side with a cream bead. She wears a demure light cream yukata-inspired crossed collar robe with subtle muted indigo-blue trim and a dark teal underlayer; design a few bold cloth color clusters. Soft relaxed eyes, neutral CLOSED mouth with a small distinct dark lip line and clear chin, thoughtful reserved expression. Three-quarter view facing slightly toward viewer LEFT; both eyes visible, asymmetric nose. One full head-and-shoulders bust occupying most of an approximately 6:5 canvas, centered with slight room above hair, both shoulders and chest naturally truncated only at the bottom, hairpin entirely visible. Transparent backdrop, genuine clean alpha. Work as if the portrait will be rasterized at 96x80 true pixels: crisp hard square pixel clusters, almost no isolated pixels, medium-dark navy outlines, restrained 16–24 color palette, classic 16-bit pixel art with flat clustered hard shadows and flat skin highlights, no gradients, blur, outlines softened by antialiasing, painterly brushwork, exterior light outline, glow or white halo. Do not include a frame, text, multiple poses, face tiles, patches or any sprite-sheet content. No reference to any existing character design.
+
+半张嘴（source_half.png）
+Use case: precise-object-edit. Edit the supplied original pixel-art portrait. Preserve the exact source framing, aspect ratio, 3/4 angle, pose, silhouette, eyes, jaw, nose, hair, hairpin, costume, colors and transparent background. Change absolutely nothing except a tiny area directly around the lips, below the nose and above the chin. Mouth center must stay at the same location, with pixel art rendering and source palette. This is one talking pose of a quiet adult woman, no smile or emotion change. Replace the short thin closed lip line with a slightly parted mouth in the same location, like a quiet spoken syllable, dark one-logical-pixel-high compact opening and a short lower lip. Maintain clear separation from nose and jaw.
+
+张嘴终版（source_open.png）
+Precision local edit. Keep this exact transparent pixel portrait, same framing and pixel placement, change ONLY the mouth. In the original image the mouth is a thin 56-pixel line near pixel x=584 y=606. Replace the mouth with a noticeably OPEN, bold blocky oval with a clearly visible deep burgundy oral cavity about 75 original image pixels wide and 55 original image pixels high, roughly 5 x 4 at 96x80, with a small muted rose tongue cluster on its lower edge. This is a simple talking mouth, a softly articulated 'ah'; no huge smile, no expression change. The cavity should be MUCH taller than the original mouth line and use very dark red flat pixels so it still reads as a dark opening after strong downsampling. Anchor the upper lip near original y=599, extend mostly downward. Keep the nose, chin, all skin outside the small mouth rectangle, eyes, rest of face, costume, hair and silhouette exactly unchanged. Same original transparent alpha.
+
+从仓库根目录执行的 PowerShell 命令（Pillow 依赖）
+
+@'
+from pathlib import Path
+from PIL import Image, ImageOps
+
+raw = Path('tools/raw_assets/portrait/blue_hair_yukata')
+mouth_origin = (24, 36)
+mouth_tile = (24, 36, 56, 52)
+lip_box = (37, 40, 45, 46)
+
+def native(filename, sample=Image.Resampling.NEAREST):
+    with Image.open(raw / filename) as source:
+        return ImageOps.fit(source.convert('RGBA'), (96, 80), sample)
+
+source = native('source.png')
+alpha = source.getchannel('A').point(lambda value: 255 if value >= 128 else 0)
+rgb = Image.new('RGB', source.size, (24, 23, 48))
+rgb.paste(source.convert('RGB'), mask=alpha)
+base = rgb.quantize(colors=24, dither=Image.Dither.NONE).convert('RGBA')
+transparent = Image.new('RGBA', source.size)
+transparent.paste(base, mask=alpha)
+base = transparent
+
+# Reduce only the lip region to a shared skin and lip palette.
+palette = (base.getpixel((45, 40))[:3], (203, 139, 109), (169, 80, 81), (72, 34, 30), (55, 6, 22))
+
+def lips(image):
+    patch = image.crop(lip_box).convert('RGB')
+    channel_values = list(patch.getdata())
+    def closest(color):
+        return min(palette, key=lambda entry: sum((a-b)**2 for a,b in zip(color, entry)))
+    patch.putdata([closest(color) for color in channel_values])
+    return patch.convert('RGBA')
+
+base.paste(lips(source), lip_box[:2])
+base.save(raw / 'base.png')
+for state, sample in (('half', Image.Resampling.BOX), ('open', Image.Resampling.NEAREST)):
+    pose = base.copy()
+    pose.paste(lips(native(f'source_{state}.png', sample)), lip_box[:2])
+    pose.crop(mouth_tile).save(raw / f'mouth_{state}.png')
+base.resize((576, 480), Image.Resampling.NEAREST).save(raw / 'portrait_preview.png')
+'@ | python -X utf8 -
+
+python -X utf8 tools/scripts/pack_dialogue_portrait.py "tools/raw_assets/portrait/blue_hair_yukata/base.png" "tools/raw_assets/portrait/blue_hair_yukata/mouth_half.png" "tools/raw_assets/portrait/blue_hair_yukata/mouth_open.png" "assets/graphics/Character Portrait/blue_hair_yukata.png" --mouth-origin 24 36 --motion-preview "tools/raw_assets/portrait/blue_hair_yukata/talking.gif"

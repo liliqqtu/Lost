@@ -1,0 +1,70 @@
+蓝衣樱花 · 短颈静态肖像试稿
+
+内置 ImageGen 使用两张参考。Ninian Default.png 提供头肩比例、神态和像素密度参考。用户截图提供深靛长发与单侧粉樱花簪。以靠近下颌的领口和紧凑肩颈关系重新绘制静态头像。source.png 为模型原稿。
+
+成品为 assets/graphics/Character Portrait/blue_hair_sakura_short_neck_trial.png。透明图集 128×112。左上角 96×80 静态主像使用 15 种不透明色，只保留一个表情。对应原稿调整最近邻取样点以保留两只眼的亮点。preview.png 是四倍最近邻预览。
+
+生成提示词
+Create ONE original static character mugshot in true low-resolution early handheld tactical RPG pixel art. Two images have separate roles. Reference 1 (existing game atlas) is supplied only for the top-left bust's compact head-to-shoulder proportions, eye-level framing, calm expression and blocky native pixel-art technique. Do not reuse any of its face, costume, line art, or sprite pixels. Reference 2 (anime screenshot) supplies only the character idea: dark blue-black indigo straight long hair, a softly blunt fringe, and a small asymmetrical pink cherry blossom kanzashi high on viewer-right, with two short dangling petals. Create new face shapes, hair silhouette and clothing for an original young adult woman. 
+THE MAIN CHANGE THIS TIME IS A VERY COMPACT SHORT NECK. Think of a 96x80 logical pixel canvas. Character silhouette is bottom-aligned and about 65 pixels high, with about 15 transparent pixels above it. Draw an original compact, wide enough head, gentle turned three-quarter view, head nearly upright with a slight friendly tilt. Her jaw ends around logical y=59 to 61. A high shoulder line begins along the sides just beneath the jaw. The blue overlapping stand collar reaches the base of the jaw so only about 2 to 4 native pixels of neck skin are visible at the center; no vertical strip of bare skin, no exposed clavicles or chest. The high collar joins actual broad shoulder and garment shapes immediately, the head sits naturally low between the shoulders. Anatomically short not a stretched neck hidden by long hair. Show solid muted royal-blue cloth across the chest and shoulders and a rim of pale blue on a clean diagonally overlapping collar. Use a modest fantasy travel robe, different from the character in reference 1. 
+Warm ivory-peach skin, muted apricot chin shadow, subtly smiling closed lips, soft amber-brown eyes with a distinct small ivory catchlight in each iris and 1-pixel dark eyelids. Place a compact three-blossom pink accessory near the right temple. Long indigo hair flares along the sides and mostly continues below the bust crop, grouped into several stepped deep blue/violet masses. Strong early-2000s handheld RPG sprite construction: hand-placed chunky color clusters, controlled stair-step contours, sparse subtle hair highlights, small asymmetrical eyes around 5 pixels wide, a little shape in the cheek and nose shadow. Max about 15 opaque shared colors. No gloss, gradients, antialiasing, painterly grain, or overly fine details. Canvas 6:5, single composited bust anchored at bottom, fully transparent clear background, no extra tiles or expressions, no game UI, no letters. The whole sprite should read at actual 96x80.
+
+从项目根目录运行（PowerShell + Pillow，输出路径需尚不存在）
+@'
+from pathlib import Path
+from PIL import Image
+
+raw = Path('tools/raw_assets/portrait/blue_hair_sakura_short_neck')
+output = Path('assets/graphics/Character Portrait/blue_hair_sakura_short_neck_trial.png')
+if output.exists():
+    raise FileExistsError(output)
+
+with Image.open(raw / 'source.png') as source:
+    art = source.convert('RGBA')
+bounds = art.getchannel('A').point(lambda alpha: 255 if alpha >= 128 else 0).getbbox()
+if not bounds:
+    raise ValueError('Source does not have opaque art.')
+bust = art.crop(bounds)
+width = round(bust.width * 65 / bust.height)
+# Shift the sample phase by a fraction of a native pixel to retain both iris highlights.
+bust = bust.transform(
+    (width, 65), Image.Transform.AFFINE,
+    (bust.width / width, 0, -1, 0, bust.height / 65, -4),
+    Image.Resampling.NEAREST,
+)
+
+# Hair, garment, skin, irises, catchlights and blossoms share 15 opaque colors.
+palette = [tuple(bytes.fromhex(swatch)) for swatch in (
+    '17162e', '2a254d', '463d7d', '272f64', '3f4894', 'a6bbd8',
+    'ffe0c2', 'edac87', 'b87254', '361f22', '8c512e', 'fff7ef',
+    'd66789', 'ffb0ce', 'bcaea1',
+)]
+
+def palette_pixel(pixel):
+    if pixel[3] < 128:
+        return (0, 0, 0, 0)
+    color = min(palette, key=lambda entry: sum(
+        (channel - swatch) ** 2 for channel, swatch in zip(pixel[:3], entry)
+    ))
+    return (*color, 255)
+
+bust.putdata([palette_pixel(pixel) for pixel in bust.getdata()])
+main = Image.new('RGBA', (96, 80))
+main.paste(bust, ((96 - width) // 2, 15))
+sheet = Image.new('RGBA', (128, 112))
+sheet.paste(main)
+sheet.save(output)
+main.resize((384, 320), Image.Resampling.NEAREST).save(raw / 'preview.png')
+
+with Image.open(output) as verified:
+    assert (verified.format, verified.mode, verified.size) == ('PNG', 'RGBA', (128, 112))
+    assert set(verified.getchannel('A').getdata()) == {0, 255}
+    assert verified.crop((0, 80, 128, 112)).getbbox() is None
+    assert verified.crop((96, 0, 128, 80)).getbbox() is None
+    assert verified.getbbox()[1] == 15 and verified.getbbox()[3] == 80
+    opaque_colors = len({p[:3] for p in verified.getdata() if p[3]})
+    assert opaque_colors <= 15
+    print(f'128x112 RGBA; visible bounds {verified.getbbox()}; {opaque_colors} opaque colors')
+    assert verified.getpixel((37, 47)) == verified.getpixel((50, 44)) == (255, 247, 239, 255)
+    print('Both iris highlights verified')
+'@ | python -X utf8 -

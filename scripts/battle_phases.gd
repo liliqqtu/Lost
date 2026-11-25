@@ -103,6 +103,11 @@ func start_ally_phase() -> void:
 ##开始玩家回合：回合数+1，重置全部单位的行动状态与灰度
 ##横幅播完后检查地图事件（5E），事件演绎完才交还控制权
 func start_player_phase() -> void:
+	if bm.chapter_rules != null:
+		await bm.chapter_rules.end_round(bm.turn)
+		bm.check_battle_end()
+		if bm.battle_over:
+			return
 	bm.turn += 1
 	bm.phase = 0
 	bm.state = BattleManager.State.EVENT
@@ -142,7 +147,13 @@ func _run_map_events() -> void:
 ##执行单个敌人的行动：AI 决策 -> 移动 -> 攻击 -> 标记已行动
 func _execute_enemy_action(enemy: Unit) -> void:
 	bm.current_ai_unit = enemy
-	var plan: Dictionary = EnemyAI.decide(enemy, bm.units, bm.tile_map)
+	if bm.chapter_rules != null and await bm.chapter_rules.handle_ai(enemy):
+		bm.current_ai_unit = null
+		bm.check_battle_end()
+		return
+	var plan := EnemyAI.decide(enemy, bm.units, bm.tile_map, bm.interaction.enemy_targets(enemy))
+	if plan.get("alerted", false):
+		enemy.ai_alerted = true
 	var destination: Vector2i = plan["move_to"]
 	if destination != enemy.cell:
 		await bm.move_unit(enemy, destination)
@@ -150,6 +161,9 @@ func _execute_enemy_action(enemy: Unit) -> void:
 	if bm.battle_over:
 		bm.current_ai_unit = null
 		return
+	var object := plan.get("interaction") as Interactable
+	if is_instance_valid(object):
+		await bm.interaction.execute_enemy_interaction(enemy, object)
 	var target = plan["target"]
 	if target != null and is_instance_valid(target) and not target.is_queued_for_deletion() and bm.units.has(target):
 		var weapon: Weapon = plan.get("weapon")

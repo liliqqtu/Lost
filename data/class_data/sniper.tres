@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ClassData" format=3]
+
+[ext_resource type="Script" path="res://scripts/class_data.gd" id="1_class"]
+[ext_resource type="Texture2D" path="res://assets/graphics/Class Card/Sniper (M) Bow {IS}.png" id="2_card"]
+
+[resource]
+script = ExtResource("1_class")
+job_name = "狙击手"
+job_info = "百步穿杨、箭不虚发的精锐神箭手"
+class_card = ExtResource("2_card")
+is_promoted = true
+mount_type = 0
+enemy_objective = 0
+cap_hp = 60
+cap_str = 28
+cap_mag = 28
+cap_skl = 28
+cap_spd = 28
+cap_def_h = 28
+cap_res = 28
+cap_luk = 30
+cap_con = 20

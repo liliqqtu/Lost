@@ -5,7 +5,7 @@ const UNIT_FIELDS := ["unit_id", "unit_name", "info", "team", "is_boss", "has_co
 	"lv", "exp", "max_hp", "hp", "str", "mag", "skl", "spd", "def_h", "res", "luk", "con", "move",
 	"rank_sword", "rank_lance", "rank_axe", "rank_bow", "rank_anima", "rank_dark", "rank_light", "rank_staff",
 	"status", "talk", "cmd", "class_data", "battle_frames", "personal_skills", "weapon_xp", "move_table",
-	"has_acted", "canto_remaining", "relentless_advance_triggered_this_turn"]
+	"has_acted", "ai_mode", "ai_alert_range", "ai_alerted", "canto_remaining", "relentless_advance_triggered_this_turn"]
 
 static func encode(value: Variant) -> Variant:
 	if value is Item:

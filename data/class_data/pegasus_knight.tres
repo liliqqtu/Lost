@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ClassData" format=3]
+
+[ext_resource type="Script" path="res://scripts/class_data.gd" id="1_class"]
+[ext_resource type="Texture2D" path="res://assets/graphics/Class Card/Pegasus Knight (F) Lance {IS}.png" id="2_card"]
+[ext_resource type="Resource" path="res://data/skills/flourish.tres" id="3_skill"]
+
+[resource]
+script = ExtResource("1_class")
+job_name = "天马骑士"
+job_info = "驾驭天马自由穿梭天际的年轻空中骑士"
+class_card = ExtResource("2_card")
+is_promoted = false
+mount_type = 2
+enemy_objective = 0
+cap_hp = 50
+cap_str = 20
+cap_mag = 20
+cap_skl = 20
+cap_spd = 20
+cap_def_h = 20
+cap_res = 20
+cap_luk = 30
+cap_con = 20
+skills = [ExtResource("3_skill")]

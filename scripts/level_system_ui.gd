@@ -60,6 +60,7 @@ func _on_shop_closed() -> void:
 
 func _setup_map_menu() -> void:
 	map_menu = MAP_MENU_SCRIPT.new()
+	map_menu.show_objectives = _level.has_method("chapter_objectives")
 	_canvas_layer.add_child(map_menu)
 	_bm.map_menu_requested.connect(_on_map_menu_requested)
 	_bm.save_requested.connect(save_game)
@@ -67,7 +68,13 @@ func _setup_map_menu() -> void:
 	map_menu.end_turn_selected.connect(_on_map_menu_end_turn)
 	map_menu.save_selected.connect(save_game)
 	map_menu.return_to_title_selected.connect(prompt_return_to_title)
+	map_menu.objectives_selected.connect(_show_chapter_objectives)
 	map_menu.closed.connect(_on_map_menu_closed)
+
+func _show_chapter_objectives() -> void:
+	var lines: Array[String] = _level.chapter_objectives()
+	await _bm.open_dialogue("", lines)
+	_restore_menu_context()
 
 
 func _on_map_menu_requested() -> void:
@@ -135,7 +142,7 @@ func prompt_return_to_title() -> void:
 func prompt_defeat() -> void:
 	prompt_return_to_title()
 	_defeat_dialog = true
-	_confirm_dialog.get_child(0).text = "我方败北，重新挑战？"
+	_confirm_dialog.get_child(0).text = _bm.defeat_message if not _bm.defeat_message.is_empty() else "我方败北，重新挑战？"
 	_confirm_btn_yes.text = "重试"
 	_confirm_btn_no.text = "主菜单"
 

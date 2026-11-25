@@ -94,6 +94,10 @@ func show_action_menu() -> void:
 		extras.append_array(bm.dance_mgr.gather_menu_extras(bm.selected_unit))
 	extras.append_array(bm.interaction.gather_menu_extras(bm.selected_unit))
 	extras.append_array(bm.rescue.gather_menu_extras(bm.selected_unit))
+	if bm.chapter_rules != null:
+		var command: String = bm.chapter_rules.command_at(bm.selected_unit)
+		if not command.is_empty():
+			extras.append(command)
 	_extra_actions.append_array(extras)
 
 	action_menu.open(_menu_attack_ready, has_convoy, extras)
@@ -151,6 +155,9 @@ func _on_menu_confirmed(index: int) -> void:
 				bm.rescue.enter_select(BattleRescue.Mode.GIVE)
 			"交换":
 				bm.rescue.enter_select(BattleRescue.Mode.TRADE)
+			_:
+				if bm.chapter_rules != null:
+					await bm.chapter_rules.perform_command(bm.selected_unit, _extra_actions[index])
 		return
 	##固定项（索引 N 起：物品 / 待机 / 运输队）
 	var static_idx := index - _extra_actions.size()

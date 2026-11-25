@@ -74,3 +74,8 @@ class_name ClassData
 enum MountType { FOOT, MOUNTED_MALE, MOUNTED_FEMALE }
 ##骑乘类型（无职业数据的单位按步行处理）
 @export var mount_type: MountType = MountType.FOOT
+
+enum EnemyObjective { NONE, RAID_VILLAGE, LOOT_CHEST }
+@export_group("敌军地图行为")
+## 敌军职业会优先寻路前往关卡允许的村庄或宝箱。
+@export_enum("无", "破坏村庄", "开启宝箱") var enemy_objective: int = EnemyObjective.NONE

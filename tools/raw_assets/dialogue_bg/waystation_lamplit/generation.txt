@@ -1,0 +1,2 @@
+ImageGen original tactical RPG background, waystation_lamplit. 3:2 environment-only panel, 240×160 logical pixels, calm frame sides and bottom, no characters or interface.
+Sheet bg4, panel 1.

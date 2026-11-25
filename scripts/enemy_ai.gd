@@ -1,8 +1,14 @@
 extends RefCounted
 class_name EnemyAI
 
+const MAP_ACTIONS := preload("res://scripts/enemy_map_actions.gd")
+
+static func movement_budget(actor: Unit, units: Array[Unit]) -> int:
+	return 0 if actor.ai_mode == Unit.AIMode.HOLD else actor.get_effective_move(units)
+
 ## 返回站位、目标和实际使用的武器；候选计算不改动真实单位。
-static func decide(actor: Unit, units: Array[Unit], tile_map: TileMapLayer) -> Dictionary:
+static func decide(actor: Unit, units: Array[Unit], tile_map: TileMapLayer,
+		map_targets: Array[Interactable] = []) -> Dictionary:
 	var plan := {"move_to": actor.cell, "target": null, "weapon": null}
 	var blocked := Pathfinder.get_unit_blockers(actor, units)
 	var foes: Array[Unit] = []
@@ -13,14 +19,25 @@ static func decide(actor: Unit, units: Array[Unit], tile_map: TileMapLayer) -> D
 			foes.append(unit)
 	if foes.is_empty():
 		return plan
-	var moves := Pathfinder.get_move_range(tile_map, actor.cell, actor.get_effective_move(units), actor.move_table, blocked)
+	if actor.ai_mode == Unit.AIMode.ALERT and not actor.ai_alerted:
+		if not foes.any(func(foe): return _manhattan(actor.cell, foe.cell) <= actor.ai_alert_range):
+			return plan
+		plan["alerted"] = true
+	var holding := actor.ai_mode == Unit.AIMode.HOLD
+	var moves := Pathfinder.get_move_range(tile_map, actor.cell, movement_budget(actor, units), actor.move_table, blocked)
 	for cell in moves.keys():
 		if not Pathfinder.can_stop_at(actor, cell, units):
 			moves.erase(cell)
+	if not holding and not map_targets.is_empty():
+		var map_plan := MAP_ACTIONS.decide(actor, tile_map, units, blocked, moves, map_targets)
+		if not map_plan.is_empty():
+			plan.merge(map_plan, true)
+			return plan
 	if actor.team == 2:
 		var healing := _healing_plan(actor, units, moves)
 		if not healing.is_empty():
-			return healing
+			plan.merge(healing, true)
+			return plan
 	var best_score := -INF
 	for ranges in actor.get_weapon_ranges():
 		var weapon: Weapon = ranges.weapon
@@ -37,7 +54,9 @@ static func decide(actor: Unit, units: Array[Unit], tile_map: TileMapLayer) -> D
 				var score: float = 10000.0 + moves[cell].remain_move if damage >= target.hp and hit > 0 else damage * hit / 100.0
 				if score > best_score:
 					best_score = score
-					plan = {"move_to": cell, "target": target, "weapon": weapon}
+					plan["move_to"] = cell
+					plan["target"] = target
+					plan["weapon"] = weapon
 		preview.free()
 	if plan.target != null:
 		return plan

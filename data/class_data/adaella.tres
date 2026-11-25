@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ClassData" format=3 uid="uid://dcpneeye34xlq"]
+
+[ext_resource type="Script" uid="uid://b7tgj14glu46f" path="res://scripts/class_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dccjqum4l88vw" path="res://assets/graphics/Character Portrait/adaella.png" id="2_portrait"]
+[ext_resource type="Script" uid="uid://ya11tcahbnio" path="res://scripts/skill.gd" id="3_b7om8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_portrait"]
+atlas = ExtResource("2_portrait")
+region = Rect2(0, 0, 96, 80)
+filter_clip = true
+
+[resource]
+script = ExtResource("1")
+job_name = "天马骑士"
+job_info = "白石关派出的空中斥候"
+class_card = SubResource("AtlasTexture_portrait")
+growths_hp = 60
+growths_mag = 10
+growths_skl = 50
+growths_spd = 55
+growths_def_h = 25
+growths_res = 45
+mount_type = 2

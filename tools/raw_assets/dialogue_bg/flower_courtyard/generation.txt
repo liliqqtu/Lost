@@ -1,0 +1,2 @@
+ImageGen original tactical RPG background, flower_courtyard. 3:2 environment-only panel, 240×160 logical pixels, calm frame sides and bottom, no characters or interface.
+Sheet bg1, panel 5.

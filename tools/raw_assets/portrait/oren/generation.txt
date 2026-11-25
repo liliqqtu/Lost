@@ -1,0 +1,2 @@
+ImageGen original bust oren, portraits panel 3. Closed, half and open mouth edits share the closed pose's transform. Only the mouth area is copied. Mouth tile origin (43, 29).
+Run tools/scripts/build_story_art.py with the generated sheets to rebuild.
