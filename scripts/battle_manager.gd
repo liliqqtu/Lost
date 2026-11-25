@@ -35,6 +35,8 @@ enum State {
 }
 
 var state := State.CURSOR
+var chapter_rules: RefCounted
+var defeat_message := ""
 
 ##当前回合方 0玩家 1敌方
 var phase := 0
@@ -265,6 +267,10 @@ func _get_unit_at(cell: Vector2i) -> Unit:
 ##移除单位，并检查是否有一方全灭
 func _remove_unit(unit: Unit) -> void:
 	rescue.on_unit_removed(unit)
+	if chapter_rules != null and chapter_rules.withdraw_on_defeat(unit):
+		units.erase(unit)
+		_check_battle_end()
+		return
 	if unit.team == 0 and unit.unit_id != &"" and not SaveManager.fallen_units.has(str(unit.unit_id)):
 		SaveManager.fallen_units.append(str(unit.unit_id))
 	units.erase(unit)
@@ -290,29 +296,7 @@ func move_unit(unit: Unit, destination: Vector2i) -> void:
 ##胜负判定：任一阵营全灭则结束战斗
 ##注意：战斗动画（State.BATTLE_ANIM）期间不直接触发结算，待战后完全返回地图后再结算
 func _check_battle_end() -> void:
-	if battle_over or state == State.BATTLE_ANIM:
-		return
-	var has_player := false
-	var has_enemy := false
-	for unit in units:
-		if unit.team == 0:
-			has_player = true
-		elif unit.team == 1:
-			has_enemy = true
-	if not has_enemy:
-		battle_over = true
-		cursor.set_process(false)
-		##5G 支援：章节胜利结算——双方都登场过的支援对 +1 支援值
-		SupportStore.on_chapter_cleared()
-		print("=== 我方胜利！敌方全灭（回合 %d）===" % turn)
-		victory_achieved.emit()
-	elif not has_player:
-		battle_over = true
-		cursor.set_process(false)
-		##5G 支援：章节失败，登场记录作废
-		SupportStore.on_chapter_failed()
-		print("=== 我方败北…（回合 %d）===" % turn)
-		defeat_occurred.emit()
+	preload("res://scripts/battle_objectives.gd").check(self)
 
 func check_battle_end() -> void:
 	_check_battle_end()

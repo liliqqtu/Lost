@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://btkq7r12tww56" path="res://assets/graphics/Tilesets/FE8 - Mountainous - 6c006d6e.png" id="3_mountain"]
 [ext_resource type="Texture2D" uid="uid://c5n5wawfxq0xr" path="res://assets/graphics/UI/maphighlight.png" id="4_4h1fj"]
 [ext_resource type="PackedScene" uid="uid://cxj0kcl55613h" path="res://scene/character/units/player_team/te/te.tscn" id="5_7ogla"]
-[ext_resource type="PackedScene" uid="uid://c73b8favdp0fg" path="res://scene/character/units/level_0/brigand.tscn" id="6_fxowc"]
+[ext_resource type="PackedScene" uid="uid://c73b8favdp0fg" path="res://scene/character/units/enemy/brigand.tscn" id="6_fxowc"]
 [ext_resource type="PackedScene" uid="uid://d2kohdrb8xqeu" path="res://scene/ui/cursor.tscn" id="6_h10f2"]
 [ext_resource type="PackedScene" uid="uid://bf6qs4f42l1db" path="res://scene/character/units/player_team/isar/isar.tscn" id="7_7vhj7"]
 [ext_resource type="Script" uid="uid://ya11tcahbnio" path="res://scripts/skill.gd" id="8_45rgd"]

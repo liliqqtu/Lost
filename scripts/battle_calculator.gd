@@ -95,7 +95,7 @@ static func is_hostile(a: Unit, b: Unit) -> bool:
 	return a != null and b != null and ((a.team == 1) != (b.team == 1))
 
 static func can_attack_with(unit: Unit, weapon: Weapon) -> bool:
-	return weapon != null and weapon.weapon_type != WeaponRef.WeaponType.STAFF and weapon.durability > 0 and unit.can_equip(weapon)
+	return weapon != null and not unit.has_meta("no_combat") and weapon.weapon_type != WeaponRef.WeaponType.STAFF and weapon.durability > 0 and unit.can_equip(weapon)
 
 static func can_attack(attacker: Unit, defender: Unit) -> bool:
 	if not is_instance_valid(attacker) or not is_instance_valid(defender) or not is_hostile(attacker, defender):

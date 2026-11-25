@@ -1,6 +1,6 @@
 extends Node
 
-const CASES := ["party_funds", "deferred_items", "fe8_item_catalog", "shop", "map_features", "map_unit_fixes", "strike_skills", "tileset_resources", "campaign_save", "regressions", "allied_turns", "runner", "item_lifecycle", "attack_range_union",
+const CASES := ["story_maps", "story_campaign", "party_funds", "deferred_items", "fe8_item_catalog", "shop", "map_features", "map_unit_fixes", "strike_skills", "tileset_resources", "campaign_save", "regressions", "allied_turns", "runner", "item_lifecycle", "attack_range_union",
 	"battle_sequence", "battle_forecast", "enemy_ai", "canto", "rescue", "phase_end",
 	"bm_public_api", "level_system", "convoy_event", "support", "unified_skills", "save_system", "battle_animation", "battle_animation_resources"]
 

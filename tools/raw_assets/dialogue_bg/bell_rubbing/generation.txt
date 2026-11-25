@@ -1,0 +1,2 @@
+ImageGen original tactical RPG background, bell_rubbing. 3:2 environment-only panel, 240×160 logical pixels, calm frame sides and bottom, no characters or interface.
+Sheet bg2, panel 9.

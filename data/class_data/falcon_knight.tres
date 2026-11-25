@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ClassData" format=3]
+
+[ext_resource type="Script" path="res://scripts/class_data.gd" id="1_class"]
+[ext_resource type="Texture2D" path="res://assets/graphics/Class Card/Falcoknight (F) Lance {IS}.png" id="2_card"]
+[ext_resource type="Resource" path="res://data/skills/flourish.tres" id="3_skill"]
+
+[resource]
+script = ExtResource("1_class")
+job_name = "隼骑士"
+job_info = "骑乘飞马在上空疾驰、枪剑双修的天空勇士"
+class_card = ExtResource("2_card")
+is_promoted = true
+mount_type = 2
+enemy_objective = 0
+cap_hp = 60
+cap_str = 28
+cap_mag = 28
+cap_skl = 28
+cap_spd = 28
+cap_def_h = 28
+cap_res = 28
+cap_luk = 30
+cap_con = 20
+skills = [ExtResource("3_skill")]

@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scene/character/unit.tscn" id="1_unit"]
+[ext_resource type="Resource" path="res://data/class_data/rohan.tres" id="3_class"]
+[ext_resource type="SpriteFrames" path="res://data/map_sprite_frames/story_rohan.tres" id="4_map"]
+[ext_resource type="SpriteFrames" path="res://data/battle_animation_tres/Thief_M_frames.tres" id="5_battle"]
+[ext_resource type="Script" path="res://scripts/item.gd" id="6_item"]
+[ext_resource type="Resource" path="res://data/items/fe8/iron_sword.tres" id="7_weapon"]
+
+[node name="Rohan" instance=ExtResource("1_unit")]
+unit_name = "罗安"
+unit_id = &"rohan"
+info = "白石关的年轻锁匠，替车行修货箱，也认得绕过验货的岔路。"
+team = 2
+class_data = ExtResource("3_class")
+lv = 4
+move = 6
+max_hp = 21
+hp = 21
+str = 5
+skl = 7
+spd = 11
+def_h = 4
+luk = 5
+con = 10
+inventory = Array[ExtResource("6_item")]([ExtResource("7_weapon")])
+rank_sword = 2
+battle_frames = ExtResource("5_battle")
+
+[node name="MapSprite2D" parent="." index="0"]
+sprite_frames = ExtResource("4_map")
+
+[node name="hp" type="ProgressBar" parent="." index="1"]
+custom_maximum_size = Vector2(-1, 2)
+offset_top = 14.0
+offset_right = 16.0
+offset_bottom = 16.0
+show_percentage = false

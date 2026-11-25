@@ -4,7 +4,12 @@ const CODEC = preload("res://scripts/save_codec.gd")
 
 const CHAPTERS = {
 	"level_0": {"scene": "res://scene/level/level_0/level_0.tscn", "title": "序章 一寸之遥的呼吸"},
-	"level_1": {"scene": "res://scene/level/level_1/level_1.tscn", "title": "第一章 向崖底纵跃之人"},
+	"level_1": {"scene": "res://scene/level/level_1/level_1.tscn", "title": "第一章 向崖底纵越之人"},
+	"level_2": {"scene": "res://scene/level/level_2/level_2.tscn", "title": "第二章 风缘花亭"},
+	"level_3": {"scene": "res://scene/level/level_3/level_3.tscn", "title": "第三章 守门的勇者"},
+	"level_4": {"scene": "res://scene/level/level_4/level_4.tscn", "title": "第四章 白石关开市"},
+	"level_5": {"scene": "res://scene/level/level_5/level_5.tscn", "title": "第五章 灰苇渡"},
+	"level_6": {"scene": "res://scene/level/level_6/level_6.tscn", "title": "第六章 换防之前"},
 }
 
 static func chapter_id(scene: String) -> String:
@@ -23,7 +28,8 @@ static func unit_key(level: Node, unit: Unit) -> String:
 static func capture(level: Node) -> Dictionary:
 	var bm = level.battle_manager
 	var records: Array = []
-	for unit in all_units(level):
+	var units := all_units(level)
+	for unit in units:
 		var record = CODEC.unit_state(unit)
 		record.merge({"id": unit_key(level, unit), "cell": CODEC.encode(unit.cell),
 			"visible": unit.visible, "registered": bm.units.has(unit),
@@ -50,7 +56,10 @@ static func capture(level: Node) -> Dictionary:
 		"support": SupportStore.export_state(), "fallen": SaveManager.fallen_units.duplicate(),
 		"play_time_seconds": SaveManager.play_time_seconds(), "difficulty": "普通"}
 	data["gold"] = maxi(0, int(SaveManager.party_funds.get("gold", 0)))
-	for unit in bm.units:
+	data["story_flags"] = level.story_flags.duplicate(true)
+	if bm.chapter_rules != null:
+		data["chapter_progress"] = bm.chapter_rules.progress.duplicate(true)
+	for unit in units:
 		if unit.unit_id == &"te":
 			data.merge({"protagonist_name": unit.unit_name, "protagonist_level": unit.lv,
 				"protagonist_class": unit.class_data.job_name if unit.class_data else ""})
@@ -67,11 +76,12 @@ static func next_chapter(level: Node) -> Dictionary:
 	for record in data.units:
 		if int(record.fields.team) == 0:
 			data.party.append(record)
-	for field in ["units", "events", "interactables", "wall_health", "boss_quotes", "selection"]:
+	for field in ["units", "events", "interactables", "wall_health", "boss_quotes", "selection", "chapter_progress"]:
 		data.erase(field)
 	return data
 
 static func restore(level: Node, data: Dictionary) -> bool:
+	level.story_flags = data.get("story_flags", {}).duplicate(true)
 	if data.get("save_kind") != "battle":
 		_apply_party(level, data)
 		return false
@@ -85,6 +95,8 @@ static func restore(level: Node, data: Dictionary) -> bool:
 		var unit: Unit = existing.get(record.id)
 		if unit == null:
 			var path: String = record.get("scene", "")
+			if path == "res://scene/character/units/level_0/brigand.tscn":
+				path = "res://scene/character/units/enemy/brigand.tscn"
 			var packed = load(path) if path != "" and ResourceLoader.exists(path) else load("res://scene/character/unit.tscn")
 			unit = packed.instantiate()
 			level.units_node.add_child(unit)
@@ -121,6 +133,8 @@ static func restore(level: Node, data: Dictionary) -> bool:
 	bm._boss_quotes_played = data.get("boss_quotes", {}).duplicate()
 	bm.turn = int(data.turn_count)
 	bm.cursor.set_cell(CODEC.decode(data.cursor))
+	if bm.chapter_rules != null:
+		bm.chapter_rules.restore_progress(data.get("chapter_progress", {}))
 	bm.restore_selection_context(data.get("selection", {}), restored)
 	return true
 

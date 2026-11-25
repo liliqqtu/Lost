@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scene/character/units/unit.gd" id="1_unit"]
+[ext_resource type="SpriteFrames" path="res://data/battle_animation_tres/Assassin_F_frames.tres" id="2_battle"]
+[ext_resource type="Shader" path="res://data/shader/UnitShader.gdshader" id="3_shader"]
+[ext_resource type="SpriteFrames" path="res://data/map_sprite_frames/Assassin_F_map_sprite.tres" id="4_map"]
+[ext_resource type="Resource" path="res://data/class_data/assassin_f.tres" id="5_class"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_unit"]
+shader = ExtResource("3_shader")
+shader_parameter/grayscale = false
+shader_parameter/red_tint = false
+shader_parameter/remove_background = true
+
+[node name="Assassin" type="Node2D"]
+script = ExtResource("1_unit")
+class_data = ExtResource("5_class")
+unit_name = "刺客"
+info = "身手矫捷、擅长一击必杀的女性暗杀者"
+team = 1
+rank_sword = 0
+con = 6
+move = 6
+battle_frames = ExtResource("2_battle")
+
+[node name="MapSprite2D" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_unit")
+position = Vector2(8, 0)
+sprite_frames = ExtResource("4_map")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="hp" type="ProgressBar" parent="."]
+custom_maximum_size = Vector2(-1, 2)
+offset_top = 14.0
+offset_right = 16.0
+offset_bottom = 16.0
+show_percentage = false

@@ -1,6 +1,8 @@
 class_name BattleMapInteraction
 extends RefCounted
 
+const ENEMY_MAP_ACTIONS := preload("res://scripts/enemy_map_actions.gd")
+
 ##地图交互（自 battle_manager.gd 分包，阶段五 5E）：村庄/宝箱访问、人物对话。
 ##负责行动菜单附加项探测（访问/开启/对话）、交互执行（消耗钥匙/发放奖励）
 ##与对话播放（系统提示/人物对话/事件对话共用 talk 场景）。
@@ -65,6 +67,34 @@ func _find_key(unit: Unit, key_id: String) -> Item:
 	return null
 
 
+func enemy_targets(actor: Unit) -> Array[Interactable]:
+	var targets: Array[Interactable] = []
+	if bm.tile_map == null or not bm.is_inside_tree() or actor.team != 1 \
+			or actor.class_data == null or actor.class_data.enemy_objective == ClassData.EnemyObjective.NONE:
+		return targets
+	var level := bm.tile_map.get_parent()
+	if level == null:
+		return targets
+	for node in bm.get_tree().get_nodes_in_group("interactables"):
+		var object := node as Interactable
+		if object != null and level.is_ancestor_of(object) and ENEMY_MAP_ACTIONS.can_target(actor, object):
+			targets.append(object)
+	return targets
+
+
+func execute_enemy_interaction(actor: Unit, object: Interactable) -> void:
+	if actor.cell != object.cell or not ENEMY_MAP_ACTIONS.can_target(actor, object):
+		return
+	var message := "%s 破坏了村庄。" % actor.unit_name
+	if object.kind == Interactable.Kind.CHEST:
+		var reward := object.reward.duplicate() as Item
+		if not actor.add_item(reward):
+			return
+		message = "%s 取走了%s。" % [actor.unit_name, reward.display_name]
+	object.used = true
+	await open_dialogue("", [message])
+
+
 ## 四邻接查找，talk 名字匹配且本章确有台词时才显示指令。
 func _adjacent_talk_target(unit: Unit) -> Unit:
 	if unit == null or not talk_provider.is_valid():
@@ -73,10 +103,10 @@ func _adjacent_talk_target(unit: Unit) -> Unit:
 		var other := bm.get_unit_at(unit.cell + d)
 		if other == null or other == unit:
 			continue
-		if (unit.talk != "" and unit.talk == other.unit_name) or (other.talk != "" and other.talk == unit.unit_name):
-			var data: Dictionary = talk_provider.call(unit, other)
-			if not data.get("lines", []).is_empty():
-				return other
+		var marked := (unit.talk != "" and unit.talk == other.unit_name) or (other.talk != "" and other.talk == unit.unit_name)
+		var data: Dictionary = talk_provider.call(unit, other)
+		if (marked or data.get("unlisted", false)) and not data.get("lines", []).is_empty():
+			return other
 	return null
 
 
@@ -202,16 +232,17 @@ func do_talk() -> void:
 		return
 	var data: Dictionary = talk_provider.call(actor, target)
 	bm.commands.action_menu.close()
-	await play_dialogue(data["lines"], data.get("portraits", {}), data.get("bg"))
+	for clip in data.get("clips", [data]):
+		await play_dialogue(clip["lines"], clip.get("portraits", {}), clip.get("bg"))
 	if actor.talk == target.unit_name:
 		actor.talk = ""
 	if target.talk == actor.unit_name:
 		target.talk = ""
 	if data.get("recruit", false):
 		target.team = 0
-		var callback: Callable = data.get("callback", Callable())
-		if callback.is_valid():
-			callback.call()
+	var callback: Callable = data.get("callback", Callable())
+	if callback.is_valid():
+		callback.call()
 	bm.mark_action_spent()
 	if actor.canto_remaining > 0 and actor.can_canto_after_non_attack():
 		bm.end_action()

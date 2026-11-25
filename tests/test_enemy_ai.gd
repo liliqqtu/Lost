@@ -1,5 +1,7 @@
 extends "res://tests/test_case.gd"
 
+const CODEC := preload("res://scripts/save_codec.gd")
+
 ##阶段四验证脚本：EnemyAI 决策优先级（击杀 > 移动后可攻击 > 向最近我方移动）
 ##运行：通过 tests/test_suite.tscn；见 tests/README.md。
 
@@ -51,11 +53,86 @@ func _ready() -> void:
 	assert(plan["move_to"] in [Vector2i(2, 2), Vector2i(3, 1), Vector2i(1, 3)])
 	assert(plan["target"] == null)
 
+	var bm := BattleManager.new()
+	bm.tile_map = tile_map
+	bm.units.assign(units)
+	add_child(bm)
+	await _test_modes(bm, enemy, weak_player)
+	await _test_enemy_map_actions(bm, enemy, weak_player)
+	bm.free()
 	print("=== test_enemy_ai 全部通过 ===")
 
 	for u in units:
 		u.free()
 	quit()
+
+
+func _test_modes(bm: BattleManager, enemy: Unit, player: Unit) -> void:
+	var axe := preload("res://data/items/fe8/iron_axe.tres").duplicate() as Weapon
+	enemy.rank_axe = Weapon.WeaponRank.E
+	enemy.add_item(axe)
+	enemy.equip_item(axe)
+	enemy.ai_mode = Unit.AIMode.HOLD
+	player.cell = Vector2i(3, 1)
+	var plan := EnemyAI.decide(enemy, bm.units, bm.tile_map)
+	assert(plan.move_to == enemy.cell and plan.target == null)
+	player.cell = Vector2i(3, 2)
+	plan = EnemyAI.decide(enemy, bm.units, bm.tile_map)
+	assert(plan.move_to == enemy.cell and plan.target == player)
+
+	enemy.ai_mode = Unit.AIMode.ALERT
+	enemy.ai_alert_range = 2
+	player.cell = Vector2i(3, 0)
+	plan = EnemyAI.decide(enemy, bm.units, bm.tile_map)
+	assert(plan.move_to == enemy.cell and plan.target == null and not plan.get("alerted", false))
+	player.cell = Vector2i(3, 1)
+	enemy.move = 0
+	await bm.phases._execute_enemy_action(enemy)
+	assert(enemy.ai_alerted)
+	var record := CODEC.unit_state(enemy)
+	var restored := Unit.new()
+	CODEC.apply_unit(restored, record)
+	assert(restored.ai_mode == Unit.AIMode.ALERT and restored.ai_alert_range == 2 and restored.ai_alerted)
+	restored.free()
+	enemy.move = 2
+	player.cell = Vector2i(3, 0)
+	plan = EnemyAI.decide(enemy, bm.units, bm.tile_map)
+	assert(plan.move_to != enemy.cell and plan.target == player)
+	print("PASS: hold and alert modes, including activated alert after saving")
+
+
+func _test_enemy_map_actions(bm: BattleManager, enemy: Unit, player: Unit) -> void:
+	enemy.ai_mode = Unit.AIMode.ADVANCE
+	enemy.class_data = preload("res://data/class_data/brigand.tres")
+	player.cell = Vector2i(3, 2)
+	var village := Interactable.new()
+	village.position = Vector2(Vector2i(3, 5)) * Global.TILE_SIZE
+	add_child(village)
+	var plan := EnemyAI.decide(enemy, bm.units, bm.tile_map, bm.interaction.enemy_targets(enemy))
+	assert(plan.target == player)
+	village.enemy_target = true
+	plan = EnemyAI.decide(enemy, bm.units, bm.tile_map, bm.interaction.enemy_targets(enemy))
+	assert(plan.move_to == village.cell and plan.get("interaction") == village)
+	enemy.cell = village.cell
+	await bm.phases._execute_enemy_action(enemy)
+	assert(village.used and bm.interaction.enemy_targets(enemy).is_empty())
+
+	enemy.class_data = preload("res://data/class_data/rohan.tres")
+	var chest := Interactable.new()
+	chest.kind = Interactable.Kind.CHEST
+	chest.enemy_target = true
+	chest.key_id = "story_key"
+	chest.reward = preload("res://data/items/fe8/vulnerary.tres")
+	chest.position = village.position
+	add_child(chest)
+	assert(bm.interaction.enemy_targets(enemy).is_empty())
+	chest.key_id = ""
+	await bm.phases._execute_enemy_action(enemy)
+	assert(chest.used and enemy.inventory.size() == 2)
+	assert(enemy.inventory[1] != chest.reward and enemy.inventory[1].item_id == chest.reward.item_id)
+	await bm.interaction.execute_enemy_interaction(enemy, chest)
+	assert(enemy.inventory.size() == 2)
+	print("PASS: brigands can raid enabled villages and thieves can loot eligible chests once")
 
 
 ##"""构造测试单位"""

@@ -42,10 +42,14 @@ var _typing := false
 var _type_tween: Tween
 ##说话人名 -> 槽位名（open 时预扫描登记）
 var _speaker_sides: Dictionary = {}
+var _mouth_slot: TextureRect
+var _mouth_base: Texture2D
+var _mouth_elapsed := 0.0
 
 
 func _ready() -> void:
 	visible = false
+	set_process(false)
 	##箭头上下浮动：动画锚点偏移（不捕获 position，Dialogue 改尺寸后不会漂移）
 	var tween := create_tween()
 	tween.set_loops()
@@ -95,6 +99,7 @@ func handle_input(event: InputEvent) -> void:
 
 ## 清理全部槽位与气泡
 func _clear_all_slots() -> void:
+	_stop_mouth()
 	for side_name in slots:
 		var slot: TextureRect = slots[side_name]
 		slot.visible = false
@@ -106,6 +111,7 @@ func _clear_all_slots() -> void:
 
 ##显示第 i 句：动态登场/更新肖像、更新气泡、按完整台词测量并调整 Dialogue 尺寸、开始逐字
 func _show_line(i: int) -> void:
+	_stop_mouth()
 	var line: Dictionary = _lines[i]
 	var speaker: String = line.get("speaker", "")
 	var text: String = line.get("text", "")
@@ -118,6 +124,11 @@ func _show_line(i: int) -> void:
 		slot.visible = true
 		if _portraits.has(speaker):
 			slot.texture = _portraits[speaker]
+			if slot.texture.has_meta("story_mouth_frames"):
+				_mouth_slot = slot
+				_mouth_base = slot.texture
+				_mouth_elapsed = 0.0
+				set_process(true)
 		slot.flip_h = side.begins_with("left")
 
 	_update_bubbles(speaker)
@@ -181,6 +192,7 @@ func _start_typing(text: String) -> void:
 ##打字自然结束
 func _on_typing_done() -> void:
 	_typing = false
+	_stop_mouth()
 	arrow.visible = true
 
 
@@ -190,6 +202,7 @@ func _complete_line() -> void:
 		_type_tween.kill()
 	text_label.visible_characters = -1
 	_typing = false
+	_stop_mouth()
 	arrow.visible = true
 
 
@@ -203,3 +216,17 @@ func _finish() -> void:
 	_speaker_sides.clear()
 	visible = false
 	closed.emit()
+
+func _process(delta: float) -> void:
+	if _typing and _mouth_base != null:
+		_mouth_elapsed += delta
+		var frames: Array = _mouth_base.get_meta("story_mouth_frames")
+		var frame := int(_mouth_elapsed / 0.11) % 4
+		_mouth_slot.texture = [_mouth_base, frames[0], frames[1], frames[0]][frame]
+
+func _stop_mouth() -> void:
+	if _mouth_slot != null:
+		_mouth_slot.texture = _mouth_base
+	_mouth_slot = null
+	_mouth_base = null
+	set_process(false)

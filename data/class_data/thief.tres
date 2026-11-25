@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ClassData" format=3]
+
+[ext_resource type="Script" path="res://scripts/class_data.gd" id="1_class"]
+[ext_resource type="Texture2D" path="res://assets/graphics/Class Card/Thief (M) Sword {IS}.png" id="2_card"]
+
+[resource]
+script = ExtResource("1_class")
+job_name = "盗贼"
+job_info = "身形灵巧、暗度陈仓开箱窃宝的敏捷飞贼"
+class_card = ExtResource("2_card")
+is_promoted = false
+mount_type = 0
+enemy_objective = 2
+cap_hp = 50
+cap_str = 20
+cap_mag = 20
+cap_skl = 20
+cap_spd = 20
+cap_def_h = 20
+cap_res = 20
+cap_luk = 30
+cap_con = 20

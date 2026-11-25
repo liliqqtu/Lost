@@ -1,0 +1,87 @@
+extends RefCounted
+
+const BG_DIR := "res://assets/graphics/cutscene/dialogue_bg/"
+const PORTRAIT_DIR := "res://assets/graphics/Character Portrait/"
+const PORTRAITS := {
+	"忒": "忒", "伊萨尔": "Isar", "扎卡": "扎卡", "布雷特": "布雷特", "雷恩": "雷恩", "薇拉": "薇拉",
+	"艾莲": "elaine", "克洛伊": "chloe", "奥伦": "oren", "罗安": "rohan", "阿黛拉": "adaella", "凯德": "cade",
+	"神父": "priest", "船工": "ferryman", "守备官": "gate_officer",
+	"袭击队长": "chapel_captain", "闸房头目": "gate_chief", "渡口头目": "ferry_chief", "夺铃领队": "fort_raider",
+}
+const MOUTH_ORIGINS := {
+	"elaine": Vector2i(45, 30), "chloe": Vector2i(39, 30), "oren": Vector2i(43, 29),
+	"rohan": Vector2i(42, 30), "adaella": Vector2i(42, 30), "cade": Vector2i(44, 29),
+	"priest": Vector2i(44, 29), "ferryman": Vector2i(43, 26), "gate_officer": Vector2i(44, 27),
+	"chapel_captain": Vector2i(45, 28), "gate_chief": Vector2i(37, 27),
+	"ferry_chief": Vector2i(45, 35), "fort_raider": Vector2i(38, 34),
+}
+var _sections: Dictionary
+var _textures := {}
+
+func _init(chapter: int) -> void:
+	var data := load("res://data/story/level_%d.tres" % chapter)
+	_sections = data.sections
+
+func portrait(speaker: String) -> Texture2D:
+	if not _textures.has(speaker):
+		var path: String = PORTRAIT_DIR + PORTRAITS.get(speaker, "") + ".png"
+		var texture: Texture2D
+		if ResourceLoader.exists(path):
+			var source := load(path) as Texture2D
+			if source.get_size() == Vector2(128, 112):
+				var cropped := AtlasTexture.new()
+				cropped.atlas = source
+				cropped.region = Rect2(0, 0, 96, 80)
+				cropped.filter_clip = true
+				var id: String = PORTRAITS.get(speaker, "")
+				if MOUTH_ORIGINS.has(id):
+					cropped.set_meta("story_mouth_frames", _mouth_frames(source, MOUTH_ORIGINS[id]))
+				texture = cropped
+			else:
+				texture = source
+		_textures[speaker] = texture
+	return _textures[speaker]
+
+func _mouth_frames(source: Texture2D, origin: Vector2i) -> Array[Texture2D]:
+	var frames: Array[Texture2D] = []
+	var sheet := source.get_image()
+	for x in [32, 0]:
+		var face := sheet.get_region(Rect2i(0, 0, 96, 80))
+		face.blit_rect(sheet, Rect2i(x, 80, 32, 16), origin)
+		frames.append(ImageTexture.create_from_image(face))
+	return frames
+
+## keys can reference a whole section or one explicitly selected branch.
+func collect(keys: Array, omitted_speakers: Array = [], substitutions: Dictionary = {}) -> Dictionary:
+	var result := {"lines": [], "portraits": {}, "clips": []}
+	for key in keys:
+		for segment in _sections.get(key, []):
+			var clip := {"lines": [], "portraits": {}, "bg": null}
+			var speakers: Array[String] = []
+			for entry in segment.lines:
+				var name: String = substitutions.get(entry.speaker, entry.speaker)
+				if name in omitted_speakers:
+					continue
+				var text: String = entry.text
+				var texture := portrait(name) if PORTRAITS.has(name) else null
+				if texture == null:
+					if name not in ["旁白", "系统", ""]:
+						text = "%s　%s" % [name, text]
+					clip.lines.append({"speaker": "", "text": text})
+					continue
+				if not speakers.has(name):
+					speakers.append(name)
+				var slots := ["left1", "right1", "left2", "right2"]
+				clip.lines.append({"speaker": name, "text": text, "side": slots[speakers.find(name) % 4]})
+				clip.portraits[name] = texture
+			if clip.lines.is_empty():
+				continue
+			var path: String = BG_DIR + segment.bg + ".png"
+			if not segment.bg.is_empty() and ResourceLoader.exists(path):
+				clip.bg = load(path)
+			result.lines.append_array(clip.lines)
+			result.portraits.merge(clip.portraits, true)
+			result.clips.append(clip)
+	if result.clips.size() == 1:
+		result["bg"] = result.clips[0].bg
+	return result

@@ -84,29 +84,22 @@ func _ready() -> void:
 	battle_manager.victory_achieved.connect(_on_battle_victory)
 	battle_manager.defeat_occurred.connect(system_ui.prompt_defeat)
 	add_child(battle_manager)
-	if not SaveManager.restore_level(self):
+	var resumed := SaveManager.restore_level(self)
+	if not resumed:
+		_prepare_chapter_start()
 		_start_level_flow()
 
 
 func _start_level_flow() -> void:
-	var opening: Dictionary = get_opening_dialogue()
-	if not opening.is_empty() and opening.has("lines") and not opening["lines"].is_empty():
-		battle_manager.state = BattleManager.State.DIALOGUE
-		talk_scene.open(opening["lines"], opening.get("portraits", {}), opening.get("bg", null))
-		await talk_scene.closed
-		battle_manager.state = BattleManager.State.CURSOR
+	await play_chapter_dialogue(get_opening_dialogue())
 	battle_manager.begin_battle()
 
 
 func _on_battle_victory() -> void:
 	print("--- Level Victory Triggered! ---")
 	await get_tree().create_timer(0.6).timeout
-	var ending: Dictionary = get_ending_dialogue()
-	if not ending.is_empty() and ending.has("lines") and not ending["lines"].is_empty():
-		battle_manager.state = BattleManager.State.DIALOGUE
-		talk_scene.open(ending["lines"], ending.get("portraits", {}), ending.get("bg", null))
-		await talk_scene.closed
-		battle_manager.state = BattleManager.State.CURSOR
+	await _prepare_chapter_clear()
+	await play_chapter_dialogue(get_ending_dialogue())
 	if not _auto_save_chapter_clear():
 		await battle_manager.open_dialogue("系统", ["存档写入失败，未覆盖原存档。"] as Array[String])
 	var next_path := get_next_chapter_path()
@@ -122,6 +115,20 @@ func _on_battle_victory() -> void:
 
 func _auto_save_chapter_clear() -> bool:
 	return SaveManager.advance_chapter(self)
+
+func play_chapter_dialogue(data: Dictionary) -> void:
+	for clip in data.get("clips", [data]):
+		var lines: Array = clip.get("lines", [])
+		if not lines.is_empty():
+			await battle_manager.play_dialogue(lines, clip.get("portraits", {}), clip.get("bg"))
+
+func _prepare_chapter_start() -> void:
+	pass
+
+func _prepare_chapter_clear() -> void:
+	pass
+
+var story_flags: Dictionary = {}
 
 
 ##虚钩子：本关单位摆放（默认空关卡）

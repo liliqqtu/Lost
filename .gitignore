@@ -4,6 +4,7 @@
 .godot/
 tests/.runtime_saves/
 *.md
+!/.agents/skills/lost-character-portrait/SKILL.md
 !README.md
 !gemini.md
 !docs/**

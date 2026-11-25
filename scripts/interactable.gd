@@ -12,6 +12,8 @@ enum Kind { VILLAGE, CHEST, SHOP, WALL }
 @export var reward: Item
 ## 宝箱对应的钥匙 id（Key.key_id 与之相同才能开启）
 @export var key_id := ""
+## 允许相应职业的敌军破坏此村或取走此箱的奖励。
+@export var enemy_target := false
 
 ## 所在格子（_ready 时由 position 换算，关卡脚本只设 position）
 var cell := Vector2i.ZERO

@@ -17,3 +17,4 @@ cap_luk = 15
 cap_def_h = 22
 cap_res = 15
 cap_con = 25
+enemy_objective = 1

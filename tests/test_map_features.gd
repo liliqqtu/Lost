@@ -3,6 +3,7 @@ extends "res://tests/test_case.gd"
 const QUIET_CHAPTER = preload("res://tests/test_campaign_save.gd").QuietChapter
 const CHAPTER := "res://scene/level/level_1/level_1.tscn"
 const CHEST_CELL := Vector2i(14, 17)
+const LOOTED_CHEST_CELL := Vector2i(14, 19)
 const WALL_CELL := Vector2i(12, 17)
 const SHOP_CELL := Vector2i(5, 7)
 var failures := 0
@@ -49,10 +50,19 @@ func _ready() -> void:
 	bm.commands.show_action_menu()
 	check(bm.commands._extra_actions.has("开启"), "a chest key bundle enables the open command")
 	await bm.interaction.do_interaction()
-	check(_tile_state(level, CHEST_CELL) == "开启" and _tile_state(level, Vector2i(14, 19)) == "关闭", "only the opened chest tile changes")
+	check(_tile_state(level, CHEST_CELL) == "开启" and _tile_state(level, LOOTED_CHEST_CELL) == "关闭", "only the opened chest tile changes")
 	check(key.remaining_uses == 4, "opening consumes one use from the bundle")
 	_select(bm, actor, CHEST_CELL)
 	check(not bm.commands._extra_actions.has("开启"), "opened chest cannot reward twice")
+	var thief: Unit = level.get_node("Units/Enemy/Bandit2")
+	var looted_chest: Interactable = level.get_node("Interactables/Tile_14_19")
+	thief.class_data = preload("res://data/class_data/rohan.tres")
+	thief.cell = LOOTED_CHEST_CELL
+	thief.global_position = Vector2(thief.cell) * Global.TILE_SIZE
+	looted_chest.enemy_target = true
+	await bm.phases._execute_enemy_action(thief)
+	check(_tile_state(level, LOOTED_CHEST_CELL) == "开启" and thief.inventory.back().item_id == &"vulnerary",
+		"enemy theft opens the real tile and moves its reward into the thief's bag")
 
 	var sword := Weapon.new()
 	sword.might = 5
@@ -84,6 +94,9 @@ func _ready() -> void:
 	bm = level.battle_manager
 	actor = level.get_node("Units/Te")
 	check(_tile_state(level, CHEST_CELL) == "开启" and SaveManager.party_funds.gold == 4700, "open chest graphics and purchase balance survive load")
+	thief = level.get_node("Units/Enemy/Bandit2")
+	check(_tile_state(level, LOOTED_CHEST_CELL) == "开启" and thief.inventory.back().item_id == &"vulnerary",
+		"the looted chest and the enemy's reward survive a real save and load")
 	wall = bm.interaction.wall_at(WALL_CELL)
 	check(wall != null and wall.wall_hp == 9, "partial wall damage survives load")
 	if wall == null:
@@ -114,6 +127,8 @@ func _test_map_battle(level: Level) -> void:
 	enemy.break_current_weapon()
 	enemy.hp = 50
 	enemy.def_h = 0
+	enemy.luk = 100
+	actor.personal_skills.clear()
 	var sword := actor.current_weapon
 	var durability := sword.durability
 	actor.lv = 1
