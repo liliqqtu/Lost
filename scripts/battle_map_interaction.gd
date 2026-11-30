@@ -1,6 +1,8 @@
 class_name BattleMapInteraction
 extends RefCounted
 
+const COMBAT_AUDIO := preload("res://scripts/combat_audio.gd")
+
 const ENEMY_MAP_ACTIONS := preload("res://scripts/enemy_map_actions.gd")
 
 ##地图交互（自 battle_manager.gd 分包，阶段五 5E）：村庄/宝箱访问、人物对话。
@@ -13,6 +15,7 @@ var talk_scene: Node = null
 ##人物对话数据提供者（5E）：关卡侧注入 func(unit, target) -> Dictionary
 ##返回 {"lines": [{"speaker","text","side"}...], "portraits": {说话人: Texture2D}}，空字典=无对话
 var talk_provider: Callable
+var village_dialogue_provider: Callable
 var shop_opener: Callable
 
 
@@ -90,9 +93,13 @@ func execute_enemy_interaction(actor: Unit, object: Interactable) -> void:
 		var reward := object.reward.duplicate() as Item
 		if not actor.add_item(reward):
 			return
+		actor.drop_last_item = true
 		message = "%s 取走了%s。" % [actor.unit_name, reward.display_name]
 	object.used = true
-	await open_dialogue("", [message])
+	if object.kind == Interactable.Kind.VILLAGE:
+		AudioManager.play_se(AudioCatalog.SE_VILLAGE_RAID)
+	var cue := AudioCatalog.UI_ITEM_GET if object.kind == Interactable.Kind.CHEST else &""
+	await open_dialogue("", [message], cue)
 
 
 ## 四邻接查找，talk 名字匹配且本章确有台词时才显示指令。
@@ -178,16 +185,23 @@ func do_interaction() -> void:
 		if key.remaining_uses == 0:
 			bm.selected_unit.remove_item(key)
 	it.used = true
+	if it.kind == Interactable.Kind.VILLAGE and village_dialogue_provider.is_valid():
+		var dialogue_data: Dictionary = village_dialogue_provider.call(it.cell, bm.selected_unit)
+		if not dialogue_data.is_empty():
+			await _play_dialogue_bundle(dialogue_data)
 	var got := ""
+	var sent_to_convoy := false
 	if it.reward != null:
 		var reward: Item = it.reward.duplicate() as Item
 		if not bm.selected_unit.add_item(reward):
-			ConvoyStore.add(reward)
+			sent_to_convoy = ConvoyStore.add(reward)
 		got = reward.display_name
 	if got != "":
-		await open_dialogue("", ["获得了%s！" % got])
+		var suffix := "（已送入运输队）" if sent_to_convoy else ""
+		await open_dialogue("", ["获得了%s！%s" % [got, suffix]], AudioCatalog.UI_ITEM_GET)
 	else:
-		await open_dialogue("", ["空无一物……"])
+		var cue := AudioCatalog.UI_ITEM_GET if it.kind == Interactable.Kind.CHEST else &""
+		await open_dialogue("", ["空无一物……"], cue)
 	bm.end_action()
 
 ## 墙壁只作为地图攻击目标，不进入单位列表或胜负判定。
@@ -213,7 +227,7 @@ func attack_wall(unit: Unit, wall: Interactable) -> void:
 	bm.state = BattleManager.State.BATTLE_ANIM
 	bm.cursor.set_process(false)
 	await bm.combat.play_map_strike(unit, bm.tile_map.to_global(bm.tile_map.map_to_local(wall.cell)), null, true, damage)
-	unit.consume_weapon_durability()
+	COMBAT_AUDIO.consume_weapon(unit)
 	wall.wall_hp = maxi(0, wall.wall_hp - damage)
 	if wall.wall_hp == 0:
 		wall.used = true
@@ -232,8 +246,7 @@ func do_talk() -> void:
 		return
 	var data: Dictionary = talk_provider.call(actor, target)
 	bm.commands.action_menu.close()
-	for clip in data.get("clips", [data]):
-		await play_dialogue(clip["lines"], clip.get("portraits", {}), clip.get("bg"))
+	await _play_dialogue_bundle(data)
 	if actor.talk == target.unit_name:
 		actor.talk = ""
 	if target.talk == actor.unit_name:
@@ -250,11 +263,21 @@ func do_talk() -> void:
 		bm.commands.show_action_menu()
 
 
+##播放由 {"clips": [...]} 或单一 {"lines": [...]} 组成的对话数据
+func _play_dialogue_bundle(data: Dictionary) -> void:
+	for clip in data.get("clips", [data]):
+		var lines: Array = clip.get("lines", [])
+		if not lines.is_empty():
+			await play_dialogue(lines, clip.get("portraits", {}), clip.get("bg"))
+
+
 ##简单对话/系统提示（无肖像）：转成 talk 场景格式播放（村庄宝箱发奖提示、事件对话用）
-func open_dialogue(speaker: String, lines: Array[String]) -> void:
+func open_dialogue(speaker: String, lines: Array[String], cue: StringName = &"") -> void:
 	var data: Array = []
 	for line in lines:
 		data.append({"speaker": speaker, "text": line})
+	if not data.is_empty() and not cue.is_empty():
+		data.front()["cue"] = cue
 	await play_dialogue(data)
 
 

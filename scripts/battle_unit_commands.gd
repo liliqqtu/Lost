@@ -46,6 +46,28 @@ func set_item_menu(menu: Node) -> void:
 			item_menu.closed.connect(_on_item_menu_closed)
 		if item_menu.has_signal("item_used"):
 			item_menu.item_used.connect(_on_item_used)
+		if "special_item_handler" in item_menu:
+			item_menu.special_item_handler = _use_special_item
+
+
+const STAT_BOOSTERS := preload("res://scripts/stat_boosters.gd")
+const MAP_ITEM_FX := preload("res://scripts/map_item_fx.gd")
+
+var _pending_item_effect: Dictionary = {}
+
+
+func _use_special_item(actor: Unit, item: Item) -> bool:
+	if item != null and item.effect_id == &"torch" and bm.fog != null and bm.fog.enabled:
+		if bm.fog.apply_torch(actor, item):
+			_pending_item_effect = {"kind": &"torch", "caption": "视野扩大"}
+			return true
+		return false
+	if item != null and STAT_BOOSTERS.is_booster(item):
+		var gain := STAT_BOOSTERS.apply(actor, item)
+		if not gain.is_empty():
+			_pending_item_effect = {"kind": &"stat_boost", "caption": "%s +%d" % [gain.label, gain.delta]}
+			return true
+	return false
 
 
 ##设置交换界面（连接关闭信号）
@@ -113,6 +135,7 @@ func handle_action_menu_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("yes"):
 		_on_menu_confirmed(action_menu.get_selected())
 	elif event.is_action_pressed("no"):
+		AudioManager.play_se(AudioCatalog.UI_CANCEL)
 		if bm.is_action_spent():
 			##对话/交换等子行动已完成，移动不可再撤回：no 直接待机（原版行为）
 			action_menu.close()
@@ -125,9 +148,11 @@ func handle_action_menu_input(event: InputEvent) -> void:
 ##动态项顺序由 show_action_menu 决定；固定项顺序：物品 / 待机 / 运输队
 func _on_menu_confirmed(index: int) -> void:
 	if index < 0:
+		AudioManager.play_se(AudioCatalog.UI_INVALID)
 		return
 	##动态附加项（索引 0..N-1）
 	if index < _extra_actions.size():
+		AudioManager.play_se(AudioCatalog.UI_CONFIRM)
 		match _extra_actions[index]:
 			"攻击":
 				if _menu_attack_ready:
@@ -166,26 +191,34 @@ func _on_menu_confirmed(index: int) -> void:
 			##物品：打开物品菜单（使用消耗品 / 换装），空背包不打开
 			if bm.selected_unit != null and item_menu != null \
 					and not bm.selected_unit.inventory.is_empty():
+				AudioManager.play_se(AudioCatalog.UI_CONFIRM)
 				action_menu.close()
 				item_menu.open(bm.selected_unit)
 				item_menu.update_side(bm.selected_unit, bm.camera)
 				bm.state = BattleManager.State.ITEM_MENU
 				bm.cursor.set_process(false)
+			else:
+				AudioManager.play_se(AudioCatalog.UI_INVALID)
 		1:
+			AudioManager.play_se(AudioCatalog.UI_CONFIRM)
 			##待机（测试问题3）：主动结束行动，不触发焕发再移动
 			action_menu.close()
 			bm.end_action(false)
 		2:
 			if bm.selected_unit != null and bm.selected_unit.has_convoy and convoy_panel != null:
+				AudioManager.play_se(AudioCatalog.UI_CONFIRM)
 				action_menu.close()
 				convoy_panel.show_panel(bm.selected_unit)
 				bm.state = BattleManager.State.CONVOY
 				bm.cursor.set_process(false)
+			else:
+				AudioManager.play_se(AudioCatalog.UI_INVALID)
 		3:
 			##保存
 			action_menu.close()
 			bm.save_game()
 		4:
+			AudioManager.play_se(AudioCatalog.UI_CONFIRM)
 			##主菜单
 			action_menu.close()
 			bm.prompt_return_to_title()
@@ -336,10 +369,21 @@ func _after_submenu_closed() -> void:
 		bm.cursor.set_process(true)
 
 
-##使用了消耗品：结束行动（非攻击行动，拥有焕发等技能的单位可再移动）
+##使用了消耗品/能力道具：播放地图回复或强化特效与音效，再结束行动（拥有焕发等技能的单位可再移动）
 func _on_item_used() -> void:
+	var actor := bm.selected_unit
+	var effect := _pending_item_effect
+	_pending_item_effect = {}
+	if effect.is_empty() and item_menu != null and "last_used_effect" in item_menu:
+		effect = item_menu.last_used_effect
+		item_menu.last_used_effect = {}
 	if item_menu != null:
 		item_menu.close()
+	bm.range_drawer.clear_all(bm.high_light_layer)
+	if not effect.is_empty() and actor != null and is_instance_valid(actor) and bm.tile_map != null:
+		bm.state = BattleManager.State.EVENT
+		bm.cursor.set_process(false)
+		await MAP_ITEM_FX.play(bm.tile_map, actor, effect)
 	bm.end_action()
 
 
@@ -430,7 +474,7 @@ func _cycle_info_unit(dir: int) -> void:
 		return
 	var same_team: Array[Unit] = []
 	for unit in bm.units:
-		if unit.team == panel_unit.team:
+		if unit.team == panel_unit.team and (bm.fog == null or bm.fog.is_unit_visible(unit)):
 			same_team.append(unit)
 	if same_team.size() < 2:
 		return

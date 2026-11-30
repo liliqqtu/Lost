@@ -1,0 +1,34 @@
+{
+  "width": 24,
+  "height": 18,
+  "legend": {
+    ".": "grass_reed",
+    ",": "embankment_road",
+    "T": "tree_reeds",
+    "B": "wooden_bridge",
+    "W": "river",
+    "P": "pier_plank",
+    "_": "boathouse_floor",
+    "c": "oil_barrels"
+  },
+  "area_grid": [
+    "TT..,,,,,.WWWWWWWWW.TTTT",
+    "T...,,,,,.WWWWWWWWW..TTT",
+    "....,,,,,WWWWWWWWWW..T..",
+    "....,,,..WWWWWWWWWW.....",
+    "....,,,,,WWWWWWWWWW.,...",
+    "....c_,,,BBBBBBBBBB,,...",
+    "T....,,,,WWWWWWWWWW,....",
+    "TT...,,,,WWWWWWWWWW,,..T",
+    "T....,,,,WWWWWWWWWW.,.TT",
+    "..c..,,,,WWWWWWWWWW,,...",
+    ".,,,,,,,,WWWWWWWWWW,,,..",
+    ".,,,,,,,,PPPBWWWWWW,,,..",
+    "T.,,,,,,..WWWWWWWWW,,,,T",
+    "T..,,,,...WWWWWWWWW,,,..",
+    "T....,,...WWWWWWWWW,,,..",
+    "TT........WWWWWWWWW,,,.T",
+    "TTT..T....WWWWWWWWW...TT",
+    "TTTT.....WWWWWWWWWW..TTT"
+  ]
+}

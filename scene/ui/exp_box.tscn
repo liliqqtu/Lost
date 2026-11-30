@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://dp2r153q0yhr" path="res://assets/graphics/UI/空经验条.png" id="2_7mm3t"]
 [ext_resource type="Texture2D" uid="uid://yxufjgqs17fl" path="res://assets/graphics/UI/满经验条.png" id="3_ytbtx"]
 
+[sub_resource type="FontFile" id="FontFile_text"]
+
 [node name="ExpBox" type="Control" unique_id=167156579]
 layout_mode = 3
 anchors_preset = 15
@@ -40,4 +42,5 @@ offset_top = 138.0
 offset_right = 181.0
 offset_bottom = 155.0
 theme_override_colors/font_color = Color(0.11978062, 0.10869344, 3.6098065e-08, 1)
+theme_override_fonts/font = SubResource("FontFile_text")
 theme_override_font_sizes/font_size = 12

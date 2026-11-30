@@ -27,14 +27,51 @@ func _on_level_ready() -> void:
 		marker.position = Vector2(entry[0]) * Global.TILE_SIZE
 		marker.z_index = 1 if entry[1] == "boat" else 2
 		tile_map.add_child(marker)
+	if chapter == 3:
+		battle_manager.fog.configure(true, 4 if SaveManager.is_hard_difficulty() else 5, 4)
 
 func _setup_units() -> void:
 	rules = RULES.new(self, chapter)
 	battle_manager.chapter_rules = rules
-	ROSTER.build(self, LAYOUTS.LAYOUTS[chapter])
+	ROSTER.build(self, LAYOUTS.get_layout(chapter, SaveManager.is_hard_difficulty()))
 	var te: Unit = rules.unit("te")
 	if te != null:
 		cursor_node.set_cell(te.cell)
+
+func get_tile_objects() -> Dictionary:
+	if chapter != 4:
+		return {}
+	return {
+		Vector2i(4, 10): {"replacement": "fe8_village_04_30", "enemy_target": true},
+		Vector2i(22, 10): {"replacement": "fe8_village_04_30", "enemy_target": true},
+		Vector2i(4, 16): {"replacement": "fe8_village_04_30", "enemy_target": true},
+		Vector2i(21, 16): {"replacement": "fe8_village_04_30", "enemy_target": true},
+		Vector2i(6, 13): {"replacement": "fe8_village_04_30"},
+		Vector2i(12, 13): {"replacement": "fe8_village_04_30"},
+		Vector2i(20, 13): {
+			"shop_type": ShopPanel.ShopType.ARMORY,
+			"stock": ["iron_sword", "iron_lance", "iron_axe", "iron_bow", "steel_sword", "steel_lance", "steel_axe", "javelin", "hand_axe"],
+		},
+		Vector2i(10, 17): {
+			"shop_type": ShopPanel.ShopType.VENDOR,
+			"stock": ["vulnerary", "antitoxin", "pure_water", "torch_item", "fire", "lightning", "flux", "heal", "mend", "chest_key", "door_key"],
+		},
+	}
+
+func get_village_reward(cell: Vector2i) -> Item:
+	if chapter == 4:
+		var rewards := {
+			Vector2i(4, 10): "res://data/items/fe8/steel_sword.tres",
+			Vector2i(22, 10): "res://data/items/fe8/red_gem.tres",
+			Vector2i(4, 16): "res://data/items/fe8/hand_axe.tres",
+			Vector2i(21, 16): "res://data/items/fe8/mend.tres",
+			Vector2i(6, 13): "res://data/items/fe8/door_key.tres",
+			Vector2i(12, 13): "res://data/items/fe8/pure_water.tres",
+		}
+		var path: String = rewards.get(cell, "")
+		if not path.is_empty() and ResourceLoader.exists(path):
+			return load(path) as Item
+	return super.get_village_reward(cell)
 
 func chapter_objectives() -> Array[String]:
 	match chapter:
@@ -94,10 +131,10 @@ func _run_chapter_turn(event: MapEvent) -> void:
 		battle_manager.cutscene_focus = null
 	if rules.progress.get("gate", false) and chapter in [3, 4]:
 		return
-	for entry in LAYOUTS.LAYOUTS[chapter]:
+	for entry in LAYOUTS.get_layout(chapter, SaveManager.is_hard_difficulty()):
 		if entry.size() < 5 or int(entry[4].get("wave", 0)) != turn:
 			continue
-		var actor := units_node.get_node_or_null(entry[0].capitalize().replace(" ", "")) as Unit
+		var actor := ROSTER.find_unit_node(units_node, entry)
 		if actor == null or actor.visible:
 			continue
 		if not Pathfinder.can_stop_at(actor, actor.cell, battle_manager.units):
@@ -108,8 +145,11 @@ func _run_chapter_turn(event: MapEvent) -> void:
 		await get_tree().create_timer(0.18).timeout
 	battle_manager.cutscene_focus = null
 
-func play_sections(keys: Array, omit: Array = [], substitutions: Dictionary = {}) -> void:
-	await play_chapter_dialogue(story.collect(keys, omit, substitutions))
+func play_sections(keys: Array, omit: Array = [], substitutions: Dictionary = {}, audio: Dictionary = {}) -> void:
+	var data := story.collect(keys, omit, substitutions)
+	if not audio.is_empty():
+		data["audio"] = audio
+	await play_chapter_dialogue(data)
 
 func get_opening_dialogue() -> Dictionary:
 	match chapter:

@@ -93,14 +93,17 @@ func handle_input(event: InputEvent) -> void:
 		return
 
 	if event.is_action_pressed("ui_up"):
+		AudioManager.play_se(AudioCatalog.UI_MOVE)
 		_selected = (_selected - 1 + _labels.size()) % _labels.size()
 		_refresh()
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("ui_down"):
+		AudioManager.play_se(AudioCatalog.UI_MOVE)
 		_selected = (_selected + 1) % _labels.size()
 		_refresh()
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("no") or event.is_action_pressed("ui_cancel") or (event is InputEventKey and event.keycode == KEY_X):
+		AudioManager.play_se(AudioCatalog.UI_CANCEL)
 		get_viewport().set_input_as_handled()
 		close()
 	elif event.is_action_pressed("yes") or event.is_action_pressed("start") or event.is_action_pressed("ui_accept") or (event is InputEventKey and (event.keycode == KEY_Z or event.keycode == KEY_ENTER)):
@@ -109,6 +112,7 @@ func handle_input(event: InputEvent) -> void:
 
 
 func _on_confirm() -> void:
+	AudioManager.play_se(AudioCatalog.UI_CONFIRM)
 	var sel_text := _labels[_selected].text
 	close()
 	match sel_text:

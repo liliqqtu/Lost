@@ -1,0 +1,4475 @@
+[
+  {
+    "id": 1,
+    "hex": "0x0001",
+    "category": "bgm",
+    "name": "The_Beginning",
+    "path": "res://assets/audio/bgm/001_the_beginning.ogg"
+  },
+  {
+    "id": 2,
+    "hex": "0x0002",
+    "category": "bgm",
+    "name": "Treasured_Memories",
+    "path": "res://assets/audio/bgm/002_treasured_memories.ogg"
+  },
+  {
+    "id": 3,
+    "hex": "0x0003",
+    "category": "bgm",
+    "name": "Grim_Journey",
+    "path": "res://assets/audio/bgm/003_grim_journey.ogg"
+  },
+  {
+    "id": 4,
+    "hex": "0x0004",
+    "category": "bgm",
+    "name": "Ties_of_Friendship",
+    "path": "res://assets/audio/bgm/004_ties_of_friendship.ogg"
+  },
+  {
+    "id": 5,
+    "hex": "0x0005",
+    "category": "bgm",
+    "name": "Ray_of_Hope",
+    "path": "res://assets/audio/bgm/005_ray_of_hope.ogg"
+  },
+  {
+    "id": 6,
+    "hex": "0x0006",
+    "category": "bgm",
+    "name": "Distant_Roads",
+    "path": "res://assets/audio/bgm/006_distant_roads.ogg"
+  },
+  {
+    "id": 7,
+    "hex": "0x0007",
+    "category": "bgm",
+    "name": "Rise_Above",
+    "path": "res://assets/audio/bgm/007_rise_above.ogg"
+  },
+  {
+    "id": 8,
+    "hex": "0x0008",
+    "category": "bgm",
+    "name": "Follow_Me",
+    "path": "res://assets/audio/bgm/008_follow_me.ogg"
+  },
+  {
+    "id": 9,
+    "hex": "0x0009",
+    "category": "bgm",
+    "name": "Determination",
+    "path": "res://assets/audio/bgm/009_determination.ogg"
+  },
+  {
+    "id": 10,
+    "hex": "0x000A",
+    "category": "bgm",
+    "name": "Truth_Despair_and_Hope",
+    "path": "res://assets/audio/bgm/010_truth_despair_and_hope.ogg"
+  },
+  {
+    "id": 11,
+    "hex": "0x000B",
+    "category": "bgm",
+    "name": "Land_of_Promise",
+    "path": "res://assets/audio/bgm/011_land_of_promise.ogg"
+  },
+  {
+    "id": 12,
+    "hex": "0x000C",
+    "category": "bgm",
+    "name": "Binding_Vow",
+    "path": "res://assets/audio/bgm/012_binding_vow.ogg"
+  },
+  {
+    "id": 13,
+    "hex": "0x000D",
+    "category": "bgm",
+    "name": "Grasp_at_Victory",
+    "path": "res://assets/audio/bgm/013_grasp_at_victory.ogg"
+  },
+  {
+    "id": 14,
+    "hex": "0x000E",
+    "category": "bgm",
+    "name": "Confront_the_Past",
+    "path": "res://assets/audio/bgm/014_confront_the_past.ogg"
+  },
+  {
+    "id": 15,
+    "hex": "0x000F",
+    "category": "bgm",
+    "name": "Shadows_Approach",
+    "path": "res://assets/audio/bgm/015_shadows_approach.ogg"
+  },
+  {
+    "id": 16,
+    "hex": "0x0010",
+    "category": "bgm",
+    "name": "Shadow_of_the_Enemy",
+    "path": "res://assets/audio/bgm/016_shadow_of_the_enemy.ogg"
+  },
+  {
+    "id": 17,
+    "hex": "0x0011",
+    "category": "bgm",
+    "name": "Assault",
+    "path": "res://assets/audio/bgm/017_assault.ogg"
+  },
+  {
+    "id": 18,
+    "hex": "0x0012",
+    "category": "bgm",
+    "name": "From_the_Darkness",
+    "path": "res://assets/audio/bgm/018_from_the_darkness.ogg"
+  },
+  {
+    "id": 19,
+    "hex": "0x0013",
+    "category": "bgm",
+    "name": "twisted_shadows_a",
+    "path": "res://assets/audio/bgm/019_twisted_shadows_a.ogg"
+  },
+  {
+    "id": 20,
+    "hex": "0x0014",
+    "category": "bgm",
+    "name": "twisted_shadows_b",
+    "path": "res://assets/audio/bgm/020_twisted_shadows_b.ogg"
+  },
+  {
+    "id": 21,
+    "hex": "0x0015",
+    "category": "bgm",
+    "name": "Envoy_from_the_Dark",
+    "path": "res://assets/audio/bgm/021_envoy_from_the_dark.ogg"
+  },
+  {
+    "id": 22,
+    "hex": "0x0016",
+    "category": "bgm",
+    "name": "Attack",
+    "path": "res://assets/audio/bgm/022_attack.ogg"
+  },
+  {
+    "id": 23,
+    "hex": "0x0017",
+    "category": "bgm",
+    "name": "Defense",
+    "path": "res://assets/audio/bgm/023_defense.ogg"
+  },
+  {
+    "id": 24,
+    "hex": "0x0018",
+    "category": "bgm",
+    "name": "The_Battle_Must_Be_Won",
+    "path": "res://assets/audio/bgm/024_the_battle_must_be_won.ogg"
+  },
+  {
+    "id": 25,
+    "hex": "0x0019",
+    "category": "bgm",
+    "name": "Powerful_Foe",
+    "path": "res://assets/audio/bgm/025_powerful_foe.ogg"
+  },
+  {
+    "id": 26,
+    "hex": "0x001A",
+    "category": "bgm",
+    "name": "The_Princes_Despair",
+    "path": "res://assets/audio/bgm/026_the_princes_despair.ogg"
+  },
+  {
+    "id": 27,
+    "hex": "0x001B",
+    "category": "bgm",
+    "name": "Return_of_the_Demon_King",
+    "path": "res://assets/audio/bgm/027_return_of_the_demon_king.ogg"
+  },
+  {
+    "id": 28,
+    "hex": "0x001C",
+    "category": "bgm",
+    "name": "Sacred_Strength",
+    "path": "res://assets/audio/bgm/028_sacred_strength.ogg"
+  },
+  {
+    "id": 29,
+    "hex": "0x001D",
+    "category": "bgm",
+    "name": "Tethys",
+    "path": "res://assets/audio/bgm/029_tethys.ogg"
+  },
+  {
+    "id": 30,
+    "hex": "0x001E",
+    "category": "bgm",
+    "name": "Healing",
+    "path": "res://assets/audio/bgm/030_healing.ogg"
+  },
+  {
+    "id": 31,
+    "hex": "0x001F",
+    "category": "bgm",
+    "name": "Curing",
+    "path": "res://assets/audio/bgm/031_curing.ogg"
+  },
+  {
+    "id": 32,
+    "hex": "0x0020",
+    "category": "bgm",
+    "name": "To_a_Higher_Place",
+    "path": "res://assets/audio/bgm/032_to_a_higher_place.ogg"
+  },
+  {
+    "id": 33,
+    "hex": "0x0021",
+    "category": "bgm",
+    "name": "Advance",
+    "path": "res://assets/audio/bgm/033_advance.ogg"
+  },
+  {
+    "id": 34,
+    "hex": "0x0022",
+    "category": "bgm",
+    "name": "Tension",
+    "path": "res://assets/audio/bgm/034_tension.ogg"
+  },
+  {
+    "id": 35,
+    "hex": "0x0023",
+    "category": "bgm",
+    "name": "Raid",
+    "path": "res://assets/audio/bgm/035_raid.ogg"
+  },
+  {
+    "id": 36,
+    "hex": "0x0024",
+    "category": "bgm",
+    "name": "Reunion",
+    "path": "res://assets/audio/bgm/036_reunion.ogg"
+  },
+  {
+    "id": 37,
+    "hex": "0x0025",
+    "category": "bgm",
+    "name": "Indignation",
+    "path": "res://assets/audio/bgm/037_indignation.ogg"
+  },
+  {
+    "id": 38,
+    "hex": "0x0026",
+    "category": "bgm",
+    "name": "Sorrow",
+    "path": "res://assets/audio/bgm/038_sorrow.ogg"
+  },
+  {
+    "id": 39,
+    "hex": "0x0027",
+    "category": "bgm",
+    "name": "Laughter",
+    "path": "res://assets/audio/bgm/039_laughter.ogg"
+  },
+  {
+    "id": 40,
+    "hex": "0x0028",
+    "category": "bgm",
+    "name": "Legacy",
+    "path": "res://assets/audio/bgm/040_legacy.ogg"
+  },
+  {
+    "id": 41,
+    "hex": "0x0029",
+    "category": "bgm",
+    "name": "Lyon",
+    "path": "res://assets/audio/bgm/041_lyon.ogg"
+  },
+  {
+    "id": 42,
+    "hex": "0x002A",
+    "category": "bgm",
+    "name": "Lost_Heart",
+    "path": "res://assets/audio/bgm/042_lost_heart.ogg"
+  },
+  {
+    "id": 43,
+    "hex": "0x002B",
+    "category": "bgm",
+    "name": "Solve_the_Riddle",
+    "path": "res://assets/audio/bgm/043_solve_the_riddle.ogg"
+  },
+  {
+    "id": 44,
+    "hex": "0x002C",
+    "category": "bgm",
+    "name": "Lights_in_the_Dark",
+    "path": "res://assets/audio/bgm/044_lights_in_the_dark.ogg"
+  },
+  {
+    "id": 45,
+    "hex": "0x002D",
+    "category": "bgm",
+    "name": "Comrades",
+    "path": "res://assets/audio/bgm/045_comrades.ogg"
+  },
+  {
+    "id": 46,
+    "hex": "0x002E",
+    "category": "bgm",
+    "name": "Victory",
+    "path": "res://assets/audio/bgm/046_victory.ogg"
+  },
+  {
+    "id": 47,
+    "hex": "0x002F",
+    "category": "bgm",
+    "name": "Into_the_Shadow_of_Victory",
+    "path": "res://assets/audio/bgm/047_into_the_shadow_of_victory.ogg"
+  },
+  {
+    "id": 48,
+    "hex": "0x0030",
+    "category": "bgm",
+    "name": "Main_Theme_Reprise",
+    "path": "res://assets/audio/bgm/048_main_theme_reprise.ogg"
+  },
+  {
+    "id": 49,
+    "hex": "0x0031",
+    "category": "bgm",
+    "name": "Combat_Preparation",
+    "path": "res://assets/audio/bgm/049_combat_preparation.ogg"
+  },
+  {
+    "id": 50,
+    "hex": "0x0032",
+    "category": "bgm",
+    "name": "Shops",
+    "path": "res://assets/audio/bgm/050_shops.ogg"
+  },
+  {
+    "id": 51,
+    "hex": "0x0033",
+    "category": "bgm",
+    "name": "Armories",
+    "path": "res://assets/audio/bgm/051_armories.ogg"
+  },
+  {
+    "id": 52,
+    "hex": "0x0034",
+    "category": "bgm",
+    "name": "Bonds",
+    "path": "res://assets/audio/bgm/052_bonds.ogg"
+  },
+  {
+    "id": 53,
+    "hex": "0x0035",
+    "category": "bgm",
+    "name": "Colosseum_Entrance",
+    "path": "res://assets/audio/bgm/053_colosseum_entrance.ogg"
+  },
+  {
+    "id": 54,
+    "hex": "0x0036",
+    "category": "bgm",
+    "name": "In_the_Colosseum",
+    "path": "res://assets/audio/bgm/054_in_the_colosseum.ogg"
+  },
+  {
+    "id": 55,
+    "hex": "0x0037",
+    "category": "bgm",
+    "name": "Colosseum_Victory",
+    "path": "res://assets/audio/bgm/055_colosseum_victory.ogg"
+  },
+  {
+    "id": 56,
+    "hex": "0x0038",
+    "category": "bgm",
+    "name": "Colosseum_Defeat",
+    "path": "res://assets/audio/bgm/056_colosseum_defeat.ogg"
+  },
+  {
+    "id": 57,
+    "hex": "0x0039",
+    "category": "bgm",
+    "name": "Victory_Song_A",
+    "path": "res://assets/audio/bgm/057_victory_song_a.ogg"
+  },
+  {
+    "id": 58,
+    "hex": "0x003A",
+    "category": "bgm",
+    "name": "Victory_Song_B",
+    "path": "res://assets/audio/bgm/058_victory_song_b.ogg"
+  },
+  {
+    "id": 59,
+    "hex": "0x003B",
+    "category": "bgm",
+    "name": "Game_Over",
+    "path": "res://assets/audio/bgm/059_game_over.ogg"
+  },
+  {
+    "id": 60,
+    "hex": "0x003C",
+    "category": "bgm",
+    "name": "In_Sorrows_Shroud",
+    "path": "res://assets/audio/bgm/060_in_sorrows_shroud.ogg"
+  },
+  {
+    "id": 61,
+    "hex": "0x003D",
+    "category": "bgm",
+    "name": "Records",
+    "path": "res://assets/audio/bgm/061_records.ogg"
+  },
+  {
+    "id": 62,
+    "hex": "0x003E",
+    "category": "bgm",
+    "name": "Victory_and_the_Future",
+    "path": "res://assets/audio/bgm/062_victory_and_the_future.ogg"
+  },
+  {
+    "id": 63,
+    "hex": "0x003F",
+    "category": "bgm",
+    "name": "Fly_with_the_Breeze",
+    "path": "res://assets/audio/bgm/063_fly_with_the_breeze.ogg"
+  },
+  {
+    "id": 64,
+    "hex": "0x0040",
+    "category": "bgm",
+    "name": "Fire_Emblem_Main_Theme",
+    "path": "res://assets/audio/bgm/064_fire_emblem_main_theme.ogg"
+  },
+  {
+    "id": 65,
+    "hex": "0x0041",
+    "category": "bgm",
+    "name": "Lyon_Organ",
+    "path": "res://assets/audio/bgm/065_lyon_organ.ogg"
+  },
+  {
+    "id": 66,
+    "hex": "0x0042",
+    "category": "bgm",
+    "name": "The_Final_Battle",
+    "path": "res://assets/audio/bgm/066_the_final_battle.ogg"
+  },
+  {
+    "id": 67,
+    "hex": "0x0043",
+    "category": "bgm",
+    "name": "The theme song of FE on title screen",
+    "path": "res://assets/audio/bgm/067_title_theme.ogg"
+  },
+  {
+    "id": 68,
+    "hex": "0x0044",
+    "category": "bgm",
+    "name": "Epilogue",
+    "path": "res://assets/audio/bgm/068_epilogue.ogg"
+  },
+  {
+    "id": 69,
+    "hex": "0x0045",
+    "category": "bgm",
+    "name": "Prologue_Intro",
+    "path": "res://assets/audio/bgm/069_prologue_intro.ogg"
+  },
+  {
+    "id": 70,
+    "hex": "0x0046",
+    "category": "bgm",
+    "name": "World_Map",
+    "path": "res://assets/audio/bgm/070_world_map.ogg"
+  },
+  {
+    "id": 71,
+    "hex": "0x0047",
+    "category": "env",
+    "name": "EnvSound:Windy day",
+    "path": "res://assets/audio/env/071_windy_day.ogg"
+  },
+  {
+    "id": 72,
+    "hex": "0x0048",
+    "category": "env",
+    "name": "EnvSound:Windy day with birds",
+    "path": "res://assets/audio/env/072_windy_day_with_birds.ogg"
+  },
+  {
+    "id": 73,
+    "hex": "0x0049",
+    "category": "env",
+    "name": "EnvSound:Lava boiling",
+    "path": "res://assets/audio/env/073_lava_boiling.ogg"
+  },
+  {
+    "id": 74,
+    "hex": "0x004A",
+    "category": "env",
+    "name": "EnvSound:Nighttime",
+    "path": "res://assets/audio/env/074_nighttime.ogg"
+  },
+  {
+    "id": 75,
+    "hex": "0x004B",
+    "category": "env",
+    "name": "EnvSound:Water flowing",
+    "path": "res://assets/audio/env/075_water_flowing.ogg"
+  },
+  {
+    "id": 76,
+    "hex": "0x004C",
+    "category": "env",
+    "name": "EnvSound:Birds chirping",
+    "path": "res://assets/audio/env/076_birds_chirping.ogg"
+  },
+  {
+    "id": 77,
+    "hex": "0x004D",
+    "category": "env",
+    "name": "EnvSound:Soft swooshy sound",
+    "path": "res://assets/audio/env/077_soft_swooshy_sound.ogg"
+  },
+  {
+    "id": 78,
+    "hex": "0x004E",
+    "category": "env",
+    "name": "EnvSound:Wind gusts",
+    "path": "res://assets/audio/env/078_wind_gusts.ogg"
+  },
+  {
+    "id": 79,
+    "hex": "0x004F",
+    "category": "bgm",
+    "name": "SE:Wind gust stopping",
+    "path": "res://assets/audio/bgm/079_wind_gust_stopping.ogg"
+  },
+  {
+    "id": 80,
+    "hex": "0x0050",
+    "category": "bgm",
+    "name": "SE:Blizzard",
+    "path": "res://assets/audio/bgm/080_blizzard.ogg"
+  },
+  {
+    "id": 81,
+    "hex": "0x0051",
+    "category": "env",
+    "name": "EnvSound:Legendary weapon theme of FE",
+    "path": "res://assets/audio/env/081_legendary_weapon_theme_of_fe.ogg"
+  },
+  {
+    "id": 82,
+    "hex": "0x0052",
+    "category": "env",
+    "name": "EnvSound:Outside with birds softly chirping",
+    "path": "res://assets/audio/env/082_outside_with_birds_softly_chirping.ogg"
+  },
+  {
+    "id": 83,
+    "hex": "0x0053",
+    "category": "env",
+    "name": "EnvSound:River",
+    "path": "res://assets/audio/env/083_river.ogg"
+  },
+  {
+    "id": 84,
+    "hex": "0x0054",
+    "category": "bgm",
+    "name": "BGM",
+    "path": "res://assets/audio/bgm/084_bgm.ogg"
+  },
+  {
+    "id": 85,
+    "hex": "0x0055",
+    "category": "bgm",
+    "name": "BGM",
+    "path": "res://assets/audio/bgm/085_bgm.ogg"
+  },
+  {
+    "id": 86,
+    "hex": "0x0056",
+    "category": "bgm",
+    "name": "BGM",
+    "path": "res://assets/audio/bgm/086_bgm.ogg"
+  },
+  {
+    "id": 90,
+    "hex": "0x005A",
+    "category": "se/ui",
+    "name": "SE:Show Dialog/Get Item",
+    "path": "res://assets/audio/se/ui/090_show_dialog_get_item.wav"
+  },
+  {
+    "id": 91,
+    "hex": "0x005B",
+    "category": "se/ui",
+    "name": "SE:LevelUP",
+    "path": "res://assets/audio/se/ui/091_levelup.wav"
+  },
+  {
+    "id": 92,
+    "hex": "0x005C",
+    "category": "se/ui",
+    "name": "SE:Weapon broke",
+    "path": "res://assets/audio/se/ui/092_weapon_broke.wav"
+  },
+  {
+    "id": 96,
+    "hex": "0x0060",
+    "category": "se/ui",
+    "name": "SE:SaveMenu Wrote",
+    "path": "res://assets/audio/se/ui/096_savemenu_wrote.wav"
+  },
+  {
+    "id": 97,
+    "hex": "0x0061",
+    "category": "se/ui",
+    "name": "SE:Menu Select",
+    "path": "res://assets/audio/se/ui/097_menu_select.wav"
+  },
+  {
+    "id": 101,
+    "hex": "0x0065",
+    "category": "se/ui",
+    "name": "SE:Map cursor moved",
+    "path": "res://assets/audio/se/ui/101_map_cursor_moved.wav"
+  },
+  {
+    "id": 102,
+    "hex": "0x0066",
+    "category": "se/ui",
+    "name": "SE:Menu Move cursor",
+    "path": "res://assets/audio/se/ui/102_menu_move_cursor.wav"
+  },
+  {
+    "id": 103,
+    "hex": "0x0067",
+    "category": "se/ui",
+    "name": "SE:Menu Move cursor(higher-pitched)",
+    "path": "res://assets/audio/se/ui/103_menu_move_cursor_higher_pitched.wav"
+  },
+  {
+    "id": 104,
+    "hex": "0x0068",
+    "category": "se/ui",
+    "name": "SE:Non-controllable unit's range is displayed",
+    "path": "res://assets/audio/se/ui/104_non_controllable_unit_s_range_is_displayed.wav"
+  },
+  {
+    "id": 105,
+    "hex": "0x0069",
+    "category": "se/ui",
+    "name": "SE:Controllable unit's range is displayed (when pressing A button)",
+    "path": "res://assets/audio/se/ui/105_controllable_unit_s_range_is_displayed_when_pres.wav"
+  },
+  {
+    "id": 106,
+    "hex": "0x006A",
+    "category": "se/ui",
+    "name": "SE:Menu option selected (A pressed)",
+    "path": "res://assets/audio/se/ui/106_menu_option_selected_a_pressed.wav"
+  },
+  {
+    "id": 107,
+    "hex": "0x006B",
+    "category": "se/ui",
+    "name": "SE:Going back in the menu (B pressed)",
+    "path": "res://assets/audio/se/ui/107_going_back_in_the_menu_b_pressed.wav"
+  },
+  {
+    "id": 108,
+    "hex": "0x006C",
+    "category": "se/ui",
+    "name": "SE:Invalid option selected",
+    "path": "res://assets/audio/se/ui/108_invalid_option_selected.wav"
+  },
+  {
+    "id": 109,
+    "hex": "0x006D",
+    "category": "se/ui",
+    "name": "SE:SaveMenu Pressed Start (Title)",
+    "path": "res://assets/audio/se/ui/109_savemenu_pressed_start_title.wav"
+  },
+  {
+    "id": 110,
+    "hex": "0x006E",
+    "category": "se/ui",
+    "name": "SE:SaveMenu Move cursor",
+    "path": "res://assets/audio/se/ui/110_savemenu_move_cursor.wav"
+  },
+  {
+    "id": 111,
+    "hex": "0x006F",
+    "category": "se/ui",
+    "name": "SE:SaveMenu Swipe",
+    "path": "res://assets/audio/se/ui/111_savemenu_swipe.wav"
+  },
+  {
+    "id": 112,
+    "hex": "0x0070",
+    "category": "se/ui",
+    "name": "SE:R Description Open",
+    "path": "res://assets/audio/se/ui/112_r_description_open.wav"
+  },
+  {
+    "id": 113,
+    "hex": "0x0071",
+    "category": "se/ui",
+    "name": "SE:R Description Close",
+    "path": "res://assets/audio/se/ui/113_r_description_close.wav"
+  },
+  {
+    "id": 114,
+    "hex": "0x0072",
+    "category": "se/ui",
+    "name": "SE:SaveMenu Can not be selected",
+    "path": "res://assets/audio/se/ui/114_savemenu_can_not_be_selected.wav"
+  },
+  {
+    "id": 115,
+    "hex": "0x0073",
+    "category": "se/ui",
+    "name": "SE:Phase Message Sound",
+    "path": "res://assets/audio/se/ui/115_phase_message_sound.wav"
+  },
+  {
+    "id": 116,
+    "hex": "0x0074",
+    "category": "env",
+    "name": "EnvSound:Bell such as a call",
+    "path": "res://assets/audio/env/116_bell_such_as_a_call.ogg"
+  },
+  {
+    "id": 117,
+    "hex": "0x0075",
+    "category": "se/ui",
+    "name": "SE:HP Replenishment",
+    "path": "res://assets/audio/se/ui/117_hp_replenishment.wav"
+  },
+  {
+    "id": 118,
+    "hex": "0x0076",
+    "category": "se/ui",
+    "name": "SE:Stat Increase",
+    "path": "res://assets/audio/se/ui/118_stat_increase.wav"
+  },
+  {
+    "id": 119,
+    "hex": "0x0077",
+    "category": "se/ui",
+    "name": "SE:Menu Select",
+    "path": "res://assets/audio/se/ui/119_menu_select.wav"
+  },
+  {
+    "id": 120,
+    "hex": "0x0078",
+    "category": "se/ui",
+    "name": "SE:Mini Map Open",
+    "path": "res://assets/audio/se/ui/120_mini_map_open.wav"
+  },
+  {
+    "id": 121,
+    "hex": "0x0079",
+    "category": "se/ui",
+    "name": "SE:Mini Map Close",
+    "path": "res://assets/audio/se/ui/121_mini_map_close.wav"
+  },
+  {
+    "id": 122,
+    "hex": "0x007A",
+    "category": "se/ui",
+    "name": "SE:Menu Can not be selected",
+    "path": "res://assets/audio/se/ui/122_menu_can_not_be_selected.wav"
+  },
+  {
+    "id": 123,
+    "hex": "0x007B",
+    "category": "se/ui",
+    "name": "SE:System error warning",
+    "path": "res://assets/audio/se/ui/123_system_error_warning.wav"
+  },
+  {
+    "id": 124,
+    "hex": "0x007C",
+    "category": "se/ui",
+    "name": "SE:Menu Show",
+    "path": "res://assets/audio/se/ui/124_menu_show.wav"
+  },
+  {
+    "id": 125,
+    "hex": "0x007D",
+    "category": "se/ui",
+    "name": "SE:[[Unknown,Tell me if you know!]]",
+    "path": "res://assets/audio/se/ui/125_sfx_125.wav"
+  },
+  {
+    "id": 126,
+    "hex": "0x007E",
+    "category": "se/ui",
+    "name": "SE:Menu Show",
+    "path": "res://assets/audio/se/ui/126_menu_show.wav"
+  },
+  {
+    "id": 127,
+    "hex": "0x007F",
+    "category": "se/ui",
+    "name": "SE:System error warning",
+    "path": "res://assets/audio/se/ui/127_system_error_warning.wav"
+  },
+  {
+    "id": 128,
+    "hex": "0x0080",
+    "category": "se/ui",
+    "name": "SE:Link Arena sfx",
+    "path": "res://assets/audio/se/ui/128_link_arena_sfx.wav"
+  },
+  {
+    "id": 129,
+    "hex": "0x0081",
+    "category": "se/ui",
+    "name": "SE:Crowd cheering",
+    "path": "res://assets/audio/se/ui/129_crowd_cheering.wav"
+  },
+  {
+    "id": 130,
+    "hex": "0x0082",
+    "category": "se/map",
+    "name": "SE:Rest staff (map)",
+    "path": "res://assets/audio/se/map/130_rest_staff_map.wav"
+  },
+  {
+    "id": 131,
+    "hex": "0x0083",
+    "category": "se/map",
+    "name": "SE:Silence staff (map)",
+    "path": "res://assets/audio/se/map/131_silence_staff_map.wav"
+  },
+  {
+    "id": 132,
+    "hex": "0x0084",
+    "category": "se/map",
+    "name": "SE:Silence staff strike(map)",
+    "path": "res://assets/audio/se/map/132_silence_staff_strike_map.wav"
+  },
+  {
+    "id": 133,
+    "hex": "0x0085",
+    "category": "se/map",
+    "name": "SE:Sleep staff (map)",
+    "path": "res://assets/audio/se/map/133_sleep_staff_map.wav"
+  },
+  {
+    "id": 134,
+    "hex": "0x0086",
+    "category": "se/map",
+    "name": "SE:Hammerne staff (map)",
+    "path": "res://assets/audio/se/map/134_hammerne_staff_map.wav"
+  },
+  {
+    "id": 135,
+    "hex": "0x0087",
+    "category": "se/map",
+    "name": "SE:Berserk staff (map)",
+    "path": "res://assets/audio/se/map/135_berserk_staff_map.wav"
+  },
+  {
+    "id": 136,
+    "hex": "0x0088",
+    "category": "se/map",
+    "name": "SE:Barrier staff (map)",
+    "path": "res://assets/audio/se/map/136_barrier_staff_map.wav"
+  },
+  {
+    "id": 137,
+    "hex": "0x0089",
+    "category": "se/map",
+    "name": "SE:Live staff",
+    "path": "res://assets/audio/se/map/137_live_staff.wav"
+  },
+  {
+    "id": 138,
+    "hex": "0x008A",
+    "category": "se/map",
+    "name": "SE:Relive staff",
+    "path": "res://assets/audio/se/map/138_relive_staff.wav"
+  },
+  {
+    "id": 139,
+    "hex": "0x008B",
+    "category": "se/map",
+    "name": "SE:Recover staff",
+    "path": "res://assets/audio/se/map/139_recover_staff.wav"
+  },
+  {
+    "id": 140,
+    "hex": "0x008C",
+    "category": "se/map",
+    "name": "SE:Reserve staff",
+    "path": "res://assets/audio/se/map/140_reserve_staff.wav"
+  },
+  {
+    "id": 141,
+    "hex": "0x008D",
+    "category": "se/map",
+    "name": "SE:Unlock staff (map)",
+    "path": "res://assets/audio/se/map/141_unlock_staff_map.wav"
+  },
+  {
+    "id": 142,
+    "hex": "0x008E",
+    "category": "se/ui",
+    "name": "SE:Crowd cheering (softer)",
+    "path": "res://assets/audio/se/ui/142_crowd_cheering_softer.wav"
+  },
+  {
+    "id": 143,
+    "hex": "0x008F",
+    "category": "env",
+    "name": "EnvSound:Crowd cheering, then stops",
+    "path": "res://assets/audio/env/143_crowd_cheering_then_stops.ogg"
+  },
+  {
+    "id": 144,
+    "hex": "0x0090",
+    "category": "se/ui",
+    "name": "SE:FE6 Chapter opening humming",
+    "path": "res://assets/audio/se/ui/144_fe6_chapter_opening_humming.wav"
+  },
+  {
+    "id": 145,
+    "hex": "0x0091",
+    "category": "se/ui",
+    "name": "SE:FE6 Chapter opening",
+    "path": "res://assets/audio/se/ui/145_fe6_chapter_opening.wav"
+  },
+  {
+    "id": 149,
+    "hex": "0x0095",
+    "category": "env",
+    "name": "EnvSound:Sandstorm",
+    "path": "res://assets/audio/env/149_sandstorm.ogg"
+  },
+  {
+    "id": 150,
+    "hex": "0x0096",
+    "category": "se/map",
+    "name": "SE:Footsteps 1",
+    "path": "res://assets/audio/se/map/150_footsteps_1.wav"
+  },
+  {
+    "id": 151,
+    "hex": "0x0097",
+    "category": "se/map",
+    "name": "SE:Footsteps 2",
+    "path": "res://assets/audio/se/map/151_footsteps_2.wav"
+  },
+  {
+    "id": 152,
+    "hex": "0x0098",
+    "category": "se/map",
+    "name": "SE:Footsteps 3",
+    "path": "res://assets/audio/se/map/152_footsteps_3.wav"
+  },
+  {
+    "id": 153,
+    "hex": "0x0099",
+    "category": "se/map",
+    "name": "SE:Footsteps 4",
+    "path": "res://assets/audio/se/map/153_footsteps_4.wav"
+  },
+  {
+    "id": 154,
+    "hex": "0x009A",
+    "category": "se/map",
+    "name": "SE:Footsteps 5",
+    "path": "res://assets/audio/se/map/154_footsteps_5.wav"
+  },
+  {
+    "id": 155,
+    "hex": "0x009B",
+    "category": "se/map",
+    "name": "SE:Horse trot",
+    "path": "res://assets/audio/se/map/155_horse_trot.wav"
+  },
+  {
+    "id": 156,
+    "hex": "0x009C",
+    "category": "se/map",
+    "name": "SE:Horse trot 2",
+    "path": "res://assets/audio/se/map/156_horse_trot_2.wav"
+  },
+  {
+    "id": 157,
+    "hex": "0x009D",
+    "category": "se/map",
+    "name": "SE:Horse trot 3",
+    "path": "res://assets/audio/se/map/157_horse_trot_3.wav"
+  },
+  {
+    "id": 158,
+    "hex": "0x009E",
+    "category": "se/map",
+    "name": "SE:Horse trot 4",
+    "path": "res://assets/audio/se/map/158_horse_trot_4.wav"
+  },
+  {
+    "id": 159,
+    "hex": "0x009F",
+    "category": "se/map",
+    "name": "SE:Horse trot 5",
+    "path": "res://assets/audio/se/map/159_horse_trot_5.wav"
+  },
+  {
+    "id": 160,
+    "hex": "0x00A0",
+    "category": "se/map",
+    "name": "SE:Armour walk",
+    "path": "res://assets/audio/se/map/160_armour_walk.wav"
+  },
+  {
+    "id": 161,
+    "hex": "0x00A1",
+    "category": "se/map",
+    "name": "SE:Armour walk 2",
+    "path": "res://assets/audio/se/map/161_armour_walk_2.wav"
+  },
+  {
+    "id": 162,
+    "hex": "0x00A2",
+    "category": "se/map",
+    "name": "SE:Armour walk 3",
+    "path": "res://assets/audio/se/map/162_armour_walk_3.wav"
+  },
+  {
+    "id": 163,
+    "hex": "0x00A3",
+    "category": "se/map",
+    "name": "SE:Armour walk 4",
+    "path": "res://assets/audio/se/map/163_armour_walk_4.wav"
+  },
+  {
+    "id": 164,
+    "hex": "0x00A4",
+    "category": "se/map",
+    "name": "SE:Armour walk 5",
+    "path": "res://assets/audio/se/map/164_armour_walk_5.wav"
+  },
+  {
+    "id": 165,
+    "hex": "0x00A5",
+    "category": "se/map",
+    "name": "SE:Armour walk 6",
+    "path": "res://assets/audio/se/map/165_armour_walk_6.wav"
+  },
+  {
+    "id": 166,
+    "hex": "0x00A6",
+    "category": "se/map",
+    "name": "SE:Pegasus flying",
+    "path": "res://assets/audio/se/map/166_pegasus_flying.wav"
+  },
+  {
+    "id": 167,
+    "hex": "0x00A7",
+    "category": "se/map",
+    "name": "SE:Pegasus flying 2",
+    "path": "res://assets/audio/se/map/167_pegasus_flying_2.wav"
+  },
+  {
+    "id": 170,
+    "hex": "0x00AA",
+    "category": "se/map",
+    "name": "SE:Recovery from a status effect",
+    "path": "res://assets/audio/se/map/170_recovery_from_a_status_effect.wav"
+  },
+  {
+    "id": 171,
+    "hex": "0x00AB",
+    "category": "se/map",
+    "name": "SE:Village Destroyed",
+    "path": "res://assets/audio/se/map/171_village_destroyed.wav"
+  },
+  {
+    "id": 172,
+    "hex": "0x00AC",
+    "category": "se/map",
+    "name": "SE:Captive falling from dead holder",
+    "path": "res://assets/audio/se/map/172_captive_falling_from_dead_holder.wav"
+  },
+  {
+    "id": 175,
+    "hex": "0x00AF",
+    "category": "se/map",
+    "name": "SE:Destroyed wall/snag",
+    "path": "res://assets/audio/se/map/175_destroyed_wall_snag.wav"
+  },
+  {
+    "id": 176,
+    "hex": "0x00B0",
+    "category": "se/map",
+    "name": "SE:Attacking wall/snag",
+    "path": "res://assets/audio/se/map/176_attacking_wall_snag.wav"
+  },
+  {
+    "id": 177,
+    "hex": "0x00B1",
+    "category": "se/map",
+    "name": "SE:Unlocking door",
+    "path": "res://assets/audio/se/map/177_unlocking_door.wav"
+  },
+  {
+    "id": 179,
+    "hex": "0x00B3",
+    "category": "se/map",
+    "name": "SE:Torch",
+    "path": "res://assets/audio/se/map/179_torch.wav"
+  },
+  {
+    "id": 180,
+    "hex": "0x00B4",
+    "category": "se/map",
+    "name": "SE:Warping",
+    "path": "res://assets/audio/se/map/180_warping.wav"
+  },
+  {
+    "id": 181,
+    "hex": "0x00B5",
+    "category": "se/map",
+    "name": "SE:Warp end",
+    "path": "res://assets/audio/se/map/181_warp_end.wav"
+  },
+  {
+    "id": 182,
+    "hex": "0x00B6",
+    "category": "se/map",
+    "name": "SE:Pure Water",
+    "path": "res://assets/audio/se/map/182_pure_water.wav"
+  },
+  {
+    "id": 183,
+    "hex": "0x00B7",
+    "category": "se/map",
+    "name": "SE:Poison sound",
+    "path": "res://assets/audio/se/map/183_poison_sound.wav"
+  },
+  {
+    "id": 184,
+    "hex": "0x00B8",
+    "category": "se/ui",
+    "name": "SE:UI or status-related sound effect?",
+    "path": "res://assets/audio/se/ui/184_ui_or_status_related_sound_effect.wav"
+  },
+  {
+    "id": 185,
+    "hex": "0x00B9",
+    "category": "se/ui",
+    "name": "SE:Gold changing",
+    "path": "res://assets/audio/se/ui/185_gold_changing.wav"
+  },
+  {
+    "id": 186,
+    "hex": "0x00BA",
+    "category": "se/map",
+    "name": "SE:Poison event",
+    "path": "res://assets/audio/se/map/186_poison_event.wav"
+  },
+  {
+    "id": 188,
+    "hex": "0x00BC",
+    "category": "se/map",
+    "name": "SE:Vertical Arrow Trap",
+    "path": "res://assets/audio/se/map/188_vertical_arrow_trap.wav"
+  },
+  {
+    "id": 189,
+    "hex": "0x00BD",
+    "category": "se/map",
+    "name": "SE:Water tile going under",
+    "path": "res://assets/audio/se/map/189_water_tile_going_under.wav"
+  },
+  {
+    "id": 190,
+    "hex": "0x00BE",
+    "category": "se/map",
+    "name": "SE:Water tile coming up",
+    "path": "res://assets/audio/se/map/190_water_tile_coming_up.wav"
+  },
+  {
+    "id": 191,
+    "hex": "0x00BF",
+    "category": "se/map",
+    "name": "SE:Fire tile",
+    "path": "res://assets/audio/se/map/191_fire_tile.wav"
+  },
+  {
+    "id": 199,
+    "hex": "0x00C7",
+    "category": "se/combat",
+    "name": "SE:GBA version of Zelda:OoT future Hyrule Castle winds",
+    "path": "res://assets/audio/se/combat/199_gba_version_of_zelda_oot_future_hyrule_castle_wi.wav"
+  },
+  {
+    "id": 200,
+    "hex": "0x00C8",
+    "category": "se/combat",
+    "name": "SE:Small plunk? @C85_23",
+    "path": "res://assets/audio/se/combat/200_small_plunk.wav"
+  },
+  {
+    "id": 201,
+    "hex": "0x00C9",
+    "category": "se/combat",
+    "name": "SE:Light plunk? @C85_22",
+    "path": "res://assets/audio/se/combat/201_light_plunk.wav"
+  },
+  {
+    "id": 202,
+    "hex": "0x00CA",
+    "category": "se/combat",
+    "name": "SE:Large plunk? @C85_24",
+    "path": "res://assets/audio/se/combat/202_large_plunk.wav"
+  },
+  {
+    "id": 203,
+    "hex": "0x00CB",
+    "category": "se/combat",
+    "name": "SE:Eliwood critical sword swing  @C85_38",
+    "path": "res://assets/audio/se/combat/203_eliwood_critical_sword_swing.wav"
+  },
+  {
+    "id": 204,
+    "hex": "0x00CC",
+    "category": "se/combat",
+    "name": "SE:Tap?",
+    "path": "res://assets/audio/se/combat/204_tap.wav"
+  },
+  {
+    "id": 205,
+    "hex": "0x00CD",
+    "category": "se/combat",
+    "name": "SE:Low plunk?",
+    "path": "res://assets/audio/se/combat/205_low_plunk.wav"
+  },
+  {
+    "id": 206,
+    "hex": "0x00CE",
+    "category": "se/combat",
+    "name": "SE:Sword unsheathing @C85_36",
+    "path": "res://assets/audio/se/combat/206_sword_unsheathing.wav"
+  },
+  {
+    "id": 207,
+    "hex": "0x00CF",
+    "category": "se/combat",
+    "name": "SE:Sword unsheathing 2  @C85_37",
+    "path": "res://assets/audio/se/combat/207_sword_unsheathing_2.wav"
+  },
+  {
+    "id": 208,
+    "hex": "0x00D0",
+    "category": "se/combat",
+    "name": "SE:Ballista fire",
+    "path": "res://assets/audio/se/combat/208_ballista_fire.wav"
+  },
+  {
+    "id": 209,
+    "hex": "0x00D1",
+    "category": "se/combat",
+    "name": "SE:Creaking @C85_19",
+    "path": "res://assets/audio/se/combat/209_creaking.wav"
+  },
+  {
+    "id": 210,
+    "hex": "0x00D2",
+    "category": "se/map",
+    "name": "SE:Hit (map) @C85_1A",
+    "path": "res://assets/audio/se/map/210_hit_map.wav"
+  },
+  {
+    "id": 211,
+    "hex": "0x00D3",
+    "category": "se/map",
+    "name": "SE:Hit 2(map)",
+    "path": "res://assets/audio/se/map/211_hit_2_map.wav"
+  },
+  {
+    "id": 212,
+    "hex": "0x00D4",
+    "category": "se/map",
+    "name": "SE:Hit 3(map)",
+    "path": "res://assets/audio/se/map/212_hit_3_map.wav"
+  },
+  {
+    "id": 213,
+    "hex": "0x00D5",
+    "category": "se/map",
+    "name": "SE:Kill (map)",
+    "path": "res://assets/audio/se/map/213_kill_map.wav"
+  },
+  {
+    "id": 214,
+    "hex": "0x00D6",
+    "category": "se/map",
+    "name": "SE:Death (map)",
+    "path": "res://assets/audio/se/map/214_death_map.wav"
+  },
+  {
+    "id": 215,
+    "hex": "0x00D7",
+    "category": "se/combat",
+    "name": "SE:Miss (realtime)",
+    "path": "res://assets/audio/se/combat/215_miss_realtime.wav"
+  },
+  {
+    "id": 216,
+    "hex": "0x00D8",
+    "category": "se/combat",
+    "name": "SE:Critical Hit @C85_1F @C85_20 @C85_21",
+    "path": "res://assets/audio/se/combat/216_critical_hit.wav"
+  },
+  {
+    "id": 220,
+    "hex": "0x00DC",
+    "category": "se/combat",
+    "name": "SE:Mamkute transform",
+    "path": "res://assets/audio/se/combat/220_mamkute_transform.wav"
+  },
+  {
+    "id": 221,
+    "hex": "0x00DD",
+    "category": "se/combat",
+    "name": "SE:Mamkute de-transform",
+    "path": "res://assets/audio/se/combat/221_mamkute_de_transform.wav"
+  },
+  {
+    "id": 222,
+    "hex": "0x00DE",
+    "category": "se/combat",
+    "name": "SE:Mamkute yowl @C85_7B",
+    "path": "res://assets/audio/se/combat/222_mamkute_yowl.wav"
+  },
+  {
+    "id": 226,
+    "hex": "0x00E2",
+    "category": "se/map",
+    "name": "SE:Armour triangle, allies striking",
+    "path": "res://assets/audio/se/map/226_armour_triangle_allies_striking.wav"
+  },
+  {
+    "id": 230,
+    "hex": "0x00E6",
+    "category": "se/combat",
+    "name": "SE:Mamkute transform growl",
+    "path": "res://assets/audio/se/combat/230_mamkute_transform_growl.wav"
+  },
+  {
+    "id": 231,
+    "hex": "0x00E7",
+    "category": "se/combat",
+    "name": "SE:Brigand battle cry @C85_33",
+    "path": "res://assets/audio/se/combat/231_brigand_battle_cry.wav"
+  },
+  {
+    "id": 234,
+    "hex": "0x00EA",
+    "category": "se/combat",
+    "name": "SE:Axe falling @C85_42",
+    "path": "res://assets/audio/se/combat/234_axe_falling.wav"
+  },
+  {
+    "id": 235,
+    "hex": "0x00EB",
+    "category": "se/combat",
+    "name": "SE:Axe rising @C85_41",
+    "path": "res://assets/audio/se/combat/235_axe_rising.wav"
+  },
+  {
+    "id": 239,
+    "hex": "0x00EF",
+    "category": "se/combat",
+    "name": "SE:Dance/Play effect",
+    "path": "res://assets/audio/se/combat/239_dance_play_effect.wav"
+  },
+  {
+    "id": 240,
+    "hex": "0x00F0",
+    "category": "se/combat",
+    "name": "SE:Divine weapon shine",
+    "path": "res://assets/audio/se/combat/240_divine_weapon_shine.wav"
+  },
+  {
+    "id": 241,
+    "hex": "0x00F1",
+    "category": "se/combat",
+    "name": "SE:Fire charge @C85_3E",
+    "path": "res://assets/audio/se/combat/241_fire_charge.wav"
+  },
+  {
+    "id": 242,
+    "hex": "0x00F2",
+    "category": "se/combat",
+    "name": "SE:Fire shoot",
+    "path": "res://assets/audio/se/combat/242_fire_shoot.wav"
+  },
+  {
+    "id": 244,
+    "hex": "0x00F4",
+    "category": "se/combat",
+    "name": "SE:Bolting static",
+    "path": "res://assets/audio/se/combat/244_bolting_static.wav"
+  },
+  {
+    "id": 245,
+    "hex": "0x00F5",
+    "category": "se/combat",
+    "name": "SE:Bolting strike",
+    "path": "res://assets/audio/se/combat/245_bolting_strike.wav"
+  },
+  {
+    "id": 246,
+    "hex": "0x00F6",
+    "category": "se/combat",
+    "name": "SE:Shaman charging @C85_28",
+    "path": "res://assets/audio/se/combat/246_shaman_charging.wav"
+  },
+  {
+    "id": 247,
+    "hex": "0x00F7",
+    "category": "se/combat",
+    "name": "SE:Fire spell hitting",
+    "path": "res://assets/audio/se/combat/247_fire_spell_hitting.wav"
+  },
+  {
+    "id": 248,
+    "hex": "0x00F8",
+    "category": "se/combat",
+    "name": "SE:Elfire spell hitting",
+    "path": "res://assets/audio/se/combat/248_elfire_spell_hitting.wav"
+  },
+  {
+    "id": 249,
+    "hex": "0x00F9",
+    "category": "se/map",
+    "name": "SE:Berserk staff (realtime)",
+    "path": "res://assets/audio/se/map/249_berserk_staff_realtime.wav"
+  },
+  {
+    "id": 250,
+    "hex": "0x00FA",
+    "category": "se/map",
+    "name": "SE:Silence staff charging (realtime)",
+    "path": "res://assets/audio/se/map/250_silence_staff_charging_realtime.wav"
+  },
+  {
+    "id": 251,
+    "hex": "0x00FB",
+    "category": "se/map",
+    "name": "SE:Silence staff forming (realtime)",
+    "path": "res://assets/audio/se/map/251_silence_staff_forming_realtime.wav"
+  },
+  {
+    "id": 252,
+    "hex": "0x00FC",
+    "category": "se/map",
+    "name": "SE:Silence staff strike",
+    "path": "res://assets/audio/se/map/252_silence_staff_strike.wav"
+  },
+  {
+    "id": 253,
+    "hex": "0x00FD",
+    "category": "se/map",
+    "name": "SE:Rest staff (realtime)",
+    "path": "res://assets/audio/se/map/253_rest_staff_realtime.wav"
+  },
+  {
+    "id": 254,
+    "hex": "0x00FE",
+    "category": "se/combat",
+    "name": "SE:Purge flash",
+    "path": "res://assets/audio/se/combat/254_purge_flash.wav"
+  },
+  {
+    "id": 255,
+    "hex": "0x00FF",
+    "category": "se/combat",
+    "name": "SE:Purge flash 2",
+    "path": "res://assets/audio/se/combat/255_purge_flash_2.wav"
+  },
+  {
+    "id": 256,
+    "hex": "0x0100",
+    "category": "se/combat",
+    "name": "SE:Purge charging",
+    "path": "res://assets/audio/se/combat/256_purge_charging.wav"
+  },
+  {
+    "id": 257,
+    "hex": "0x0101",
+    "category": "se/combat",
+    "name": "SE:Purge strike",
+    "path": "res://assets/audio/se/combat/257_purge_strike.wav"
+  },
+  {
+    "id": 258,
+    "hex": "0x0102",
+    "category": "se/map",
+    "name": "SE:Barrier staff (realtime)",
+    "path": "res://assets/audio/se/map/258_barrier_staff_realtime.wav"
+  },
+  {
+    "id": 259,
+    "hex": "0x0103",
+    "category": "se/map",
+    "name": "SE:Hammerne staff (realtime)",
+    "path": "res://assets/audio/se/map/259_hammerne_staff_realtime.wav"
+  },
+  {
+    "id": 266,
+    "hex": "0x010A",
+    "category": "se/combat",
+    "name": "SE:Flux charging",
+    "path": "res://assets/audio/se/combat/266_flux_charging.wav"
+  },
+  {
+    "id": 270,
+    "hex": "0x010E",
+    "category": "se/map",
+    "name": "SE:Live staff",
+    "path": "res://assets/audio/se/map/270_live_staff.wav"
+  },
+  {
+    "id": 271,
+    "hex": "0x010F",
+    "category": "se/map",
+    "name": "SE:Live staff (on map?)",
+    "path": "res://assets/audio/se/map/271_live_staff_on_map.wav"
+  },
+  {
+    "id": 272,
+    "hex": "0x0110",
+    "category": "se/map",
+    "name": "SE:Relive staff",
+    "path": "res://assets/audio/se/map/272_relive_staff.wav"
+  },
+  {
+    "id": 273,
+    "hex": "0x0111",
+    "category": "se/map",
+    "name": "SE:Relive staff (on map?)",
+    "path": "res://assets/audio/se/map/273_relive_staff_on_map.wav"
+  },
+  {
+    "id": 274,
+    "hex": "0x0112",
+    "category": "se/map",
+    "name": "SE:Recover staff",
+    "path": "res://assets/audio/se/map/274_recover_staff.wav"
+  },
+  {
+    "id": 275,
+    "hex": "0x0113",
+    "category": "se/map",
+    "name": "SE:Recover staff (on map?)",
+    "path": "res://assets/audio/se/map/275_recover_staff_on_map.wav"
+  },
+  {
+    "id": 276,
+    "hex": "0x0114",
+    "category": "se/map",
+    "name": "SE:Reserve staff (realtime)",
+    "path": "res://assets/audio/se/map/276_reserve_staff_realtime.wav"
+  },
+  {
+    "id": 281,
+    "hex": "0x0119",
+    "category": "se/combat",
+    "name": "SE:Bolting sparks",
+    "path": "res://assets/audio/se/combat/281_bolting_sparks.wav"
+  },
+  {
+    "id": 282,
+    "hex": "0x011A",
+    "category": "se/combat",
+    "name": "SE:Bolting strike",
+    "path": "res://assets/audio/se/combat/282_bolting_strike.wav"
+  },
+  {
+    "id": 283,
+    "hex": "0x011B",
+    "category": "se/combat",
+    "name": "SE:Sleep charging (realtime)",
+    "path": "res://assets/audio/se/combat/283_sleep_charging_realtime.wav"
+  },
+  {
+    "id": 284,
+    "hex": "0x011C",
+    "category": "se/combat",
+    "name": "SE:Sleep activating (realtime)",
+    "path": "res://assets/audio/se/combat/284_sleep_activating_realtime.wav"
+  },
+  {
+    "id": 285,
+    "hex": "0x011D",
+    "category": "se/combat",
+    "name": "SE:Rumbling?",
+    "path": "res://assets/audio/se/combat/285_rumbling.wav"
+  },
+  {
+    "id": 287,
+    "hex": "0x011F",
+    "category": "se/combat",
+    "name": "SE:Weird charging sound",
+    "path": "res://assets/audio/se/combat/287_weird_charging_sound.wav"
+  },
+  {
+    "id": 288,
+    "hex": "0x0120",
+    "category": "se/combat",
+    "name": "SE:Lightning charging",
+    "path": "res://assets/audio/se/combat/288_lightning_charging.wav"
+  },
+  {
+    "id": 289,
+    "hex": "0x0121",
+    "category": "se/combat",
+    "name": "SE:Lightning strike",
+    "path": "res://assets/audio/se/combat/289_lightning_strike.wav"
+  },
+  {
+    "id": 290,
+    "hex": "0x0122",
+    "category": "se/combat",
+    "name": "SE:Fimbulvetr wind",
+    "path": "res://assets/audio/se/combat/290_fimbulvetr_wind.wav"
+  },
+  {
+    "id": 291,
+    "hex": "0x0123",
+    "category": "se/combat",
+    "name": "SE:Fimbulvetr ice",
+    "path": "res://assets/audio/se/combat/291_fimbulvetr_ice.wav"
+  },
+  {
+    "id": 292,
+    "hex": "0x0124",
+    "category": "se/combat",
+    "name": "SE:Nosferatu symbol",
+    "path": "res://assets/audio/se/combat/292_nosferatu_symbol.wav"
+  },
+  {
+    "id": 293,
+    "hex": "0x0125",
+    "category": "se/combat",
+    "name": "SE:Nosferatu drain",
+    "path": "res://assets/audio/se/combat/293_nosferatu_drain.wav"
+  },
+  {
+    "id": 294,
+    "hex": "0x0126",
+    "category": "se/combat",
+    "name": "SE:Nosferatu heal",
+    "path": "res://assets/audio/se/combat/294_nosferatu_heal.wav"
+  },
+  {
+    "id": 295,
+    "hex": "0x0127",
+    "category": "se/combat",
+    "name": "SE:Divine charging",
+    "path": "res://assets/audio/se/combat/295_divine_charging.wav"
+  },
+  {
+    "id": 296,
+    "hex": "0x0128",
+    "category": "se/combat",
+    "name": "SE:Divine falling",
+    "path": "res://assets/audio/se/combat/296_divine_falling.wav"
+  },
+  {
+    "id": 297,
+    "hex": "0x0129",
+    "category": "se/combat",
+    "name": "SE:Divine strike",
+    "path": "res://assets/audio/se/combat/297_divine_strike.wav"
+  },
+  {
+    "id": 304,
+    "hex": "0x0130",
+    "category": "se/combat",
+    "name": "SE:Fenrir symbols",
+    "path": "res://assets/audio/se/combat/304_fenrir_symbols.wav"
+  },
+  {
+    "id": 305,
+    "hex": "0x0131",
+    "category": "se/combat",
+    "name": "SE:Fenrir rune",
+    "path": "res://assets/audio/se/combat/305_fenrir_rune.wav"
+  },
+  {
+    "id": 306,
+    "hex": "0x0132",
+    "category": "se/combat",
+    "name": "SE:Fenrir flame",
+    "path": "res://assets/audio/se/combat/306_fenrir_flame.wav"
+  },
+  {
+    "id": 307,
+    "hex": "0x0133",
+    "category": "se/combat",
+    "name": "SE:Fenrir hit",
+    "path": "res://assets/audio/se/combat/307_fenrir_hit.wav"
+  },
+  {
+    "id": 308,
+    "hex": "0x0134",
+    "category": "se/combat",
+    "name": "SE:Vaklyrie charging @C85_4A",
+    "path": "res://assets/audio/se/combat/308_vaklyrie_charging.wav"
+  },
+  {
+    "id": 309,
+    "hex": "0x0135",
+    "category": "se/combat",
+    "name": "SE:Sage/Lyon magical rune @C85_49",
+    "path": "res://assets/audio/se/combat/309_sage_lyon_magical_rune.wav"
+  },
+  {
+    "id": 310,
+    "hex": "0x0136",
+    "category": "se/combat",
+    "name": "SE:Ballista arrow @C85_3F",
+    "path": "res://assets/audio/se/combat/310_ballista_arrow.wav"
+  },
+  {
+    "id": 311,
+    "hex": "0x0137",
+    "category": "se/combat",
+    "name": "SE:Ballista arrow falling",
+    "path": "res://assets/audio/se/combat/311_ballista_arrow_falling.wav"
+  },
+  {
+    "id": 312,
+    "hex": "0x0138",
+    "category": "se/combat",
+    "name": "SE:Hazymoon 1",
+    "path": "res://assets/audio/se/combat/312_hazymoon_1.wav"
+  },
+  {
+    "id": 313,
+    "hex": "0x0139",
+    "category": "se/combat",
+    "name": "SE:Hazymoon 2",
+    "path": "res://assets/audio/se/combat/313_hazymoon_2.wav"
+  },
+  {
+    "id": 315,
+    "hex": "0x013B",
+    "category": "se/combat",
+    "name": "SE:Promotion aura rises",
+    "path": "res://assets/audio/se/combat/315_promotion_aura_rises.wav"
+  },
+  {
+    "id": 316,
+    "hex": "0x013C",
+    "category": "se/combat",
+    "name": "SE:Promotion aura falls",
+    "path": "res://assets/audio/se/combat/316_promotion_aura_falls.wav"
+  },
+  {
+    "id": 317,
+    "hex": "0x013D",
+    "category": "se/combat",
+    "name": "SE:Promotion glow after emerging from aura",
+    "path": "res://assets/audio/se/combat/317_promotion_glow_after_emerging_from_aura.wav"
+  },
+  {
+    "id": 318,
+    "hex": "0x013E",
+    "category": "se/combat",
+    "name": "SE:Promotion lightning bolt",
+    "path": "res://assets/audio/se/combat/318_promotion_lightning_bolt.wav"
+  },
+  {
+    "id": 319,
+    "hex": "0x013F",
+    "category": "se/combat",
+    "name": "SE:Demon King' s appearance 1",
+    "path": "res://assets/audio/se/combat/319_demon_king_s_appearance_1.wav"
+  },
+  {
+    "id": 320,
+    "hex": "0x0140",
+    "category": "se/combat",
+    "name": "SE:Demon King' s appearance 2",
+    "path": "res://assets/audio/se/combat/320_demon_king_s_appearance_2.wav"
+  },
+  {
+    "id": 321,
+    "hex": "0x0141",
+    "category": "se/combat",
+    "name": "SE:Demon King' s appearance 3 @C85_29",
+    "path": "res://assets/audio/se/combat/321_demon_king_s_appearance_3.wav"
+  },
+  {
+    "id": 322,
+    "hex": "0x0142",
+    "category": "se/combat",
+    "name": "SE:Dying Demon King @C85_2A",
+    "path": "res://assets/audio/se/combat/322_dying_demon_king.wav"
+  },
+  {
+    "id": 327,
+    "hex": "0x0147",
+    "category": "se/combat",
+    "name": "SE:Single lightning strike (promotion/Bolting)",
+    "path": "res://assets/audio/se/combat/327_single_lightning_strike_promotion_bolting.wav"
+  },
+  {
+    "id": 330,
+    "hex": "0x014A",
+    "category": "se/combat",
+    "name": "SE:@C85_1B Play quick \"heavy step\" SFE",
+    "path": "res://assets/audio/se/combat/330_play_quick_heavy_step_sfe.wav"
+  },
+  {
+    "id": 331,
+    "hex": "0x014B",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/331_sfx_331.wav"
+  },
+  {
+    "id": 332,
+    "hex": "0x014C",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/332_sfx_332.wav"
+  },
+  {
+    "id": 333,
+    "hex": "0x014D",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/333_sfx_333.wav"
+  },
+  {
+    "id": 334,
+    "hex": "0x014E",
+    "category": "se/combat",
+    "name": "SE:Soft step@C85_1B",
+    "path": "res://assets/audio/se/combat/334_soft_step.wav"
+  },
+  {
+    "id": 335,
+    "hex": "0x014F",
+    "category": "se/combat",
+    "name": "SE:Soft step 2@C85_1B",
+    "path": "res://assets/audio/se/combat/335_soft_step_2.wav"
+  },
+  {
+    "id": 336,
+    "hex": "0x0150",
+    "category": "se/combat",
+    "name": "SE:Soft step 3@C85_1B",
+    "path": "res://assets/audio/se/combat/336_soft_step_3.wav"
+  },
+  {
+    "id": 337,
+    "hex": "0x0151",
+    "category": "se/combat",
+    "name": "SE:Soft step 4@C85_1B",
+    "path": "res://assets/audio/se/combat/337_soft_step_4.wav"
+  },
+  {
+    "id": 340,
+    "hex": "0x0154",
+    "category": "se/combat",
+    "name": "SE:Soft step@C85_1B",
+    "path": "res://assets/audio/se/combat/340_soft_step.wav"
+  },
+  {
+    "id": 341,
+    "hex": "0x0155",
+    "category": "se/combat",
+    "name": "SE:Soft step 2@C85_1B",
+    "path": "res://assets/audio/se/combat/341_soft_step_2.wav"
+  },
+  {
+    "id": 342,
+    "hex": "0x0156",
+    "category": "se/combat",
+    "name": "SE:Soft step 3@C85_1B",
+    "path": "res://assets/audio/se/combat/342_soft_step_3.wav"
+  },
+  {
+    "id": 343,
+    "hex": "0x0157",
+    "category": "se/combat",
+    "name": "SE:Soft step 4@C85_1B",
+    "path": "res://assets/audio/se/combat/343_soft_step_4.wav"
+  },
+  {
+    "id": 344,
+    "hex": "0x0158",
+    "category": "se/combat",
+    "name": "SE:Soft step 5@C85_1B",
+    "path": "res://assets/audio/se/combat/344_soft_step_5.wav"
+  },
+  {
+    "id": 345,
+    "hex": "0x0159",
+    "category": "se/combat",
+    "name": "SE:soft steps...@C85_1B",
+    "path": "res://assets/audio/se/combat/345_soft_steps.wav"
+  },
+  {
+    "id": 346,
+    "hex": "0x015A",
+    "category": "se/combat",
+    "name": "SE:@C85_1B Play quick \"heavy step\" SFE",
+    "path": "res://assets/audio/se/combat/346_play_quick_heavy_step_sfe.wav"
+  },
+  {
+    "id": 347,
+    "hex": "0x015B",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/347_sfx_347.wav"
+  },
+  {
+    "id": 350,
+    "hex": "0x015E",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/350_sfx_350.wav"
+  },
+  {
+    "id": 351,
+    "hex": "0x015F",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/351_sfx_351.wav"
+  },
+  {
+    "id": 352,
+    "hex": "0x0160",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/352_sfx_352.wav"
+  },
+  {
+    "id": 353,
+    "hex": "0x0161",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/353_sfx_353.wav"
+  },
+  {
+    "id": 354,
+    "hex": "0x0162",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/354_sfx_354.wav"
+  },
+  {
+    "id": 355,
+    "hex": "0x0163",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/355_sfx_355.wav"
+  },
+  {
+    "id": 356,
+    "hex": "0x0164",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/356_sfx_356.wav"
+  },
+  {
+    "id": 357,
+    "hex": "0x0165",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/357_sfx_357.wav"
+  },
+  {
+    "id": 360,
+    "hex": "0x0168",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/360_sfx_360.wav"
+  },
+  {
+    "id": 361,
+    "hex": "0x0169",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/361_sfx_361.wav"
+  },
+  {
+    "id": 362,
+    "hex": "0x016A",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/362_sfx_362.wav"
+  },
+  {
+    "id": 363,
+    "hex": "0x016B",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/363_sfx_363.wav"
+  },
+  {
+    "id": 364,
+    "hex": "0x016C",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/364_sfx_364.wav"
+  },
+  {
+    "id": 365,
+    "hex": "0x016D",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/365_sfx_365.wav"
+  },
+  {
+    "id": 366,
+    "hex": "0x016E",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/366_sfx_366.wav"
+  },
+  {
+    "id": 367,
+    "hex": "0x016F",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/367_sfx_367.wav"
+  },
+  {
+    "id": 370,
+    "hex": "0x0172",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/370_sfx_370.wav"
+  },
+  {
+    "id": 371,
+    "hex": "0x0173",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/371_sfx_371.wav"
+  },
+  {
+    "id": 372,
+    "hex": "0x0174",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/372_sfx_372.wav"
+  },
+  {
+    "id": 373,
+    "hex": "0x0175",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/373_sfx_373.wav"
+  },
+  {
+    "id": 374,
+    "hex": "0x0176",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/374_sfx_374.wav"
+  },
+  {
+    "id": 375,
+    "hex": "0x0177",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/375_sfx_375.wav"
+  },
+  {
+    "id": 376,
+    "hex": "0x0178",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/376_sfx_376.wav"
+  },
+  {
+    "id": 377,
+    "hex": "0x0179",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/377_sfx_377.wav"
+  },
+  {
+    "id": 380,
+    "hex": "0x017C",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/380_sfx_380.wav"
+  },
+  {
+    "id": 381,
+    "hex": "0x017D",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/381_sfx_381.wav"
+  },
+  {
+    "id": 382,
+    "hex": "0x017E",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/382_sfx_382.wav"
+  },
+  {
+    "id": 383,
+    "hex": "0x017F",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/383_sfx_383.wav"
+  },
+  {
+    "id": 384,
+    "hex": "0x0180",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/384_sfx_384.wav"
+  },
+  {
+    "id": 385,
+    "hex": "0x0181",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/385_sfx_385.wav"
+  },
+  {
+    "id": 386,
+    "hex": "0x0182",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/386_sfx_386.wav"
+  },
+  {
+    "id": 387,
+    "hex": "0x0183",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/387_sfx_387.wav"
+  },
+  {
+    "id": 390,
+    "hex": "0x0186",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/390_sfx_390.wav"
+  },
+  {
+    "id": 391,
+    "hex": "0x0187",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/391_sfx_391.wav"
+  },
+  {
+    "id": 392,
+    "hex": "0x0188",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/392_sfx_392.wav"
+  },
+  {
+    "id": 393,
+    "hex": "0x0189",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/393_sfx_393.wav"
+  },
+  {
+    "id": 394,
+    "hex": "0x018A",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/394_sfx_394.wav"
+  },
+  {
+    "id": 395,
+    "hex": "0x018B",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/395_sfx_395.wav"
+  },
+  {
+    "id": 396,
+    "hex": "0x018C",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/396_sfx_396.wav"
+  },
+  {
+    "id": 397,
+    "hex": "0x018D",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/397_sfx_397.wav"
+  },
+  {
+    "id": 400,
+    "hex": "0x0190",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/400_sfx_400.wav"
+  },
+  {
+    "id": 401,
+    "hex": "0x0191",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/401_sfx_401.wav"
+  },
+  {
+    "id": 402,
+    "hex": "0x0192",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/402_sfx_402.wav"
+  },
+  {
+    "id": 403,
+    "hex": "0x0193",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/403_sfx_403.wav"
+  },
+  {
+    "id": 404,
+    "hex": "0x0194",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/404_sfx_404.wav"
+  },
+  {
+    "id": 405,
+    "hex": "0x0195",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/405_sfx_405.wav"
+  },
+  {
+    "id": 410,
+    "hex": "0x019A",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/410_sfx_410.wav"
+  },
+  {
+    "id": 411,
+    "hex": "0x019B",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/411_sfx_411.wav"
+  },
+  {
+    "id": 412,
+    "hex": "0x019C",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/412_sfx_412.wav"
+  },
+  {
+    "id": 413,
+    "hex": "0x019D",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/413_sfx_413.wav"
+  },
+  {
+    "id": 414,
+    "hex": "0x019E",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/414_sfx_414.wav"
+  },
+  {
+    "id": 415,
+    "hex": "0x019F",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/415_sfx_415.wav"
+  },
+  {
+    "id": 420,
+    "hex": "0x01A4",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/420_sfx_420.wav"
+  },
+  {
+    "id": 421,
+    "hex": "0x01A5",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/421_sfx_421.wav"
+  },
+  {
+    "id": 422,
+    "hex": "0x01A6",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/422_sfx_422.wav"
+  },
+  {
+    "id": 423,
+    "hex": "0x01A7",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/423_sfx_423.wav"
+  },
+  {
+    "id": 424,
+    "hex": "0x01A8",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/424_sfx_424.wav"
+  },
+  {
+    "id": 425,
+    "hex": "0x01A9",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/425_sfx_425.wav"
+  },
+  {
+    "id": 430,
+    "hex": "0x01AE",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/430_sfx_430.wav"
+  },
+  {
+    "id": 431,
+    "hex": "0x01AF",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/431_sfx_431.wav"
+  },
+  {
+    "id": 432,
+    "hex": "0x01B0",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/432_sfx_432.wav"
+  },
+  {
+    "id": 433,
+    "hex": "0x01B1",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/433_sfx_433.wav"
+  },
+  {
+    "id": 434,
+    "hex": "0x01B2",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/434_sfx_434.wav"
+  },
+  {
+    "id": 435,
+    "hex": "0x01B3",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/435_sfx_435.wav"
+  },
+  {
+    "id": 440,
+    "hex": "0x01B8",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/440_sfx_440.wav"
+  },
+  {
+    "id": 441,
+    "hex": "0x01B9",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/441_sfx_441.wav"
+  },
+  {
+    "id": 442,
+    "hex": "0x01BA",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/442_sfx_442.wav"
+  },
+  {
+    "id": 443,
+    "hex": "0x01BB",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/443_sfx_443.wav"
+  },
+  {
+    "id": 444,
+    "hex": "0x01BC",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/444_sfx_444.wav"
+  },
+  {
+    "id": 445,
+    "hex": "0x01BD",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/445_sfx_445.wav"
+  },
+  {
+    "id": 450,
+    "hex": "0x01C2",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/450_sfx_450.wav"
+  },
+  {
+    "id": 451,
+    "hex": "0x01C3",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/451_sfx_451.wav"
+  },
+  {
+    "id": 452,
+    "hex": "0x01C4",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/452_sfx_452.wav"
+  },
+  {
+    "id": 453,
+    "hex": "0x01C5",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/453_sfx_453.wav"
+  },
+  {
+    "id": 454,
+    "hex": "0x01C6",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/454_sfx_454.wav"
+  },
+  {
+    "id": 455,
+    "hex": "0x01C7",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/455_sfx_455.wav"
+  },
+  {
+    "id": 460,
+    "hex": "0x01CC",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/460_sfx_460.wav"
+  },
+  {
+    "id": 461,
+    "hex": "0x01CD",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/461_sfx_461.wav"
+  },
+  {
+    "id": 462,
+    "hex": "0x01CE",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/462_sfx_462.wav"
+  },
+  {
+    "id": 463,
+    "hex": "0x01CF",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/463_sfx_463.wav"
+  },
+  {
+    "id": 464,
+    "hex": "0x01D0",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/464_sfx_464.wav"
+  },
+  {
+    "id": 465,
+    "hex": "0x01D1",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/465_sfx_465.wav"
+  },
+  {
+    "id": 470,
+    "hex": "0x01D6",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/470_sfx_470.wav"
+  },
+  {
+    "id": 471,
+    "hex": "0x01D7",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/471_sfx_471.wav"
+  },
+  {
+    "id": 472,
+    "hex": "0x01D8",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/472_sfx_472.wav"
+  },
+  {
+    "id": 473,
+    "hex": "0x01D9",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/473_sfx_473.wav"
+  },
+  {
+    "id": 474,
+    "hex": "0x01DA",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/474_sfx_474.wav"
+  },
+  {
+    "id": 475,
+    "hex": "0x01DB",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/475_sfx_475.wav"
+  },
+  {
+    "id": 480,
+    "hex": "0x01E0",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/480_sfx_480.wav"
+  },
+  {
+    "id": 481,
+    "hex": "0x01E1",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/481_sfx_481.wav"
+  },
+  {
+    "id": 482,
+    "hex": "0x01E2",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/482_sfx_482.wav"
+  },
+  {
+    "id": 483,
+    "hex": "0x01E3",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/483_sfx_483.wav"
+  },
+  {
+    "id": 484,
+    "hex": "0x01E4",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/484_sfx_484.wav"
+  },
+  {
+    "id": 485,
+    "hex": "0x01E5",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/485_sfx_485.wav"
+  },
+  {
+    "id": 490,
+    "hex": "0x01EA",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/490_sfx_490.wav"
+  },
+  {
+    "id": 491,
+    "hex": "0x01EB",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/491_sfx_491.wav"
+  },
+  {
+    "id": 492,
+    "hex": "0x01EC",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/492_sfx_492.wav"
+  },
+  {
+    "id": 493,
+    "hex": "0x01ED",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/493_sfx_493.wav"
+  },
+  {
+    "id": 494,
+    "hex": "0x01EE",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/494_sfx_494.wav"
+  },
+  {
+    "id": 495,
+    "hex": "0x01EF",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/495_sfx_495.wav"
+  },
+  {
+    "id": 500,
+    "hex": "0x01F4",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/500_sfx_500.wav"
+  },
+  {
+    "id": 501,
+    "hex": "0x01F5",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/501_sfx_501.wav"
+  },
+  {
+    "id": 502,
+    "hex": "0x01F6",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/502_sfx_502.wav"
+  },
+  {
+    "id": 503,
+    "hex": "0x01F7",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/503_sfx_503.wav"
+  },
+  {
+    "id": 504,
+    "hex": "0x01F8",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/504_sfx_504.wav"
+  },
+  {
+    "id": 505,
+    "hex": "0x01F9",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/505_sfx_505.wav"
+  },
+  {
+    "id": 510,
+    "hex": "0x01FE",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/510_sfx_510.wav"
+  },
+  {
+    "id": 511,
+    "hex": "0x01FF",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/511_sfx_511.wav"
+  },
+  {
+    "id": 512,
+    "hex": "0x0200",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/512_sfx_512.wav"
+  },
+  {
+    "id": 513,
+    "hex": "0x0201",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/513_sfx_513.wav"
+  },
+  {
+    "id": 514,
+    "hex": "0x0202",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/514_sfx_514.wav"
+  },
+  {
+    "id": 515,
+    "hex": "0x0203",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/515_sfx_515.wav"
+  },
+  {
+    "id": 520,
+    "hex": "0x0208",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/520_sfx_520.wav"
+  },
+  {
+    "id": 521,
+    "hex": "0x0209",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/521_sfx_521.wav"
+  },
+  {
+    "id": 522,
+    "hex": "0x020A",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/522_sfx_522.wav"
+  },
+  {
+    "id": 523,
+    "hex": "0x020B",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/523_sfx_523.wav"
+  },
+  {
+    "id": 524,
+    "hex": "0x020C",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/524_sfx_524.wav"
+  },
+  {
+    "id": 525,
+    "hex": "0x020D",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/525_sfx_525.wav"
+  },
+  {
+    "id": 530,
+    "hex": "0x0212",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/530_sfx_530.wav"
+  },
+  {
+    "id": 531,
+    "hex": "0x0213",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/531_sfx_531.wav"
+  },
+  {
+    "id": 532,
+    "hex": "0x0214",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/532_sfx_532.wav"
+  },
+  {
+    "id": 533,
+    "hex": "0x0215",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/533_sfx_533.wav"
+  },
+  {
+    "id": 534,
+    "hex": "0x0216",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/534_sfx_534.wav"
+  },
+  {
+    "id": 535,
+    "hex": "0x0217",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/535_sfx_535.wav"
+  },
+  {
+    "id": 540,
+    "hex": "0x021C",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/540_sfx_540.wav"
+  },
+  {
+    "id": 541,
+    "hex": "0x021D",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/541_sfx_541.wav"
+  },
+  {
+    "id": 542,
+    "hex": "0x021E",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/542_sfx_542.wav"
+  },
+  {
+    "id": 543,
+    "hex": "0x021F",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/543_sfx_543.wav"
+  },
+  {
+    "id": 544,
+    "hex": "0x0220",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/544_sfx_544.wav"
+  },
+  {
+    "id": 545,
+    "hex": "0x0221",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/545_sfx_545.wav"
+  },
+  {
+    "id": 550,
+    "hex": "0x0226",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/550_sfx_550.wav"
+  },
+  {
+    "id": 551,
+    "hex": "0x0227",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/551_sfx_551.wav"
+  },
+  {
+    "id": 552,
+    "hex": "0x0228",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/552_sfx_552.wav"
+  },
+  {
+    "id": 553,
+    "hex": "0x0229",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/553_sfx_553.wav"
+  },
+  {
+    "id": 554,
+    "hex": "0x022A",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/554_sfx_554.wav"
+  },
+  {
+    "id": 555,
+    "hex": "0x022B",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/555_sfx_555.wav"
+  },
+  {
+    "id": 560,
+    "hex": "0x0230",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/560_sfx_560.wav"
+  },
+  {
+    "id": 561,
+    "hex": "0x0231",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/561_sfx_561.wav"
+  },
+  {
+    "id": 562,
+    "hex": "0x0232",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/562_sfx_562.wav"
+  },
+  {
+    "id": 563,
+    "hex": "0x0233",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/563_sfx_563.wav"
+  },
+  {
+    "id": 564,
+    "hex": "0x0234",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/564_sfx_564.wav"
+  },
+  {
+    "id": 565,
+    "hex": "0x0235",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/565_sfx_565.wav"
+  },
+  {
+    "id": 570,
+    "hex": "0x023A",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/570_sfx_570.wav"
+  },
+  {
+    "id": 571,
+    "hex": "0x023B",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/571_sfx_571.wav"
+  },
+  {
+    "id": 572,
+    "hex": "0x023C",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/572_sfx_572.wav"
+  },
+  {
+    "id": 573,
+    "hex": "0x023D",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/573_sfx_573.wav"
+  },
+  {
+    "id": 574,
+    "hex": "0x023E",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/574_sfx_574.wav"
+  },
+  {
+    "id": 575,
+    "hex": "0x023F",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/575_sfx_575.wav"
+  },
+  {
+    "id": 580,
+    "hex": "0x0244",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/580_sfx_580.wav"
+  },
+  {
+    "id": 581,
+    "hex": "0x0245",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/581_sfx_581.wav"
+  },
+  {
+    "id": 582,
+    "hex": "0x0246",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/582_sfx_582.wav"
+  },
+  {
+    "id": 583,
+    "hex": "0x0247",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/583_sfx_583.wav"
+  },
+  {
+    "id": 584,
+    "hex": "0x0248",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/584_sfx_584.wav"
+  },
+  {
+    "id": 585,
+    "hex": "0x0249",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/585_sfx_585.wav"
+  },
+  {
+    "id": 590,
+    "hex": "0x024E",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/590_sfx_590.wav"
+  },
+  {
+    "id": 591,
+    "hex": "0x024F",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/591_sfx_591.wav"
+  },
+  {
+    "id": 592,
+    "hex": "0x0250",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/592_sfx_592.wav"
+  },
+  {
+    "id": 593,
+    "hex": "0x0251",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/593_sfx_593.wav"
+  },
+  {
+    "id": 594,
+    "hex": "0x0252",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/594_sfx_594.wav"
+  },
+  {
+    "id": 595,
+    "hex": "0x0253",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/595_sfx_595.wav"
+  },
+  {
+    "id": 600,
+    "hex": "0x0258",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/600_sfx_600.wav"
+  },
+  {
+    "id": 601,
+    "hex": "0x0259",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/601_sfx_601.wav"
+  },
+  {
+    "id": 602,
+    "hex": "0x025A",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/602_sfx_602.wav"
+  },
+  {
+    "id": 603,
+    "hex": "0x025B",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/603_sfx_603.wav"
+  },
+  {
+    "id": 604,
+    "hex": "0x025C",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/604_sfx_604.wav"
+  },
+  {
+    "id": 605,
+    "hex": "0x025D",
+    "category": "se/combat",
+    "name": "SE:@C85_1B",
+    "path": "res://assets/audio/se/combat/605_sfx_605.wav"
+  },
+  {
+    "id": 610,
+    "hex": "0x0262",
+    "category": "se/combat",
+    "name": "SE:@C85_3C Play sword \"whooshing\" SFE (done by Nomads; sounds like wing flap)",
+    "path": "res://assets/audio/se/combat/610_play_sword_whooshing_sfe_done_by_nomads_sounds_l.wav"
+  },
+  {
+    "id": 611,
+    "hex": "0x0263",
+    "category": "se/combat",
+    "name": "SE:@C85_25 @C85_3C Play wing flap SFE",
+    "path": "res://assets/audio/se/combat/611_play_wing_flap_sfe.wav"
+  },
+  {
+    "id": 612,
+    "hex": "0x0264",
+    "category": "se/combat",
+    "name": "SE:@C85_35 Play longer wing flapping SFE",
+    "path": "res://assets/audio/se/combat/612_play_longer_wing_flapping_sfe.wav"
+  },
+  {
+    "id": 613,
+    "hex": "0x0265",
+    "category": "se/combat",
+    "name": "SE:@C85_35 Play longer wing flapping SFE",
+    "path": "res://assets/audio/se/combat/613_play_longer_wing_flapping_sfe.wav"
+  },
+  {
+    "id": 614,
+    "hex": "0x0266",
+    "category": "se/combat",
+    "name": "SE:@C85_2B Play armored unit \"leaping\" SFE",
+    "path": "res://assets/audio/se/combat/614_play_armored_unit_leaping_sfe.wav"
+  },
+  {
+    "id": 615,
+    "hex": "0x0267",
+    "category": "se/combat",
+    "name": "SE:@C85_2B Play armored unit \"leaping\" SFE",
+    "path": "res://assets/audio/se/combat/615_play_armored_unit_leaping_sfe.wav"
+  },
+  {
+    "id": 616,
+    "hex": "0x0268",
+    "category": "se/map",
+    "name": "SE:Moving sound of Pegasus during triangle attack",
+    "path": "res://assets/audio/se/map/616_moving_sound_of_pegasus_during_triangle_attack.wav"
+  },
+  {
+    "id": 617,
+    "hex": "0x0269",
+    "category": "se/map",
+    "name": "SE:Circle of light by torch",
+    "path": "res://assets/audio/se/map/617_circle_of_light_by_torch.wav"
+  },
+  {
+    "id": 618,
+    "hex": "0x026A",
+    "category": "se/map",
+    "name": "SE:Earthquake",
+    "path": "res://assets/audio/se/map/618_earthquake.wav"
+  },
+  {
+    "id": 619,
+    "hex": "0x026B",
+    "category": "se/combat",
+    "name": "SE:[[Unknown,Tell me if you know!]]",
+    "path": "res://assets/audio/se/combat/619_sfx_619.wav"
+  },
+  {
+    "id": 620,
+    "hex": "0x026C",
+    "category": "se/combat",
+    "name": "SE:[[Unknown,Tell me if you know!]]",
+    "path": "res://assets/audio/se/combat/620_sfx_620.wav"
+  },
+  {
+    "id": 700,
+    "hex": "0x02BC",
+    "category": "se/combat",
+    "name": "SE:Shine attack",
+    "path": "res://assets/audio/se/combat/700_shine_attack.wav"
+  },
+  {
+    "id": 701,
+    "hex": "0x02BD",
+    "category": "se/combat",
+    "name": "SE:Luna symbol",
+    "path": "res://assets/audio/se/combat/701_luna_symbol.wav"
+  },
+  {
+    "id": 702,
+    "hex": "0x02BE",
+    "category": "se/combat",
+    "name": "SE:Luna hitting",
+    "path": "res://assets/audio/se/combat/702_luna_hitting.wav"
+  },
+  {
+    "id": 703,
+    "hex": "0x02BF",
+    "category": "se/combat",
+    "name": "SE:Excalibur forming",
+    "path": "res://assets/audio/se/combat/703_excalibur_forming.wav"
+  },
+  {
+    "id": 704,
+    "hex": "0x02C0",
+    "category": "se/combat",
+    "name": "SE:Excalibur cutting",
+    "path": "res://assets/audio/se/combat/704_excalibur_cutting.wav"
+  },
+  {
+    "id": 705,
+    "hex": "0x02C1",
+    "category": "se/combat",
+    "name": "SE:Aura flash",
+    "path": "res://assets/audio/se/combat/705_aura_flash.wav"
+  },
+  {
+    "id": 706,
+    "hex": "0x02C2",
+    "category": "se/combat",
+    "name": "SE:Aura going up",
+    "path": "res://assets/audio/se/combat/706_aura_going_up.wav"
+  },
+  {
+    "id": 707,
+    "hex": "0x02C3",
+    "category": "se/combat",
+    "name": "SE:Aura strike",
+    "path": "res://assets/audio/se/combat/707_aura_strike.wav"
+  },
+  {
+    "id": 711,
+    "hex": "0x02C7",
+    "category": "se/combat",
+    "name": "SE:Gespenst symbol",
+    "path": "res://assets/audio/se/combat/711_gespenst_symbol.wav"
+  },
+  {
+    "id": 712,
+    "hex": "0x02C8",
+    "category": "se/combat",
+    "name": "SE:Gespenst clouds",
+    "path": "res://assets/audio/se/combat/712_gespenst_clouds.wav"
+  },
+  {
+    "id": 713,
+    "hex": "0x02C9",
+    "category": "se/combat",
+    "name": "SE:Gespenst strike",
+    "path": "res://assets/audio/se/combat/713_gespenst_strike.wav"
+  },
+  {
+    "id": 716,
+    "hex": "0x02CC",
+    "category": "se/combat",
+    "name": "SE:Weird charging",
+    "path": "res://assets/audio/se/combat/716_weird_charging.wav"
+  },
+  {
+    "id": 717,
+    "hex": "0x02CD",
+    "category": "se/combat",
+    "name": "SE:Level up Sparkle",
+    "path": "res://assets/audio/se/combat/717_level_up_sparkle.wav"
+  },
+  {
+    "id": 718,
+    "hex": "0x02CE",
+    "category": "se/combat",
+    "name": "SE:No damage",
+    "path": "res://assets/audio/se/combat/718_no_damage.wav"
+  },
+  {
+    "id": 719,
+    "hex": "0x02CF",
+    "category": "se/combat",
+    "name": "SE:Weird pat sound @C85_43",
+    "path": "res://assets/audio/se/combat/719_weird_pat_sound.wav"
+  },
+  {
+    "id": 720,
+    "hex": "0x02D0",
+    "category": "se/combat",
+    "name": "SE:Eliwood's sword shining @C85_44",
+    "path": "res://assets/audio/se/combat/720_eliwood_s_sword_shining.wav"
+  },
+  {
+    "id": 722,
+    "hex": "0x02D2",
+    "category": "se/combat",
+    "name": "SE:Weird flaming sound @C85_46",
+    "path": "res://assets/audio/se/combat/722_weird_flaming_sound.wav"
+  },
+  {
+    "id": 723,
+    "hex": "0x02D3",
+    "category": "se/combat",
+    "name": "SE:Dancing @C85_3A",
+    "path": "res://assets/audio/se/combat/723_dancing.wav"
+  },
+  {
+    "id": 725,
+    "hex": "0x02D5",
+    "category": "se/map",
+    "name": "SE:Dancing (map)",
+    "path": "res://assets/audio/se/map/725_dancing_map.wav"
+  },
+  {
+    "id": 726,
+    "hex": "0x02D6",
+    "category": "se/map",
+    "name": "SE:Playing (map)",
+    "path": "res://assets/audio/se/map/726_playing_map.wav"
+  },
+  {
+    "id": 727,
+    "hex": "0x02D7",
+    "category": "se/combat",
+    "name": "SE:Snag falling",
+    "path": "res://assets/audio/se/combat/727_snag_falling.wav"
+  },
+  {
+    "id": 728,
+    "hex": "0x02D8",
+    "category": "se/combat",
+    "name": "SE:Weird charging sound",
+    "path": "res://assets/audio/se/combat/728_weird_charging_sound.wav"
+  },
+  {
+    "id": 729,
+    "hex": "0x02D9",
+    "category": "se/combat",
+    "name": "SE:Thud",
+    "path": "res://assets/audio/se/combat/729_thud.wav"
+  },
+  {
+    "id": 730,
+    "hex": "0x02DA",
+    "category": "se/combat",
+    "name": "SE:Sword unsheathing",
+    "path": "res://assets/audio/se/combat/730_sword_unsheathing.wav"
+  },
+  {
+    "id": 733,
+    "hex": "0x02DD",
+    "category": "se/combat",
+    "name": "SE:Glittery sound @C85_4B",
+    "path": "res://assets/audio/se/combat/733_glittery_sound.wav"
+  },
+  {
+    "id": 736,
+    "hex": "0x02E0",
+    "category": "se/combat",
+    "name": "SE:Weird rumbling",
+    "path": "res://assets/audio/se/combat/736_weird_rumbling.wav"
+  },
+  {
+    "id": 737,
+    "hex": "0x02E1",
+    "category": "se/combat",
+    "name": "SE:Eclipse striking",
+    "path": "res://assets/audio/se/combat/737_eclipse_striking.wav"
+  },
+  {
+    "id": 738,
+    "hex": "0x02E2",
+    "category": "se/combat",
+    "name": "SE:Eclipse striking (shorter)",
+    "path": "res://assets/audio/se/combat/738_eclipse_striking_shorter.wav"
+  },
+  {
+    "id": 740,
+    "hex": "0x02E4",
+    "category": "se/combat",
+    "name": "SE:Summoner crit sound @C85_78",
+    "path": "res://assets/audio/se/combat/740_summoner_crit_sound.wav"
+  },
+  {
+    "id": 741,
+    "hex": "0x02E5",
+    "category": "se/combat",
+    "name": "SE:Text advancing (text displayed on brown scroll/tablet)",
+    "path": "res://assets/audio/se/combat/741_text_advancing_text_displayed_on_brown_scroll_ta.wav"
+  },
+  {
+    "id": 742,
+    "hex": "0x02E6",
+    "category": "se/combat",
+    "name": "SE:Short noise-based sfx",
+    "path": "res://assets/audio/se/combat/742_short_noise_based_sfx.wav"
+  },
+  {
+    "id": 743,
+    "hex": "0x02E7",
+    "category": "se/combat",
+    "name": "SE:Short noise-based sfx (lower)",
+    "path": "res://assets/audio/se/combat/743_short_noise_based_sfx_lower.wav"
+  },
+  {
+    "id": 745,
+    "hex": "0x02E9",
+    "category": "se/combat",
+    "name": "SE:Magic shine",
+    "path": "res://assets/audio/se/combat/745_magic_shine.wav"
+  },
+  {
+    "id": 746,
+    "hex": "0x02EA",
+    "category": "se/combat",
+    "name": "SE:Magic shine, long",
+    "path": "res://assets/audio/se/combat/746_magic_shine_long.wav"
+  },
+  {
+    "id": 747,
+    "hex": "0x02EB",
+    "category": "se/combat",
+    "name": "SE:Magic shine, longer",
+    "path": "res://assets/audio/se/combat/747_magic_shine_longer.wav"
+  },
+  {
+    "id": 748,
+    "hex": "0x02EC",
+    "category": "se/combat",
+    "name": "SE:Magic shine, even longer",
+    "path": "res://assets/audio/se/combat/748_magic_shine_even_longer.wav"
+  },
+  {
+    "id": 749,
+    "hex": "0x02ED",
+    "category": "se/combat",
+    "name": "SE:Magic shine, longest",
+    "path": "res://assets/audio/se/combat/749_magic_shine_longest.wav"
+  },
+  {
+    "id": 752,
+    "hex": "0x02F0",
+    "category": "se/combat",
+    "name": "SE:Rumbling at the Dragon's Gate",
+    "path": "res://assets/audio/se/combat/752_rumbling_at_the_dragon_s_gate.wav"
+  },
+  {
+    "id": 753,
+    "hex": "0x02F1",
+    "category": "se/combat",
+    "name": "SE:Dragons screaming",
+    "path": "res://assets/audio/se/combat/753_dragons_screaming.wav"
+  },
+  {
+    "id": 754,
+    "hex": "0x02F2",
+    "category": "se/combat",
+    "name": "SE:Fire Dragon dying",
+    "path": "res://assets/audio/se/combat/754_fire_dragon_dying.wav"
+  },
+  {
+    "id": 755,
+    "hex": "0x02F3",
+    "category": "se/combat",
+    "name": "SE:Fire Dragon dying 2",
+    "path": "res://assets/audio/se/combat/755_fire_dragon_dying_2.wav"
+  },
+  {
+    "id": 756,
+    "hex": "0x02F4",
+    "category": "se/combat",
+    "name": "SE:No damage",
+    "path": "res://assets/audio/se/combat/756_no_damage.wav"
+  },
+  {
+    "id": 757,
+    "hex": "0x02F5",
+    "category": "se/combat",
+    "name": "SE:High-pitched dragon yell",
+    "path": "res://assets/audio/se/combat/757_high_pitched_dragon_yell.wav"
+  },
+  {
+    "id": 759,
+    "hex": "0x02F7",
+    "category": "se/combat",
+    "name": "SE:Druid critical charge @C85_4F",
+    "path": "res://assets/audio/se/combat/759_druid_critical_charge.wav"
+  },
+  {
+    "id": 760,
+    "hex": "0x02F8",
+    "category": "se/combat",
+    "name": "SE:Sage critical conjuration @C85_2F",
+    "path": "res://assets/audio/se/combat/760_sage_critical_conjuration.wav"
+  },
+  {
+    "id": 761,
+    "hex": "0x02F9",
+    "category": "se/combat",
+    "name": "SE:Swish sound",
+    "path": "res://assets/audio/se/combat/761_swish_sound.wav"
+  },
+  {
+    "id": 763,
+    "hex": "0x02FB",
+    "category": "se/combat",
+    "name": "SE:Fire Dragon attacking",
+    "path": "res://assets/audio/se/combat/763_fire_dragon_attacking.wav"
+  },
+  {
+    "id": 764,
+    "hex": "0x02FC",
+    "category": "se/combat",
+    "name": "SE:Dragons attacking Athos",
+    "path": "res://assets/audio/se/combat/764_dragons_attacking_athos.wav"
+  },
+  {
+    "id": 770,
+    "hex": "0x0302",
+    "category": "se/combat",
+    "name": "SE:Revenant Map Step",
+    "path": "res://assets/audio/se/combat/770_revenant_map_step.wav"
+  },
+  {
+    "id": 771,
+    "hex": "0x0303",
+    "category": "se/combat",
+    "name": "SE:Entombed Map Step",
+    "path": "res://assets/audio/se/combat/771_entombed_map_step.wav"
+  },
+  {
+    "id": 772,
+    "hex": "0x0304",
+    "category": "se/combat",
+    "name": "SE:Bonewalker Map Step",
+    "path": "res://assets/audio/se/combat/772_bonewalker_map_step.wav"
+  },
+  {
+    "id": 773,
+    "hex": "0x0305",
+    "category": "se/combat",
+    "name": "SE:Wight Map Step",
+    "path": "res://assets/audio/se/combat/773_wight_map_step.wav"
+  },
+  {
+    "id": 774,
+    "hex": "0x0306",
+    "category": "se/combat",
+    "name": "SE:Mogall map Step",
+    "path": "res://assets/audio/se/combat/774_mogall_map_step.wav"
+  },
+  {
+    "id": 775,
+    "hex": "0x0307",
+    "category": "se/combat",
+    "name": "SE:Arch Mogall map step",
+    "path": "res://assets/audio/se/combat/775_arch_mogall_map_step.wav"
+  },
+  {
+    "id": 776,
+    "hex": "0x0308",
+    "category": "se/combat",
+    "name": "SE:Bael map step",
+    "path": "res://assets/audio/se/combat/776_bael_map_step.wav"
+  },
+  {
+    "id": 777,
+    "hex": "0x0309",
+    "category": "se/combat",
+    "name": "SE:Elder Bael map step",
+    "path": "res://assets/audio/se/combat/777_elder_bael_map_step.wav"
+  },
+  {
+    "id": 778,
+    "hex": "0x030A",
+    "category": "se/combat",
+    "name": "SE:Tarvos map step",
+    "path": "res://assets/audio/se/combat/778_tarvos_map_step.wav"
+  },
+  {
+    "id": 779,
+    "hex": "0x030B",
+    "category": "se/combat",
+    "name": "SE:Maelduin map step",
+    "path": "res://assets/audio/se/combat/779_maelduin_map_step.wav"
+  },
+  {
+    "id": 780,
+    "hex": "0x030C",
+    "category": "se/combat",
+    "name": "SE:Gorgon's Map Step 1",
+    "path": "res://assets/audio/se/combat/780_gorgon_s_map_step_1.wav"
+  },
+  {
+    "id": 781,
+    "hex": "0x030D",
+    "category": "se/combat",
+    "name": "SE:Gorgon's Map Step 2",
+    "path": "res://assets/audio/se/combat/781_gorgon_s_map_step_2.wav"
+  },
+  {
+    "id": 782,
+    "hex": "0x030E",
+    "category": "se/combat",
+    "name": "SE:World map move by ship 1",
+    "path": "res://assets/audio/se/combat/782_world_map_move_by_ship_1.wav"
+  },
+  {
+    "id": 783,
+    "hex": "0x030F",
+    "category": "se/combat",
+    "name": "SE:World map move by ship 2",
+    "path": "res://assets/audio/se/combat/783_world_map_move_by_ship_2.wav"
+  },
+  {
+    "id": 784,
+    "hex": "0x0310",
+    "category": "se/combat",
+    "name": "SE:World map Draw Road",
+    "path": "res://assets/audio/se/combat/784_world_map_draw_road.wav"
+  },
+  {
+    "id": 785,
+    "hex": "0x0311",
+    "category": "se/combat",
+    "name": "SE:World map destinations appearing",
+    "path": "res://assets/audio/se/combat/785_world_map_destinations_appearing.wav"
+  },
+  {
+    "id": 786,
+    "hex": "0x0312",
+    "category": "se/combat",
+    "name": "SE:Enemy appears on world map",
+    "path": "res://assets/audio/se/combat/786_enemy_appears_on_world_map.wav"
+  },
+  {
+    "id": 787,
+    "hex": "0x0313",
+    "category": "se/combat",
+    "name": "SE:clashing weapons, when world map skirmish started",
+    "path": "res://assets/audio/se/combat/787_clashing_weapons_when_world_map_skirmish_started.wav"
+  },
+  {
+    "id": 788,
+    "hex": "0x0314",
+    "category": "se/combat",
+    "name": "SE:When the word \"skirmish\" appears",
+    "path": "res://assets/audio/se/combat/788_when_the_word_skirmish_appears.wav"
+  },
+  {
+    "id": 790,
+    "hex": "0x0316",
+    "category": "bgm",
+    "name": "SE:Chapter Opening",
+    "path": "res://assets/audio/bgm/790_chapter_opening.ogg"
+  },
+  {
+    "id": 791,
+    "hex": "0x0317",
+    "category": "se/combat",
+    "name": "SE:Game Opening Title SE?",
+    "path": "res://assets/audio/se/combat/791_game_opening_title_se.wav"
+  },
+  {
+    "id": 800,
+    "hex": "0x0320",
+    "category": "se/combat",
+    "name": "SE:Revenant combat sounds 1 @C85_64",
+    "path": "res://assets/audio/se/combat/800_revenant_combat_sounds_1.wav"
+  },
+  {
+    "id": 801,
+    "hex": "0x0321",
+    "category": "se/combat",
+    "name": "SE:Revenant combat sounds 2 @C85_65",
+    "path": "res://assets/audio/se/combat/801_revenant_combat_sounds_2.wav"
+  },
+  {
+    "id": 802,
+    "hex": "0x0322",
+    "category": "se/combat",
+    "name": "SE:Revenant combat sounds 3 @C85_73",
+    "path": "res://assets/audio/se/combat/802_revenant_combat_sounds_3.wav"
+  },
+  {
+    "id": 805,
+    "hex": "0x0325",
+    "category": "se/combat",
+    "name": "SE:Bael combat sounds 1 @C85_56",
+    "path": "res://assets/audio/se/combat/805_bael_combat_sounds_1.wav"
+  },
+  {
+    "id": 806,
+    "hex": "0x0326",
+    "category": "se/combat",
+    "name": "SE:Bael combat sounds 2 @C85_57",
+    "path": "res://assets/audio/se/combat/806_bael_combat_sounds_2.wav"
+  },
+  {
+    "id": 807,
+    "hex": "0x0327",
+    "category": "se/combat",
+    "name": "SE:Bael combat sounds 3 @C85_58",
+    "path": "res://assets/audio/se/combat/807_bael_combat_sounds_3.wav"
+  },
+  {
+    "id": 809,
+    "hex": "0x0329",
+    "category": "se/combat",
+    "name": "SE:Cyclops battle cry @C85_75",
+    "path": "res://assets/audio/se/combat/809_cyclops_battle_cry.wav"
+  },
+  {
+    "id": 810,
+    "hex": "0x032A",
+    "category": "se/combat",
+    "name": "SE:Mauthedoog Roar @C85_5A",
+    "path": "res://assets/audio/se/combat/810_mauthedoog_roar.wav"
+  },
+  {
+    "id": 811,
+    "hex": "0x032B",
+    "category": "se/combat",
+    "name": "SE:Mauthedoog Bite @C85_5B",
+    "path": "res://assets/audio/se/combat/811_mauthedoog_bite.wav"
+  },
+  {
+    "id": 812,
+    "hex": "0x032C",
+    "category": "se/combat",
+    "name": "SE:Mauthedoog Howl @C85_5C",
+    "path": "res://assets/audio/se/combat/812_mauthedoog_howl.wav"
+  },
+  {
+    "id": 814,
+    "hex": "0x032E",
+    "category": "se/combat",
+    "name": "SE:Gargoyle battle cry @C85_5E",
+    "path": "res://assets/audio/se/combat/814_gargoyle_battle_cry.wav"
+  },
+  {
+    "id": 815,
+    "hex": "0x032F",
+    "category": "se/combat",
+    "name": "SE:Gorgon casting spell 1 @C85_61",
+    "path": "res://assets/audio/se/combat/815_gorgon_casting_spell_1.wav"
+  },
+  {
+    "id": 816,
+    "hex": "0x0330",
+    "category": "se/combat",
+    "name": "SE:Gorgon casting spell 2 @C85_62",
+    "path": "res://assets/audio/se/combat/816_gorgon_casting_spell_2.wav"
+  },
+  {
+    "id": 817,
+    "hex": "0x0331",
+    "category": "se/combat",
+    "name": "SE:Gorgon scream @C85_63",
+    "path": "res://assets/audio/se/combat/817_gorgon_scream.wav"
+  },
+  {
+    "id": 818,
+    "hex": "0x0332",
+    "category": "se/combat",
+    "name": "SE:Gargoyle laugh @C85_5F",
+    "path": "res://assets/audio/se/combat/818_gargoyle_laugh.wav"
+  },
+  {
+    "id": 820,
+    "hex": "0x0334",
+    "category": "se/combat",
+    "name": "SE:Revenant Step @C85_66",
+    "path": "res://assets/audio/se/combat/820_revenant_step.wav"
+  },
+  {
+    "id": 821,
+    "hex": "0x0335",
+    "category": "se/combat",
+    "name": "SE:Entombed Step @C85_66",
+    "path": "res://assets/audio/se/combat/821_entombed_step.wav"
+  },
+  {
+    "id": 822,
+    "hex": "0x0336",
+    "category": "se/combat",
+    "name": "SE:Bonewalker Step @C85_67",
+    "path": "res://assets/audio/se/combat/822_bonewalker_step.wav"
+  },
+  {
+    "id": 823,
+    "hex": "0x0337",
+    "category": "se/combat",
+    "name": "SE:Wight Step @C85_67",
+    "path": "res://assets/audio/se/combat/823_wight_step.wav"
+  },
+  {
+    "id": 824,
+    "hex": "0x0338",
+    "category": "se/combat",
+    "name": "SE:Bael Step @C85_59",
+    "path": "res://assets/audio/se/combat/824_bael_step.wav"
+  },
+  {
+    "id": 825,
+    "hex": "0x0339",
+    "category": "se/combat",
+    "name": "SE:Elder Bael Step @C85_59",
+    "path": "res://assets/audio/se/combat/825_elder_bael_step.wav"
+  },
+  {
+    "id": 826,
+    "hex": "0x033A",
+    "category": "se/combat",
+    "name": "SE:Mauthedoog Step @C85_59",
+    "path": "res://assets/audio/se/combat/826_mauthedoog_step.wav"
+  },
+  {
+    "id": 827,
+    "hex": "0x033B",
+    "category": "se/combat",
+    "name": "SE:Gwyllgi Step @C85_59",
+    "path": "res://assets/audio/se/combat/827_gwyllgi_step.wav"
+  },
+  {
+    "id": 830,
+    "hex": "0x033E",
+    "category": "se/combat",
+    "name": "SE:@C85_66 revenant move SFE",
+    "path": "res://assets/audio/se/combat/830_revenant_move_sfe.wav"
+  },
+  {
+    "id": 831,
+    "hex": "0x033F",
+    "category": "se/combat",
+    "name": "SE:@C85_66 revenant move SFE",
+    "path": "res://assets/audio/se/combat/831_revenant_move_sfe.wav"
+  },
+  {
+    "id": 832,
+    "hex": "0x0340",
+    "category": "se/combat",
+    "name": "SE:@C85_67 bonewalker move SFE",
+    "path": "res://assets/audio/se/combat/832_bonewalker_move_sfe.wav"
+  },
+  {
+    "id": 833,
+    "hex": "0x0341",
+    "category": "se/combat",
+    "name": "SE:@C85_67 bonewalker move SFE",
+    "path": "res://assets/audio/se/combat/833_bonewalker_move_sfe.wav"
+  },
+  {
+    "id": 834,
+    "hex": "0x0342",
+    "category": "se/combat",
+    "name": "SE:@C85_59 bael move SFE",
+    "path": "res://assets/audio/se/combat/834_bael_move_sfe.wav"
+  },
+  {
+    "id": 835,
+    "hex": "0x0343",
+    "category": "se/combat",
+    "name": "SE:@C85_59 bael move SFE",
+    "path": "res://assets/audio/se/combat/835_bael_move_sfe.wav"
+  },
+  {
+    "id": 836,
+    "hex": "0x0344",
+    "category": "se/combat",
+    "name": "SE:@C85_59 bael move SFE",
+    "path": "res://assets/audio/se/combat/836_bael_move_sfe.wav"
+  },
+  {
+    "id": 837,
+    "hex": "0x0345",
+    "category": "se/combat",
+    "name": "SE:@C85_59 bael move SFE",
+    "path": "res://assets/audio/se/combat/837_bael_move_sfe.wav"
+  },
+  {
+    "id": 840,
+    "hex": "0x0348",
+    "category": "se/combat",
+    "name": "SE:@C85_66 revenant move SFE",
+    "path": "res://assets/audio/se/combat/840_revenant_move_sfe.wav"
+  },
+  {
+    "id": 841,
+    "hex": "0x0349",
+    "category": "se/combat",
+    "name": "SE:@C85_66 revenant move SFE",
+    "path": "res://assets/audio/se/combat/841_revenant_move_sfe.wav"
+  },
+  {
+    "id": 842,
+    "hex": "0x034A",
+    "category": "se/combat",
+    "name": "SE:@C85_67 bonewalker move SFE",
+    "path": "res://assets/audio/se/combat/842_bonewalker_move_sfe.wav"
+  },
+  {
+    "id": 843,
+    "hex": "0x034B",
+    "category": "se/combat",
+    "name": "SE:@C85_67 bonewalker move SFE",
+    "path": "res://assets/audio/se/combat/843_bonewalker_move_sfe.wav"
+  },
+  {
+    "id": 844,
+    "hex": "0x034C",
+    "category": "se/combat",
+    "name": "SE:@C85_59 bael move SFE",
+    "path": "res://assets/audio/se/combat/844_bael_move_sfe.wav"
+  },
+  {
+    "id": 845,
+    "hex": "0x034D",
+    "category": "se/combat",
+    "name": "SE:@C85_59 bael move SFE",
+    "path": "res://assets/audio/se/combat/845_bael_move_sfe.wav"
+  },
+  {
+    "id": 846,
+    "hex": "0x034E",
+    "category": "se/combat",
+    "name": "SE:@C85_59 bael move SFE",
+    "path": "res://assets/audio/se/combat/846_bael_move_sfe.wav"
+  },
+  {
+    "id": 847,
+    "hex": "0x034F",
+    "category": "se/combat",
+    "name": "SE:@C85_59 bael move SFE",
+    "path": "res://assets/audio/se/combat/847_bael_move_sfe.wav"
+  },
+  {
+    "id": 850,
+    "hex": "0x0352",
+    "category": "se/combat",
+    "name": "SE:@C85_66 revenant move SFE",
+    "path": "res://assets/audio/se/combat/850_revenant_move_sfe.wav"
+  },
+  {
+    "id": 851,
+    "hex": "0x0353",
+    "category": "se/combat",
+    "name": "SE:@C85_66 revenant move SFE",
+    "path": "res://assets/audio/se/combat/851_revenant_move_sfe.wav"
+  },
+  {
+    "id": 852,
+    "hex": "0x0354",
+    "category": "se/combat",
+    "name": "SE:@C85_67 bonewalker move SFE",
+    "path": "res://assets/audio/se/combat/852_bonewalker_move_sfe.wav"
+  },
+  {
+    "id": 853,
+    "hex": "0x0355",
+    "category": "se/combat",
+    "name": "SE:@C85_67 bonewalker move SFE",
+    "path": "res://assets/audio/se/combat/853_bonewalker_move_sfe.wav"
+  },
+  {
+    "id": 854,
+    "hex": "0x0356",
+    "category": "se/combat",
+    "name": "SE:@C85_59 bael move SFE",
+    "path": "res://assets/audio/se/combat/854_bael_move_sfe.wav"
+  },
+  {
+    "id": 855,
+    "hex": "0x0357",
+    "category": "se/combat",
+    "name": "SE:@C85_59 bael move SFE",
+    "path": "res://assets/audio/se/combat/855_bael_move_sfe.wav"
+  },
+  {
+    "id": 856,
+    "hex": "0x0358",
+    "category": "se/combat",
+    "name": "SE:@C85_59 bael move SFE",
+    "path": "res://assets/audio/se/combat/856_bael_move_sfe.wav"
+  },
+  {
+    "id": 857,
+    "hex": "0x0359",
+    "category": "se/combat",
+    "name": "SE:@C85_59 bael move SFE",
+    "path": "res://assets/audio/se/combat/857_bael_move_sfe.wav"
+  },
+  {
+    "id": 860,
+    "hex": "0x035C",
+    "category": "se/combat",
+    "name": "SE:@C85_66 revenant move SFE",
+    "path": "res://assets/audio/se/combat/860_revenant_move_sfe.wav"
+  },
+  {
+    "id": 861,
+    "hex": "0x035D",
+    "category": "se/combat",
+    "name": "SE:@C85_66 revenant move SFE",
+    "path": "res://assets/audio/se/combat/861_revenant_move_sfe.wav"
+  },
+  {
+    "id": 862,
+    "hex": "0x035E",
+    "category": "se/combat",
+    "name": "SE:@C85_67 bonewalker move SFE",
+    "path": "res://assets/audio/se/combat/862_bonewalker_move_sfe.wav"
+  },
+  {
+    "id": 863,
+    "hex": "0x035F",
+    "category": "se/combat",
+    "name": "SE:@C85_67 bonewalker move SFE",
+    "path": "res://assets/audio/se/combat/863_bonewalker_move_sfe.wav"
+  },
+  {
+    "id": 864,
+    "hex": "0x0360",
+    "category": "se/combat",
+    "name": "SE:@C85_59 bael move SFE",
+    "path": "res://assets/audio/se/combat/864_bael_move_sfe.wav"
+  },
+  {
+    "id": 865,
+    "hex": "0x0361",
+    "category": "se/combat",
+    "name": "SE:@C85_59 bael move SFE",
+    "path": "res://assets/audio/se/combat/865_bael_move_sfe.wav"
+  },
+  {
+    "id": 866,
+    "hex": "0x0362",
+    "category": "se/combat",
+    "name": "SE:@C85_59 bael move SFE",
+    "path": "res://assets/audio/se/combat/866_bael_move_sfe.wav"
+  },
+  {
+    "id": 867,
+    "hex": "0x0363",
+    "category": "se/combat",
+    "name": "SE:@C85_59 bael move SFE",
+    "path": "res://assets/audio/se/combat/867_bael_move_sfe.wav"
+  },
+  {
+    "id": 870,
+    "hex": "0x0366",
+    "category": "se/combat",
+    "name": "SE:@C85_66 revenant move SFE",
+    "path": "res://assets/audio/se/combat/870_revenant_move_sfe.wav"
+  },
+  {
+    "id": 871,
+    "hex": "0x0367",
+    "category": "se/combat",
+    "name": "SE:@C85_66 revenant move SFE",
+    "path": "res://assets/audio/se/combat/871_revenant_move_sfe.wav"
+  },
+  {
+    "id": 872,
+    "hex": "0x0368",
+    "category": "se/combat",
+    "name": "SE:@C85_67 bonewalker move SFE",
+    "path": "res://assets/audio/se/combat/872_bonewalker_move_sfe.wav"
+  },
+  {
+    "id": 873,
+    "hex": "0x0369",
+    "category": "se/combat",
+    "name": "SE:@C85_67 bonewalker move SFE",
+    "path": "res://assets/audio/se/combat/873_bonewalker_move_sfe.wav"
+  },
+  {
+    "id": 874,
+    "hex": "0x036A",
+    "category": "se/combat",
+    "name": "SE:@C85_59 bael move SFE",
+    "path": "res://assets/audio/se/combat/874_bael_move_sfe.wav"
+  },
+  {
+    "id": 875,
+    "hex": "0x036B",
+    "category": "se/combat",
+    "name": "SE:@C85_59 bael move SFE",
+    "path": "res://assets/audio/se/combat/875_bael_move_sfe.wav"
+  },
+  {
+    "id": 876,
+    "hex": "0x036C",
+    "category": "se/combat",
+    "name": "SE:@C85_59 bael move SFE",
+    "path": "res://assets/audio/se/combat/876_bael_move_sfe.wav"
+  },
+  {
+    "id": 877,
+    "hex": "0x036D",
+    "category": "se/combat",
+    "name": "SE:@C85_59 bael move SFE",
+    "path": "res://assets/audio/se/combat/877_bael_move_sfe.wav"
+  },
+  {
+    "id": 880,
+    "hex": "0x0370",
+    "category": "se/combat",
+    "name": "SE:@C85_66 revenant move SFE",
+    "path": "res://assets/audio/se/combat/880_revenant_move_sfe.wav"
+  },
+  {
+    "id": 881,
+    "hex": "0x0371",
+    "category": "se/combat",
+    "name": "SE:@C85_66 revenant move SFE",
+    "path": "res://assets/audio/se/combat/881_revenant_move_sfe.wav"
+  },
+  {
+    "id": 882,
+    "hex": "0x0372",
+    "category": "se/combat",
+    "name": "SE:@C85_67 bonewalker move SFE",
+    "path": "res://assets/audio/se/combat/882_bonewalker_move_sfe.wav"
+  },
+  {
+    "id": 883,
+    "hex": "0x0373",
+    "category": "se/combat",
+    "name": "SE:@C85_67 bonewalker move SFE",
+    "path": "res://assets/audio/se/combat/883_bonewalker_move_sfe.wav"
+  },
+  {
+    "id": 884,
+    "hex": "0x0374",
+    "category": "se/combat",
+    "name": "SE:@C85_59 bael move SFE",
+    "path": "res://assets/audio/se/combat/884_bael_move_sfe.wav"
+  },
+  {
+    "id": 885,
+    "hex": "0x0375",
+    "category": "se/combat",
+    "name": "SE:@C85_59 bael move SFE",
+    "path": "res://assets/audio/se/combat/885_bael_move_sfe.wav"
+  },
+  {
+    "id": 886,
+    "hex": "0x0376",
+    "category": "se/combat",
+    "name": "SE:@C85_59 bael move SFE",
+    "path": "res://assets/audio/se/combat/886_bael_move_sfe.wav"
+  },
+  {
+    "id": 887,
+    "hex": "0x0377",
+    "category": "se/combat",
+    "name": "SE:@C85_59 bael move SFE",
+    "path": "res://assets/audio/se/combat/887_bael_move_sfe.wav"
+  },
+  {
+    "id": 890,
+    "hex": "0x037A",
+    "category": "se/combat",
+    "name": "SE:@C85_76 Burn. booo SFE",
+    "path": "res://assets/audio/se/combat/890_burn_booo_sfe.wav"
+  },
+  {
+    "id": 891,
+    "hex": "0x037B",
+    "category": "se/combat",
+    "name": "SE:Dragon roar @C85_77",
+    "path": "res://assets/audio/se/combat/891_dragon_roar.wav"
+  },
+  {
+    "id": 892,
+    "hex": "0x037C",
+    "category": "se/combat",
+    "name": "SE:Mage knight magic sound @C85_79",
+    "path": "res://assets/audio/se/combat/892_mage_knight_magic_sound.wav"
+  },
+  {
+    "id": 893,
+    "hex": "0x037D",
+    "category": "se/combat",
+    "name": "SE:@C85_74 bonewalker critical SFE",
+    "path": "res://assets/audio/se/combat/893_bonewalker_critical_sfe.wav"
+  },
+  {
+    "id": 894,
+    "hex": "0x037E",
+    "category": "se/combat",
+    "name": "SE:Charging sound",
+    "path": "res://assets/audio/se/combat/894_charging_sound.wav"
+  },
+  {
+    "id": 895,
+    "hex": "0x037F",
+    "category": "se/combat",
+    "name": "SE:Mage knight crit sound (Similar to Shaman) @C85_7A",
+    "path": "res://assets/audio/se/combat/895_mage_knight_crit_sound_similar_to_shaman.wav"
+  },
+  {
+    "id": 896,
+    "hex": "0x0380",
+    "category": "se/combat",
+    "name": "SE:Dragon roar with wind on bg",
+    "path": "res://assets/audio/se/combat/896_dragon_roar_with_wind_on_bg.wav"
+  },
+  {
+    "id": 900,
+    "hex": "0x0384",
+    "category": "se/combat",
+    "name": "SE:Dark magic (one of the monster spells?)",
+    "path": "res://assets/audio/se/combat/900_dark_magic_one_of_the_monster_spells.wav"
+  },
+  {
+    "id": 940,
+    "hex": "0x03AC",
+    "category": "se/combat",
+    "name": "SE:Gleipnir Rune and Fire",
+    "path": "res://assets/audio/se/combat/940_gleipnir_rune_and_fire.wav"
+  },
+  {
+    "id": 941,
+    "hex": "0x03AD",
+    "category": "se/combat",
+    "name": "SE:Gleipnir Hitting",
+    "path": "res://assets/audio/se/combat/941_gleipnir_hitting.wav"
+  },
+  {
+    "id": 943,
+    "hex": "0x03AF",
+    "category": "se/combat",
+    "name": "SE:Naglfar Rune and vortex",
+    "path": "res://assets/audio/se/combat/943_naglfar_rune_and_vortex.wav"
+  },
+  {
+    "id": 944,
+    "hex": "0x03B0",
+    "category": "se/combat",
+    "name": "SE:Naglfar Hitting",
+    "path": "res://assets/audio/se/combat/944_naglfar_hitting.wav"
+  },
+  {
+    "id": 946,
+    "hex": "0x03B2",
+    "category": "se/combat",
+    "name": "SE:Formotiis Magic",
+    "path": "res://assets/audio/se/combat/946_formotiis_magic.wav"
+  },
+  {
+    "id": 947,
+    "hex": "0x03B3",
+    "category": "se/combat",
+    "name": "SE:Formotiis Magic",
+    "path": "res://assets/audio/se/combat/947_formotiis_magic.wav"
+  },
+  {
+    "id": 949,
+    "hex": "0x03B5",
+    "category": "se/combat",
+    "name": "SE:Excalibur wind clouds",
+    "path": "res://assets/audio/se/combat/949_excalibur_wind_clouds.wav"
+  },
+  {
+    "id": 950,
+    "hex": "0x03B6",
+    "category": "se/combat",
+    "name": "SE:Demon Surge",
+    "path": "res://assets/audio/se/combat/950_demon_surge.wav"
+  },
+  {
+    "id": 951,
+    "hex": "0x03B7",
+    "category": "se/combat",
+    "name": "SE:Gorgon attacking @C85_60",
+    "path": "res://assets/audio/se/combat/951_gorgon_attacking.wav"
+  },
+  {
+    "id": 952,
+    "hex": "0x03B8",
+    "category": "se/combat",
+    "name": "SE:Stone 1 SFX",
+    "path": "res://assets/audio/se/combat/952_stone_1_sfx.wav"
+  },
+  {
+    "id": 953,
+    "hex": "0x03B9",
+    "category": "se/combat",
+    "name": "SE:Stone 2 SFX",
+    "path": "res://assets/audio/se/combat/953_stone_2_sfx.wav"
+  },
+  {
+    "id": 954,
+    "hex": "0x03BA",
+    "category": "se/combat",
+    "name": "SE:Stone Map SFX",
+    "path": "res://assets/audio/se/combat/954_stone_map_sfx.wav"
+  },
+  {
+    "id": 955,
+    "hex": "0x03BB",
+    "category": "se/combat",
+    "name": "SE:Manakete Myrrh step",
+    "path": "res://assets/audio/se/combat/955_manakete_myrrh_step.wav"
+  },
+  {
+    "id": 956,
+    "hex": "0x03BC",
+    "category": "se/combat",
+    "name": "SE:ch18 Someone's ftep",
+    "path": "res://assets/audio/se/combat/956_ch18_someone_s_ftep.wav"
+  },
+  {
+    "id": 957,
+    "hex": "0x03BD",
+    "category": "se/combat",
+    "name": "SE:[[Unknown,Tell me if you know!]]",
+    "path": "res://assets/audio/se/combat/957_sfx_957.wav"
+  },
+  {
+    "id": 958,
+    "hex": "0x03BE",
+    "category": "se/combat",
+    "name": "SE:[[Unknown,Tell me if you know!]]",
+    "path": "res://assets/audio/se/combat/958_sfx_958.wav"
+  },
+  {
+    "id": 959,
+    "hex": "0x03BF",
+    "category": "se/combat",
+    "name": "SE:Summon SFX",
+    "path": "res://assets/audio/se/combat/959_summon_sfx.wav"
+  },
+  {
+    "id": 960,
+    "hex": "0x03C0",
+    "category": "se/combat",
+    "name": "SE:Mogall combat sounds 1 @C85_68",
+    "path": "res://assets/audio/se/combat/960_mogall_combat_sounds_1.wav"
+  },
+  {
+    "id": 962,
+    "hex": "0x03C2",
+    "category": "se/combat",
+    "name": "SE:Mogall combat sounds 2 @C85_6A",
+    "path": "res://assets/audio/se/combat/962_mogall_combat_sounds_2.wav"
+  },
+  {
+    "id": 963,
+    "hex": "0x03C3",
+    "category": "se/combat",
+    "name": "SE:Mogall combat sounds 3 @C85_6B",
+    "path": "res://assets/audio/se/combat/963_mogall_combat_sounds_3.wav"
+  },
+  {
+    "id": 964,
+    "hex": "0x03C4",
+    "category": "se/combat",
+    "name": "SE:Mogall combat sounds 4 @C85_6C",
+    "path": "res://assets/audio/se/combat/964_mogall_combat_sounds_4.wav"
+  },
+  {
+    "id": 966,
+    "hex": "0x03C6",
+    "category": "se/combat",
+    "name": "SE:Evil Eye",
+    "path": "res://assets/audio/se/combat/966_evil_eye.wav"
+  },
+  {
+    "id": 967,
+    "hex": "0x03C7",
+    "category": "se/combat",
+    "name": "SE:Crimson Eye",
+    "path": "res://assets/audio/se/combat/967_crimson_eye.wav"
+  },
+  {
+    "id": 969,
+    "hex": "0x03C9",
+    "category": "se/combat",
+    "name": "SE:Egg grow",
+    "path": "res://assets/audio/se/combat/969_egg_grow.wav"
+  },
+  {
+    "id": 970,
+    "hex": "0x03CA",
+    "category": "se/combat",
+    "name": "SE:Egg birth",
+    "path": "res://assets/audio/se/combat/970_egg_birth.wav"
+  },
+  {
+    "id": 973,
+    "hex": "0x03CD",
+    "category": "bgm",
+    "name": "track_973",
+    "path": "res://assets/audio/bgm/973_track_973.ogg"
+  },
+  {
+    "id": 975,
+    "hex": "0x03CF",
+    "category": "se/combat",
+    "name": "SE:@C85_1F @C85_20 @C85_21",
+    "path": "res://assets/audio/se/combat/975_sfx_975.wav"
+  },
+  {
+    "id": 976,
+    "hex": "0x03D0",
+    "category": "se/combat",
+    "name": "SE:[[Unknown,Tell me if you know!]]",
+    "path": "res://assets/audio/se/combat/976_sfx_976.wav"
+  },
+  {
+    "id": 977,
+    "hex": "0x03D1",
+    "category": "se/combat",
+    "name": "SE:Activate Skill Animation",
+    "path": "res://assets/audio/se/combat/977_activate_skill_animation.wav"
+  },
+  {
+    "id": 978,
+    "hex": "0x03D2",
+    "category": "se/combat",
+    "name": "SE:[[Unknown,Tell me if you know!]]",
+    "path": "res://assets/audio/se/combat/978_sfx_978.wav"
+  },
+  {
+    "id": 979,
+    "hex": "0x03D3",
+    "category": "se/combat",
+    "name": "SE:Ivaldi 1",
+    "path": "res://assets/audio/se/combat/979_ivaldi_1.wav"
+  },
+  {
+    "id": 980,
+    "hex": "0x03D4",
+    "category": "se/combat",
+    "name": "SE:Ivaldi 2",
+    "path": "res://assets/audio/se/combat/980_ivaldi_2.wav"
+  },
+  {
+    "id": 981,
+    "hex": "0x03D5",
+    "category": "se/combat",
+    "name": "SE:Shadowshot fire",
+    "path": "res://assets/audio/se/combat/981_shadowshot_fire.wav"
+  },
+  {
+    "id": 982,
+    "hex": "0x03D6",
+    "category": "se/combat",
+    "name": "SE:Shadowshot hitting",
+    "path": "res://assets/audio/se/combat/982_shadowshot_hitting.wav"
+  },
+  {
+    "id": 997,
+    "hex": "0x03E5",
+    "category": "se/combat",
+    "name": "SE:Using Promotion SE1",
+    "path": "res://assets/audio/se/combat/997_using_promotion_se1.wav"
+  },
+  {
+    "id": 998,
+    "hex": "0x03E6",
+    "category": "se/combat",
+    "name": "SE:Using Promotion SE2 maybe",
+    "path": "res://assets/audio/se/combat/998_using_promotion_se2_maybe.wav"
+  }
+]

@@ -2,6 +2,7 @@ class_name BattleAnimationPlayback
 extends RefCounted
 
 const Actions = preload("res://scripts/battle_animation_actions.gd")
+const COMBAT_AUDIO := preload("res://scripts/combat_audio.gd")
 
 
 ## Synchronizes actor clips, spell effects and per-resource impact markers.
@@ -20,6 +21,7 @@ static func magic_strike(ba: Node2D, sprite: AnimatedSprite2D, critical: bool) -
 		loop = &"magic_loop"
 	sprite.play(loop)
 	sprite.set_frame_and_progress(0, 0.0)
+	COMBAT_AUDIO.play_cast(ba._strike_attacker.current_weapon)
 	var effect: StringName = ba._magic_effect_name()
 	if ba.magic_anim.sprite_frames != null and ba.magic_anim.sprite_frames.has_animation(effect):
 		ba.magic_anim.stop()

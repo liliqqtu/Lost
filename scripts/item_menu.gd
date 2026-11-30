@@ -14,6 +14,9 @@ class_name ItemMenu
 signal closed
 signal item_used
 
+var special_item_handler: Callable = Callable()
+var last_used_effect: Dictionary = {}
+
 const ITEM_ROW_SCENE := preload("res://scene/ui/itemrow.tscn")
 ##手光标场景（与运输队面板同一实现模式）
 const CURSOR_HAND_SCENE := preload("res://scene/ui/cursorhand.tscn")
@@ -131,6 +134,7 @@ func handle_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("yes"):
 		_confirm()
 	elif event.is_action_pressed("no"):
+		AudioManager.play_se(AudioCatalog.UI_CANCEL)
 		close()
 		closed.emit()
 	elif event.is_action_pressed("R"):
@@ -182,6 +186,8 @@ func _resize_panel() -> void:
 func _move(dir: int) -> void:
 	if unit.inventory.is_empty():
 		return
+	if unit.inventory.size() > 1:
+		AudioManager.play_se(AudioCatalog.UI_MOVE)
 	_index = wrapi(_index + dir, 0, unit.inventory.size())
 	_refresh()
 
@@ -189,20 +195,40 @@ func _move(dir: int) -> void:
 ##确认：消耗品使用 / 武器换装
 func _confirm() -> void:
 	if _index >= unit.inventory.size():
+		AudioManager.play_se(AudioCatalog.UI_INVALID)
 		return
 	var item: Item = unit.inventory[_index]
 	if item.is_consumable():
-		##使用消耗品：由 Unit 结算（回血/扣耐久/耗尽移除），成功后通知 BattleManager 结束行动
+		##使用消耗品：由 Unit 结算（回血/扣耐久/耗尽移除），成功后记录回血量并通知 BattleManager 播放特效与结束行动
+		var before_hp := unit.hp
 		if unit.use_item(item):
+			last_used_effect = {
+				"kind": &"heal",
+				"item": item,
+				"before_hp": before_hp,
+				"after_hp": unit.hp,
+				"healed": unit.hp - before_hp,
+			}
+			AudioManager.play_se(AudioCatalog.UI_CONFIRM)
 			item_used.emit()
+		else:
+			AudioManager.play_se(AudioCatalog.UI_INVALID)
+	elif special_item_handler.is_valid() and special_item_handler.call(unit, item):
+		last_used_effect = {}
+		AudioManager.play_se(AudioCatalog.UI_CONFIRM)
+		item_used.emit()
 	elif item.is_weapon():
 		##换装：通过 Unit.equip_item 保证 current_weapon 一定来自 inventory（并移至首位）
 		##武器等级不足时 equip_item 返回 false（升级系统），提示后不换装
 		if not unit.equip_item(item):
+			AudioManager.play_se(AudioCatalog.UI_INVALID)
 			print("%s 武器等级不足，无法装备 %s" % [unit.unit_name, item.display_name])
 		else:
+			AudioManager.play_se(AudioCatalog.UI_CONFIRM)
 			_index = 0
 		_refresh()
+	else:
+		AudioManager.play_se(AudioCatalog.UI_INVALID)
 
 
 ##刷新列表 / 手光标 / 选中高亮（多余行隐藏，背景随行数收缩）

@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://2ng2lqq7g4mt" path="res://scene/character/units/player_team/isar/isar.gd" id="1_2b1tr"]
 [ext_resource type="Script" uid="uid://ki2tfb5awnwe" path="res://scripts/item.gd" id="2_x3s12"]
-[ext_resource type="Resource" uid="uid://1tqsb36g6g2l" path="res://data/items/weapon_fire.tres" id="3_6gtc4"]
+[ext_resource type="Resource" path="res://data/items/fe8/fire.tres" id="3_6gtc4"]
+[ext_resource type="Resource" path="res://data/items/fe8/iron_sword.tres" id="3_sword"]
+[ext_resource type="Resource" uid="uid://d1dvhals2hcah" path="res://data/items/fe8/vulnerary.tres" id="3_vul"]
 [ext_resource type="Resource" uid="uid://cae6xpinabrdi" path="res://data/class_data/isar.tres" id="4_6gtc4"]
 [ext_resource type="SpriteFrames" uid="uid://cjfucaeqdw32o" path="res://data/battle_animation_tres/Isar.tres" id="5_eemy6"]
 [ext_resource type="SpriteFrames" uid="uid://cpiuujm6h5mio" path="res://data/map_sprite_frames/Sage_sprite_frames.tres" id="7_4a17m"]
@@ -10,33 +12,40 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_71hhi"]
 shader = ExtResource("9_o6tdu")
+shader_parameter/team = 0
 shader_parameter/grayscale = false
 shader_parameter/red_tint = false
 shader_parameter/remove_background = true
 
 [node name="Isar" type="Node2D" unique_id=2028581135]
 script = ExtResource("1_2b1tr")
-inventory = Array[ExtResource("2_x3s12")]([ExtResource("3_6gtc4")])
-class_data = ExtResource("4_6gtc4")
-weapon_xp = {0: 71, 4: 71, 5: 71, 7: 71}
-unit_id = &"isar"
 unit_name = "伊萨尔"
+unit_id = &"isar"
 info = "一位知识渊博的贤者，人们尊称他为“诗人”"
+class_data = ExtResource("4_6gtc4")
 lv = 1
-rank_sword = 2
-rank_anima = 2
-rank_dark = 2
-rank_staff = 2
-max_hp = 30
-hp = 30
-str = 9
-mag = 14
-skl = 14
-spd = 13
-def_h = 10
-res = 14
-luk = 20
-con = 12
+move = 6
+max_hp = 27
+hp = 27
+str = 8
+mag = 10
+skl = 12
+spd = 11
+def_h = 8
+res = 8
+luk = 13
+con = 10
+inventory = Array[ExtResource("2_x3s12")]([ExtResource("3_6gtc4"), ExtResource("3_sword"), ExtResource("3_vul")])
+rank_sword = 4
+rank_anima = 4
+rank_dark = 4
+rank_staff = 4
+weapon_xp = {
+0: 71,
+4: 71,
+5: 71,
+7: 71
+}
 talk = "忒"
 battle_frames = ExtResource("5_eemy6")
 

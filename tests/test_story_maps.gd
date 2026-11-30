@@ -26,10 +26,13 @@ func _ready() -> void:
 					var color := image.get_pixel(atlas_cell.x*16+x, atlas_cell.y*16+y)
 					if color.a > 0.1 and maxf(color.r, maxf(color.g, color.b)) > 0.08:
 						visible = true
+						break
+				if visible:
+					break
 			check(visible, "Blank atlas cell in chapter %d at %s" % [chapter, cell])
 			if data != null and data.get_custom_data("Name") == "墙壁":
 				var texture_path := source.texture.resource_path
-				check(texture_path.contains("Temple") if chapter == 3 else not texture_path.contains("Temple"), "Temple masonry leaked into ordinary buildings")
+				check(texture_path.contains("temple") if chapter == 3 else not texture_path.contains("Temple"), "Temple masonry leaked into ordinary buildings")
 		# Scripted floor/wall changes must resolve to this chapter's own atlas.
 		var event_cell := Vector2i(4, 10) if chapter == 3 else Vector2i(14, 7)
 		var saved_source := map.get_cell_source_id(event_cell)

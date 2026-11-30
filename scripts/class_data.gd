@@ -79,3 +79,33 @@ enum EnemyObjective { NONE, RAID_VILLAGE, LOOT_CHEST }
 @export_group("敌军地图行为")
 ## 敌军职业会优先寻路前往关卡允许的村庄或宝箱。
 @export_enum("无", "破坏村庄", "开启宝箱") var enemy_objective: int = EnemyObjective.NONE
+@export_group("克制特征标签")
+## 职业特效标签：armor / cavalry / flier / dragon / monster / swordsman；留空时按职业名与骑乘类型自动兜底。
+@export var class_traits: Array[StringName] = []
+
+
+func has_trait(trait_name: StringName) -> bool:
+	if class_traits.has(trait_name):
+		return true
+	var path := resource_path.to_lower()
+	match trait_name:
+		&"armor":
+			return job_name in ["重甲兵", "重甲骑士", "将军", "重骑士", "断风寨主"] \
+				or path.contains("knight") and not path.contains("mage_knight") and not path.contains("pegasus") and not path.contains("falcon") and not path.contains("wyvern") \
+				or path.contains("general") or path.contains("cade") or path.contains("boss_brett")
+		&"flier":
+			return job_name in ["天马骑士", "圣天马骑士", "龙骑士", "龙骑统帅"] \
+				or path.contains("pegasus") or path.contains("falcon") or path.contains("wyvern") or path.contains("adaella")
+		&"cavalry":
+			if has_trait(&"flier"):
+				return false
+			return mount_type != MountType.FOOT \
+				or job_name in ["轻骑士", "圣骑士", "自由骑士", "重骑士", "公爵骑士", "游牧民", "游牧骑兵", "魔法骑士", "女武神", "神官骑士"]
+		&"dragon":
+			return job_name in ["龙骑士", "龙骑统帅", "龙人", "魔龙"] \
+				or path.contains("wyvern") or path.contains("manakete")
+		&"monster":
+			return job_name in ["魔物"] or path.contains("story_beast")
+		&"swordsman":
+			return job_name in ["剑士", "剑圣", "佣兵", "勇者", "盗贼", "刺客", "侠盗"]
+	return false

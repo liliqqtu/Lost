@@ -7,7 +7,7 @@ extends Control
 ##用法：open(lines, portraits, bg) 播放，closed 信号通知播完
 ##  lines 每项 {"speaker": 名字, "text": 台词, "side": "left1"/"left2"/"right1"/"right2"}
 ##  系统提示（如"获得了伤药！"）省略 side，不显示肖像与气泡
-##  portraits：{说话人名: Texture2D}，右侧槽强制水平翻转（人物默认面向右侧，以文档为准）
+##  portraits：{说话人名: Texture2D}，所有源图在导入 Godot 前统一面向左侧；仅在左侧槽（left1/left2）显示时水平翻转以朝向对话中心
 ##逐字显示：yes/no 打字中=立即显示完整句 / 打字完=下一句；"start"=跳过全部
 ##输入由 BattleManager 在 DIALOGUE 状态转发到 handle_input"""
 
@@ -82,9 +82,10 @@ func open(lines: Array, portraits: Dictionary = {}, bg_texture: Texture2D = null
 
 ##外部输入入口（由 BattleManager 在 DIALOGUE 状态转发）
 func handle_input(event: InputEvent) -> void:
-	if not _active or not event.is_pressed():
+	if not _active or not event.is_pressed() or event.is_echo():
 		return
 	if event.is_action_pressed("yes") or event.is_action_pressed("no"):
+		AudioManager.play_se(AudioCatalog.UI_CONFIRM)
 		if _typing:
 			_complete_line()
 		else:
@@ -94,6 +95,7 @@ func handle_input(event: InputEvent) -> void:
 			else:
 				_show_line(_index)
 	elif event.is_action_pressed("start"):
+		AudioManager.play_se(AudioCatalog.UI_CONFIRM)
 		_finish()
 
 
@@ -113,6 +115,9 @@ func _clear_all_slots() -> void:
 func _show_line(i: int) -> void:
 	_stop_mouth()
 	var line: Dictionary = _lines[i]
+	var cue: StringName = line.get("cue", &"")
+	if not cue.is_empty():
+		AudioManager.play_se(cue)
 	var speaker: String = line.get("speaker", "")
 	var text: String = line.get("text", "")
 	var side: String = line.get("side", _speaker_sides.get(speaker, ""))
@@ -136,7 +141,7 @@ func _show_line(i: int) -> void:
 	_resize_dialogue(text)
 	arrow.visible = false
 	text_label.visible_characters = 0
-	_start_typing(text)
+	_start_typing(text, cue.is_empty())
 
 
 ##说话者的槽位显示气泡，其余隐藏；系统提示（无槽位）全部隐藏
@@ -176,7 +181,7 @@ func _measure_text(text: String) -> Vector2:
 
 
 ##逐字显示当前句
-func _start_typing(text: String) -> void:
+func _start_typing(text: String, audible: bool) -> void:
 	var total := text.length()
 	if total <= 0:
 		_complete_line()
@@ -185,8 +190,14 @@ func _start_typing(text: String) -> void:
 	if _type_tween != null and _type_tween.is_valid():
 		_type_tween.kill()
 	_type_tween = create_tween()
-	_type_tween.tween_property(text_label, "visible_characters", total, total * CHAR_DELAY)
+	_type_tween.tween_method(_reveal_characters.bind(audible), 0, total, total * CHAR_DELAY)
 	_type_tween.finished.connect(_on_typing_done)
+
+
+func _reveal_characters(count: int, audible: bool) -> void:
+	if audible and count > text_label.visible_characters and is_visible_in_tree():
+		AudioManager.play_se(AudioCatalog.UI_TALK_TICK, 0.02, 0.12, -12.0)
+	text_label.visible_characters = count
 
 
 ##打字自然结束

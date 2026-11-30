@@ -170,6 +170,7 @@ func close() -> void:
 
 func handle_input(event: InputEvent) -> void:
 	if weapons.is_empty():
+		AudioManager.play_se(AudioCatalog.UI_INVALID)
 		cancelled.emit()
 		return
 	if event.is_action_pressed("ui_up"):
@@ -179,12 +180,15 @@ func handle_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("yes"):
 		_confirm()
 	elif event.is_action_pressed("no"):
+		AudioManager.play_se(AudioCatalog.UI_CANCEL)
 		cancelled.emit()
 
 
 func _cycle_index(dir: int) -> void:
 	if weapons.is_empty():
 		return
+	if weapons.size() > 1:
+		AudioManager.play_se(AudioCatalog.UI_MOVE)
 	_index = wrapi(_index + dir, 0, weapons.size())
 	_cursor.position = Vector2(0, 12 + _index * 16)
 	_update_preview_stats()
@@ -192,11 +196,14 @@ func _cycle_index(dir: int) -> void:
 
 func _confirm() -> void:
 	if _index < 0 or _index >= weapons.size():
+		AudioManager.play_se(AudioCatalog.UI_INVALID)
 		return
 	var selected_weapon := weapons[_index]
 	if not _can_weapon_attack(selected_weapon):
+		AudioManager.play_se(AudioCatalog.UI_INVALID)
 		print("该武器无法攻击任何目标！")
 		return
+	AudioManager.play_se(AudioCatalog.UI_CONFIRM)
 	weapon_confirmed.emit(selected_weapon)
 
 

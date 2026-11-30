@@ -22,6 +22,8 @@
 | `con` | 体格 | 武器重量惩罚、救援判定 |
 | `move` | 移动力 | 可消耗的地形移动点 |
 
+下位职业即基础职业 能力上限为20，移动10，体格20
+
 这些都是基础值，装备和技能修正另行计算。初始能力在 `Unit` 中配置，升级成长率与上限在 `ClassData` 中配置。`rank_*` 配置可成长的武器等级上限，当前等级由 `weapon_xp` 决定，二者不要混用。
 
 预留字段已在各自提示中标明当前限制：`Unit.status` 尚无异常状态结算，`Unit.cmd` 仅显示指挥星数，`Skill.aura_targets` 尚未控制光环目标筛选。不要仅凭字段存在就假定对应效果已经实现。
@@ -114,3 +116,16 @@
 1. **积累规则**：我方胜利结算时，双方均登场出战的支援对自动增加 1 点支援值（上限达 A 级门槛）。
 2. **升级触发**：达到门槛后，行动菜单在相邻时动态显示“支援”选项，播放对话后正式升阶。
 3. **加成结算**：曼哈顿距离 $\le 3$ 格生效，根据双方属性（炎/暗/理/雷/冰/光/风）贡献度之和乘以支援等级倍率（C:1x, B:2x, A:3x）。
+
+---
+
+## 五、难度模式与全章兵种驱动布局
+
+1. **双难度模式（`正常` / `困难`）**：
+   - 新建游戏时在 `SaveSlotMenu`（`SELECT_DIFFICULTY`）选择难度；存档元数据保存 `difficulty` 字段。
+   - `SaveSlotMenu` 通过 `data/shader/save_slot_card.gdshader` 将「困难」存档卡渲染为深红色并附加难度角标；「正常」保持原青蓝色卡片。
+   - **战败规则**：剧情强制撤退保护之外的蓝军阵亡时，「正常」模式仅本关退场（`casual_withdrawn = true`）并于下一章满血归队；「困难」模式记入 `SaveManager.fallen_units` 永久阵亡。
+2. **兵种原型与数据驱动关卡 (`enemy_archetypes.gd` / `chapter_layouts.gd` / `chapter_roster.gd`)**：
+   - 0～6 章统一由 `ChapterLayouts.get_layout(chapter, SaveManager.is_hard_difficulty())` 装配；`base` 定义常规编成，`hard_override` 与 `hard_extra` 提供困难模式的额外单位、治疗手、魔道与强度补正。
+   - 敌军数值由 `EnemyArchetypes.compute_stats(type_key, lv, hard)` 按兵种基础值、成长率与难度补正推算后再叠加单兵定制字段。
+   - 数值校验工具：`tools/level_audit.py` 解析全部 `.tscn` 地形、`player_team` 面板与武器/职业 `.tres`，审计全 7 章双难度的落点合法性、全图可达性、兵种克制与伤害/命中/追击/经验曲线。

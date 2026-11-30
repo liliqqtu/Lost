@@ -32,6 +32,8 @@ enum StrikeEffect { NONE, SOL, LETHALITY, ASTRA }
 @export var max_range_delta: int = 0
 
 @export_group("能力修正")
+## 生命值在此百分比及以下时技能生效，0 表示不限制生命值。
+@export_range(0, 100, 1) var hp_threshold_percent := 0
 ## 属性修正字典，如 {"def_h": 2, "res": 2}；某项非零时优先于对应 Bonus 字段，不重复相加。
 @export var stat_modifiers: Dictionary = {}
 ## 力量修正（STR）：影响物理攻击力；可填负数。
@@ -69,6 +71,10 @@ enum StrikeEffect { NONE, SOL, LETHALITY, ASTRA }
 
 func strike_chance(skl: int) -> int:
 	return clampi(floori(skl * strike_chance_per_skl), 0, 100)
+
+
+func is_active_at_hp(hp: int, max_hp: int) -> bool:
+	return hp_threshold_percent == 0 or hp * 100 <= max_hp * hp_threshold_percent
 
 
 ## 取特定属性的加成

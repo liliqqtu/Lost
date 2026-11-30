@@ -316,7 +316,7 @@ static func get_terrain_cost(tile_map: TileMapLayer, cell: Vector2i, move_table:
 		"峰": return move_table.get("高山", -1)
 		"河流": return move_table.get("河", -1)
 		"村庄": return move_table.get("民居", 1)
-		"地板", "逃脱口", "楼梯": return 1
+		"地板", "逃脱口", "楼梯", "宝座": return 1
 		"柱子", "遗迹": return 2
 	return -1
 

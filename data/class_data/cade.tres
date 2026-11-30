@@ -1,7 +1,8 @@
-[gd_resource type="Resource" script_class="ClassData" format=3]
+[gd_resource type="Resource" script_class="ClassData" format=3 uid="uid://clxynsewe1bb"]
 
-[ext_resource type="Script" path="res://scripts/class_data.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/graphics/Character Portrait/cade.png" id="2_portrait"]
+[ext_resource type="Script" uid="uid://b7tgj14glu46f" path="res://scripts/class_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://c6qgb4vdpnc5w" path="res://assets/graphics/Character Portrait/cade.png" id="2_portrait"]
+[ext_resource type="Script" uid="uid://ya11tcahbnio" path="res://scripts/skill.gd" id="3_8iaxp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_portrait"]
 atlas = ExtResource("2_portrait")
@@ -10,11 +11,9 @@ filter_clip = true
 
 [resource]
 script = ExtResource("1")
-class_card = SubResource("AtlasTexture_portrait")
 job_name = "重甲兵"
 job_info = "冷杉堡带铃撤离的守库兵"
-is_promoted = false
-growths_hp = 80
+class_card = SubResource("AtlasTexture_portrait")
 growths_str = 55
 growths_mag = 0
 growths_skl = 35
@@ -22,4 +21,3 @@ growths_spd = 25
 growths_luk = 30
 growths_def_h = 60
 growths_res = 15
-mount_type = 0

@@ -4,6 +4,8 @@ from pathlib import Path
 
 from PIL import Image, ImageOps
 
+from map_idle_sheets import idle_from_story_sheet
+
 ROOT = Path(__file__).resolve().parents[2]
 MAP_DIR = "assets/graphics/map spirt/story"
 ACTORS = ["elaine", "chloe", "oren", "rohan", "adaella", "cade"]
@@ -17,11 +19,15 @@ def silhouette(source: Image.Image, size: tuple[int, int]) -> Image.Image:
     return cropped
 
 
-def write_frames(path: Path, image_path: str, width: int, height: int, animations, *, battle: bool = False):
+def write_frames(path: Path, image_path: str, width: int, height: int, animations, *,
+                 battle: bool = False, idle_path: str | None = None):
     source = (
         '[gd_resource type="SpriteFrames" format=3]\n\n'
-        f'[ext_resource type="Texture2D" path="res://{image_path}" id="1"]\n\n'
+        f'[ext_resource type="Texture2D" path="res://{image_path}" id="1"]\n'
     )
+    if idle_path is not None:
+        source += f'[ext_resource type="Texture2D" path="res://{idle_path}" id="2_idle"]\n'
+    source += "\n"
     count = max(max(indices) for _, indices, _, _ in animations) + 1
     for index in range(count):
         source += (
@@ -29,9 +35,18 @@ def write_frames(path: Path, image_path: str, width: int, height: int, animation
             f'atlas = ExtResource("1")\nregion = Rect2({index * width}, 0, {width}, {height})\n'
             'filter_clip = true\n\n'
         )
+    if idle_path is not None:
+        idle_indices = next(indices for name, indices, _, _ in animations if name == "idle")
+        for index in sorted(set(idle_indices)):
+            source += (
+                f'[sub_resource type="AtlasTexture" id="IdleFrame_{index}"]\n'
+                f'atlas = ExtResource("2_idle")\nregion = Rect2(0, {index * 32}, 16, 32)\n'
+                'filter_clip = true\n\n'
+            )
     encoded = []
     for name, indices, loop, speed in animations:
-        frames = ", ".join(f'{{"duration": 1.0, "texture": SubResource("Frame_{index}")}}' for index in indices)
+        prefix = "IdleFrame" if name == "idle" and idle_path is not None else "Frame"
+        frames = ", ".join(f'{{"duration": 1.0, "texture": SubResource("{prefix}_{index}")}}' for index in indices)
         encoded.append(f'{{"frames": [{frames}], "loop": {str(loop).lower()}, "name": &"{name}", "speed": {speed}.0}}')
     source += "[resource]\nanimations = [\n" + ",\n".join(encoded) + "\n]\n"
     if battle:
@@ -52,11 +67,14 @@ def bake_map_unit(name: str, source: Image.Image):
     if name in ("elaine", "rohan", "adaella", "beast"):
         pose = ImageOps.mirror(pose)
     rel = f"{MAP_DIR}/{name}.png"
-    motion_sheet(pose, (32, 32), [(0, -2), (0, -3), (1, -2)]).save(ROOT / rel)
+    idle_rel = f"{MAP_DIR}/{name}-stand.png"
+    motion = motion_sheet(pose, (32, 32), [(0, -2), (0, -3), (1, -2)])
+    motion.save(ROOT / rel)
+    idle_from_story_sheet(motion).save(ROOT / idle_rel)
     animations = [("idle", [0], True, 3), ("idle_selected", [0, 1], True, 4)]
     for direction in ("up", "down", "left"):
         animations.append((f"move_{direction}", [0, 1, 2, 1], True, 8))
-    write_frames(ROOT / f"data/map_sprite_frames/story_{name}.tres", rel, 32, 32, animations)
+    write_frames(ROOT / f"data/map_sprite_frames/story_{name}.tres", rel, 32, 32, animations, idle_path=idle_rel)
 
 
 def main():

@@ -1,7 +1,13 @@
 extends Level
 
 const DIALOGUE := preload("res://scripts/chapter_dialogue.gd")
+const LAYOUTS := preload("res://scene/level/chapter_layouts.gd")
+const ROSTER := preload("res://scene/level/chapter_roster.gd")
 const RULES := preload("res://scene/level/chapter_rules.gd")
+const MAP_EVENT_SCRIPT := preload("res://scripts/map_event.gd")
+const HERO_CREST_TRES := preload("res://data/items/fe8/hero_crest.tres")
+const CONVOY_IDS := ["convoy_a", "convoy_b", "convoy_c"]
+var chapter := 1
 var story := DIALOGUE.new(1)
 @onready var enemy_node: Node2D = $Units/Enemy
 
@@ -11,6 +17,7 @@ func get_tile_objects() -> Dictionary:
 			"shop_type": ShopPanel.ShopType.ARMORY,
 			"stock": ["iron_sword", "iron_lance", "iron_axe", "iron_bow", "javelin", "hand_axe", "vulnerary", "chest_key"],
 		},
+		Vector2i(13, 9): {"enemy_target": true},
 		Vector2i(12, 17): {"hp": 20, "defense": 4, "replacement": "fe8_mountainous_14_29_0"},
 		Vector2i(14, 17): {"reward": preload("res://data/items/fe8/steel_sword.tres")},
 		Vector2i(14, 19): {"reward": preload("res://data/items/fe8/vulnerary.tres")},
@@ -24,43 +31,33 @@ func get_village_reward(cell: Vector2i) -> Item:
 ##==================== 单位摆放 ====================
 
 func _setup_units() -> void:
-	_setup_player_units()
-	_setup_allied_units()
-	_setup_enemies()
+	ROSTER.build(self, LAYOUTS.get_layout(chapter, SaveManager.is_hard_difficulty()))
 
 
-func _setup_player_units() -> void:
-	var te: Unit = $Units/Te
-	te.cell = Vector2i(te.position) / Global.TILE_SIZE
-	te.global_position = Vector2(te.cell) * Global.TILE_SIZE
-	battle_manager.add_unit(te)
-
-	var isar: Unit = $Units/Isar
-	isar.cell = Vector2i(isar.position) / Global.TILE_SIZE
-	isar.global_position = Vector2(isar.cell) * Global.TILE_SIZE
-	battle_manager.add_unit(isar)
+func _setup_map_events() -> void:
+	var events: Array[MapEvent] = []
+	for turn in [3]:
+		var event := MAP_EVENT_SCRIPT.new()
+		event.trigger_turn = turn
+		events.append(event)
+	battle_manager.set_map_events(events, _run_turn_event)
 
 
-func _setup_allied_units() -> void:
-	var reyn: Unit = $Units/Reyn
-	reyn.cell = Vector2i(reyn.position) / Global.TILE_SIZE
-	reyn.global_position = Vector2(reyn.cell) * Global.TILE_SIZE
-	battle_manager.add_unit(reyn)
-
-	var vera: Unit = $Units/Vera
-	vera.cell = Vector2i(vera.position) / Global.TILE_SIZE
-	vera.global_position = Vector2(vera.cell) * Global.TILE_SIZE
-	battle_manager.add_unit(vera)
-
-
-func _setup_enemies() -> void:
-	for enemy in enemy_node.get_children():
-		enemy.cell = Vector2i(enemy.global_position) / Global.TILE_SIZE
-		if enemy.inventory.is_empty() and enemy.can_use_weapon(Weapon.WeaponType.AXE):
-			var axe := _create_iron_axe()
-			enemy.add_item(axe)
-			enemy.equip_item(axe)
-		battle_manager.add_unit(enemy)
+func _run_turn_event(event: MapEvent) -> void:
+	var turn := event.trigger_turn
+	for entry in LAYOUTS.get_layout(chapter, SaveManager.is_hard_difficulty()):
+		if entry.size() < 5 or int(entry[4].get("wave", 0)) != turn:
+			continue
+		var actor := ROSTER.find_unit_node(units_node, entry)
+		if actor == null or actor.visible:
+			continue
+		if not Pathfinder.can_stop_at(actor, actor.cell, battle_manager.units):
+			continue
+		actor.show()
+		battle_manager.add_unit(actor)
+		battle_manager.cutscene_focus = actor
+		await get_tree().create_timer(0.18).timeout
+	battle_manager.cutscene_focus = null
 
 
 func _on_level_ready() -> void:
@@ -68,7 +65,7 @@ func _on_level_ready() -> void:
 
 func _prepare_chapter_start() -> void:
 	var reyn: Unit = $Units/Reyn
-	reyn.hp = reyn.max_hp - reyn.max_hp / 2
+	reyn.hp = maxi(1, reyn.max_hp / 2)
 	reyn.update_hp_bar()
 
 func get_talk_dialogue(unit: Unit, target: Unit) -> Dictionary:
@@ -76,8 +73,18 @@ func get_talk_dialogue(unit: Unit, target: Unit) -> Dictionary:
 	if &"te" in pair and target.team == 2:
 		var key: String = {&"reyn": "忒说得雷恩", &"vera": "忒说得薇拉"}.get(target.unit_id, "")
 		if not key.is_empty():
-			var data := story.collect([key])
+			var keys := [key]
+			var vera: Unit = battle_manager.chapter_rules.unit("vera") if target.unit_id == &"reyn" else null
+			var vera_can_join := vera != null and vera.team == 2 and vera.hp > 0 and vera.carried_by == null
+			if vera_can_join:
+				keys.append("薇拉接手")
+			var data := story.collect(keys)
 			data["recruit"] = true
+			if vera_can_join:
+				data["callback"] = func():
+					vera.team = 0
+					if vera.talk == unit.unit_name:
+						vera.talk = ""
 			return data
 	if &"reyn" in pair and &"vera" in pair and unit.team == 0 and target.team == 0:
 		var progress: Dictionary = battle_manager.chapter_rules.progress
@@ -102,8 +109,12 @@ func _start_level_flow() -> void:
 
 func _show_descent() -> void:
 	var reyn: Unit = $Units/Reyn
+	var convoy := get_node_or_null("Units/ConvoyB") as Unit
 	battle_manager.state = BattleManager.State.EVENT
 	battle_manager.cursor.set_process(false)
+	if convoy != null:
+		battle_manager.cutscene_focus = convoy
+		await get_tree().create_timer(0.28).timeout
 	battle_manager.cutscene_focus = reyn
 	var position_on_road := reyn.global_position
 	reyn.global_position -= Vector2(0, 36)
@@ -121,9 +132,23 @@ func get_ending_dialogue() -> Dictionary:
 	if not progress.get("joined_vera", false):
 		keys.append("车队出谷/薇拉尚未说得")
 	keys.append("车队出谷/共同对白")
+	keys.append("车队出谷/车队完好" if progress.get("convoy_intact", false) else "车队出谷/车队受损")
 	return story.collect(keys)
 
+func _are_all_convoys_intact() -> bool:
+	if battle_manager.chapter_rules == null:
+		return false
+	for id in CONVOY_IDS:
+		var wagon: Unit = battle_manager.chapter_rules.unit(id)
+		if wagon == null or wagon.hp <= 0:
+			return false
+	return true
+
 func _prepare_chapter_clear() -> void:
+	var progress: Dictionary = battle_manager.chapter_rules.progress
+	if not progress.has("convoy_intact"):
+		progress["convoy_intact"] = _are_all_convoys_intact()
+	var reyn: Unit = null
 	for id in ["reyn", "vera"]:
 		var actor := units_node.get_node_or_null(id.capitalize()) as Unit
 		if actor == null:
@@ -132,11 +157,28 @@ func _prepare_chapter_clear() -> void:
 			actor.name = id.capitalize()
 			units_node.add_child(actor)
 			SaveManager.fallen_units.erase(id)
-		battle_manager.chapter_rules.progress["joined_" + str(actor.unit_id)] = actor.team == 0
+		progress["joined_" + str(actor.unit_id)] = actor.team == 0
 		actor.team = 0
 		actor.hp = maxi(actor.hp, 1)
+		actor.show()
 		if not actor in battle_manager.units:
 			battle_manager.add_unit(actor)
+		if id == "reyn":
+			reyn = actor
+	if progress.get("convoy_intact", false) and not progress.get("hero_crest_rewarded", false) and reyn != null:
+		progress["hero_crest_rewarded"] = true
+		var crest := HERO_CREST_TRES.duplicate(true) as Item
+		var to_convoy := not reyn.add_item(crest)
+		progress["hero_crest_to_convoy"] = to_convoy
+		if to_convoy:
+			ConvoyStore.add(crest)
+
+func _after_ending_dialogue() -> void:
+	var progress: Dictionary = battle_manager.chapter_rules.progress
+	if progress.get("hero_crest_rewarded", false):
+		var suffix := "（已送入运输队）" if progress.get("hero_crest_to_convoy", false) else ""
+		await battle_manager.open_dialogue("", ["雷恩获得了%s！%s" % [HERO_CREST_TRES.display_name, suffix]])
+	await play_chapter_dialogue(story.collect(["车队出谷/车队离去"]))
 
 func get_boss_battle_dialogue(attacker: Unit, defender: Unit) -> Dictionary:
 	var boss := attacker if attacker.unit_name == "布雷特" else defender

@@ -108,12 +108,47 @@ func _run() -> void:
 			_check(ba.enemy_display_hp == before - 1, resource + " spell impact must apply once")
 			_check(ba.player_anim.animation == &"magic_idle", resource + " must return to idle")
 			_check(not ba.magic_anim.visible, resource + " spell remained visible")
+	# Isar sword animations imported from [Sage-Base] play close/crit/ranged/miss/dodge cleanly.
+	var isar_sword := _unit("Isar", Weapon.WeaponType.SWORD, Vector2i(1, 1), 0)
+	await ba.play(isar_sword, target, [], "平原", "平原")
+	_check(ba.player_anim.animation == &"sword_idle", "Isar with sword must idle with sword_idle")
+	played.clear()
+	await ba.play_strike(isar_sword, true, true, 3)
+	_check(played.has(&"sword_crit"), "Isar sword critical did not play")
+	_check(ba.player_anim.animation == &"sword_idle", "Isar sword crit must return to sword_idle")
+	played.clear()
+	await ba.play_strike(isar_sword, true, false, 2)
+	_check(played.has(&"sword"), "Isar normal sword attack did not play")
+	_check(ba.player_anim.animation == &"sword_idle", "Isar sword must return to sword_idle")
+	_check(Actions.attack(isar_sword.battle_frames, isar_sword, true, false, false) == &"sword_miss",
+		"Isar sword miss action missing")
+	_check(Actions.attack(isar_sword.battle_frames, isar_sword, false, true, true) == &"sword_ranged",
+		"Isar ranged sword action missing")
+	_check(Actions.attack(isar_sword.battle_frames, isar_sword, true, true, true) == &"sword_ranged_crit",
+		"Isar ranged sword crit action missing")
+	_check(Actions.dodge(isar_sword.battle_frames, isar_sword, false) == &"sword_dodge"
+		and Actions.dodge(isar_sword.battle_frames, isar_sword, true) == &"sword_dodge",
+		"Isar sword dodge action missing")
 	# Ranged selection is independent of damage type; legacy Te clips remain usable.
 	var archer := _unit("Te", Weapon.WeaponType.BOW, Vector2i(0, 1), 0)
 	_check(Actions.attack(archer.battle_frames, archer, true, true, true) == &"bow_crit",
 		"Te ranged critical fallback broken")
 	_check(Actions.attack(mercenary.battle_frames, mercenary, false, true, true) == &"sword_ranged",
 		"Ranged sword action not selected")
+
+	for path in ["villager.tscn", "villager_f.tscn"]:
+		var villager := (load("res://scene/character/units/npc/" + path) as PackedScene).instantiate() as Unit
+		villager.cell = Vector2i(0, 1) if path == "villager_f.tscn" else Vector2i(1, 1)
+		add_child(villager)
+		_units.append(villager)
+		await ba.play(target, villager, [], "平原", "平原")
+		_check(villager.team == 2 and villager.inventory.is_empty() and villager.current_weapon == null,
+			path + " must stay an unarmed green unit")
+		_check(ba.player_anim.animation == &"unarmed_idle", path + " must stand unarmed")
+		played.clear()
+		await ba.play_strike(target, false, false, 0)
+		_check(played.has(&"unarmed_dodge"), path + " must evade unarmed")
+		_check(ba.player_anim.animation == &"unarmed_idle", path + " must return to unarmed idle")
 	await ba.close()
 	ba.free()
 	for unit in _units:

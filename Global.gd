@@ -30,6 +30,9 @@ const TERRAIN_BONUS := {
 	"武器店": {"def": 0, "avoid": 10},
 	"斗技场": {"def": 0, "avoid": 10},
 	"要塞":  {"def": 2, "avoid": 20},
+	"柱子":  {"def": 1, "avoid": 20},
+	"宝座":  {"def": 3, "avoid": 30},
+	"遗迹":  {"def": 0, "avoid": 10},
 }
 
 ##"""取地形加成 {def, avoid}，未登记的地形一律按 0/0 处理"""

@@ -125,6 +125,7 @@ func perform_command(actor: Unit, command: String) -> void:
 		"开门":
 			progress["side_door"] = true
 			_tile(Vector2i(14, 7), FLOOR)
+			AudioManager.play_se(AudioCatalog.SE_DOOR_OPEN)
 			await level.play_sections(["检修小门"])
 		"落闸":
 			progress["gate"] = true
@@ -194,7 +195,10 @@ func end_round(turn: int) -> void:
 
 func handle_ai(actor: Unit) -> bool:
 	var id := str(actor.unit_id)
-	if (chapter == 2 and id in PROTECTED[2]) or (chapter == 3 and id in PROTECTED[3]) or (chapter == 4 and id == "rohan" and actor.team == 2):
+	if (chapter == 1 and id.begins_with("convoy_") and actor.team == 2) \
+			or (chapter == 2 and id in PROTECTED[2]) \
+			or (chapter == 3 and id in PROTECTED[3]) \
+			or (chapter == 4 and id == "rohan" and actor.team == 2):
 		actor.has_acted = true
 		return true
 	if chapter == 5 and id == "torch":

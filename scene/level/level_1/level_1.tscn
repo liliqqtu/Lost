@@ -2,775 +2,33 @@
 
 [ext_resource type="Script" uid="uid://ctfgmpctm773r" path="res://scene/level/level_1/level_1.gd" id="1_ajyet"]
 [ext_resource type="PackedScene" uid="uid://bfrx3eeqe2vcs" path="res://scene/ui/camera.tscn" id="2_fxowc"]
-[ext_resource type="Texture2D" uid="uid://btkq7r12tww56" path="res://assets/graphics/Tilesets/FE8 - Mountainous - 6c006d6e.png" id="3_mountain"]
+[ext_resource type="TileSet" uid="uid://ciw06hmjp2hae" path="res://data/Tilesets/Abandoned_temple.tres" id="3_enshb"]
 [ext_resource type="Texture2D" uid="uid://c5n5wawfxq0xr" path="res://assets/graphics/UI/maphighlight.png" id="4_4h1fj"]
 [ext_resource type="PackedScene" uid="uid://cxj0kcl55613h" path="res://scene/character/units/player_team/te/te.tscn" id="5_7ogla"]
 [ext_resource type="PackedScene" uid="uid://c73b8favdp0fg" path="res://scene/character/units/enemy/brigand.tscn" id="6_fxowc"]
 [ext_resource type="PackedScene" uid="uid://d2kohdrb8xqeu" path="res://scene/ui/cursor.tscn" id="6_h10f2"]
 [ext_resource type="PackedScene" uid="uid://bf6qs4f42l1db" path="res://scene/character/units/player_team/isar/isar.tscn" id="7_7vhj7"]
-[ext_resource type="Script" uid="uid://ya11tcahbnio" path="res://scripts/skill.gd" id="8_45rgd"]
-[ext_resource type="Resource" uid="uid://b8f1lost00001" path="res://data/skills/lost.tres" id="9_cpv56"]
-[ext_resource type="Resource" path="res://data/skills/lethality.tres" id="10_0a17u"]
 [ext_resource type="Texture2D" uid="uid://bnql5g5oaxrsq" path="res://assets/graphics/UI/{Lukiroh} Player Phase.png" id="11_h10f2"]
 [ext_resource type="PackedScene" uid="uid://cpppxvkyv26hm" path="res://scene/character/units/player_team/reyn/reyn.tscn" id="12_reyn"]
 [ext_resource type="PackedScene" uid="uid://hs5ycs8p88vu" path="res://scene/character/units/player_team/vera/vera.tscn" id="13_vera"]
 [ext_resource type="Resource" path="res://data/class_data/boss_brett.tres" id="14_brett"]
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mountain"]
-texture = ExtResource("3_mountain")
-2:0/0 = 0
-2:0/0/custom_data_0 = "桥梁"
-2:0/0/custom_data_1 = "bridge"
-2:0/0/custom_data_2 = "fe8_mountainous_02_00_0"
-2:0/0/custom_data_5 = "正常"
-2:0/0/custom_data_6 = true
-6:0/0 = 0
-6:0/0/custom_data_0 = "平原"
-6:0/0/custom_data_1 = "plains"
-6:0/0/custom_data_2 = "fe8_mountainous_06_00_0"
-6:0/0/custom_data_5 = "正常"
-6:0/0/custom_data_6 = true
-1:1/0 = 0
-1:1/0/custom_data_0 = "宝箱"
-1:1/0/custom_data_1 = "chest"
-1:1/0/custom_data_2 = "fe8_mountainous_chest_closed"
-1:1/0/custom_data_3 = "关闭"
-1:1/0/custom_data_4 = "fe8_mountainous_chest_open"
-1:1/0/custom_data_5 = "正常"
-1:1/0/custom_data_6 = true
-2:2/0 = 0
-2:2/0/custom_data_0 = "平原"
-2:2/0/custom_data_1 = "plains"
-2:2/0/custom_data_2 = "fe8_mountainous_02_02_0"
-2:2/0/custom_data_5 = "正常"
-2:2/0/custom_data_6 = true
-6:2/0 = 0
-6:2/0/custom_data_0 = "平原"
-6:2/0/custom_data_1 = "plains"
-6:2/0/custom_data_2 = "fe8_mountainous_06_02_0"
-6:2/0/custom_data_5 = "正常"
-6:2/0/custom_data_6 = true
-11:2/0 = 0
-11:2/0/custom_data_0 = "平原"
-11:2/0/custom_data_1 = "plains"
-11:2/0/custom_data_2 = "fe8_mountainous_11_02_0"
-11:2/0/custom_data_5 = "正常"
-11:2/0/custom_data_6 = true
-14:2/0 = 0
-14:2/0/custom_data_0 = "平原"
-14:2/0/custom_data_1 = "plains"
-14:2/0/custom_data_2 = "fe8_mountainous_14_02_0"
-14:2/0/custom_data_5 = "正常"
-14:2/0/custom_data_6 = true
-7:3/0 = 0
-7:3/0/custom_data_0 = "平原"
-7:3/0/custom_data_1 = "plains"
-7:3/0/custom_data_2 = "fe8_mountainous_07_03_0"
-7:3/0/custom_data_5 = "正常"
-7:3/0/custom_data_6 = true
-13:3/0 = 0
-13:3/0/custom_data_0 = "平原"
-13:3/0/custom_data_1 = "plains"
-13:3/0/custom_data_2 = "fe8_mountainous_13_03_0"
-13:3/0/custom_data_5 = "正常"
-13:3/0/custom_data_6 = true
-15:3/0 = 0
-15:3/0/custom_data_0 = "平原"
-15:3/0/custom_data_1 = "plains"
-15:3/0/custom_data_2 = "fe8_mountainous_15_03_0"
-15:3/0/custom_data_5 = "正常"
-15:3/0/custom_data_6 = true
-4:4/0 = 0
-4:4/0/custom_data_0 = "平原"
-4:4/0/custom_data_1 = "plains"
-4:4/0/custom_data_2 = "fe8_mountainous_04_04_0"
-4:4/0/custom_data_5 = "正常"
-4:4/0/custom_data_6 = true
-7:4/0 = 0
-7:4/0/custom_data_0 = "平原"
-7:4/0/custom_data_1 = "plains"
-7:4/0/custom_data_2 = "fe8_mountainous_07_04_0"
-7:4/0/custom_data_5 = "正常"
-7:4/0/custom_data_6 = true
-2:5/0 = 0
-2:5/0/custom_data_0 = "平原"
-2:5/0/custom_data_1 = "plains"
-2:5/0/custom_data_2 = "fe8_mountainous_02_05_0"
-2:5/0/custom_data_5 = "正常"
-2:5/0/custom_data_6 = true
-3:5/0 = 0
-3:5/0/custom_data_0 = "平原"
-3:5/0/custom_data_1 = "plains"
-3:5/0/custom_data_2 = "fe8_mountainous_03_05_0"
-3:5/0/custom_data_5 = "正常"
-3:5/0/custom_data_6 = true
-6:5/0 = 0
-6:5/0/custom_data_0 = "平原"
-6:5/0/custom_data_1 = "plains"
-6:5/0/custom_data_2 = "fe8_mountainous_06_05_0"
-6:5/0/custom_data_5 = "正常"
-6:5/0/custom_data_6 = true
-11:5/0 = 0
-11:5/0/custom_data_0 = "平原"
-11:5/0/custom_data_1 = "plains"
-11:5/0/custom_data_2 = "fe8_mountainous_11_05_0"
-11:5/0/custom_data_5 = "正常"
-11:5/0/custom_data_6 = true
-5:6/0 = 0
-5:6/0/custom_data_0 = "森林"
-5:6/0/custom_data_1 = "forest"
-5:6/0/custom_data_2 = "fe8_mountainous_05_06_0"
-5:6/0/custom_data_5 = "正常"
-5:6/0/custom_data_6 = true
-6:6/0 = 0
-6:6/0/custom_data_0 = "森林"
-6:6/0/custom_data_1 = "forest"
-6:6/0/custom_data_2 = "fe8_mountainous_06_06_0"
-6:6/0/custom_data_5 = "正常"
-6:6/0/custom_data_6 = true
-5:7/0 = 0
-5:7/0/custom_data_0 = "森林"
-5:7/0/custom_data_1 = "forest"
-5:7/0/custom_data_2 = "fe8_mountainous_05_07_0"
-5:7/0/custom_data_5 = "正常"
-5:7/0/custom_data_6 = true
-9:8/0 = 0
-9:8/0/custom_data_0 = "地板"
-9:8/0/custom_data_1 = "floor"
-9:8/0/custom_data_2 = "fe8_mountainous_09_08_0"
-9:8/0/custom_data_5 = "正常"
-9:8/0/custom_data_6 = true
-10:8/0 = 0
-10:8/0/custom_data_0 = "地板"
-10:8/0/custom_data_1 = "floor"
-10:8/0/custom_data_2 = "fe8_mountainous_10_08_0"
-10:8/0/custom_data_5 = "正常"
-10:8/0/custom_data_6 = true
-11:8/0 = 0
-11:8/0/custom_data_0 = "地板"
-11:8/0/custom_data_1 = "floor"
-11:8/0/custom_data_2 = "fe8_mountainous_11_08_0"
-11:8/0/custom_data_5 = "正常"
-11:8/0/custom_data_6 = true
-9:9/0 = 0
-9:9/0/custom_data_0 = "地板"
-9:9/0/custom_data_1 = "floor"
-9:9/0/custom_data_2 = "fe8_mountainous_09_09_0"
-9:9/0/custom_data_5 = "正常"
-9:9/0/custom_data_6 = true
-1:13/0 = 0
-1:13/0/custom_data_0 = "高山"
-1:13/0/custom_data_1 = "peak"
-1:13/0/custom_data_2 = "fe8_mountainous_01_13_0"
-1:13/0/custom_data_5 = "按兵种"
-1:13/0/custom_data_6 = true
-8:13/0 = 0
-8:13/0/custom_data_0 = "高山"
-8:13/0/custom_data_1 = "peak"
-8:13/0/custom_data_2 = "fe8_mountainous_08_13_0"
-8:13/0/custom_data_5 = "按兵种"
-8:13/0/custom_data_6 = true
-26:13/0 = 0
-26:13/0/custom_data_0 = "道路"
-26:13/0/custom_data_1 = "road"
-26:13/0/custom_data_2 = "fe8_mountainous_26_13_0"
-26:13/0/custom_data_5 = "正常"
-26:13/0/custom_data_6 = true
-5:14/0 = 0
-5:14/0/custom_data_0 = "高山"
-5:14/0/custom_data_1 = "peak"
-5:14/0/custom_data_2 = "fe8_mountainous_05_14_0"
-5:14/0/custom_data_5 = "按兵种"
-5:14/0/custom_data_6 = true
-8:14/0 = 0
-8:14/0/custom_data_0 = "高山"
-8:14/0/custom_data_1 = "peak"
-8:14/0/custom_data_2 = "fe8_mountainous_08_14_0"
-8:14/0/custom_data_5 = "按兵种"
-8:14/0/custom_data_6 = true
-13:14/0 = 0
-13:14/0/custom_data_0 = "高山"
-13:14/0/custom_data_1 = "peak"
-13:14/0/custom_data_2 = "fe8_mountainous_13_14_0"
-13:14/0/custom_data_5 = "按兵种"
-13:14/0/custom_data_6 = true
-17:14/0 = 0
-17:14/0/custom_data_0 = "高山"
-17:14/0/custom_data_1 = "peak"
-17:14/0/custom_data_2 = "fe8_mountainous_17_14_0"
-17:14/0/custom_data_5 = "按兵种"
-17:14/0/custom_data_6 = true
-27:14/0 = 0
-27:14/0/custom_data_0 = "道路"
-27:14/0/custom_data_1 = "road"
-27:14/0/custom_data_2 = "fe8_mountainous_27_14_0"
-27:14/0/custom_data_5 = "正常"
-27:14/0/custom_data_6 = true
-5:15/0 = 0
-5:15/0/custom_data_0 = "高山"
-5:15/0/custom_data_1 = "peak"
-5:15/0/custom_data_2 = "fe8_mountainous_05_15_0"
-5:15/0/custom_data_5 = "按兵种"
-5:15/0/custom_data_6 = true
-13:15/0 = 0
-13:15/0/custom_data_0 = "高山"
-13:15/0/custom_data_1 = "peak"
-13:15/0/custom_data_2 = "fe8_mountainous_13_15_0"
-13:15/0/custom_data_5 = "按兵种"
-13:15/0/custom_data_6 = true
-14:15/0 = 0
-14:15/0/custom_data_0 = "高山"
-14:15/0/custom_data_1 = "peak"
-14:15/0/custom_data_2 = "fe8_mountainous_14_15_0"
-14:15/0/custom_data_5 = "按兵种"
-14:15/0/custom_data_6 = true
-15:15/0 = 0
-15:15/0/custom_data_0 = "高山"
-15:15/0/custom_data_1 = "peak"
-15:15/0/custom_data_2 = "fe8_mountainous_15_15_0"
-15:15/0/custom_data_5 = "按兵种"
-15:15/0/custom_data_6 = true
-16:15/0 = 0
-16:15/0/custom_data_0 = "高山"
-16:15/0/custom_data_1 = "peak"
-16:15/0/custom_data_2 = "fe8_mountainous_16_15_0"
-16:15/0/custom_data_5 = "按兵种"
-16:15/0/custom_data_6 = true
-17:15/0 = 0
-17:15/0/custom_data_0 = "高山"
-17:15/0/custom_data_1 = "peak"
-17:15/0/custom_data_2 = "fe8_mountainous_17_15_0"
-17:15/0/custom_data_5 = "按兵种"
-17:15/0/custom_data_6 = true
-26:15/0 = 0
-26:15/0/custom_data_0 = "道路"
-26:15/0/custom_data_1 = "road"
-26:15/0/custom_data_2 = "fe8_mountainous_26_15_0"
-26:15/0/custom_data_5 = "正常"
-26:15/0/custom_data_6 = true
-27:15/0 = 0
-27:15/0/custom_data_0 = "道路"
-27:15/0/custom_data_1 = "road"
-27:15/0/custom_data_2 = "fe8_mountainous_27_15_0"
-27:15/0/custom_data_5 = "正常"
-27:15/0/custom_data_6 = true
-8:16/0 = 0
-8:16/0/custom_data_0 = "高山"
-8:16/0/custom_data_1 = "peak"
-8:16/0/custom_data_2 = "fe8_mountainous_08_16_0"
-8:16/0/custom_data_5 = "按兵种"
-8:16/0/custom_data_6 = true
-12:16/0 = 0
-12:16/0/custom_data_0 = "高山"
-12:16/0/custom_data_1 = "peak"
-12:16/0/custom_data_2 = "fe8_mountainous_12_16_0"
-12:16/0/custom_data_5 = "按兵种"
-12:16/0/custom_data_6 = true
-20:16/0 = 0
-20:16/0/custom_data_0 = "河流"
-20:16/0/custom_data_1 = "river"
-20:16/0/custom_data_2 = "fe8_mountainous_20_16_0"
-20:16/0/custom_data_5 = "按兵种"
-20:16/0/custom_data_6 = true
-0:17/0 = 0
-0:17/0/custom_data_0 = "高山"
-0:17/0/custom_data_1 = "peak"
-0:17/0/custom_data_2 = "fe8_mountainous_00_17_0"
-0:17/0/custom_data_5 = "按兵种"
-0:17/0/custom_data_6 = true
-1:17/0 = 0
-1:17/0/custom_data_0 = "高山"
-1:17/0/custom_data_1 = "peak"
-1:17/0/custom_data_2 = "fe8_mountainous_01_17_0"
-1:17/0/custom_data_5 = "按兵种"
-1:17/0/custom_data_6 = true
-5:17/0 = 0
-5:17/0/custom_data_0 = "高山"
-5:17/0/custom_data_1 = "peak"
-5:17/0/custom_data_2 = "fe8_mountainous_05_17_0"
-5:17/0/custom_data_5 = "按兵种"
-5:17/0/custom_data_6 = true
-8:17/0 = 0
-8:17/0/custom_data_0 = "高山"
-8:17/0/custom_data_1 = "peak"
-8:17/0/custom_data_2 = "fe8_mountainous_08_17_0"
-8:17/0/custom_data_5 = "按兵种"
-8:17/0/custom_data_6 = true
-9:17/0 = 0
-9:17/0/custom_data_0 = "高山"
-9:17/0/custom_data_1 = "peak"
-9:17/0/custom_data_2 = "fe8_mountainous_09_17_0"
-9:17/0/custom_data_5 = "按兵种"
-9:17/0/custom_data_6 = true
-15:17/0 = 0
-15:17/0/custom_data_0 = "高山"
-15:17/0/custom_data_1 = "peak"
-15:17/0/custom_data_2 = "fe8_mountainous_15_17_0"
-15:17/0/custom_data_5 = "按兵种"
-15:17/0/custom_data_6 = true
-16:17/0 = 0
-16:17/0/custom_data_0 = "高山"
-16:17/0/custom_data_1 = "peak"
-16:17/0/custom_data_2 = "fe8_mountainous_16_17_0"
-16:17/0/custom_data_5 = "按兵种"
-16:17/0/custom_data_6 = true
-17:17/0 = 0
-17:17/0/custom_data_0 = "高山"
-17:17/0/custom_data_1 = "peak"
-17:17/0/custom_data_2 = "fe8_mountainous_17_17_0"
-17:17/0/custom_data_5 = "按兵种"
-17:17/0/custom_data_6 = true
-20:17/0 = 0
-20:17/0/custom_data_0 = "楼梯"
-20:17/0/custom_data_1 = "stairs"
-20:17/0/custom_data_2 = "fe8_mountainous_20_17_0"
-20:17/0/custom_data_5 = "正常"
-20:17/0/custom_data_6 = true
-21:17/0 = 0
-21:17/0/custom_data_0 = "楼梯"
-21:17/0/custom_data_1 = "stairs"
-21:17/0/custom_data_2 = "fe8_mountainous_21_17_0"
-21:17/0/custom_data_5 = "正常"
-21:17/0/custom_data_6 = true
-5:18/0 = 0
-5:18/0/custom_data_0 = "高山"
-5:18/0/custom_data_1 = "peak"
-5:18/0/custom_data_2 = "fe8_mountainous_05_18_0"
-5:18/0/custom_data_5 = "按兵种"
-5:18/0/custom_data_6 = true
-7:18/0 = 0
-7:18/0/custom_data_0 = "高山"
-7:18/0/custom_data_1 = "peak"
-7:18/0/custom_data_2 = "fe8_mountainous_07_18_0"
-7:18/0/custom_data_5 = "按兵种"
-7:18/0/custom_data_6 = true
-14:18/0 = 0
-14:18/0/custom_data_0 = "高山"
-14:18/0/custom_data_1 = "peak"
-14:18/0/custom_data_2 = "fe8_mountainous_14_18_0"
-14:18/0/custom_data_5 = "按兵种"
-14:18/0/custom_data_6 = true
-15:18/0 = 0
-15:18/0/custom_data_0 = "高山"
-15:18/0/custom_data_1 = "peak"
-15:18/0/custom_data_2 = "fe8_mountainous_15_18_0"
-15:18/0/custom_data_5 = "按兵种"
-15:18/0/custom_data_6 = true
-22:18/0 = 0
-22:18/0/custom_data_0 = "河流"
-22:18/0/custom_data_1 = "river"
-22:18/0/custom_data_2 = "fe8_mountainous_22_18_0"
-22:18/0/custom_data_5 = "按兵种"
-22:18/0/custom_data_6 = true
-23:18/0 = 0
-23:18/0/custom_data_0 = "河流"
-23:18/0/custom_data_1 = "river"
-23:18/0/custom_data_2 = "fe8_mountainous_23_18_0"
-23:18/0/custom_data_5 = "按兵种"
-23:18/0/custom_data_6 = true
-24:18/0 = 0
-24:18/0/custom_data_0 = "河流"
-24:18/0/custom_data_1 = "river"
-24:18/0/custom_data_2 = "fe8_mountainous_24_18_0"
-24:18/0/custom_data_5 = "按兵种"
-24:18/0/custom_data_6 = true
-28:18/0 = 0
-28:18/0/custom_data_0 = "河流"
-28:18/0/custom_data_1 = "river"
-28:18/0/custom_data_2 = "fe8_mountainous_28_18_0"
-28:18/0/custom_data_5 = "按兵种"
-28:18/0/custom_data_6 = true
-29:18/0 = 0
-29:18/0/custom_data_0 = "河流"
-29:18/0/custom_data_1 = "river"
-29:18/0/custom_data_2 = "fe8_mountainous_29_18_0"
-29:18/0/custom_data_5 = "按兵种"
-29:18/0/custom_data_6 = true
-7:19/0 = 0
-7:19/0/custom_data_0 = "高山"
-7:19/0/custom_data_1 = "peak"
-7:19/0/custom_data_2 = "fe8_mountainous_07_19_0"
-7:19/0/custom_data_5 = "按兵种"
-7:19/0/custom_data_6 = true
-8:19/0 = 0
-8:19/0/custom_data_0 = "高山"
-8:19/0/custom_data_1 = "peak"
-8:19/0/custom_data_2 = "fe8_mountainous_08_19_0"
-8:19/0/custom_data_5 = "按兵种"
-8:19/0/custom_data_6 = true
-9:19/0 = 0
-9:19/0/custom_data_0 = "高山"
-9:19/0/custom_data_1 = "peak"
-9:19/0/custom_data_2 = "fe8_mountainous_09_19_0"
-9:19/0/custom_data_5 = "按兵种"
-9:19/0/custom_data_6 = true
-16:19/0 = 0
-16:19/0/custom_data_0 = "高山"
-16:19/0/custom_data_1 = "peak"
-16:19/0/custom_data_2 = "fe8_mountainous_16_19_0"
-16:19/0/custom_data_5 = "按兵种"
-16:19/0/custom_data_6 = true
-22:19/0 = 0
-22:19/0/custom_data_0 = "河流"
-22:19/0/custom_data_1 = "river"
-22:19/0/custom_data_2 = "fe8_mountainous_22_19_0"
-22:19/0/custom_data_5 = "按兵种"
-22:19/0/custom_data_6 = true
-23:19/0 = 0
-23:19/0/custom_data_0 = "河流"
-23:19/0/custom_data_1 = "river"
-23:19/0/custom_data_2 = "fe8_mountainous_23_19_0"
-23:19/0/custom_data_5 = "按兵种"
-23:19/0/custom_data_6 = true
-0:20/0 = 0
-0:20/0/custom_data_0 = "高山"
-0:20/0/custom_data_1 = "peak"
-0:20/0/custom_data_2 = "fe8_mountainous_00_20_0"
-0:20/0/custom_data_5 = "按兵种"
-0:20/0/custom_data_6 = true
-12:20/0 = 0
-12:20/0/custom_data_0 = "山地"
-12:20/0/custom_data_1 = "mountain"
-12:20/0/custom_data_2 = "fe8_mountainous_12_20_0"
-12:20/0/custom_data_5 = "按兵种"
-12:20/0/custom_data_6 = true
-13:20/0 = 0
-13:20/0/custom_data_0 = "山地"
-13:20/0/custom_data_1 = "mountain"
-13:20/0/custom_data_2 = "fe8_mountainous_13_20_0"
-13:20/0/custom_data_5 = "按兵种"
-13:20/0/custom_data_6 = true
-4:21/0 = 0
-4:21/0/custom_data_0 = "高山"
-4:21/0/custom_data_1 = "peak"
-4:21/0/custom_data_2 = "fe8_mountainous_04_21_0"
-4:21/0/custom_data_5 = "按兵种"
-4:21/0/custom_data_6 = true
-5:21/0 = 0
-5:21/0/custom_data_0 = "高山"
-5:21/0/custom_data_1 = "peak"
-5:21/0/custom_data_2 = "fe8_mountainous_05_21_0"
-5:21/0/custom_data_5 = "按兵种"
-5:21/0/custom_data_6 = true
-7:21/0 = 0
-7:21/0/custom_data_0 = "高山"
-7:21/0/custom_data_1 = "peak"
-7:21/0/custom_data_2 = "fe8_mountainous_07_21_0"
-7:21/0/custom_data_5 = "按兵种"
-7:21/0/custom_data_6 = true
-8:21/0 = 0
-8:21/0/custom_data_0 = "高山"
-8:21/0/custom_data_1 = "peak"
-8:21/0/custom_data_2 = "fe8_mountainous_08_21_0"
-8:21/0/custom_data_5 = "按兵种"
-8:21/0/custom_data_6 = true
-12:21/0 = 0
-12:21/0/custom_data_0 = "山地"
-12:21/0/custom_data_1 = "mountain"
-12:21/0/custom_data_2 = "fe8_mountainous_12_21_0"
-12:21/0/custom_data_5 = "按兵种"
-12:21/0/custom_data_6 = true
-13:21/0 = 0
-13:21/0/custom_data_0 = "山地"
-13:21/0/custom_data_1 = "mountain"
-13:21/0/custom_data_2 = "fe8_mountainous_13_21_0"
-13:21/0/custom_data_5 = "按兵种"
-13:21/0/custom_data_6 = true
-2:22/0 = 0
-2:22/0/custom_data_0 = "高山"
-2:22/0/custom_data_1 = "peak"
-2:22/0/custom_data_2 = "fe8_mountainous_02_22_0"
-2:22/0/custom_data_5 = "按兵种"
-2:22/0/custom_data_6 = true
-16:22/0 = 0
-16:22/0/custom_data_0 = "高山"
-16:22/0/custom_data_1 = "peak"
-16:22/0/custom_data_2 = "fe8_mountainous_16_22_0"
-16:22/0/custom_data_5 = "按兵种"
-16:22/0/custom_data_6 = true
-21:22/0 = 0
-21:22/0/custom_data_0 = "墙壁"
-21:22/0/custom_data_1 = "wall"
-21:22/0/custom_data_2 = "fe8_mountainous_21_22_0"
-21:22/0/custom_data_5 = "禁止"
-8:23/0 = 0
-8:23/0/custom_data_0 = "高山"
-8:23/0/custom_data_1 = "peak"
-8:23/0/custom_data_2 = "fe8_mountainous_08_23_0"
-8:23/0/custom_data_5 = "按兵种"
-8:23/0/custom_data_6 = true
-9:23/0 = 0
-9:23/0/custom_data_0 = "森林"
-9:23/0/custom_data_1 = "forest"
-9:23/0/custom_data_2 = "fe8_mountainous_09_23_0"
-9:23/0/custom_data_5 = "正常"
-9:23/0/custom_data_6 = true
-4:24/0 = 0
-4:24/0/custom_data_0 = "墙壁"
-4:24/0/custom_data_1 = "wall"
-4:24/0/custom_data_2 = "fe8_mountainous_04_24_0"
-4:24/0/custom_data_5 = "禁止"
-6:24/0 = 0
-6:24/0/custom_data_0 = "墙壁"
-6:24/0/custom_data_1 = "wall"
-6:24/0/custom_data_2 = "fe8_mountainous_06_24_0"
-6:24/0/custom_data_5 = "禁止"
-31:24/0 = 0
-31:24/0/custom_data_0 = "墙壁"
-31:24/0/custom_data_1 = "wall"
-31:24/0/custom_data_2 = "fe8_mountainous_31_24_0"
-31:24/0/custom_data_5 = "禁止"
-4:25/0 = 0
-4:25/0/custom_data_0 = "墙壁"
-4:25/0/custom_data_1 = "wall"
-4:25/0/custom_data_2 = "fe8_mountainous_04_25_0"
-4:25/0/custom_data_5 = "禁止"
-5:25/0 = 0
-5:25/0/custom_data_0 = "墙壁"
-5:25/0/custom_data_1 = "wall"
-5:25/0/custom_data_2 = "fe8_mountainous_05_25_0"
-5:25/0/custom_data_5 = "禁止"
-6:25/0 = 0
-6:25/0/custom_data_0 = "墙壁"
-6:25/0/custom_data_1 = "wall"
-6:25/0/custom_data_2 = "fe8_mountainous_06_25_0"
-6:25/0/custom_data_5 = "禁止"
-29:25/0 = 0
-29:25/0/custom_data_0 = "墙壁"
-29:25/0/custom_data_1 = "wall"
-29:25/0/custom_data_2 = "fe8_mountainous_29_25_0"
-29:25/0/custom_data_5 = "禁止"
-0:26/0 = 0
-0:26/0/custom_data_0 = "民居"
-0:26/0/custom_data_1 = "house"
-0:26/0/custom_data_2 = "fe8_mountainous_00_26_0"
-0:26/0/custom_data_5 = "正常"
-0:26/0/custom_data_6 = true
-28:27/0 = 0
-28:27/0/custom_data_0 = "道路"
-28:27/0/custom_data_1 = "road"
-28:27/0/custom_data_2 = "fe8_mountainous_28_27_0"
-28:27/0/custom_data_5 = "正常"
-28:27/0/custom_data_6 = true
-4:28/0 = 0
-4:28/0/custom_data_0 = "墙壁"
-4:28/0/custom_data_1 = "wall"
-4:28/0/custom_data_2 = "fe8_mountainous_04_28_0"
-4:28/0/custom_data_5 = "禁止"
-8:28/0 = 0
-8:28/0/custom_data_0 = "可破坏墙壁"
-8:28/0/custom_data_1 = "breakable_wall"
-8:28/0/custom_data_2 = "fe8_mountainous_08_28_0"
-8:28/0/custom_data_5 = "禁止"
-10:28/0 = 0
-10:28/0/custom_data_0 = "逃脱口"
-10:28/0/custom_data_1 = "escape"
-10:28/0/custom_data_2 = "fe8_mountainous_10_28_0"
-10:28/0/custom_data_5 = "正常"
-10:28/0/custom_data_6 = true
-15:28/0 = 0
-15:28/0/custom_data_0 = "地板"
-15:28/0/custom_data_1 = "floor"
-15:28/0/custom_data_2 = "fe8_mountainous_15_28_0"
-15:28/0/custom_data_5 = "正常"
-15:28/0/custom_data_6 = true
-29:28/0 = 0
-29:28/0/custom_data_0 = "道路"
-29:28/0/custom_data_1 = "road"
-29:28/0/custom_data_2 = "fe8_mountainous_29_28_0"
-29:28/0/custom_data_5 = "正常"
-29:28/0/custom_data_6 = true
-0:29/0 = 0
-0:29/0/custom_data_0 = "武器店"
-0:29/0/custom_data_1 = "armory"
-0:29/0/custom_data_2 = "fe8_mountainous_00_29_0"
-0:29/0/custom_data_5 = "正常"
-0:29/0/custom_data_6 = true
-11:29/0 = 0
-11:29/0/custom_data_0 = "柱子"
-11:29/0/custom_data_1 = "pillar"
-11:29/0/custom_data_2 = "fe8_mountainous_11_29_0"
-11:29/0/custom_data_5 = "正常"
-11:29/0/custom_data_6 = true
-14:29/0 = 0
-14:29/0/custom_data_0 = "地板"
-14:29/0/custom_data_1 = "floor"
-14:29/0/custom_data_2 = "fe8_mountainous_14_29_0"
-14:29/0/custom_data_5 = "正常"
-14:29/0/custom_data_6 = true
-15:29/0 = 0
-15:29/0/custom_data_0 = "地板"
-15:29/0/custom_data_1 = "floor"
-15:29/0/custom_data_2 = "fe8_mountainous_15_29_0"
-15:29/0/custom_data_5 = "正常"
-15:29/0/custom_data_6 = true
-27:29/0 = 0
-27:29/0/custom_data_0 = "道路"
-27:29/0/custom_data_1 = "road"
-27:29/0/custom_data_2 = "fe8_mountainous_27_29_0"
-27:29/0/custom_data_5 = "正常"
-27:29/0/custom_data_6 = true
-28:29/0 = 0
-28:29/0/custom_data_0 = "道路"
-28:29/0/custom_data_1 = "road"
-28:29/0/custom_data_2 = "fe8_mountainous_28_29_0"
-28:29/0/custom_data_5 = "正常"
-28:29/0/custom_data_6 = true
-29:29/0 = 0
-29:29/0/custom_data_0 = "道路"
-29:29/0/custom_data_1 = "road"
-29:29/0/custom_data_2 = "fe8_mountainous_29_29_0"
-29:29/0/custom_data_5 = "正常"
-29:29/0/custom_data_6 = true
-31:29/0 = 0
-31:29/0/custom_data_0 = "道路"
-31:29/0/custom_data_1 = "road"
-31:29/0/custom_data_2 = "fe8_mountainous_31_29_0"
-31:29/0/custom_data_5 = "正常"
-31:29/0/custom_data_6 = true
-0:30/0 = 0
-0:30/0/custom_data_0 = "要塞"
-0:30/0/custom_data_1 = "fort"
-0:30/0/custom_data_2 = "fe8_mountainous_00_30_0"
-0:30/0/custom_data_5 = "正常"
-0:30/0/custom_data_6 = true
-4:30/0 = 0
-4:30/0/custom_data_0 = "道路"
-4:30/0/custom_data_1 = "road"
-4:30/0/custom_data_2 = "fe8_mountainous_04_30_0"
-4:30/0/custom_data_5 = "正常"
-4:30/0/custom_data_6 = true
-5:30/0 = 0
-5:30/0/custom_data_0 = "道路"
-5:30/0/custom_data_1 = "road"
-5:30/0/custom_data_2 = "fe8_mountainous_05_30_0"
-5:30/0/custom_data_5 = "正常"
-5:30/0/custom_data_6 = true
-6:30/0 = 0
-6:30/0/custom_data_0 = "道路"
-6:30/0/custom_data_1 = "road"
-6:30/0/custom_data_2 = "fe8_mountainous_06_30_0"
-6:30/0/custom_data_5 = "正常"
-6:30/0/custom_data_6 = true
-11:30/0 = 0
-11:30/0/custom_data_0 = "地板"
-11:30/0/custom_data_1 = "floor"
-11:30/0/custom_data_2 = "fe8_mountainous_11_30_0"
-11:30/0/custom_data_5 = "正常"
-11:30/0/custom_data_6 = true
-14:30/0 = 0
-14:30/0/custom_data_0 = "地板"
-14:30/0/custom_data_1 = "floor"
-14:30/0/custom_data_2 = "fe8_mountainous_14_30_0"
-14:30/0/custom_data_5 = "正常"
-14:30/0/custom_data_6 = true
-15:30/0 = 0
-15:30/0/custom_data_0 = "地板"
-15:30/0/custom_data_1 = "floor"
-15:30/0/custom_data_2 = "fe8_mountainous_15_30_0"
-15:30/0/custom_data_5 = "正常"
-15:30/0/custom_data_6 = true
-26:30/0 = 0
-26:30/0/custom_data_0 = "道路"
-26:30/0/custom_data_1 = "road"
-26:30/0/custom_data_2 = "fe8_mountainous_26_30_0"
-26:30/0/custom_data_5 = "正常"
-26:30/0/custom_data_6 = true
-28:30/0 = 0
-28:30/0/custom_data_0 = "道路"
-28:30/0/custom_data_1 = "road"
-28:30/0/custom_data_2 = "fe8_mountainous_28_30_0"
-28:30/0/custom_data_5 = "正常"
-28:30/0/custom_data_6 = true
-30:30/0 = 0
-30:30/0/custom_data_0 = "道路"
-30:30/0/custom_data_1 = "road"
-30:30/0/custom_data_2 = "fe8_mountainous_30_30_0"
-30:30/0/custom_data_5 = "正常"
-30:30/0/custom_data_6 = true
-14:31/0 = 0
-14:31/0/custom_data_0 = "地板"
-14:31/0/custom_data_1 = "floor"
-14:31/0/custom_data_2 = "fe8_mountainous_14_31_0"
-14:31/0/custom_data_5 = "正常"
-14:31/0/custom_data_6 = true
-30:31/0 = 0
-30:31/0/custom_data_0 = "道路"
-30:31/0/custom_data_1 = "road"
-30:31/0/custom_data_2 = "fe8_mountainous_30_31_0"
-30:31/0/custom_data_5 = "正常"
-30:31/0/custom_data_6 = true
-0:27/0 = 0
-0:27/0/custom_data_0 = "道具店"
-0:27/0/custom_data_1 = "vendor"
-0:27/0/custom_data_2 = "fe8_mountainous_00_27_0"
-0:27/0/custom_data_5 = "正常"
-0:27/0/custom_data_6 = true
-1:0/0 = 0
-1:0/0/custom_data_0 = "宝箱"
-1:0/0/custom_data_1 = "chest"
-1:0/0/custom_data_2 = "fe8_mountainous_chest_open"
-1:0/0/custom_data_3 = "开启"
-1:0/0/custom_data_4 = "fe8_mountainous_chest_closed"
-1:0/0/custom_data_5 = "正常"
-1:0/0/custom_data_6 = true
-0:28/0 = 0
-0:28/0/custom_data_0 = "斗技场"
-0:28/0/custom_data_1 = "arena"
-0:28/0/custom_data_2 = "fe8_mountainous_00_28_0"
-0:28/0/custom_data_5 = "正常"
-0:28/0/custom_data_6 = true
-14:27/0 = 0
-14:27/0/custom_data_0 = "门"
-14:27/0/custom_data_1 = "door"
-14:27/0/custom_data_2 = "fe8_mountainous_14_27_0"
-14:27/0/custom_data_3 = "关闭"
-14:27/0/custom_data_5 = "禁止"
-15:27/0 = 0
-15:27/0/custom_data_0 = "门"
-15:27/0/custom_data_1 = "door"
-15:27/0/custom_data_2 = "fe8_mountainous_15_27_0"
-15:27/0/custom_data_3 = "关闭"
-15:27/0/custom_data_5 = "禁止"
-26:26/0 = 0
-26:26/0/custom_data_0 = "门"
-26:26/0/custom_data_1 = "door"
-26:26/0/custom_data_2 = "fe8_mountainous_26_26_0"
-26:26/0/custom_data_3 = "关闭"
-26:26/0/custom_data_5 = "禁止"
-26:25/0 = 0
-26:25/0/custom_data_0 = "墙壁"
-26:25/0/custom_data_1 = "wall"
-26:25/0/custom_data_2 = "fe8_mountainous_26_25_0"
-26:25/0/custom_data_5 = "禁止"
-16:27/0 = 0
-16:27/0/custom_data_0 = "宝座"
-16:27/0/custom_data_1 = "throne"
-16:27/0/custom_data_2 = "fe8_mountainous_16_27_0"
-16:27/0/custom_data_5 = "正常"
-16:27/0/custom_data_6 = true
-16:26/0 = 0
-16:26/0/custom_data_0 = "墙壁"
-16:26/0/custom_data_1 = "wall"
-16:26/0/custom_data_2 = "fe8_mountainous_16_26_0"
-16:26/0/custom_data_5 = "禁止"
-
-[sub_resource type="TileSet" id="TileSet_level1"]
-custom_data_layer_0/name = "Name"
-custom_data_layer_0/type = 4
-custom_data_layer_1/name = "地形ID"
-custom_data_layer_1/type = 4
-custom_data_layer_2/name = "图块ID"
-custom_data_layer_2/type = 4
-custom_data_layer_3/name = "状态"
-custom_data_layer_3/type = 4
-custom_data_layer_4/name = "对应图块ID"
-custom_data_layer_4/type = 4
-custom_data_layer_5/name = "地面规则"
-custom_data_layer_5/type = 4
-custom_data_layer_6/name = "飞行可通行"
-custom_data_layer_6/type = 1
-sources/0 = SubResource("TileSetAtlasSource_mountain")
+[ext_resource type="PackedScene" path="res://scene/character/units/enemy/archer_m.tscn" id="sync_archer_m"]
+[ext_resource type="PackedScene" path="res://scene/character/units/enemy/fighter_m.tscn" id="sync_fighter_m"]
+[ext_resource type="Resource" path="res://data/items/fe8/fire.tres" id="sync_fire"]
+[ext_resource type="PackedScene" path="res://scene/character/units/enemy/general_m.tscn" id="sync_general_m"]
+[ext_resource type="Resource" path="res://data/items/fe8/hand_axe.tres" id="sync_hand_axe"]
+[ext_resource type="Resource" path="res://data/items/fe8/iron_axe.tres" id="sync_iron_axe"]
+[ext_resource type="Resource" path="res://data/items/fe8/iron_bow.tres" id="sync_iron_bow"]
+[ext_resource type="Resource" path="res://data/items/fe8/iron_lance.tres" id="sync_iron_lance"]
+[ext_resource type="Resource" path="res://data/items/fe8/iron_sword.tres" id="sync_iron_sword"]
+[ext_resource type="Script" uid="uid://ki2tfb5awnwe" path="res://scripts/item.gd" id="sync_item"]
+[ext_resource type="PackedScene" path="res://scene/character/units/enemy/mage_m.tscn" id="sync_mage_m"]
+[ext_resource type="PackedScene" path="res://scene/character/units/enemy/mercenary_m.tscn" id="sync_mercenary_m"]
+[ext_resource type="Resource" path="res://data/items/fe8/red_gem.tres" id="sync_red_gem"]
+[ext_resource type="PackedScene" path="res://scene/character/units/enemy/soldier_m.tscn" id="sync_soldier_m"]
+[ext_resource type="Resource" path="res://data/items/fe8/steel_axe.tres" id="sync_steel_axe"]
+[ext_resource type="PackedScene" path="res://scene/character/units/enemy/transporter.tscn" id="sync_transporter"]
+[ext_resource type="Resource" uid="uid://d1dvhals2hcah" path="res://data/items/fe8/vulnerary.tres" id="sync_vulnerary"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_uafsf"]
 texture = ExtResource("4_4h1fj")
@@ -788,7 +46,7 @@ script = ExtResource("1_ajyet")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1570302870]
 tile_map_data = PackedByteArray("AAAAAAAAAAAIAA0AAAABAAAAAAAQAA8AAAACAAAAAAAIABUAAAADAAAAAAAMABUAAAAEAAAAAAACAAUAAAAFAAAAAAAcABsAAAAGAAAAAAAcAB4AAAAHAAAAAAAdAB0AAAAIAAAAAAAEAAQAAAAJAAAAAAAMABUAAAAKAAAAAAANABUAAAALAAAAAAAPABEAAAAMAAAAAAAMABAAAAANAAAAAAAAABEAAAAOAAAAAAAHABMAAAAPAAAAAAABABEAAAAAAAEAAAAIAA0AAAABAAEAAAANAA4AAAACAAEAAAARAA8AAAADAAEAAAAIABcAAAAEAAEAAAAJABcAAAAFAAEAAAAEAAQAAAAGAAEAAAAcABsAAAAHAAEAAAAcAB4AAAAIAAEAAAAdABwAAAAJAAEAAAACAAUAAAAKAAEAAAAIABcAAAALAAEAAAAJABcAAAAMAAEAAAAPAA8AAAANAAEAAAAIABAAAAAOAAEAAAAFAA4AAAAPAAEAAAAIAA0AAAAAAAIAAAAIABEAAAABAAIAAAAJABMAAAACAAIAAAAQABEAAAADAAIAAAANABUAAAAEAAIAAAAMABUAAAAFAAIAAAACAAIAAAAGAAIAAAACAAIAAAAHAAIAAAAaAB4AAAAIAAIAAAAdAB0AAAAJAAIAAAAMABUAAAAKAAIAAAANABQAAAALAAIAAAANABUAAAAMAAIAAAAPABEAAAANAAIAAAAMABAAAAAOAAIAAAAFAA8AAAAPAAIAAAAIABMAAAAAAAMAAAAHABIAAAABAAMAAAABABEAAAACAAMAAAARABEAAAADAAMAAAANABUAAAAEAAMAAAANABQAAAAFAAMAAAADAAUAAAAGAAMAAAAEAAQAAAAHAAMAAAAcABsAAAAIAAMAAAAeAB8AAAAJAAMAAAACAAIAAAAKAAMAAAANABUAAAALAAMAAAAMABQAAAAMAAMAAAAIABUAAAANAAMAAAAPABEAAAAOAAMAAAAMABAAAAAPAAMAAAABABEAAAAAAAQAAAAJABEAAAABAAQAAAAIAA4AAAACAAQAAAANAA4AAAADAAQAAAARAA8AAAAEAAQAAAANABUAAAAFAAQAAAACABYAAAAGAAQAAAACABYAAAAHAAQAAAAFABUAAAAIAAQAAAALAAUAAAAJAAQAAAAbAB0AAAAKAAQAAAAdAB0AAAALAAQAAAACAAUAAAAMAAQAAAAMABQAAAANAAQAAAAHABUAAAAOAAQAAAAPAA8AAAAPAAQAAAAIAA4AAAAAAAUAAAAOAA8AAAABAAUAAAAHABIAAAACAAUAAAABABEAAAADAAUAAAARAA4AAAAEAAUAAAAIABcAAAAFAAUAAAAJABcAAAAGAAUAAAACAAUAAAAHAAUAAAADAAUAAAAIAAUAAAACAAIAAAAJAAUAAAAaAB4AAAAKAAUAAAAeAB4AAAALAAUAAAACAAIAAAAMAAUAAAANABUAAAANAAUAAAAMABQAAAAOAAUAAAAPABEAAAAPAAUAAAAMABAAAAAAAAYAAAANAA8AAAABAAYAAAAAABEAAAACAAYAAAAFABIAAAADAAYAAAABABEAAAAEAAYAAAARAA8AAAAFAAYAAAAMABUAAAAGAAYAAAAGAAYAAAAHAAYAAAACAAUAAAAIAAYAAAAbAB0AAAAJAAYAAAAcAB4AAAAKAAYAAAAeAB4AAAALAAYAAAACAAIAAAAMAAYAAAAAAB4AAAANAAYAAAAIABcAAAAOAAYAAAAJABcAAAAPAAYAAAAPAA8AAAAAAAcAAAAQABYAAAABAAcAAAAIAA4AAAACAAcAAAAJABEAAAADAAcAAAAIAA0AAAAEAAcAAAAQABEAAAAFAAcAAAAAAB0AAAAGAAcAAAAFAAYAAAAHAAcAAAACAAIAAAAIAAcAAAAaAB4AAAAJAAcAAAAcAB4AAAAKAAcAAAAeAB8AAAALAAcAAAACAAUAAAAMAAcAAAAMABUAAAANAAcAAAANABUAAAAOAAcAAAANAA8AAAAPAAcAAAAMABAAAAAAAAgAAAAWABMAAAABAAgAAAAPABEAAAACAAgAAAAAABEAAAADAAgAAAAOABIAAAAEAAgAAAAQABMAAAAFAAgAAAADAAUAAAAGAAgAAAAFAAcAAAAHAAgAAAAEAAQAAAAIAAgAAAAaAB4AAAAJAAgAAAAeAB4AAAAKAAgAAAACAAIAAAALAAgAAAACAAIAAAAMAAgAAAAEAAQAAAANAAgAAAAMABUAAAAOAAgAAAAHABUAAAAPAAgAAAAPAA8AAAAAAAkAAAAcABIAAAABAAkAAAAWABMAAAACAAkAAAAOABIAAAADAAkAAAAAAB4AAAAEAAkAAAAGAAIAAAAFAAkAAAAHAAQAAAAGAAkAAAAOAAIAAAAHAAkAAAALAAIAAAAIAAkAAAAcABsAAAAJAAkAAAAcAB4AAAAKAAkAAAAdAB0AAAALAAkAAAAAABQAAAAMAAkAAAACAAIAAAANAAkAAAAAABoAAAAOAAkAAAANAA8AAAAPAAkAAAABAA0AAAAAAAoAAAAYABIAAAABAAoAAAAXABIAAAACAAoAAAAWABMAAAADAAoAAAAGAAIAAAAEAAoAAAAGAAAAAAAFAAoAAAAGAAAAAAAGAAoAAAAPAAMAAAAHAAoAAAANAAMAAAAIAAoAAAAbAB0AAAAJAAoAAAAcAB4AAAAKAAoAAAAeAB8AAAALAAoAAAAEABUAAAAMAAoAAAAIABcAAAANAAoAAAAJABcAAAAOAAoAAAAPABIAAAAPAAoAAAAFABEAAAAAAAsAAAAYABIAAAABAAsAAAACAAIAAAACAAsAAAAYABIAAAADAAsAAAAGAAUAAAAEAAsAAAAPAAMAAAAFAAsAAAAHAAMAAAAGAAsAAAADAAUAAAAHAAsAAAAEAAQAAAAIAAsAAAAaAB4AAAAJAAsAAAAeAB4AAAAKAAsAAAACAAIAAAALAAsAAAACAAUAAAAMAAsAAAAMABUAAAANAAsAAAANAA8AAAAOAAsAAAAMABAAAAAPAAsAAAAMABAAAAAAAAwAAAAXABIAAAABAAwAAAAWABMAAAACAAwAAAAXABIAAAADAAwAAAAWABMAAAAEAAwAAAAbAB0AAAAFAAwAAAAdAB0AAAAGAAwAAAAEABkAAAAHAAwAAAAFABkAAAAIAAwAAAAEAB4AAAAJAAwAAAAFAB4AAAAKAAwAAAAGAB4AAAALAAwAAAAEABkAAAAMAAwAAAAEABgAAAANAAwAAAAFABkAAAAOAAwAAAAHABIAAAAPAAwAAAAMABAAAAAAAA0AAAAAAB4AAAABAA0AAAAcABIAAAACAA0AAAAWABMAAAADAA0AAAAYABIAAAAEAA0AAAAaAB4AAAAFAA0AAAAeAB8AAAAGAA0AAAAEABwAAAAHAA0AAAAUABAAAAAIAA0AAAAEAB4AAAAJAA0AAAAFAB4AAAAKAA0AAAAGAB4AAAALAA0AAAAdABkAAAAMAA0AAAAVABYAAAANAA0AAAAFABkAAAAOAA0AAAAJABEAAAAPAA0AAAAMABAAAAAAAA4AAAAXABMAAAABAA4AAAAdABIAAAACAA4AAAAXABIAAAADAA4AAAAWABIAAAAEAA4AAAAcABsAAAAFAA4AAAAfAB0AAAAGAA4AAAAVABEAAAAHAA4AAAAUABEAAAAIAA4AAAAJAAgAAAAJAA4AAAAKAAgAAAAKAA4AAAALAAgAAAALAA4AAAAPABwAAAAMAA4AAAAEABkAAAANAA4AAAAEABgAAAAOAA4AAAAEABgAAAAPAA4AAAAEABgAAAAAAA8AAAAcABIAAAABAA8AAAAWABIAAAACAA8AAAAFAAcAAAADAA8AAAACAAIAAAAEAA8AAAADAAUAAAAFAA8AAAACAAIAAAAGAA8AAAAUABEAAAAHAA8AAAAUABEAAAAIAA8AAAAJAAkAAAAJAA8AAAAbAA8AAAAKAA8AAAAaAA0AAAALAA8AAAAaAA8AAAAMAA8AAAAEABwAAAANAA8AAAAGABgAAAAOAA8AAAAGABgAAAAPAA8AAAAGABgAAAAAABAAAAAYABIAAAABABAAAAAFAAcAAAACABAAAAAFAAYAAAADABAAAAAbAB0AAAAEABAAAAAcAB0AAAAFABAAAAAdAB0AAAAGABAAAAAEABwAAAAHABAAAAAGABgAAAAIABAAAAAOAB8AAAAJABAAAAAbAA4AAAAKABAAAAAEAAQAAAALABAAAAAaAA8AAAAMABAAAAAGABkAAAANABAAAAAOAB4AAAAOABAAAAAPABwAAAAPABAAAAAKABwAAAAAABEAAAACAAAAAAABABEAAAACAAUAAAACABEAAAAEAAQAAAADABEAAAAaAB4AAAAEABEAAAAcAB4AAAAFABEAAAAeAB8AAAAGABEAAAAfABgAAAAHABEAAAAKABwAAAAIABEAAAALAB0AAAAJABEAAAAPAB0AAAAKABEAAAALAB0AAAALABEAAAAKABwAAAAMABEAAAAIABwAAAANABEAAAAOAB0AAAAOABEAAAABAAEAAAAPABEAAAAOAB0AAAAAABIAAAAWABIAAAABABIAAAAEAAQAAAACABIAAAAbAB0AAAADABIAAAAcAB4AAAAEABIAAAAeAB4AAAAFABIAAAAEABkAAAAGABIAAAAFABkAAAAHABIAAAAOAB0AAAAIABIAAAALAB4AAAAJABIAAAAPAB4AAAAKABIAAAALAB4AAAALABIAAAAPAB4AAAAMABIAAAAGABkAAAANABIAAAAOAB0AAAAOABIAAAAPABwAAAAPABIAAAAOAB8AAAAAABMAAAAFAAcAAAABABMAAAACAAUAAAACABMAAAAaAB4AAAADABMAAAAcAB4AAAAEABMAAAAeAB4AAAAFABMAAAAEABkAAAAGABMAAAAFABkAAAAHABMAAAAOAB0AAAAIABMAAAAJAAgAAAAJABMAAAAKAAgAAAAKABMAAAALAAgAAAALABMAAAAOAB8AAAAMABMAAAAGABkAAAANABMAAAAOAB0AAAAOABMAAAABAAEAAAAPABMAAAAOAB0AAAA=")
-tile_set = SubResource("TileSet_level1")
+tile_set = ExtResource("3_enshb")
 
 [node name="HighLightMapLayer" type="TileMapLayer" parent="." unique_id=1160570095]
 tile_set = SubResource("TileSet_uafsf")
@@ -797,41 +55,239 @@ tile_set = SubResource("TileSet_uafsf")
 
 [node name="Enemy" type="Node2D" parent="Units" unique_id=1452482982]
 
-[node name="Bandit1" parent="Units/Enemy" unique_id=1571070091 instance=ExtResource("6_fxowc")]
-position = Vector2(16, 128)
-
-[node name="Bandit2" parent="Units/Enemy" unique_id=1622108976 instance=ExtResource("6_fxowc")]
-position = Vector2(240, 192)
-
-[node name="Bandit3" parent="Units/Enemy" unique_id=1629948277 instance=ExtResource("6_fxowc")]
-position = Vector2(224, 208)
-
-[node name="Boss" parent="Units/Enemy" unique_id=1036533642 instance=ExtResource("6_fxowc")]
-position = Vector2(240, 208)
+[node name="Boss" parent="Units/Enemy" unique_id=1036533642 instance=ExtResource("sync_general_m")]
+position = Vector2(144, 256)
 unit_name = "布雷特"
+unit_id = &"boss"
 info = "断风寨主 · 布雷特"
 is_boss = true
 class_data = ExtResource("14_brett")
-lv = 4
-max_hp = 28
-hp = 28
-def_h = 6
+move = 0
+max_hp = 30
+hp = 30
+str = 9
+skl = 7
+def_h = 8
+res = 4
+luk = 3
+con = 14
+inventory = Array[ExtResource("sync_item")]([ExtResource("sync_iron_axe"), ExtResource("sync_hand_axe"), ExtResource("sync_red_gem")])
+current_weapon = ExtResource("sync_iron_axe")
+drop_last_item = true
+rank_axe = 0
+weapon_xp = {
+2: 1
+}
+ai_mode = 1
+
+[node name="Bandit1" parent="Units/Enemy" unique_id=1571070091 instance=ExtResource("6_fxowc")]
+position = Vector2(224, 80)
+unit_name = "山贼"
+unit_id = &"bandit1"
+lv = 2
+str = 6
+spd = 6
+def_h = 4
+res = 0
+luk = 1
+inventory = Array[ExtResource("sync_item")]([ExtResource("sync_iron_axe")])
+current_weapon = ExtResource("sync_iron_axe")
+weapon_xp = {
+2: 1
+}
+
+[node name="Bandit2" parent="Units/Enemy" unique_id=1622108976 instance=ExtResource("6_fxowc")]
+position = Vector2(112, 176)
+unit_name = "山贼"
+unit_id = &"bandit2"
+lv = 2
+str = 6
+spd = 6
+def_h = 4
+res = 0
+luk = 1
+inventory = Array[ExtResource("sync_item")]([ExtResource("sync_iron_axe")])
+current_weapon = ExtResource("sync_iron_axe")
+weapon_xp = {
+2: 1
+}
+
+[node name="SoldierA" parent="Units/Enemy" unique_id=1049549570 instance=ExtResource("sync_soldier_m")]
+position = Vector2(144, 160)
+unit_id = &"soldier_a"
+lv = 2
+str = 6
+skl = 6
+spd = 6
+res = 1
+luk = 2
+inventory = Array[ExtResource("sync_item")]([ExtResource("sync_iron_lance"), ExtResource("sync_vulnerary")])
+current_weapon = ExtResource("sync_iron_lance")
+drop_last_item = true
+weapon_xp = {
+1: 1
+}
+
+[node name="ArcherA" parent="Units/Enemy" unique_id=634524600 instance=ExtResource("sync_archer_m")]
+position = Vector2(160, 176)
+unit_id = &"archer_a"
+lv = 2
+max_hp = 19
+hp = 19
+skl = 7
+spd = 6
+def_h = 4
+res = 1
+luk = 2
+inventory = Array[ExtResource("sync_item")]([ExtResource("sync_iron_bow")])
+current_weapon = ExtResource("sync_iron_bow")
+weapon_xp = {
+3: 1
+}
+
+[node name="FighterA" parent="Units/Enemy" unique_id=1313613679 instance=ExtResource("sync_fighter_m")]
+position = Vector2(128, 192)
+unit_id = &"fighter_a"
+lv = 3
+max_hp = 23
+hp = 23
+str = 8
+skl = 6
+spd = 6
+def_h = 4
+res = 1
+luk = 2
+inventory = Array[ExtResource("sync_item")]([ExtResource("sync_steel_axe")])
+current_weapon = ExtResource("sync_steel_axe")
+weapon_xp = {
+2: 1
+}
+ai_mode = 2
+
+[node name="MercenaryA" parent="Units/Enemy" unique_id=47807478 instance=ExtResource("sync_mercenary_m")]
+position = Vector2(160, 192)
+unit_id = &"mercenary_a"
+lv = 2
+skl = 8
+spd = 9
+res = 1
+luk = 3
+inventory = Array[ExtResource("sync_item")]([ExtResource("sync_iron_sword")])
+current_weapon = ExtResource("sync_iron_sword")
+weapon_xp = {
+0: 1
+}
+ai_mode = 2
+
+[node name="ArcherB" parent="Units/Enemy" unique_id=476025059 instance=ExtResource("sync_archer_m")]
+position = Vector2(144, 224)
+unit_id = &"archer_b"
+lv = 3
+skl = 8
+spd = 6
+def_h = 4
+res = 1
+luk = 2
+inventory = Array[ExtResource("sync_item")]([ExtResource("sync_iron_bow")])
+current_weapon = ExtResource("sync_iron_bow")
+weapon_xp = {
+3: 1
+}
+ai_mode = 2
+ai_alert_range = 5
+
+[node name="MageA" parent="Units/Enemy" unique_id=1812457358 instance=ExtResource("sync_mage_m")]
+position = Vector2(128, 272)
+unit_id = &"mage_a"
+lv = 3
+max_hp = 18
+hp = 18
+str = 0
+mag = 7
+skl = 6
+spd = 7
+def_h = 2
+res = 6
+luk = 2
+con = 5
+inventory = Array[ExtResource("sync_item")]([ExtResource("sync_fire"), ExtResource("sync_vulnerary")])
+current_weapon = ExtResource("sync_fire")
+drop_last_item = true
+weapon_xp = {
+4: 1
+}
+ai_mode = 2
+ai_alert_range = 5
 
 [node name="Te" parent="Units" unique_id=341156043 instance=ExtResource("5_7ogla")]
-position = Vector2(96, 16)
-personal_skills = Array[ExtResource("8_45rgd")]([ExtResource("9_cpv56"), ExtResource("10_0a17u")])
+position = Vector2(112, 32)
 
 [node name="Isar" parent="Units" unique_id=1343722215 instance=ExtResource("7_7vhj7")]
-position = Vector2(112, 16)
+position = Vector2(96, 32)
 
 [node name="Reyn" parent="Units" unique_id=1601767866 instance=ExtResource("12_reyn")]
 position = Vector2(128, 112)
+hp = 11
 
 [node name="Vera" parent="Units" unique_id=26187372 instance=ExtResource("13_vera")]
-position = Vector2(64, 80)
+position = Vector2(80, 80)
+
+[node name="ConvoyA" parent="Units" unique_id=378458196 instance=ExtResource("sync_transporter")]
+position = Vector2(144, 80)
+unit_name = "商队粮车"
+unit_id = &"convoy_a"
+info = "载满粮食的商队马车，挤在官道上无法掉头"
+team = 2
+lv = 1
+move = 0
+max_hp = 28
+hp = 28
+str = 0
+skl = 0
+spd = 3
+def_h = 7
+res = 4
+luk = 5
+ai_mode = 1
+
+[node name="ConvoyB" parent="Units" unique_id=294967775 instance=ExtResource("sync_transporter")]
+position = Vector2(144, 112)
+unit_name = "商队粮车"
+unit_id = &"convoy_b"
+info = "载满粮食的商队马车，挤在官道上无法掉头"
+team = 2
+lv = 1
+move = 0
+max_hp = 28
+hp = 28
+str = 0
+skl = 0
+spd = 3
+def_h = 7
+res = 4
+luk = 5
+ai_mode = 1
+
+[node name="ConvoyC" parent="Units" unique_id=250211130 instance=ExtResource("sync_transporter")]
+position = Vector2(144, 96)
+unit_name = "商队药车"
+unit_id = &"convoy_c"
+info = "车队商人随行的药材马车，挤在崖下路心"
+team = 2
+lv = 1
+move = 0
+max_hp = 28
+hp = 28
+str = 0
+skl = 0
+spd = 3
+def_h = 7
+res = 4
+luk = 5
+ai_mode = 1
 
 [node name="Cursor" parent="." unique_id=1560125616 instance=ExtResource("6_h10f2")]
-position = Vector2(96, 16)
+position = Vector2(112, 32)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1117540413]
 

@@ -1,7 +1,11 @@
 extends RefCounted
+const COMBAT_AUDIO := preload("res://scripts/combat_audio.gd")
 ## 地图演出只移动精灵，不改单位坐标、武器或战斗结果。
 
 static func strike(host: Node2D, attacker: Unit, target_position: Vector2, target: Unit, hit: bool, damage: int, critical: bool) -> void:
+	var ranged := target != null and BattleAnimationActions.distance_is_ranged(attacker, target)
+	if target != null:
+		COMBAT_AUDIO.play_cast(attacker.current_weapon, ranged)
 	var sprite := attacker.get_node_or_null("MapSprite2D") as Node2D
 	var direction := attacker.global_position.direction_to(target_position)
 	if sprite != null:
@@ -10,6 +14,8 @@ static func strike(host: Node2D, attacker: Unit, target_position: Vector2, targe
 		windup.tween_property(sprite, "position", origin + direction * (9.0 if critical else 6.0), 0.1)
 		await windup.finished
 		sprite.create_tween().tween_property(sprite, "position", origin, 0.16)
+	if target != null:
+		COMBAT_AUDIO.play_impact(attacker.current_weapon, hit, critical, damage, ranged)
 	var color := Color("#f6efdc")
 	var caption := "MISS"
 	if hit:
@@ -22,6 +28,7 @@ static func strike(host: Node2D, attacker: Unit, target_position: Vector2, targe
 				target_sprite.modulate = Color(1.5, 0.7, 0.55, base_color.a)
 				target_sprite.create_tween().tween_property(target_sprite, "modulate", base_color, 0.16)
 		else:
+			AudioManager.play_se(AudioCatalog.SE_WALL_HIT)
 			_debris(host, target_position, false)
 	var impact_position := target_position + Vector2(8, 0) if target != null else target_position
 	await float_text(host, impact_position, caption, color)
@@ -45,6 +52,7 @@ static func float_text(host: Node2D, position: Vector2, text: String, color: Col
 	label.queue_free()
 
 static func collapse(host: Node2D, position: Vector2) -> void:
+	AudioManager.play_se(AudioCatalog.SE_WALL_BREAK)
 	_debris(host, position, true)
 	await float_text(host, position, "墙壁崩塌", Color("#f6ce91"))
 

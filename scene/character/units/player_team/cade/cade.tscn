@@ -6,24 +6,30 @@
 [ext_resource type="SpriteFrames" path="res://data/battle_animation_tres/Knight_M_frames.tres" id="5_battle"]
 [ext_resource type="Script" path="res://scripts/item.gd" id="6_item"]
 [ext_resource type="Resource" path="res://data/items/fe8/iron_lance.tres" id="7_weapon"]
+[ext_resource type="Resource" path="res://data/items/fe8/javelin.tres" id="8_jav"]
+[ext_resource type="Resource" path="res://data/items/fe8/vulnerary.tres" id="9_heal"]
 
 [node name="Cade" instance=ExtResource("1_unit")]
 unit_name = "凯德"
 unit_id = &"cade"
 info = "在冷杉堡值守三年的枪重甲兵，随身护送第二枚召魔铃。"
 class_data = ExtResource("3_class")
-lv = 4
+lv = 7
 move = 4
-max_hp = 29
-hp = 29
-str = 9
-skl = 7
-spd = 4
-def_h = 13
-luk = 5
-con = 10
-inventory = Array[ExtResource("6_item")]([ExtResource("7_weapon")])
-rank_lance = 2
+max_hp = 32
+hp = 32
+str = 11
+skl = 8
+spd = 5
+def_h = 15
+res = 2
+luk = 6
+con = 12
+inventory = Array[ExtResource("6_item")]([ExtResource("7_weapon"), ExtResource("8_jav"), ExtResource("9_heal")])
+rank_lance = 3
+weapon_xp = {
+1: 71
+}
 battle_frames = ExtResource("5_battle")
 
 [node name="MapSprite2D" parent="." index="0"]

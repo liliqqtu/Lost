@@ -1,31 +1,31 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://crl7115wcw0yi"]
 
-[ext_resource type="PackedScene" path="res://scene/character/unit.tscn" id="1_unit"]
-[ext_resource type="Resource" path="res://data/class_data/elaine.tres" id="3_class"]
-[ext_resource type="SpriteFrames" path="res://data/map_sprite_frames/story_elaine.tres" id="4_map"]
+[ext_resource type="PackedScene" uid="uid://cx0lkcbo2loqh" path="res://scene/character/unit.tscn" id="1_unit"]
+[ext_resource type="Resource" uid="uid://62f8062b5pnm" path="res://data/class_data/elaine.tres" id="3_class"]
+[ext_resource type="SpriteFrames" uid="uid://cs2ypv08hi0ss" path="res://data/map_sprite_frames/story_elaine.tres" id="4_map"]
 [ext_resource type="SpriteFrames" path="res://data/battle_animation_tres/Dancer_F_frames.tres" id="5_battle"]
 
-[node name="Elaine" instance=ExtResource("1_unit")]
+[node name="Elaine" unique_id=1182955282 instance=ExtResource("1_unit")]
 unit_name = "艾莲"
 unit_id = &"elaine"
 info = "伊萨尔收养的孤儿，照看风缘花亭，也替过路人传信的舞者。"
 class_data = ExtResource("3_class")
-lv = 4
-move = 5
+lv = 2
 max_hp = 18
 hp = 18
 str = 2
+mag = 2
 skl = 7
-spd = 9
+spd = 10
 def_h = 3
-luk = 5
-con = 6
+res = 4
+luk = 8
 battle_frames = ExtResource("5_battle")
 
-[node name="MapSprite2D" parent="." index="0"]
+[node name="MapSprite2D" parent="." index="0" unique_id=1848687586]
 sprite_frames = ExtResource("4_map")
 
-[node name="hp" type="ProgressBar" parent="." index="1"]
+[node name="hp" type="ProgressBar" parent="." index="1" unique_id=909729609]
 custom_maximum_size = Vector2(-1, 2)
 offset_top = 14.0
 offset_right = 16.0

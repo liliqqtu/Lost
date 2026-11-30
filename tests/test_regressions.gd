@@ -11,6 +11,7 @@ func check(condition: bool, message: String) -> void:
 		push_error(message)
 
 func _ready() -> void:
+	await _test_chapter_one_recruit_and_heal()
 	var level: Level = load("res://scene/level/level_1/level_1.tscn").instantiate()
 	level.set_script(FIXTURES.QuietChapter)
 	add_child(level)
@@ -129,6 +130,17 @@ func _ready() -> void:
 	check(bm.selected_unit == te and bm.canto._moving, "canto animation ignores duplicate commands and cancel")
 	await te._end_move
 	check(te.cell == destination and not bm.canto._moving, "canto finishes exactly once")
+	var panel: UnitInfoPanel = bm.commands.unit_info_panel
+	var enemy_unit: Unit = level.get_node("Units/Enemy/Boss")
+	var ally_unit: Unit = level.get_node("Units/Reyn")
+	te.apply_grayscale()
+	for sample in [[enemy_unit, 1, true], [te, 0, false], [ally_unit, 2, false]]:
+		panel.show_panel(sample[0])
+		var sprite_mat := (panel.get_node("BaseInfo/MapSprite2D") as AnimatedSprite2D).material as ShaderMaterial
+		check(sprite_mat != null and int(sprite_mat.get_shader_parameter("team")) == sample[1] and bool(sprite_mat.get_shader_parameter("red_tint")) == sample[2] and not bool(sprite_mat.get_shader_parameter("grayscale")),
+			"unit info panel map sprite matches team %d shader palette" % sample[1])
+	te.remove_grayscale()
+	panel.hide_panel()
 	var carrier: Unit = level.get_node("Units/Isar")
 	carrier.carried_unit = te
 	te.carried_by = carrier
@@ -148,3 +160,45 @@ func _ready() -> void:
 	await get_tree().process_frame
 	print("REGRESSION FAILURES: ", failures)
 	quit(1 if failures else 0)
+
+
+func _test_chapter_one_recruit_and_heal() -> void:
+	var level: Level = load("res://scene/level/level_1/level_1.tscn").instantiate()
+	level.set_script(FIXTURES.QuietChapter)
+	add_child(level)
+	var bm := level.battle_manager
+	bm.interaction.talk_scene = null
+	var te: Unit = bm.chapter_rules.unit("te")
+	var reyn: Unit = bm.chapter_rules.unit("reyn")
+	var vera: Unit = bm.chapter_rules.unit("vera")
+	check(reyn.hp == reyn.max_hp / 2 and reyn.get_effective_skl() == reyn.skl + 5
+		and reyn.get_effective_spd() == reyn.spd + 3, "Reyn activates Blood Boil when he lands at half HP")
+
+	var talk_cell := Vector2i(8, 6)
+	bm._select_unit(te)
+	check(bm.move_range.has(talk_cell), "Te can reach Reyn's north side on turn one")
+	await bm.move_unit(te, talk_cell)
+	var dialogue: Dictionary = level.get_talk_dialogue(te, reyn)
+	check(dialogue.lines.any(func(line): return line.speaker == "薇拉"), "Reyn's recruitment plays Vera's dialogue")
+	bm.commands.show_action_menu()
+	await bm.interaction.do_talk()
+	check(reyn.team == 0 and vera.team == 0 and not vera.has_acted and bm.turn == 1,
+		"one Talk command recruits both units and leaves Vera ready to act on turn one")
+	bm.end_action(false)
+
+	var heal_cell := Vector2i(7, 7)
+	bm._select_unit(vera)
+	check(bm.move_range.has(heal_cell), "Vera can reach Reyn's west side on turn one")
+	await bm.move_unit(vera, heal_cell)
+	bm.commands.show_action_menu()
+	check("杖" in bm.staff_mgr.gather_menu_extras(vera), "Vera's staff command is available beside wounded Reyn")
+	bm.staff_mgr.enter_select(vera)
+	check(bm.staff_mgr._target_list == [reyn], "the staff command can select wounded Reyn")
+
+	var was_map_battle := Global.map_battle_enabled
+	Global.map_battle_enabled = true
+	await bm.staff_mgr._confirm_heal()
+	Global.map_battle_enabled = was_map_battle
+	check(reyn.hp == reyn.max_hp and reyn.get_effective_skl() == reyn.skl and reyn.get_effective_spd() == reyn.spd,
+		"Vera heals Reyn on turn one and Blood Boil immediately stops adding stats")
+	level.free()

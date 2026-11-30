@@ -5,15 +5,15 @@ const PORTRAIT_DIR := "res://assets/graphics/Character Portrait/"
 const PORTRAITS := {
 	"忒": "忒", "伊萨尔": "Isar", "扎卡": "扎卡", "布雷特": "布雷特", "雷恩": "雷恩", "薇拉": "薇拉",
 	"艾莲": "elaine", "克洛伊": "chloe", "奥伦": "oren", "罗安": "rohan", "阿黛拉": "adaella", "凯德": "cade",
-	"神父": "priest", "船工": "ferryman", "守备官": "gate_officer",
+	"神父": "priest", "船工": "ferryman", "守备官": "gate_officer", "车队商人": "merchant", "车夫": "merchant",
 	"袭击队长": "chapel_captain", "闸房头目": "gate_chief", "渡口头目": "ferry_chief", "夺铃领队": "fort_raider",
 }
 const MOUTH_ORIGINS := {
-	"elaine": Vector2i(45, 30), "chloe": Vector2i(39, 30), "oren": Vector2i(43, 29),
-	"rohan": Vector2i(42, 30), "adaella": Vector2i(42, 30), "cade": Vector2i(44, 29),
-	"priest": Vector2i(44, 29), "ferryman": Vector2i(43, 26), "gate_officer": Vector2i(44, 27),
-	"chapel_captain": Vector2i(45, 28), "gate_chief": Vector2i(37, 27),
-	"ferry_chief": Vector2i(45, 35), "fort_raider": Vector2i(38, 34),
+	"elaine": Vector2i(19, 30), "chloe": Vector2i(25, 30), "oren": Vector2i(21, 29),
+	"rohan": Vector2i(22, 30), "adaella": Vector2i(22, 30), "cade": Vector2i(20, 29),
+	"priest": Vector2i(20, 29), "ferryman": Vector2i(21, 26), "gate_officer": Vector2i(20, 27),
+	"merchant": Vector2i(24, 32), "chapel_captain": Vector2i(19, 28), "gate_chief": Vector2i(27, 27),
+	"ferry_chief": Vector2i(19, 35), "fort_raider": Vector2i(26, 34),
 }
 var _sections: Dictionary
 var _textures := {}

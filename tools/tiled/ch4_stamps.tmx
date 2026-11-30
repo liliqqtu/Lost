@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="28" height="16" tilewidth="16" tileheight="16" infinite="0">
+ <tileset firstgid="1" source="FE8_Village.tsx" />
+ <layer name="Tiles" width="28" height="16">
+  <data encoding="base64" compression="zlib">eJxjYBj+oJYRgtsYMcXboHLIIBrIN2BiYNBnQhU/BeQvB8qxo4mjA0EmCOZnwhTnh8ohg2qgmXVY3HeJGSKGLj7SwARmRNgjA5gYN1p45kDjD5taFHOBYgJY4nINEyLskQGu+MBmHzb9IPvQ1Y0EgM3ftAwLbGYXAvn5IzDsRwF+AAAj1hkx</data>
+ </layer>
+ <objectgroup name="Labels">
+  <object id="1" name="learned_stair_3x2_1" x="16" y="32" width="48" height="32" />
+  <object id="2" name="learned_stair_3x2_2" x="112" y="32" width="48" height="32" />
+  <object id="3" name="learned_stair_3x2_3" x="208" y="32" width="48" height="32" />
+  <object id="4" name="learned_stair_3x2_4" x="304" y="32" width="48" height="32" />
+  <object id="5" name="learned_stair_3x2_5" x="16" y="96" width="48" height="32" />
+  <object id="6" name="learned_stair_3x2_6" x="112" y="96" width="48" height="32" />
+  <object id="7" name="learned_junc_2x2_1" x="208" y="96" width="32" height="32" />
+  <object id="8" name="learned_junc_2x2_2" x="288" y="96" width="32" height="32" />
+  <object id="9" name="learned_junc_2x2_3" x="368" y="96" width="32" height="32" />
+  <object id="10" name="learned_junc_2x2_4" x="16" y="160" width="32" height="32" />
+  <object id="11" name="learned_junc_2x2_5" x="96" y="160" width="32" height="32" />
+ </objectgroup>
+</map>

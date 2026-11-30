@@ -93,6 +93,8 @@ var phases: BattlePhases
 var staff_mgr: BattleStaff
 ##舞者/吟游诗人管理（跳舞/奏乐）
 var dance_mgr: BattleDance
+##夜间迷雾控制器
+var fog: RefCounted
 
 func _init() -> void:
 	movement = preload("res://scripts/battle_movement.gd").new()
@@ -115,6 +117,8 @@ func _init() -> void:
 	staff_mgr.bm = self
 	dance_mgr = BattleDance.new()
 	dance_mgr.bm = self
+	fog = preload("res://scripts/battle_fog.gd").new()
+	fog.bm = self
 
 ##初始化战斗地图
 func setup(p_tile_map: TileMapLayer, p_highlight: TileMapLayer, p_cursor: Node2D, p_camera: Camera2D) -> void:
@@ -207,9 +211,10 @@ func begin_battle() -> void:
 ##添加单位
 func add_unit(unit: Unit) -> void:
 	units.append(unit)
-	##5G 支援：记录我方登场（章节结算"共同出战一章 +1 支援值"用；增援登场也走此入口）
 	if unit.team == 0:
 		SupportStore.mark_deployed(unit.unit_name)
+	if fog != null and fog.enabled:
+		fog.refresh()
 
 ##处理输入
 func handle_input(event: InputEvent) -> void:
@@ -253,9 +258,9 @@ func handle_input(event: InputEvent) -> void:
 			if commands.trade_menu != null:
 				commands.trade_menu.handle_input(event)
 
-## 通行阻挡查询；传入移动者时仅敌对单位阻路，未传入时返回所有占用格。
+## 通行阻挡查询；迷雾模式下对玩家隐藏未照亮敌军占位，防止范围边界泄密。
 func _get_blocked_cells(exclude_unit: Unit = null) -> Array:
-	return Pathfinder.get_unit_blockers(exclude_unit, units)
+	return fog.get_blocked_cells(exclude_unit) if fog != null else Pathfinder.get_unit_blockers(exclude_unit, units)
 
 ##获取指定格子的单位
 func _get_unit_at(cell: Vector2i) -> Unit:
@@ -268,13 +273,25 @@ func _get_unit_at(cell: Vector2i) -> Unit:
 func _remove_unit(unit: Unit) -> void:
 	rescue.on_unit_removed(unit)
 	if chapter_rules != null and chapter_rules.withdraw_on_defeat(unit):
-		units.erase(unit)
-		_check_battle_end()
+		_finish_unit_removal(unit, false)
+		return
+	if unit.team == 0 and not SaveManager.is_hard_difficulty():
+		unit.set_meta("casual_withdrawn", true)
+		unit.hide()
+		unit.cell = Unit.OFF_MAP_CELL
+		_finish_unit_removal(unit, false)
 		return
 	if unit.team == 0 and unit.unit_id != &"" and not SaveManager.fallen_units.has(str(unit.unit_id)):
 		SaveManager.fallen_units.append(str(unit.unit_id))
+	_finish_unit_removal(unit, true)
+
+
+func _finish_unit_removal(unit: Unit, free_unit: bool) -> void:
 	units.erase(unit)
-	unit.queue_free()
+	if fog != null and fog.enabled:
+		fog.refresh()
+	if free_unit:
+		unit.queue_free()
 	_check_battle_end()
 
 ##查询：指定格子上是否有单位（rescue / interaction / commands 等子模块统一走此入口）
@@ -311,7 +328,7 @@ func _handle_cursor_input(event: InputEvent) -> void:
 				return
 		##光标停在敌人上（测试问题2）：显示其移动范围（蓝）+最外围攻击范围（红），再按一次取消
 		var enemy := _get_unit_at(cursor.cell)
-		if enemy != null and enemy.team == 1 and enemy.carried_by == null:
+		if enemy != null and enemy.team == 1 and enemy.carried_by == null and fog.is_unit_visible(enemy):
 			range_inspect.toggle_single(enemy)
 			return
 		##空地点击：触发地图系统菜单
@@ -325,7 +342,7 @@ func _handle_cursor_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("R"):
 		##光标停在任意单位上（不分敌我）打开人物信息面板
 		var unit := _get_unit_at(cursor.cell)
-		if unit != null and commands.unit_info_panel != null:
+		if unit != null and fog.is_unit_visible(unit) and commands.unit_info_panel != null:
 			commands.unit_info_panel.show_panel(unit, false, units)
 			state = State.UNIT_INFO
 			cursor.set_process(false)
@@ -377,6 +394,8 @@ func finalize_action() -> void:
 	current_path = []
 	cursor.restrict_to = {}
 	range_drawer.clear_all(high_light_layer)
+	if fog != null and fog.enabled:
+		fog.refresh()
 	state = State.CURSOR
 	if not battle_over:
 		_check_battle_end()
@@ -407,9 +426,7 @@ func restore_selection_context(data: Dictionary, restored: Dictionary) -> void:
 func prompt_return_to_title() -> void:
 	return_to_title_requested.emit()
 
-##行动结束（selected_unit 可能已死于反击被移除，需判空）
-##若单位拥有再移动技能且有剩余力，根据行动类型（攻击/非攻击）判断是否进入 CANTO 阶段
-##allow_canto=false 时跳过再移动（待机：测试问题3，选择待机=主动放弃再移动）
+##行动结束（selected_unit 可能已死于反击被移除）；allow_canto=false 表示待机放弃再移动
 func _end_action(allow_canto := true) -> void:
 	commands.hide_forecast()
 	commands.reset_forecast_cache()
@@ -463,8 +480,8 @@ func undo_move() -> void:
 	_select_unit(selected_unit)
 
 ##简单对话/系统提示（无肖像）：村庄宝箱发奖提示、事件对话用（action_dialogue 经此调用）
-func open_dialogue(speaker: String, lines: Array[String]) -> void:
-	await interaction.open_dialogue(speaker, lines)
+func open_dialogue(speaker: String, lines: Array[String], cue: StringName = &"") -> void:
+	await interaction.open_dialogue(speaker, lines, cue)
 
 ##正式对话（5E 重构）：lines 每项 {"speaker","text","side"}，portraits 说话人->肖像，bg 背景CG
 ##DIALOGUE 状态阻塞输入，播完恢复原状态

@@ -26,11 +26,13 @@ const MAP_TILE_OBJECTS := preload("res://scripts/map_tile_objects.gd")
 const CONVOY_SCENE := preload("res://scene/ui/convoy.tscn")
 const BATTLE_ANIMATION_SCENE := preload("res://scene/ui/battle_animation.tscn")
 const UNIT_INFO_PANEL_SCENE := preload("res://scene/ui/unit_info_panel.tscn")
+const TERRAIN_INFO_PANEL_SCENE := preload("res://scene/ui/terrain_info_panel.tscn")
 ##信息查看控制器（信息查看系统，代码构建）
 const INFO_VIEWER_SCRIPT := preload("res://scripts/info_viewer.gd")
 ##九宫格背景（行动菜单/物品栏共用，5F/UI 升级）
 const ITEMSBOX_SCENE := preload("res://scene/ui/itemsbox.tscn")
 const LEVEL_SYSTEM_UI_SCRIPT := preload("res://scripts/level_system_ui.gd")
+const LEVEL_AUDIO_BRIDGE := preload("res://scripts/level_audio_bridge.gd")
 
 ##通用物品模板与武器图标（武器工厂用）
 const POTION_TRES := preload("res://data/items/consumable_potion.tres")
@@ -50,6 +52,11 @@ var label_setting = LABEL_SETTING_TRES.duplicate()
 ##战斗管理器：由本类 _ready 创建与装配（setup/add_unit/begin_battle 流程不变）
 var battle_manager: BattleManager
 var talk_scene: Control
+var level_audio: LEVEL_AUDIO_BRIDGE
+
+@export_group("关卡音频")
+@export var phase_bgm_overrides: Dictionary[int, StringName] = {}
+@export var chapter_env: StringName = &""
 
 @onready var tile_map: TileMapLayer = $TileMapLayer
 @onready var high_light_layer: TileMapLayer = $HighLightMapLayer
@@ -66,6 +73,9 @@ func _ready() -> void:
 	battle_manager.setup(tile_map, high_light_layer, cursor_node, camera)
 	_setup_camera_and_cursor_bounds()
 	_setup_units()
+	var terrain_info := TERRAIN_INFO_PANEL_SCENE.instantiate()
+	terrain_info.setup(battle_manager)
+	$CanvasLayer.add_child(terrain_info)
 	_setup_battle_forecast()
 	_setup_action_menu()
 	_setup_weapon_select_menu()
@@ -79,13 +89,19 @@ func _ready() -> void:
 	_setup_talk()
 	_setup_interactables()
 	_setup_map_events()
+	level_audio = LEVEL_AUDIO_BRIDGE.new()
+	level_audio.name = "LevelAudio"
+	add_child(level_audio)
+	level_audio.setup(battle_manager, phase_bgm_overrides, chapter_env)
 	_on_level_ready()
 	battle_manager.turn_started.connect(_on_turn_started)
 	battle_manager.victory_achieved.connect(_on_battle_victory)
 	battle_manager.defeat_occurred.connect(system_ui.prompt_defeat)
 	add_child(battle_manager)
 	var resumed := SaveManager.restore_level(self)
-	if not resumed:
+	if resumed:
+		level_audio.play_phase_music(battle_manager.phase)
+	else:
 		_prepare_chapter_start()
 		_start_level_flow()
 
@@ -100,6 +116,7 @@ func _on_battle_victory() -> void:
 	await get_tree().create_timer(0.6).timeout
 	await _prepare_chapter_clear()
 	await play_chapter_dialogue(get_ending_dialogue())
+	await _after_ending_dialogue()
 	if not _auto_save_chapter_clear():
 		await battle_manager.open_dialogue("系统", ["存档写入失败，未覆盖原存档。"] as Array[String])
 	var next_path := get_next_chapter_path()
@@ -117,7 +134,10 @@ func _auto_save_chapter_clear() -> bool:
 	return SaveManager.advance_chapter(self)
 
 func play_chapter_dialogue(data: Dictionary) -> void:
+	if data.has("clips"):
+		level_audio.apply_cue(data.get("audio", {}))
 	for clip in data.get("clips", [data]):
+		level_audio.apply_cue(clip.get("audio", {}))
 		var lines: Array = clip.get("lines", [])
 		if not lines.is_empty():
 			await battle_manager.play_dialogue(lines, clip.get("portraits", {}), clip.get("bg"))
@@ -126,6 +146,10 @@ func _prepare_chapter_start() -> void:
 	pass
 
 func _prepare_chapter_clear() -> void:
+	pass
+
+
+func _after_ending_dialogue() -> void:
 	pass
 
 var story_flags: Dictionary = {}
@@ -259,6 +283,7 @@ func _setup_talk() -> void:
 	talk_scene = talk
 	battle_manager.set_talk_scene(talk)
 	battle_manager.set_talk_provider(get_talk_dialogue)
+	battle_manager.interaction.village_dialogue_provider = get_village_dialogue
 	battle_manager.set_boss_dialogue_provider(get_boss_battle_dialogue, get_boss_defeat_dialogue)
 
 
@@ -311,6 +336,11 @@ func get_tile_objects() -> Dictionary:
 ##村庄门奖励（虚方法）：默认伤药；关卡可按格子返回不同奖励，null = 无奖励
 func get_village_reward(_cell: Vector2i) -> Item:
 	return POTION_TRES
+
+
+##村庄访问对话数据提供者（虚方法）：按格子与访问单位返回对话字典，空字典 = 无对话
+func get_village_dialogue(_cell: Vector2i, _unit: Unit) -> Dictionary:
+	return {}
 
 
 ##==================== 地图事件执行器 ====================

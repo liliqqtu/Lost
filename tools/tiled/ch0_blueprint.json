@@ -1,0 +1,37 @@
+{
+  "width": 16,
+  "height": 16,
+  "origin_x": -8,
+  "origin_y": -8,
+  "legend": {
+    "M": "mountain_peak",
+    "m": "foothill",
+    ".": "plains",
+    ",": "road",
+    "T": "forest",
+    "#": "waystation_wall",
+    "_": "waystation_floor",
+    "F": "waystation_fort_entrance",
+    "H": "caretaker_house",
+    "~": "river",
+    "=": "bridge"
+  },
+  "area_grid": [
+    "MMMM.,,.....MMMM",
+    "MMMM.,,,,,,,MMMM",
+    "MMMMm..,,,..mMMM",
+    "MMMmm..,,,.,mMMM",
+    "MMmm...,,,.,,.MM",
+    "Mm.....,,,.,,.mM",
+    "M......,,,,,...M",
+    "....T.,,,,,,T...",
+    "......,,,,,,,..~",
+    "....H..,,,.T..~~",
+    ".......,,,....~~",
+    "...T...,,,.,,.~.",
+    "......##F#,,,.~.",
+    ".....T#__#.,..~.",
+    "...T..#__#.,,,=,",
+    "......##_#....~."
+  ]
+}

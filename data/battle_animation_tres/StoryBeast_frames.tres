@@ -1,6 +1,6 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://cdhll7jw56yh6"]
 
-[ext_resource type="Texture2D" path="res://assets/graphics/map spirt/story/beast_battle.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://c13s43srjls06" path="res://assets/graphics/map spirt/story/beast_battle.png" id="1"]
 
 [sub_resource type="AtlasTexture" id="Frame_0"]
 atlas = ExtResource("1")
@@ -23,8 +23,33 @@ region = Rect2(240, 0, 80, 56)
 filter_clip = true
 
 [resource]
-animations = [
-{"frames": [{"duration": 1.0, "texture": SubResource("Frame_0")}], "loop": true, "name": &"axe_idle", "speed": 3.0},
-{"frames": [{"duration": 1.0, "texture": SubResource("Frame_0")}, {"duration": 1.0, "texture": SubResource("Frame_1")}, {"duration": 1.0, "texture": SubResource("Frame_2")}, {"duration": 1.0, "texture": SubResource("Frame_3")}, {"duration": 1.0, "texture": SubResource("Frame_0")}], "loop": false, "name": &"axe", "speed": 12.0}
-]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_0")
+}],
+"loop": 0,
+"name": &"axe",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame_0")
+}],
+"loop": 1,
+"name": &"axe_idle",
+"speed": 3.0
+}]
 metadata/battle_animation_version = 1

@@ -12,6 +12,7 @@
 | 必杀 | `<武器>_crit` | 可选；缺失回退同距离普通攻击 |
 | 远程 | `<武器>_ranged` / `_ranged_crit` | 按交战格距选取；与伤害使用力量/魔力分别判断 |
 | 回避 | `<武器>_dodge` / `_dodge_ranged` | 可选；在攻击接触事件播放，结束回待机 |
+| 空手 | `unarmed_idle` / `unarmed_dodge` | 未装备武器时优先采用空手待机与回避帧 |
 | 挥空 | `<武器>_miss` | 有独立动作时保留；缺失使用普通攻击并显示 MISS |
 | 施法 | `magic_start` / `magic_loop` / `magic_end` | 起手、等待法术的循环、收手 |
 | 必杀施法 | `magic_start_crit`，可选 `magic_loop_crit` / `magic_end_crit` | 循环和收手相同则复用普通版本 |

@@ -1,0 +1,62 @@
+{
+  "width": 24,
+  "height": 30,
+  "legend": {
+    "M": "mountain_peak",
+    ".": "grass",
+    ",": "road",
+    "T": "forest",
+    "#": "temple_wall",
+    "_": "floor_slab",
+    "m": "floor_mosaic",
+    "r": "rubble_moss",
+    "d": "door_or_stairs",
+    "g": "rear_gate",
+    "B": "broken_ledge",
+    "p": "pillar"
+  },
+  "area_grid": [
+    "MMMMMMMMMMMMM#_#MMMMMMMM",
+    "MMMMMMMMMMMMM#_#MMMMMMMM",
+    "MMM##########g###MMMMMMM",
+    "MMM#___#__r_____#MMMMMMM",
+    "MMM#___#_p______#MMMMMMM",
+    "MMM#___#mmmmmmmrmMMMMMMM",
+    "MMM#___#mmmpmmmm#MMMMMMM",
+    "MMM##d##mmmmmmmm#MMMMMMM",
+    "M,R#_____p______d...MMMM",
+    "M,R#____p_r_____#..T..MM",
+    "M,R#B#__r______r#..TT,,M",
+    "M,R#d###d#####d##....,,M",
+    "M,R.,...,.....,......,,.",
+    "T..,,,,,,,,,,,,.....,,,.",
+    "TT......T...,,,....,,,TT",
+    "MMM..........,,,..,,..TT",
+    "MMMMM.........,,,,,..TTT",
+    "MMMMMMM....T...,,,..T...",
+    "MMMMMMMM......,,,..T....",
+    "MMMMMMMMM....,,,........",
+    "MMMMMMMMMM...,,,....MMMM",
+    "MMMMMMMMM....,,,...MMMMM",
+    "MMMMMMMM.....,,,...TMMMM",
+    "MMMMMMM......,,,,....TTT",
+    "MMMMMM........,,,,....TT",
+    "MMMMM......T...,,,,....T",
+    "MMMM............,,,,....",
+    "MMM......TT......,,,,,..",
+    "MM.......TTT......,,,,..",
+    "MM................,,,,.."
+  ],
+  "mountain_partials": [
+    {"name": "06x07.tmx", "x": 0, "y": 0},
+    {"name": "08x09.tmx", "x": 16, "y": 0},
+    {"name": "09x15.tmx", "x": 0, "y": 14},
+    {"name": "07x06.tmx", "x": 2, "y": 23},
+    {"name": "05x04.tmx", "x": 18, "y": 19}
+  ],
+  "stamps": [
+    {"name": "bookshelf_1x1", "x": 4, "y": 2},
+    {"name": "bookshelf_1x1", "x": 6, "y": 2},
+    {"name": "broken_ledge_1x1", "x": 4, "y": 10}
+  ]
+}

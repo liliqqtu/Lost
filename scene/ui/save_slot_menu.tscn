@@ -8,9 +8,9 @@
 [ext_resource type="Shader" uid="uid://c0ar22ek0cxok" path="res://data/shader/MyPixel13_transparent.gdshader" id="4_0s60f"]
 [ext_resource type="Texture2D" uid="uid://crx8mf5688a4j" path="res://assets/graphics/UI/物品栏.png" id="4_itemsbox"]
 [ext_resource type="LabelSettings" uid="uid://cjcmub2qdfi1h" path="res://assets/graphics/UI/label_settings.tres" id="5_font"]
-[ext_resource type="FontFile" uid="uid://dnlcxmlvjasil" path="res://assets/fonts/MyPixel13_transparent.fnt" id="5_wdjut"]
+[ext_resource type="FontFile" uid="uid://dnlcxmlvjasil" path="res://assets/fonts/MyPixel13_transparent.fnt" id="5_pixel_font"]
 [ext_resource type="Shader" uid="uid://b7divcccu4u1k" path="res://data/shader/save_menu_fog_glow.gdshader" id="6_fog"]
-[ext_resource type="Texture2D" path="res://data/shader/fe8_fog_noise.tres" id="7_noise"]
+[ext_resource type="Texture2D" uid="uid://smhdfcmp8ynm" path="res://data/shader/fe8_fog_noise.tres" id="7_noise"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fog"]
 shader = ExtResource("6_fog")
@@ -24,11 +24,47 @@ shader_parameter/bottom_glow_strength = 0.75
 shader_parameter/breathe_speed = 2.2
 shader_parameter/custom_time = 0.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_d5yku"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1o6b3"]
 shader = ExtResource("4_0s60f")
 shader_parameter/main_color = Color(1, 1, 1, 1)
 shader_parameter/shadow_color = Color(0.3, 0.3, 0.3, 1)
 shader_parameter/bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ckpsi"]
+shader = ExtResource("4_0s60f")
+shader_parameter/main_color = Color(1, 1, 1, 1)
+shader_parameter/shadow_color = Color(0.3, 0.3, 0.3, 1)
+shader_parameter/bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wdjut"]
+shader = ExtResource("4_0s60f")
+shader_parameter/main_color = Color(1, 1, 1, 1)
+shader_parameter/shadow_color = Color(0.3, 0.3, 0.3, 1)
+shader_parameter/bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="FontFile" id="FontFile_text"]
+subpixel_positioning = 0
+msdf_pixel_range = 14
+msdf_size = 128
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/9/0/ascent = 0.0
+cache/0/9/0/descent = 0.0
+cache/0/9/0/underline_position = 0.0
+cache/0/9/0/underline_thickness = 0.0
+cache/0/9/0/scale = 1.0
 
 [node name="SaveSlotMenu" type="Control" unique_id=1260256105]
 layout_mode = 3
@@ -61,14 +97,14 @@ offset_bottom = 22.0
 texture = ExtResource("3_d5yku")
 
 [node name="HeaderLabel" type="Label" parent="HeaderBar" unique_id=1214313494]
-material = SubResource("ShaderMaterial_d5yku")
+material = SubResource("ShaderMaterial_1o6b3")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("5_wdjut")
+theme_override_fonts/font = ExtResource("5_pixel_font")
 text = "记录"
 label_settings = ExtResource("5_font")
 horizontal_alignment = 1
@@ -88,6 +124,7 @@ offset_bottom = 58.0
 texture = ExtResource("2_empty")
 
 [node name="LblChapter" type="Label" parent="Cards/Slot1" unique_id=1302609131]
+material = SubResource("ShaderMaterial_ckpsi")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -98,7 +135,8 @@ offset_right = -6.0
 offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "-- 没有档案 --"
+theme_override_fonts/font = ExtResource("5_pixel_font")
+text = "没有档案"
 label_settings = ExtResource("5_font")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -112,6 +150,7 @@ offset_bottom = 96.0
 texture = ExtResource("2_empty")
 
 [node name="LblChapter" type="Label" parent="Cards/Slot2" unique_id=961962228]
+material = SubResource("ShaderMaterial_wdjut")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -122,7 +161,8 @@ offset_right = -6.0
 offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "-- 没有档案 --"
+theme_override_fonts/font = ExtResource("5_pixel_font")
+text = " 没有档案 "
 label_settings = ExtResource("5_font")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -135,7 +175,8 @@ offset_right = 184.0
 offset_bottom = 134.0
 texture = ExtResource("2_empty")
 
-[node name="LblChapter" type="Label" parent="Cards/Slot3" unique_id=1793702892]
+[node name="LblChapter" type="Label" parent="Cards/Slot3" unique_id=1286221174]
+material = SubResource("ShaderMaterial_wdjut")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -146,7 +187,8 @@ offset_right = -6.0
 offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "-- 没有档案 --"
+theme_override_fonts/font = ExtResource("5_pixel_font")
+text = " 没有档案 "
 label_settings = ExtResource("5_font")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -169,6 +211,7 @@ offset_left = 4.0
 offset_top = 3.0
 offset_right = 76.0
 offset_bottom = 15.0
+theme_override_fonts/font = SubResource("FontFile_text")
 text = "PLAY-TIME"
 label_settings = ExtResource("5_font")
 horizontal_alignment = 1
@@ -179,6 +222,7 @@ offset_left = 4.0
 offset_top = 14.0
 offset_right = 76.0
 offset_bottom = 26.0
+theme_override_fonts/font = SubResource("FontFile_text")
 text = "--:--"
 label_settings = ExtResource("5_font")
 horizontal_alignment = 1
@@ -189,6 +233,7 @@ offset_left = 12.0
 offset_top = 142.0
 offset_right = 140.0
 offset_bottom = 156.0
+theme_override_fonts/font = SubResource("FontFile_text")
 text = "Z 确定    X 返回"
 label_settings = ExtResource("5_font")
 
@@ -225,21 +270,25 @@ theme_override_constants/separation = 2
 
 [node name="ItemContinue" type="Label" parent="ActionPanel/VBox" unique_id=1127389403]
 layout_mode = 2
+theme_override_fonts/font = SubResource("FontFile_text")
 text = "继续游戏"
 label_settings = ExtResource("5_font")
 
 [node name="ItemNew" type="Label" parent="ActionPanel/VBox" unique_id=91173863]
 layout_mode = 2
+theme_override_fonts/font = SubResource("FontFile_text")
 text = "新建游戏"
 label_settings = ExtResource("5_font")
 
 [node name="ItemDelete" type="Label" parent="ActionPanel/VBox" unique_id=997585858]
 layout_mode = 2
+theme_override_fonts/font = SubResource("FontFile_text")
 text = "删除存档"
 label_settings = ExtResource("5_font")
 
 [node name="ItemBack" type="Label" parent="ActionPanel/VBox" unique_id=2162267]
 layout_mode = 2
+theme_override_fonts/font = SubResource("FontFile_text")
 text = "返回"
 label_settings = ExtResource("5_font")
 
@@ -268,6 +317,7 @@ anchor_right = 1.0
 offset_top = 8.0
 offset_bottom = 24.0
 grow_horizontal = 2
+theme_override_fonts/font = SubResource("FontFile_text")
 text = "覆盖此档案开始新游戏？"
 label_settings = ExtResource("5_font")
 horizontal_alignment = 1
@@ -287,11 +337,13 @@ alignment = 1
 
 [node name="BtnYes" type="Label" parent="ConfirmDialog/HBox" unique_id=199863714]
 layout_mode = 2
+theme_override_fonts/font = SubResource("FontFile_text")
 text = "确定"
 label_settings = ExtResource("5_font")
 
 [node name="BtnNo" type="Label" parent="ConfirmDialog/HBox" unique_id=1868637117]
 layout_mode = 2
+theme_override_fonts/font = SubResource("FontFile_text")
 text = "取消"
 label_settings = ExtResource("5_font")
 

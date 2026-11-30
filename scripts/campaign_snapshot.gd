@@ -33,6 +33,7 @@ static func capture(level: Node) -> Dictionary:
 		var record = CODEC.unit_state(unit)
 		record.merge({"id": unit_key(level, unit), "cell": CODEC.encode(unit.cell),
 			"visible": unit.visible, "registered": bm.units.has(unit),
+			"casual_withdrawn": unit.get_meta("casual_withdrawn", false),
 			"carried": unit_key(level, unit.carried_unit) if is_instance_valid(unit.carried_unit) else ""})
 		records.append(record)
 	var events: Array = []
@@ -54,9 +55,11 @@ static func capture(level: Node) -> Dictionary:
 		"boss_quotes": bm._boss_quotes_played.duplicate(), "cursor": CODEC.encode(bm.cursor.cell),
 		"selection": bm.save_selection_context(unit_key(level, bm.selected_unit) if is_instance_valid(bm.selected_unit) else ""), "convoy": CODEC.encode(ConvoyStore.items),
 		"support": SupportStore.export_state(), "fallen": SaveManager.fallen_units.duplicate(),
-		"play_time_seconds": SaveManager.play_time_seconds(), "difficulty": "普通"}
+		"play_time_seconds": SaveManager.play_time_seconds(), "difficulty": SaveManager.difficulty}
 	data["gold"] = maxi(0, int(SaveManager.party_funds.get("gold", 0)))
 	data["story_flags"] = level.story_flags.duplicate(true)
+	if bm.fog != null and bm.fog.enabled:
+		data["fog"] = bm.fog.export_state()
 	if bm.chapter_rules != null:
 		data["chapter_progress"] = bm.chapter_rules.progress.duplicate(true)
 	for unit in units:
@@ -76,7 +79,7 @@ static func next_chapter(level: Node) -> Dictionary:
 	for record in data.units:
 		if int(record.fields.team) == 0:
 			data.party.append(record)
-	for field in ["units", "events", "interactables", "wall_health", "boss_quotes", "selection", "chapter_progress"]:
+	for field in ["units", "events", "interactables", "wall_health", "boss_quotes", "selection", "chapter_progress", "fog"]:
 		data.erase(field)
 	return data
 
@@ -105,6 +108,10 @@ static func restore(level: Node, data: Dictionary) -> bool:
 		unit.cell = CODEC.decode(record.cell)
 		unit.global_position = Vector2(unit.cell) * Global.TILE_SIZE
 		unit.visible = record.visible
+		if record.get("casual_withdrawn", false):
+			unit.set_meta("casual_withdrawn", true)
+		else:
+			unit.remove_meta("casual_withdrawn")
 		unit.carried_by = null
 		unit.carried_unit = null
 		unit.rescue = false
@@ -135,6 +142,8 @@ static func restore(level: Node, data: Dictionary) -> bool:
 	bm.cursor.set_cell(CODEC.decode(data.cursor))
 	if bm.chapter_rules != null:
 		bm.chapter_rules.restore_progress(data.get("chapter_progress", {}))
+	if bm.fog != null and data.has("fog"):
+		bm.fog.import_state(data.get("fog", {}))
 	bm.restore_selection_context(data.get("selection", {}), restored)
 	return true
 
@@ -151,6 +160,8 @@ static func _apply_party(level: Node, data: Dictionary) -> void:
 			unit.queue_free()
 		elif party.has(str(unit.unit_id)):
 			CODEC.apply_unit(unit, party[str(unit.unit_id)])
+			unit.remove_meta("casual_withdrawn")
+			unit.visible = true
 			unit.hp = unit.max_hp
 			unit.reset_turn_state()
 			unit.update_hp_bar()

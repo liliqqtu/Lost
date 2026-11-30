@@ -45,11 +45,42 @@ static func get_attack_speed(unit: Unit, units: Array = []) -> int:
 	return spd - maxi(0, weapon.weight - con)
 
 
-##伤害：攻击力 + 三角相克 - 防御（按攻击武器类型选择守备/魔防，含防御方地形加成）
+##伤害：攻击力 + 三角相克 - 防御（按攻击武器类型选择守备/魔防，含防御方地形加成与特效三倍武器威力）
 static func calculate_damage(attacker: Unit, defender: Unit, tile_map: TileMapLayer = null, units: Array = []) -> int:
-	var atk := _get_attack_power(attacker, units) + get_triangle(attacker, defender) * TRIANGLE_DAMAGE
+	var might_mult := 3 if is_effective_against(attacker.current_weapon, defender) else 1
+	var atk := _get_attack_power(attacker, units, might_mult) + get_triangle(attacker, defender) * TRIANGLE_DAMAGE
 	var defense := _get_defense(attacker, defender, units) + _terrain_def_bonus(defender, tile_map)
 	return max(atk - defense, 0)
+
+
+## 武器特效判定（FE8：武器威力 × 3）
+static func is_effective_against(weapon: WeaponRef, defender: Unit) -> bool:
+	if weapon == null or defender == null or defender.class_data == null:
+		return false
+	var cd := defender.class_data
+	var has_delphi := defender.inventory.any(func(item): return item != null and item.item_id == &"delphi_shield")
+	var eff: String = str(weapon.original_data.get("pEffectiveness", ""))
+	match eff:
+		"ItemEffectiveness_Armor":
+			return cd.has_trait(&"armor")
+		"ItemEffectiveness_Horse":
+			return cd.has_trait(&"cavalry")
+		"ItemEffectiveness_ArmorAndHorse":
+			return cd.has_trait(&"armor") or cd.has_trait(&"cavalry")
+		"ItemEffectiveness_Flier":
+			return not has_delphi and cd.has_trait(&"flier")
+		"ItemEffectiveness_Monsters":
+			return cd.has_trait(&"monster")
+		"ItemEffectiveness_FlierAndMonsters":
+			return (not has_delphi and cd.has_trait(&"flier")) or cd.has_trait(&"monster")
+		"ItemEffectiveness_Dragon":
+			return cd.has_trait(&"dragon")
+		"ItemEffectiveness_Swordsman":
+			return cd.has_trait(&"swordsman")
+		"":
+			if weapon.weapon_type == WeaponRef.WeaponType.BOW:
+				return not has_delphi and cd.has_trait(&"flier")
+	return false
 
 
 ##命中率：武器命中 + 技巧*2 + 幸运/2 + 三角相克 + 支援加成(命中)，减去回避（攻速*2 + 幸运 + 地形回避 + 支援加成(回避)）
@@ -173,7 +204,7 @@ static func _append_strike(sequence: Array[Dictionary], a: Unit, d: Unit, is_cou
 static func calculate_wall_damage(unit: Unit, defense: int, units: Array) -> int:
 	return maxi(1, _get_attack_power(unit, units) - defense)
 
-static func _get_attack_power(unit: Unit, units: Array = []) -> int:
+static func _get_attack_power(unit: Unit, units: Array = [], might_mult: int = 1) -> int:
 	var weapon := unit.current_weapon
 	var is_magic := weapon != null and (weapon.weapon_type == WeaponRef.WeaponType.ANIMA or weapon.weapon_type == WeaponRef.WeaponType.DARK or weapon.weapon_type == WeaponRef.WeaponType.LIGHT)
 	var stat := 0
@@ -181,7 +212,7 @@ static func _get_attack_power(unit: Unit, units: Array = []) -> int:
 		stat = unit.get_effective_mag(units) if unit.has_method("get_effective_mag") else unit.mag
 	else:
 		stat = unit.get_effective_str(units) if unit.has_method("get_effective_str") else unit.str
-	return stat + (weapon.might if weapon else 0)
+	return stat + (weapon.might * might_mult if weapon else 0)
 
 
 ##防御：魔法攻击对魔防，物理攻击对守备

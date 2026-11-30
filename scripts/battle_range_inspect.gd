@@ -30,7 +30,7 @@ func toggle_all() -> void:
 	_all_range_shown = true
 	var cells := {}
 	for enemy in bm.units:
-		if enemy.team != 1 or enemy.carried_by != null:
+		if enemy.team != 1 or enemy.carried_by != null or (bm.fog != null and not bm.fog.is_unit_visible(enemy)):
 			continue
 		var ranges := enemy.get_weapon_ranges()
 		if ranges.is_empty():

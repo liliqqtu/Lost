@@ -127,11 +127,13 @@ func _confirm_dance() -> void:
 	var prev_state := bm.state
 	var full_scene := bm.combat.get_full_scene()
 	bm.state = BattleManager.State.BATTLE_ANIM
+	var music := AudioManager.push_scoped_bgm(bm, AudioCatalog.BGM_CURING)
 
 	# 1. 播放跳舞战斗动画演出
 	if full_scene != null and full_scene.has_method("play_dance_refresh"):
 		await full_scene.play_dance_refresh(dancer, target, _action_label)
 	else:
+		AudioManager.play_se(AudioCatalog.SE_DANCE)
 		await bm.combat.play_map_text(target, "再次行动", Color("#b9edff"))
 
 	# 2. 核心规则：恢复目标行动状态并解除灰色
@@ -148,6 +150,7 @@ func _confirm_dance() -> void:
 	# 4. 关闭特写并收尾行动
 	if full_scene != null and full_scene.visible:
 		await full_scene.close()
+	AudioManager.pop_scoped_bgm(music)
 
 	bm.state = prev_state
 	bm.end_action(false)

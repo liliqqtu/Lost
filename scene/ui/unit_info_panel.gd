@@ -129,7 +129,8 @@ func _ready() -> void:
 	for btn in _stat_labels:
 		_setup_bonus_label(btn)
 	_setup_bonus_label(_con_label)
-
+	if _map_sprite.material != null:
+		_map_sprite.material = _map_sprite.material.duplicate()
 
 func _setup_bonus_label(btn: Button) -> void:
 	if btn == null or btn.has_node("BonusLabel"):
@@ -144,7 +145,6 @@ func _setup_bonus_label(btn: Button) -> void:
 	lbl.add_theme_color_override("font_outline_color", Color(0, 0, 0, 1))
 	lbl.visible = false
 	btn.add_child(lbl)
-
 
 func _apply_stat_display(btn: InfoProvider, base_val: int, eff_val: int) -> void:
 	var bonus := eff_val - base_val
@@ -163,7 +163,6 @@ func _apply_stat_display(btn: InfoProvider, base_val: int, eff_val: int) -> void
 	elif bonus_lbl != null:
 		bonus_lbl.visible = false
 
-
 ##显示面板并填充 unit 的当前数据（keep_page 为 true 时保持当前页，切换单位用）
 func show_panel(unit: Unit, keep_page := false, in_units: Array = []) -> void:
 	current_unit = unit
@@ -181,7 +180,6 @@ func show_panel(unit: Unit, keep_page := false, in_units: Array = []) -> void:
 	##信息查看条目从头开始
 	_info_index = 0
 
-
 ##关闭面板（信息查看中一并收起）
 func hide_panel() -> void:
 	if _cursor != null:
@@ -189,7 +187,6 @@ func hide_panel() -> void:
 	if info_viewer != null and info_viewer.active:
 		info_viewer.close()
 	visible = false
-
 
 ##注入信息查看器（Level 装配）
 func set_info_viewer(viewer: Node) -> void:
@@ -287,7 +284,6 @@ func _fill(unit: Unit) -> void:
 			if not info.focus_entered.is_connected(callable):
 				info.focus_entered.connect(callable)
 
-
 ##技能栏：展示单位当前所有生效技能（职业 + 个人 + 装备武器附加，上限 6 个）
 func _fill_skills(unit: Unit) -> void:
 	for child in _skill_flow.get_children():
@@ -308,7 +304,6 @@ func _fill_skills(unit: Unit) -> void:
 		_skill_providers.append(provider)
 	_link_skill_focus(_skill_providers)
 
-
 ##技能焦点连接：3列网格，上接 Talk，左接 Res / Move
 func _link_skill_focus(skill_items: Array) -> void:
 	_link_grid_focus(skill_items, 3, _skillinfo, null, [_stat_labels[6], _stat_labels[7]])
@@ -320,7 +315,6 @@ func _link_skill_focus(skill_items: Array) -> void:
 		_skillinfo.focus_neighbor_bottom = skill_items[0].get_path()
 		_stat_labels[6].focus_neighbor_right = skill_items[0].get_path()
 		_stat_labels[7].focus_neighbor_right = skill_items[mini(3, skill_items.size() - 1)].get_path()
-
 
 ##通用 2D 网格焦点编排函数：将 items 列表排成 cols 列，自动连接内部上下左右与边界
 func _link_grid_focus(items: Array, cols: int, top_b: Node = null, bottom_b: Node = null, left_b: Array = [], right_b: Array = []) -> void:
@@ -335,7 +329,6 @@ func _link_grid_focus(items: Array, cols: int, top_b: Node = null, bottom_b: Nod
 		item.focus_neighbor_left = items[i - 1].get_path() if c > 0 else (lb.get_path() if lb != null else item.get_path())
 		var rb = right_b[mini(r, right_b.size() - 1)] if not right_b.is_empty() else null
 		item.focus_neighbor_right = items[i + 1].get_path() if (c < cols - 1 and i + 1 < count) else (rb.get_path() if rb != null else item.get_path())
-
 
 ##快速构造透明焦点 InfoProvider 按钮
 func _create_info_provider(size: Vector2, desc: String, info_pos: Vector2, cursor_off: Vector2) -> InfoProvider:
@@ -352,16 +345,24 @@ func _create_info_provider(size: Vector2, desc: String, info_pos: Vector2, curso
 		p.add_theme_stylebox_override(state, FLAT_STYLE)
 	return p
 
-
-##地图立绘：复制单位的地图精灵帧并播放选中动画
+##地图立绘：复制单位的地图精灵帧，同步阵营着色器（0蓝/1红/2绿）并播放选中动画
 func _fill_map_sprite(unit: Unit) -> void:
 	var src: AnimatedSprite2D = unit.get_node_or_null("MapSprite2D")
 	if src == null or src.sprite_frames == null:
 		return
 	_map_sprite.sprite_frames = src.sprite_frames
-	if _map_sprite.sprite_frames.has_animation("idle_selected"):
-		_map_sprite.play("idle_selected")
-
+	var anim := &"idle_selected" if src.sprite_frames.has_animation(&"idle_selected") else &"idle"
+	if src.sprite_frames.has_animation(anim):
+		_map_sprite.play(anim)
+	var mat := _map_sprite.material as ShaderMaterial
+	if mat == null:
+		mat = ShaderMaterial.new()
+		mat.shader = preload("res://data/shader/UnitShader.gdshader")
+		_map_sprite.material = mat
+	mat.set_shader_parameter("team", unit.team)
+	mat.set_shader_parameter("red_tint", unit.team == 1)
+	mat.set_shader_parameter("grayscale", false)
+	mat.set_shader_parameter("remove_background", true)
 
 ##物品页：遍历 unit.inventory 填充 ItemRow；空槽位 clear() 隐藏
 func _fill_items(unit: Unit) -> void:

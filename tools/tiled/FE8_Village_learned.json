@@ -1,0 +1,135 @@
+{
+  "profile": "village",
+  "reference_maps": [
+    "Ship 1 (22x25; 0E 00 72 10).tmx",
+    "Ship 1E (22x25; 0E 00 72 10).tmx",
+    "Ship 2 (30x21; 0E 00 72 10).tmx",
+    "Town 1 (24x19; 0E 00 72 10).tmx",
+    "Town 1E (24x19; 0E 00 72 10).tmx",
+    "Town 2 (20x20; 0E 00 0F 10).tmx",
+    "Town 2E (20x20; 0E 00 0F 10).tmx",
+    "Town 3 (19x24; 0E 00 72 10).tmx",
+    "Town 3E (19x24; 0E 00 72 10).tmx",
+    "Town 4 (18x15; 0E 00 72 10).tmx",
+    "Town 4E (18x15; 0E 00 72 10).tmx",
+    "Town 5 (15x13; 0E 00 72 10).tmx",
+    "Town 5E (15x13; 0E 00 72 10).tmx",
+    "Town 6 (19x16; 0E 00 72 10).tmx",
+    "Town 6E (19x16; 0E 00 72 10).tmx",
+    "Town 7 (16x20; 0E 00 72 10).tmx",
+    "Town 7E (16x20; 0E 00 72 10).tmx",
+    "Town 8 (20x12; 0E 00 72 10).tmx",
+    "Alusq_FE8_0E007210_STOP HERE; I NEED TO USE THE RESTROOM.tmx",
+    "Totes_FE8_0E000F10_Port_Town.tmx",
+    "zmr_fe8_0e000f10_coasttown.tmx",
+    "Knights Villagers Bandits 11 (0E 00 72 10).tmx",
+    "Knights Villagers Bandits 3 (0E 00 72 10).tmx",
+    "Knights Villagers Bandits 6 (0E 00 72 10).tmx",
+    "Mages Mercenaries 1 (0E 00 72 10).tmx"
+  ],
+  "shadow_tables": {
+    "p0_floor_0": {
+      "none": [],
+      "w": [],
+      "n": [],
+      "nw": []
+    },
+    "p2_floor_0": {
+      "none": [],
+      "w": [],
+      "n": [],
+      "nw": []
+    },
+    "p2_floor_1": {
+      "none": [
+        [
+          27,
+          6
+        ]
+      ],
+      "w": [],
+      "n": [],
+      "nw": []
+    },
+    "p2_floor_2": {
+      "none": [],
+      "w": [],
+      "n": [],
+      "nw": []
+    },
+    "p2_floor_3": {
+      "none": [],
+      "w": [],
+      "n": [],
+      "nw": []
+    },
+    "p2_floor_4": {
+      "none": [],
+      "w": [],
+      "n": [],
+      "nw": []
+    },
+    "p2_floor_5": {
+      "none": [],
+      "w": [],
+      "n": [],
+      "nw": []
+    },
+    "p3_floor_0": {
+      "none": [
+        [
+          15,
+          17
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          14,
+          17
+        ],
+        [
+          14,
+          16
+        ]
+      ],
+      "w": [],
+      "n": [],
+      "nw": []
+    },
+    "p3_floor_1": {
+      "none": [],
+      "w": [],
+      "n": [],
+      "nw": []
+    },
+    "p3_floor_2": {
+      "none": [
+        [
+          6,
+          11
+        ]
+      ],
+      "w": [],
+      "n": [],
+      "nw": []
+    },
+    "p4_floor_0": {
+      "none": [
+        [
+          1,
+          28
+        ],
+        [
+          4,
+          30
+        ]
+      ],
+      "w": [],
+      "n": [],
+      "nw": []
+    }
+  },
+  "learned_blocks_count": 11
+}

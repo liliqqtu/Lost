@@ -2,6 +2,7 @@ class_name BattleCombat
 extends RefCounted
 
 const MAP_FX := preload("res://scripts/map_combat_fx.gd")
+const COMBAT_AUDIO := preload("res://scripts/combat_audio.gd")
 
 ##战斗结算执行（自 battle_manager.gd 分包）：
 ##读取战斗序列逐次掷骰结算（命中 -> 必杀 -> 伤害），阶段五 5A 结算期间切入战斗动画场景，
@@ -52,6 +53,7 @@ func execute_attack(attacker: Unit, defender: Unit) -> void:
 	var full_scene := get_full_scene()
 	bm.state = BattleManager.State.BATTLE_ANIM
 	bm.cursor.set_process(false)
+	var music := AudioManager.push_scoped_bgm(bm, COMBAT_AUDIO.battle_theme(attacker, defender))
 
 	##开场：填充战斗画面标签/动画/地形背景
 	if full_scene != null:
@@ -71,6 +73,7 @@ func execute_attack(attacker: Unit, defender: Unit) -> void:
 		defender: {"damage": false, "kill": false},
 	}
 	var defeated_id: StringName
+	var pending_drops: Array[Dictionary] = []
 
 	for strike in sequence:
 		var a: Unit = strike["attacker"]
@@ -81,15 +84,17 @@ func execute_attack(attacker: Unit, defender: Unit) -> void:
 
 		if d.hp <= 0:
 			exp_stats[a]["kill"] = true
-			if d.is_boss:
-				## 1. 播放 Boss 临终遗言
-				if bm.has_method("get_boss_defeat_dialogue"):
-					var defeat_quote: Dictionary = bm.get_boss_defeat_dialogue(d, a)
-					if not defeat_quote.is_empty() and defeat_quote.has("lines") and not defeat_quote["lines"].is_empty():
-						await bm.play_dialogue(defeat_quote["lines"], defeat_quote.get("portraits", {}))
-				## 2. 播放 Boss 击破专属动画
-				if full_scene != null and full_scene.has_method("play_boss_defeat_fx"):
-					await full_scene.play_boss_defeat_fx(d)
+			if d.team == 1 and d.drop_last_item and not d.inventory.is_empty():
+				var drop_item := (d.inventory.back() as Item).duplicate() as Item
+				if drop_item != null:
+					pending_drops.append({"receiver": a, "item": drop_item})
+			if d.is_boss and bm.has_method("get_boss_defeat_dialogue"):
+				var defeat_quote: Dictionary = bm.get_boss_defeat_dialogue(d, a)
+				if not defeat_quote.is_empty() and defeat_quote.has("lines") and not defeat_quote["lines"].is_empty():
+					await bm.play_dialogue(defeat_quote["lines"], defeat_quote.get("portraits", {}))
+			COMBAT_AUDIO.play_defeat(d)
+			if d.is_boss and full_scene != null and full_scene.has_method("play_boss_defeat_fx"):
+				await full_scene.play_boss_defeat_fx(d)
 			if full_scene == null and d.is_inside_tree():
 				var fade := d.create_tween()
 				fade.tween_property(d, "modulate:a", 0.0, 0.22)
@@ -105,11 +110,29 @@ func execute_attack(attacker: Unit, defender: Unit) -> void:
 	##收尾：淡出战斗画面回地图
 	if full_scene != null:
 		await full_scene.close()
+	AudioManager.pop_scoped_bgm(music)
+	for drop_entry in pending_drops:
+		await _deliver_drop(drop_entry.receiver, drop_entry.item)
 	if bm.chapter_rules != null and defeated_id != &"":
 		await bm.chapter_rules.after_defeat(defeated_id)
 
 	bm.state = prev_state
 	bm.cursor.set_process(prev_state != BattleManager.State.ENEMY_TURN)
+
+
+func _deliver_drop(receiver: Unit, item: Item) -> void:
+	if item == null:
+		return
+	var delivered := false
+	var sent_to_convoy := false
+	if is_instance_valid(receiver) and receiver.team == 0:
+		delivered = receiver.add_item(item)
+	if not delivered:
+		sent_to_convoy = ConvoyStore.add(item)
+		delivered = sent_to_convoy
+	if delivered:
+		var suffix := "（已送入运输队）" if sent_to_convoy else ""
+		await bm.open_dialogue("", ["获得了%s！%s" % [item.display_name, suffix]], AudioCatalog.UI_ITEM_GET)
 
 ## 先掷命中，再按生效特技顺序各掷一次。成功后只执行该特技。
 func _roll_strike_skill(unit: Unit) -> Skill:
@@ -125,6 +148,7 @@ func _resolve_strike(attacker: Unit, defender: Unit, strike: Dictionary, stats: 
 	var skill := _roll_strike_skill(attacker) if hit else null
 	var effect := skill.strike_effect if skill != null else Skill.StrikeEffect.NONE
 	if skill != null:
+		AudioManager.play_se(AudioCatalog.SE_SKILL)
 		print("%s 发动【%s】" % [attacker.unit_name, skill.display_name])
 		if full_scene != null and full_scene.has_method("show_skill_activation"):
 			await full_scene.show_skill_activation(attacker, skill)
@@ -169,6 +193,7 @@ func _apply_sol(attacker: Unit, actual_damage: int, full_scene: Node) -> void:
 		return
 	attacker.hp += healing
 	attacker.update_hp_bar()
+	AudioManager.play_se(AudioCatalog.SE_HP_RECOVERY)
 	if full_scene != null and full_scene.has_method("show_skill_recovery"):
 		await full_scene.show_skill_recovery(attacker, healing)
 	else:
@@ -195,6 +220,7 @@ func _settle_exp(attacker: Unit, defender: Unit, stats: Dictionary) -> void:
 func award_exp(unit: Unit, gain: int) -> void:
 	var full_scene := get_full_scene()
 	if Global.map_battle_enabled and gain > 0 and unit.lv < Unit.LEVEL_CAP:
+		AudioManager.play_se(AudioCatalog.SE_EXP_TICK, 0.0, 0.09, -12.0)
 		await play_map_text(unit, "EXP +%d" % gain, Color("#f8ec9d"))
 	var remaining := gain
 	while remaining > 0 and unit.lv < Unit.LEVEL_CAP:
@@ -211,12 +237,13 @@ func award_exp(unit: Unit, gain: int) -> void:
 			if full_scene != null:
 				await full_scene.show_level_up(unit, gains)
 			elif Global.map_battle_enabled:
+				AudioManager.play_se(AudioCatalog.SE_LEVEL_UP)
 				await play_map_text(unit, "升级 Lv.%d" % unit.lv, Color("#f8ec9d"))
 
 
 ##消耗攻击方武器耐久（每次打击后调）；归零由 Unit.consume_weapon_durability 内部负责移除背包并卸装
 func _consume_weapon(unit: Unit) -> void:
-	unit.consume_weapon_durability()
+	COMBAT_AUDIO.consume_weapon(unit)
 
 
 ##对单位造成伤害

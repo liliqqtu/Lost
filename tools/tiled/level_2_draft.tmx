@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.1" orientation="orthogonal" renderorder="right-down" width="18" height="16" tilewidth="16" tileheight="16" infinite="0" nextlayerid="2" nextobjectid="1">
+ <tileset firstgid="1" source="FE8_Fort.tsx"/>
+ <layer id="1" name="Main" width="18" height="16">
+  <data encoding="base64" compression="zlib">
+   eJyNU70OAUEQnt0rBC8gUdGh9ltqeCNvolDrFDoeYiXiUHkFiSARUZnJzeQme3tH8eWbmf3mu9m5O2MALGICAFPEzAJcbJqXGHnnhvsbiKZJtXPW6V7t5Z9LP/lprdaFvDaBc5lHa8nnhVggPsySE97so73lPvq5W9ScC1CLAOpRdk6Jy6hZoW8vSlhAuV8TVNRc4uuwPuCeEWLITHlf5ZqdtxOKd1jrcg/17m3qIUw1nTv1nuV+V/YRzc3r6XFN585k9+O8ef5hZ8L7WfL+1j92LLrQfqh2tAkoPiHHiAfimYPQfqg2hqSX4gN7xAWct587ayQu8hCdv5+WTe+/D3xzIbTVfy//a5VqiI5N4n9Z+r+m13iN
+  </data>
+ </layer>
+</map>

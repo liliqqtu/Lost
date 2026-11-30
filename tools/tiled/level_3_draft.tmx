@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="24" height="30" tilewidth="16" tileheight="16" infinite="0">
+ <tileset firstgid="1" source="FE8_Abandoned_temple.tsx" />
+ <layer name="Main" width="24" height="30">
+  <data encoding="base64" compression="zlib">eJydVktuE0EQ7e5ZIKJESswJYAEoIBFYcAC+C7Iwl4BEYcUdvCNRlBsAXoDEGE4xJlIcrBwg2Y0QeGKTLVlQpX4lF+0aMmbxVK6p6VffrvFycG5Z4TTRLdzInPucRTn0zn0gPKXn1wiH9HtAcmicY+4twi9/Mf8X8E/o3Y+EVXp+QHLlgnNvCJeUtPBd/V7IIv9GiPLIiG2XsAf+b4RdQOu//fT5OHnnOp0tyL7vZ3M/9TGvJ6quE3CI/gn6xJBSo5KwiB7cS/g3k7rqs1fI3iL8cM79JIxc1Pn5EPY1OrsUIj9zPUMvzrw9Fzp+4VrwMY9FP/XJkt/hs+IjEHo+zon0okfIwZ/2T7hWCbcItxV3C/xynn0coEYV2Z6T3Cac0DvHqp+T7O9e/qv+LN9TzbqEjot8FeEuasJ+mfskm62/5ub5sbj5zEMXfRTwwXoO/jT++5hp6cO5r4/7HPURzhIQvh0jfq79S8IGZJHoIuU97lFXxc15CF8vib8Dm65nqmsOrWu75isNv01l6rPrZu19gGdr5ONcDfx0vvo1uVt5aW7hzdX88z3n2c2xp6zc63ykegHo+8v8l0leDTGHs4Y+dL31HJUG/zrJrz7mwLtQczapVT/pR8rPO+otycMQvxVWDzvOjrsw8mwTx2PgEbi30IMV9KVJ/V8Hu5ayk5aATXAP1LdiJ9TPiXDy3mxxbfH+NqTURvar7L4K/LkRl1Ubto8Rz8jY/VL/EXor89/kDrGd9yXPi/RwL4lfcniF+awQQ5PZTO19Bc3fxnetBf6md8zyoe9XG31956f/f8SXvmPlnD7kfq2hr1y7ByRfEG6G6It7ULcnm/jQtWesw9cY/WVIrv+zK/R8V/BxJ5kbvU/mzUP+P1hn5tHT+MX+B4Fag64=</data>
+ </layer>
+</map>

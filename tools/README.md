@@ -9,5 +9,6 @@
 
 ## 目录结构说明
 
-- `scripts/`：存放 Python 批处理脚本（如地图切帧、调色板提取、精灵表自动切割、TileMap 生成脚本等）。
+- `scripts/`：存放 Python 批处理脚本（如地图切帧、调色板提取、精灵表自动切割、TileMap 生成脚本 `build_story_maps.py`、以及将困难模式非增援单位同步到 `level_*.tscn` 的 `sync_level_units.py` 等）。
+- `level_audit.py`：校验全章节出生格边界、重合、地形可通行性与敌人战斗数值平衡。
 - `raw_assets/`：存放外部导入的待处理素材（如原始动画切片、未排版的待机/移动精灵帧、参考图等）。
