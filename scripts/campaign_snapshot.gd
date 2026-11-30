@@ -10,7 +10,21 @@ const CHAPTERS = {
 	"level_4": {"scene": "res://scene/level/level_4/level_4.tscn", "title": "第四章 白石关开市"},
 	"level_5": {"scene": "res://scene/level/level_5/level_5.tscn", "title": "第五章 灰苇渡"},
 	"level_6": {"scene": "res://scene/level/level_6/level_6.tscn", "title": "第六章 换防之前"},
+	"level_7": {"scene": "res://scene/level/level_7/level_7.tscn", "title": "第七章 水册上的名字"},
+	"level_8": {"scene": "res://scene/level/level_8/level_8.tscn", "title": "第八章 长堤回声"},
+	"level_9": {"scene": "res://scene/level/level_9/level_9.tscn", "title": "第九章 无人应铃"},
 }
+
+static func resume_legacy_campaign(data: Dictionary) -> void:
+	var flags: Dictionary = data.get("story_flags", {}) if data.get("story_flags") is Dictionary else {}
+	if data.get("save_kind") != "cleared" or not flags.get("second_bell_secured", false) \
+			or flags.get("bells_separated", false):
+		return
+	# 旧战役在第六章结束，槽位已经保存了可直接继承的队伍。
+	data["save_kind"] = "chapter_start"
+	data["chapter_id"] = "level_7"
+	data["chapter_scene"] = CHAPTERS.level_7.scene
+	data["chapter_name"] = CHAPTERS.level_7.title
 
 static func chapter_id(scene: String) -> String:
 	return scene.get_file().get_basename()

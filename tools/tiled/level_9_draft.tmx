@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="23" height="18" tilewidth="16" tileheight="16" infinite="0">
+ <tileset firstgid="1" source="FE8_Abandoned_temple.tsx" />
+ <layer name="Main" width="23" height="18">
+  <data encoding="base64" compression="zlib">eJytlDEOwjAMRV0yIAoDgkNUAmYuwNkYOQWMFUeCtQKkZKcDtkgk17VDkTp8/brEr9+RxXICsMxo5gCmikqX7xuiChmrAmBddL0aiV0LPtXWPP/MlMv9Rm9RDwB4ol7wrYfOVLE8e/ZM79s4Q4k+Ry1izdlpPsoh56P+lM/yDWqL2hX93Hw+y2vX9dx5yR6ST/Pa9WvtTkiN8hxEf3D5PDJ3UPbBx/3zkdNE95HdGHkkm87zXVrFfD5+t2H8wL4n78Mr7CB2KeXmfOnafQQjN9+llLs2uNa+WLl/5RzqWu6x+JJt/e9Y/db5KWOfUFfmB9yRI+qCOqNueO7u+p5+5+evCo8751KfxiWXXKol7wNjdNPd</data>
+ </layer>
+ <objectgroup name="Labels">
+  <object id="1" name="下层封铃" x="64" y="176" width="16" height="16" />
+  <object id="2" name="上层封铃" x="288" y="64" width="16" height="16" />
+  <object id="3" name="赫珀" x="176" y="48" width="16" height="16" />
+  <object id="4" name="封门" x="176" y="64" width="16" height="16" />
+ </objectgroup>
+</map>

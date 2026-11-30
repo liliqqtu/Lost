@@ -577,7 +577,9 @@ def audit_chapter(
         cx, cy = q.popleft()
         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             nc = (cx + dx, cy + dy)
-            if nc not in seen and terrain_cost(terrain.get(nc), DEFAULT_MOVE_TABLE) >= 0:
+            # 两处封铃机关均可在终门外操作，按开启后的地板验证内殿可达性。
+            name = "地板" if ch == 9 and nc == (11, 4) else terrain.get(nc)
+            if nc not in seen and terrain_cost(name, DEFAULT_MOVE_TABLE) >= 0:
                 seen.add(nc)
                 q.append(nc)
     for u in units:
@@ -652,7 +654,7 @@ def main() -> int:
     chapters = load_chapters()
 
     all_errors: list[str] = []
-    chs = [args.chapter] if args.chapter >= 0 else list(range(7))
+    chs = [args.chapter] if args.chapter >= 0 else sorted(chapters)
     for ch in chs:
         for hard in (True, False):
             all_errors.extend(audit_chapter(ch, hard, args.matrix, chapters, archetypes, players, items))

@@ -60,6 +60,7 @@ static func get_slot_meta(slot_id: int) -> Dictionary:
 		if error != OK or not json.data is Dictionary or not _valid_data(json.data):
 			continue
 		var data: Dictionary = json.data
+		SNAPSHOT.resume_legacy_campaign(data)
 		if not data.has("chapter_scene"):
 			data["chapter_scene"] = SNAPSHOT.CHAPTERS.get(data.chapter_id, {}).get("scene", "")
 		data["is_empty"] = false

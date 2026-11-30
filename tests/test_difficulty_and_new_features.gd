@@ -291,7 +291,7 @@ func _test_chapter3_night_fog(ch3: Level) -> void:
 
 
 func _test_all_layouts_normal_and_hard() -> void:
-	for ch in range(7):
+	for ch in LAYOUTS.CHAPTERS:
 		var norm := LAYOUTS.get_layout(ch, false)
 		var hard := LAYOUTS.get_layout(ch, true)
 		check(hard.size() > norm.size(), "ch%d hard layout adds extra threats over normal" % ch)

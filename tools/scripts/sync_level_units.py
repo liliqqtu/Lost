@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""将 chapter_layouts.gd（困难模式，不含 wave>0 增援）同步到 level_0..level_6.tscn。
+"""将 chapter_layouts.gd（困难模式，不含 wave>0 增援）同步到章节场景。
 
 用法:
   python tools/scripts/sync_level_units.py
@@ -595,7 +595,7 @@ def main() -> int:
     boss_classes = load_boss_class_map()
     item_details = load_item_details()
 
-    targets = [args.chapter] if args.chapter >= 0 else list(range(7))
+    targets = [args.chapter] if args.chapter >= 0 else sorted(chapters)
     if args.check:
         all_errors: list[str] = []
         for ch in targets:

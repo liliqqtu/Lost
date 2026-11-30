@@ -10,6 +10,9 @@ const BOSS_CLASS_DATA := {
 	4: "res://data/class_data/story_boss_4.tres",
 	5: "res://data/class_data/story_boss_5.tres",
 	6: "res://data/class_data/story_boss_6.tres",
+	7: "res://data/class_data/story_boss_7.tres",
+	8: "res://data/class_data/story_boss_8.tres",
+	9: "res://data/class_data/story_boss_9.tres",
 }
 const CLASS_TRAITS: Array[StringName] = [
 	&"armor", &"cavalry", &"flier", &"dragon", &"monster", &"swordsman",

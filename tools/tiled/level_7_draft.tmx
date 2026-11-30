@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="22" height="17" tilewidth="16" tileheight="16" infinite="0">
+ <tileset firstgid="1" source="FE8_Village.tsx" />
+ <layer name="Main" width="22" height="17">
+  <data encoding="base64" compression="zlib">eJy1VLsNAjEMjRPRsgDsgahzixwVDWsAa3ACOoYAAZuwB35KrJjD4aCgeHoX23rxLxe9cw3j7JzrGDvGiM8PSozzxSX/jl7PEm+dEdu3iSZ4H5w7MI4h+SX+xP6VgXHOUTSjL/fqfK+sd2Pcw2ve0F1Q0gHa/A1718szZpvOt1bryRdNDdhj7l/80N8aW7qLXMel0vMhTfCa3jUlX+hNmKeMebD7e871YGf0jGVG0Ndzk/5CU7SFl1Rg+cFb9m0oseW3bFrX8oNFc1O5+1/56r23ZlR7V9YuzkLR1nuPGMx1aH9bqr91iQeg1dJv+6vZ2lWxNf63/dXc+Pe6LNs3/TVrp/Iv6LL20EzkXXx9R7bpvD/OpNLPft5PJDS1iA==</data>
+ </layer>
+ <objectgroup name="Labels">
+  <object id="1" name="账册" x="304" y="48" width="16" height="16" />
+  <object id="2" name="维铎" x="256" y="64" width="16" height="16" />
+  <object id="3" name="莉汀" x="48" y="160" width="16" height="16" />
+ </objectgroup>
+</map>

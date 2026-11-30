@@ -1,10 +1,11 @@
 extends "res://tests/test_case.gd"
 
 const CAMPAIGN := preload("res://tests/test_story_campaign.gd")
+const LAYOUTS := preload("res://scene/level/chapter_layouts.gd")
 var failures := 0
 
 func _ready() -> void:
-	for chapter in range(2, 7):
+	for chapter in range(2, LAYOUTS.TITLES.size()):
 		var scene := load("res://scene/level/level_%d/level_%d.tscn" % [chapter, chapter]) as PackedScene
 		var level = scene.instantiate()
 		level.set_script(CAMPAIGN.QuietChapter)
@@ -30,7 +31,7 @@ func _ready() -> void:
 				if visible:
 					break
 			check(visible, "Blank atlas cell in chapter %d at %s" % [chapter, cell])
-			if data != null and data.get_custom_data("Name") == "墙壁":
+			if chapter <= 6 and data != null and data.get_custom_data("Name") == "墙壁":
 				var texture_path := source.texture.resource_path
 				check(texture_path.contains("temple") if chapter == 3 else not texture_path.contains("Temple"), "Temple masonry leaked into ordinary buildings")
 		# Scripted floor/wall changes must resolve to this chapter's own atlas.

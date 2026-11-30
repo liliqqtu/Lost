@@ -1,6 +1,6 @@
 extends "res://tests/test_case.gd"
 
-## 验证 level_0..level_6.tscn 节点骨架及与 chapter_layouts.gd（困难模式、非增援）的同步状态。
+## 验证战役场景的节点骨架及困难模式的非增援预摆单位。
 
 const LAYOUTS := preload("res://scene/level/chapter_layouts.gd")
 const ROSTER := preload("res://scene/level/chapter_roster.gd")
@@ -16,7 +16,7 @@ func check(condition: bool, message: String) -> void:
 
 
 func _ready() -> void:
-	for ch in range(7):
+	for ch in LAYOUTS.CHAPTERS:
 		_verify_chapter_scene(ch)
 	print("LEVEL_SCENES: %d failures" % failures)
 	quit(1 if failures else 0)

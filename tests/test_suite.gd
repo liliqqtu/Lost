@@ -2,7 +2,7 @@ extends Node
 
 const CASES := ["audio_manager", "level_scenes", "story_maps", "story_campaign", "difficulty_and_new_features", "party_funds", "deferred_items", "fe8_item_catalog", "shop", "map_features", "prologue_and_boosters", "ch1_convoy", "map_unit_fixes", "strike_skills", "tileset_resources", "terrain_info", "campaign_save", "regressions", "allied_turns", "runner", "item_lifecycle", "attack_range_union",
 	"battle_sequence", "battle_forecast", "enemy_ai", "canto", "rescue", "phase_end",
-	"bm_public_api", "level_system", "convoy_event", "support", "unified_skills", "save_system", "battle_animation", "battle_animation_resources"]
+	"bm_public_api", "level_system", "convoy_event", "support", "unified_skills", "save_system", "battle_animation", "battle_animation_resources", "campaign_finale"]
 
 func _ready() -> void:
 	var failures := 0

@@ -5,8 +5,9 @@ const LAYOUTS := preload("res://scene/level/chapter_layouts.gd")
 const ROSTER := preload("res://scene/level/chapter_roster.gd")
 const RULES := preload("res://scene/level/chapter_rules.gd")
 const MARKER := preload("res://scene/level/story_map_marker.gd")
+const FINALE := preload("res://scene/level/finale_objectives.gd")
 
-@export_range(2, 6, 1) var chapter := 2
+@export_range(2, 9, 1) var chapter := 2
 @onready var story := DIALOGUE.new(chapter)
 var rules: RefCounted
 
@@ -19,7 +20,10 @@ func _on_level_ready() -> void:
 		5: [[Vector2i(6, 5), "oar", "oar"], [Vector2i(11, 11), "pier", "pier"], [Vector2i(11, 12), "boat", "burnt"]],
 		6: [[Vector2i(19, 14), "exit", "escaped_te"], [Vector2i(20, 14), "exit", "escaped_te"]],
 	}
-	for entry in markers.get(chapter, []):
+	var entries: Array = markers.get(chapter, [])
+	for action in FINALE.ACTIONS.get(chapter, []):
+		entries.append([action.cell, action.flag, action.flag])
+	for entry in entries:
 		var marker := MARKER.new()
 		marker.rules = rules
 		marker.marker = entry[1]
@@ -85,7 +89,7 @@ func chapter_objectives() -> Array[String]:
 			return ["火把手到达（10,11）即会点燃渡船。击退火把手和渡口头目，再在（11,11）夺取栈桥。", "阿黛拉可以越过河流。（6,5）的栈房有船桨，可选调查。"]
 		6:
 			return ["护送带铃的凯德先到东南坡口（19,14）或（20,14）撤离。其余队员随后撤出，忒最后离开。", "凯德撤出前必须存活。撤离前请放下正携带的同伴。"]
-	return []
+	return Array(FINALE.OBJECTIVES.get(chapter, []), TYPE_STRING, "", null)
 
 func _prepare_chapter_start() -> void:
 	for actor in battle_manager.units:
@@ -106,6 +110,7 @@ func _prepare_chapter_start() -> void:
 	_set_talk("chloe", "艾莲", 2)
 	_set_talk("rohan", "忒", 4)
 	_set_talk("cade", "忒", 6)
+	_set_talk("liting", "忒", 7)
 
 func _set_talk(id: String, partner: String, target_chapter: int) -> void:
 	if chapter != target_chapter:
@@ -129,10 +134,14 @@ func _run_chapter_turn(event: MapEvent) -> void:
 		battle_manager.cutscene_focus = rules.unit("adaella")
 		await play_sections(["侧门回报"])
 		battle_manager.cutscene_focus = null
+	if turn == 2 and FINALE.TURN_TWO_SECTIONS.has(chapter):
+		await play_sections([FINALE.TURN_TWO_SECTIONS[chapter]])
 	if rules.progress.get("gate", false) and chapter in [3, 4]:
 		return
 	for entry in LAYOUTS.get_layout(chapter, SaveManager.is_hard_difficulty()):
 		if entry.size() < 5 or int(entry[4].get("wave", 0)) != turn:
+			continue
+		if FINALE.stops_wave(chapter, entry[4], rules.progress):
 			continue
 		var actor := ROSTER.find_unit_node(units_node, entry)
 		if actor == null or actor.visible:
@@ -169,6 +178,8 @@ func get_opening_dialogue() -> Dictionary:
 				[] if rules.unit("rohan") != null else ["罗安"])
 		6:
 			return story.collect(["军牌与调令", "核对箱子", "交接提前"])
+		7, 8, 9:
+			return story.collect(["开场"])
 	return {}
 
 func _chloe_follows() -> bool:
@@ -197,6 +208,13 @@ func _prepare_chapter_clear() -> void:
 		6:
 			story_flags["second_bell_secured"] = true
 			story_flags["fort_orders_pending"] = true
+		7:
+			story_flags.erase("fort_orders_pending")
+			story_flags["sluice_ledger_copied"] = true
+		8:
+			story_flags["first_bell_recovered"] = true
+		9:
+			story_flags["bells_separated"] = true
 
 func get_ending_dialogue() -> Dictionary:
 	match chapter:
@@ -224,6 +242,18 @@ func get_ending_dialogue() -> Dictionary:
 			return story.collect(["船钱"], _absent_party(["雷恩", "罗安", "阿黛拉"]))
 		6:
 			return story.collect(["撤离外堡", "留下的名字"])
+		7:
+			var keys := ["战后"]
+			if rules.unit("adaella") != null:
+				keys.append("战后/阿黛拉在场")
+			return story.collect(keys)
+		8:
+			return story.collect(["战后"])
+		9:
+			var keys := ["战后"]
+			if rules.unit("isar") != null:
+				keys.append("战后/伊萨尔在场")
+			return story.collect(keys)
 	return {}
 
 func _absent_party(names: Array) -> Array:
@@ -244,6 +274,8 @@ func get_talk_dialogue(actor: Unit, target: Unit) -> Dictionary:
 		return _recruit("忒说得罗安")
 	if chapter == 6 and &"te" in pair and &"cade" in pair:
 		return story.collect(["换人断后"])
+	if chapter == 7 and actor.unit_id == &"te" and target.unit_id == &"liting" and target.team == 2:
+		return _recruit("说得莉汀")
 	return {}
 
 func _recruit(key: String) -> Dictionary:
@@ -261,7 +293,8 @@ func get_boss_defeat_dialogue(boss: Unit, _killer: Unit) -> Dictionary:
 
 func _boss_lines(defeat: bool) -> Dictionary:
 	var sections := {2: "袭击队长交战与击破", 4: "闸房头目首战及击破",
-		5: "争渡中的地图事件/渡口头目首战及击破", 6: "夺铃领队首战及击破"}
+		5: "争渡中的地图事件/渡口头目首战及击破", 6: "夺铃领队首战及击破",
+		7: "首战与击破", 8: "首战与击破", 9: "首战与击破"}
 	var data := story.collect([sections.get(chapter, "")])
 	var lines: Array = data.lines
 	if lines.size() > 1:
@@ -269,7 +302,7 @@ func _boss_lines(defeat: bool) -> Dictionary:
 	return data
 
 func get_next_chapter_path() -> String:
-	return "res://scene/level/level_%d/level_%d.tscn" % [chapter + 1, chapter + 1] if chapter < 6 else ""
+	return "res://scene/level/level_%d/level_%d.tscn" % [chapter + 1, chapter + 1] if chapter + 1 < LAYOUTS.TITLES.size() else ""
 
 func get_next_chapter_title() -> String:
-	return LAYOUTS.LABELS[chapter + 1] + " " + LAYOUTS.TITLES[chapter + 1] if chapter < 6 else ""
+	return LAYOUTS.LABELS[chapter + 1] + " " + LAYOUTS.TITLES[chapter + 1] if chapter + 1 < LAYOUTS.TITLES.size() else ""

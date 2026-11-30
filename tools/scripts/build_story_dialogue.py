@@ -1,4 +1,5 @@
 """Bake the authored level scripts into Godot resources (no Markdown parsing in game)."""
+import argparse
 import json
 import re
 from pathlib import Path
@@ -71,10 +72,19 @@ def bake(source: str) -> dict:
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--chapter", type=int, action="append", help="Bake this chapter. Can be repeated.")
+    args = parser.parse_args()
+    source = ROOT / "docs/story/level"
     target = ROOT / "data/story"
     target.mkdir(exist_ok=True)
-    for chapter in range(7):
-        text = (ROOT / f"docs/story/level/level_{chapter}.md").read_text(encoding="utf-8-sig")
+    chapters = args.chapter if args.chapter is not None else sorted(
+        int(path.stem.removeprefix("level_"))
+        for path in source.glob("level_*.md")
+        if path.stem.removeprefix("level_").isdigit()
+    )
+    for chapter in chapters:
+        text = (source / f"level_{chapter}.md").read_text(encoding="utf-8-sig")
         sections = json.dumps(bake(text), ensure_ascii=False, indent=2)
         resource = (
             '[gd_resource type="Resource" format=3]\n\n'

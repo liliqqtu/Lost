@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="24" height="18" tilewidth="16" tileheight="16" infinite="0">
+ <tileset firstgid="1" source="FE8_Village.tsx" />
+ <layer name="Main" width="24" height="18">
+  <data encoding="base64" compression="zlib">eJydlE1uwkAMhT0TddsLlHtUrNM7IJawYtNrtL1GUNt7BNHeJPfAj85TPJYHhS6scfDfl4czfRZ5URtF5Kg2qD13Ik/62yr/neuujp9KDuOrknONJ5G+9IOPXPiYwdqNq93q82uubeMYkMN69OtLP/S1XGOD/zHXFvGz3vY7lhk2FvH7/hE/6h/Un4ou0MdqdH1u8L+luRZ+S/+p5JGVvVnrucjP+NI8atTneq7nIv/O9N7feE/2GYoenHMvf2vPMHtK9V6eZOZq7cXk+FH7oed7qk/8N59a86X23dV+xO/3wuob8SN+1vNH7berfcw+BIZeVn/qG+m/M3Huv9U/6j8E/C39GR/S/B3foz/5UBuxRPuPGa39Wao/7x8bt/dma//XwW7ytPq37h/ec7e4ot44fZ7vPRrf3qOeayk/NbHvYX3G/svvWaHNBVhoslw=</data>
+ </layer>
+ <objectgroup name="Labels">
+  <object id="1" name="西闸" x="48" y="160" width="16" height="16" />
+  <object id="2" name="东闸" x="320" y="128" width="16" height="16" />
+  <object id="3" name="灰侯" x="176" y="48" width="16" height="16" />
+ </objectgroup>
+</map>

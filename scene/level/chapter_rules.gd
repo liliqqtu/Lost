@@ -1,5 +1,6 @@
 extends RefCounted
 
+const FINALE := preload("res://scene/level/finale_objectives.gd")
 const FLOOR := Vector2i(14, 29)
 const WALL := Vector2i(6, 24)
 const EXIT_CELLS := [Vector2i(19, 14), Vector2i(20, 14)]
@@ -38,6 +39,7 @@ func outcome() -> int:
 		4: return 1 if progress.get("gate", false) else 0
 		5: return 1 if progress.get("pier", false) else 0
 		6: return 1 if progress.get("escaped_te", false) else 0
+		7, 8, 9: return 1 if unit("chief") == null and FINALE.controls_complete(chapter, progress) else 0
 		_: return 0 if enemies_left else 1
 
 func withdraw_on_defeat(actor: Unit) -> bool:
@@ -57,6 +59,8 @@ func after_defeat(id: StringName) -> void:
 
 func restore_progress(saved: Dictionary) -> void:
 	progress = saved.duplicate(true)
+	if chapter == 9 and FINALE.controls_complete(chapter, progress):
+		_tile(FINALE.SANCTUARY_GATE_CELL, FLOOR)
 	if progress.get("ladder", false):
 		_tile(Vector2i(4, 10), FLOOR)
 	if progress.get("side_door", false):
@@ -105,12 +109,17 @@ func command_at(actor: Unit) -> String:
 		6:
 			if cell in EXIT_CELLS and _can_escape(actor):
 				return "撤离"
-	return ""
+	return FINALE.action_at(chapter, cell, progress).get("command", "")
 
 func perform_command(actor: Unit, command: String) -> void:
 	if command_at(actor) != command or command.is_empty():
 		return
 	bm.commands.action_menu.close()
+	var action := FINALE.action_at(chapter, actor.cell, progress)
+	if not action.is_empty():
+		await _perform_finale_command(action)
+		bm.end_action(outcome() <= 0)
+		return
 	match command:
 		"接应":
 			progress["met_oren"] = true
@@ -153,6 +162,15 @@ func perform_command(actor: Unit, command: String) -> void:
 		bm.end_action(false)
 	else:
 		bm.end_action()
+
+func _perform_finale_command(action: Dictionary) -> void:
+	progress[action.flag] = true
+	var sections := [action.section]
+	if chapter == 9 and FINALE.controls_complete(chapter, progress):
+		_tile(FINALE.SANCTUARY_GATE_CELL, FLOOR)
+		AudioManager.play_se(AudioCatalog.SE_DOOR_OPEN)
+		sections.append("终门开启")
+	await level.play_sections(sections)
 
 func _workers_safe() -> bool:
 	return progress.get("escaped_mason_a", false) and progress.get("escaped_mason_b", false)
@@ -198,7 +216,8 @@ func handle_ai(actor: Unit) -> bool:
 	if (chapter == 1 and id.begins_with("convoy_") and actor.team == 2) \
 			or (chapter == 2 and id in PROTECTED[2]) \
 			or (chapter == 3 and id in PROTECTED[3]) \
-			or (chapter == 4 and id == "rohan" and actor.team == 2):
+			or (chapter == 4 and id == "rohan" and actor.team == 2) \
+			or (chapter == 7 and id == "liting" and actor.team == 2):
 		actor.has_acted = true
 		return true
 	if chapter == 5 and id == "torch":
