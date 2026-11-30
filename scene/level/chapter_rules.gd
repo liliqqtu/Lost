@@ -168,6 +168,9 @@ func _perform_finale_command(action: Dictionary) -> void:
 	var sections := [action.section]
 	if chapter == 9 and FINALE.controls_complete(chapter, progress):
 		_tile(FINALE.SANCTUARY_GATE_CELL, FLOOR)
+		var boss := level.units_node.get_node("Enemy/Chief") as Unit
+		boss.show()
+		bm.add_unit(boss)
 		AudioManager.play_se(AudioCatalog.SE_DOOR_OPEN)
 		sections.append("终门开启")
 	await level.play_sections(sections)

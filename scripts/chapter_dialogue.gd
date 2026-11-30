@@ -7,6 +7,7 @@ const PORTRAITS := {
 	"艾莲": "elaine", "克洛伊": "chloe", "奥伦": "oren", "罗安": "rohan", "阿黛拉": "adaella", "凯德": "cade",
 	"神父": "priest", "船工": "ferryman", "守备官": "gate_officer", "车队商人": "merchant", "车夫": "merchant",
 	"袭击队长": "chapel_captain", "闸房头目": "gate_chief", "渡口头目": "ferry_chief", "夺铃领队": "fort_raider",
+	"莉汀": "liting", "维铎": "vidor", "灰侯": "gray_marquis", "赫珀": "herpo",
 }
 const MOUTH_ORIGINS := {
 	"elaine": Vector2i(19, 30), "chloe": Vector2i(25, 30), "oren": Vector2i(21, 29),
@@ -14,6 +15,8 @@ const MOUTH_ORIGINS := {
 	"priest": Vector2i(20, 29), "ferryman": Vector2i(21, 26), "gate_officer": Vector2i(20, 27),
 	"merchant": Vector2i(24, 32), "chapel_captain": Vector2i(19, 28), "gate_chief": Vector2i(27, 27),
 	"ferry_chief": Vector2i(19, 35), "fort_raider": Vector2i(26, 34),
+	"liting": Vector2i(19, 34), "vidor": Vector2i(16, 34),
+	"gray_marquis": Vector2i(22, 34), "herpo": Vector2i(21, 35),
 }
 var _sections: Dictionary
 var _textures := {}

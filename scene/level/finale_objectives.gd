@@ -16,7 +16,7 @@ const TURN_TWO_SECTIONS := {8: "潮声", 9: "石缝"}
 const OBJECTIVES := {
 	7: ["击退维铎，在东北账房（19,3）调查水册。忒可以与西侧闸房的莉汀交谈，邀请她加入。"],
 	8: ["击败灰侯，并在西闸（3,10）与东闸（20,8）执行断流。", "关闭一道闸门后，该侧后续增援停止。已经登堤的敌军仍会行动。"],
-	9: ["在下层（4,11）和上层（18,4）封铃，开启终门后击败赫珀。", "两处机关可以按任意顺序操作。"],
+	9: ["在下层（4,11）和上层（18,4）封铃，开启终门后击败赫珀。", "两处机关可以按任意顺序操作，各自阻止对应裂口的后续增援。"],
 }
 
 static func action_at(chapter: int, cell: Vector2i, progress: Dictionary) -> Dictionary:
@@ -31,6 +31,3 @@ static func controls_complete(chapter: int, progress: Dictionary) -> bool:
 			return false
 	return true
 
-static func stops_wave(chapter: int, options: Dictionary, progress: Dictionary) -> bool:
-	var sluice: String = options.get("sluice", "")
-	return chapter == 8 and not sluice.is_empty() and progress.get(sluice, false)

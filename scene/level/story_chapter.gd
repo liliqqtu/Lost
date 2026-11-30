@@ -141,7 +141,7 @@ func _run_chapter_turn(event: MapEvent) -> void:
 	for entry in LAYOUTS.get_layout(chapter, SaveManager.is_hard_difficulty()):
 		if entry.size() < 5 or int(entry[4].get("wave", 0)) != turn:
 			continue
-		if FINALE.stops_wave(chapter, entry[4], rules.progress):
+		if rules.progress.get(entry[4].get("stop_when", ""), false):
 			continue
 		var actor := ROSTER.find_unit_node(units_node, entry)
 		if actor == null or actor.visible:

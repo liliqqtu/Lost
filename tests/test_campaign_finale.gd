@@ -12,6 +12,8 @@ var rules: RefCounted
 
 func _ready() -> void:
 	_test_legacy_save()
+	await _load_chapter(6)
+	check(level.get_next_chapter_path() == SNAPSHOT.CHAPTERS.level_7.scene, "chapter six leads into the finale")
 	await _load_chapter(7)
 	await _chapter_seven()
 	await _load_chapter(8)
@@ -59,6 +61,8 @@ func _chapter_seven() -> void:
 	await bm.interaction.do_talk()
 	check(recruit.team == 0 and recruit.get_all_active_skills().size() > 0,
 		"Te's talk recruits a unit with an active class skill")
+	check(te.get_aura_bonus("res", [te, recruit]) == 2
+		and recruit.get_aura_bonus("res", [te, recruit]) == 0, "the recruit grants resistance to adjacent allies")
 	var ledger: Vector2i = FINALE.ACTIONS[7][0].cell
 	await _command(te, ledger, "调查")
 	check(rules.command_at(te).is_empty() and rules.outcome() == 0,
@@ -75,6 +79,7 @@ func _chapter_seven() -> void:
 func _chapter_eight() -> void:
 	var te: Unit = rules.unit("te")
 	var chief: Unit = rules.unit("chief")
+	check(rules.unit("liting") == null, "entering without a recruitment record does not grant Liting")
 	_check_dialogue(te, chief)
 	var west_cell: Vector2i = FINALE.ACTIONS[8][0].cell
 	await _command(te, west_cell, "断流")
@@ -89,12 +94,12 @@ func _chapter_eight() -> void:
 		await level._run_chapter_turn(event)
 	for entry in LAYOUTS.get_layout(8, false):
 		var options: Dictionary = entry[4] if entry.size() > 4 else {}
-		if options.has("sluice"):
-			check((rules.unit(entry[0]) != null) == (options.sluice == "east"),
+		if options.has("stop_when"):
+			check((rules.unit(entry[0]) != null) == (options.stop_when == "east"),
 				"only open-side reinforcements deploy: %s" % entry[0])
 	await _command(te, FINALE.ACTIONS[8][1].cell, "断流")
 	for entry in LAYOUTS.get_layout(8, false):
-		if entry.size() > 4 and entry[4].get("sluice", "") == "east":
+		if entry.size() > 4 and entry[4].get("stop_when", "") == "east":
 			check(rules.unit(entry[0]) != null, "closing the east sluice leaves deployed enemies in play")
 	check(rules.outcome() == 0, "operating both sluices still requires defeating the general")
 	bm.remove_unit(chief)
@@ -102,17 +107,24 @@ func _chapter_eight() -> void:
 
 func _chapter_nine() -> void:
 	var te: Unit = rules.unit("te")
-	var chief: Unit = rules.unit("chief")
-	_check_dialogue(te, chief)
+	var chief := level.get_node("Units/Enemy/Chief") as Unit
 	var gate_cell := FINALE.SANCTUARY_GATE_CELL
 	check(Pathfinder.get_terrain_cost(bm.tile_map, gate_cell, te.move_table) < 0
 		and not _reachable(te, chief.cell), "the sanctuary gate initially keeps the party out")
+	check(rules.unit("chief") == null and not chief.visible, "the ritual leader cannot be targeted through the unopened gate")
 	for station in FINALE.ACTIONS[9]:
 		check(_reachable(te, station.cell), "both stations can be reached before the gate opens")
 	await _command(te, FINALE.ACTIONS[9][1].cell, "封铃")
 	check(Pathfinder.get_terrain_cost(bm.tile_map, gate_cell, te.move_table) < 0, "one seal alone does not open the gate")
+	for turn in [4, 5]:
+		var event := MapEvent.new()
+		event.trigger_turn = turn
+		await level._run_chapter_turn(event)
+	check(rules.unit("wave_low") != null and rules.unit("wave_high") == null,
+		"sealing the upper path only stops upper reinforcements")
 	await _command(te, FINALE.ACTIONS[9][0].cell, "封铃")
-	check(_reachable(te, chief.cell), "reverse order also opens the sanctuary")
+	check(_reachable(te, chief.cell) and rules.unit("chief") == chief and chief.visible, "reverse order also opens the sanctuary and reveals the boss")
+	_check_dialogue(te, chief)
 	await _load_chapter(9, SNAPSHOT.capture(level))
 	te = rules.unit("te")
 	chief = rules.unit("chief")

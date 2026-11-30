@@ -124,10 +124,10 @@ def long_embankment() -> Board:
     board.box(10, 1, 13, 1, "#")
     board.box(10, 2, 13, 3, "_")
     board.put("S", (10, 4), (13, 4))
-    board.stamp(0, 9, 3, 29, 3, 2)
+    board.stamp(0, 11, 3, 29, 3, 2)
     board.stamp(21, 8, 3, 29, 3, 2)
     board.put("C", (10, 6), (13, 6), (10, 10), (13, 8), (12, 12),
-              (3, 8), (3, 12), (20, 7), (20, 10))
+              (3, 8), (3, 12), (22, 6), (22, 10))
     board.put("T", (0, 0), (1, 0), (2, 1), (0, 2), (1, 3), (0, 4),
               (3, 4), (0, 6), (0, 8), (0, 12), (1, 13), (0, 15), (2, 16),
               (3, 17), (20, 0), (21, 0), (23, 0), (22, 1), (23, 3), (23, 6),
@@ -202,7 +202,7 @@ def atlas_cell(board: Board, cell: tuple[int, int], temple: bool) -> tuple[int, 
             return (22, 25 + y % 2)
         if east not in (None, "W", "B", "=", "["):
             return (24, 25 + y % 2)
-        if board.width == 22 and north not in (None, "W"):
+        if north not in (None, "W", "B", "="):
             return (22 + x % 2, 13)
     choices = (TEMPLE if temple else VILLAGE)[kind]
     return choices[(x * 7 + y * 11) % len(choices)]
@@ -271,4 +271,17 @@ def build(chapter: int) -> None:
     scene = ROOT / f"scene/level/level_{chapter}/level_{chapter}.tscn"
     create_scene(scene, chapter, start_cell)
     export_to_godot(tmx_path, ROOT / f"data/terrain/chapter_{chapter}_tileset.tres", scene, floor, wall)
-    PREVIEWS.mkdir(paren
+    PREVIEWS.mkdir(parents=True, exist_ok=True)
+    render_tmx_preview(tmx_path, PREVIEWS / f"level_{chapter}.png", scale=2)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--chapter", type=int, choices=CHAPTERS)
+    args = parser.parse_args()
+    for chapter in [args.chapter] if args.chapter else CHAPTERS:
+        build(chapter)
+
+
+if __name__ == "__main__":
+    main()

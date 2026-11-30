@@ -2,7 +2,7 @@
 <map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="23" height="18" tilewidth="16" tileheight="16" infinite="0">
  <tileset firstgid="1" source="FE8_Abandoned_temple.tsx" />
  <layer name="Main" width="23" height="18">
-  <data encoding="base64" compression="zlib">eJytlDEOwjAMRV0yIAoDgkNUAmYuwNkYOQWMFUeCtQKkZKcDtkgk17VDkTp8/brEr9+RxXICsMxo5gCmikqX7xuiChmrAmBddL0aiV0LPtXWPP/MlMv9Rm9RDwB4ol7wrYfOVLE8e/ZM79s4Q4k+Ry1izdlpPsoh56P+lM/yDWqL2hX93Hw+y2vX9dx5yR6ST/Pa9WvtTkiN8hxEf3D5PDJ3UPbBx/3zkdNE95HdGHkkm87zXVrFfD5+t2H8wL4n78Mr7CB2KeXmfOnafQQjN9+llLs2uNa+WLl/5RzqWu6x+JJt/e9Y/db5KWOfUFfmB9yRI+qCOqNueO7u+p5+5+evCo8751KfxiWXXKol7wNjdNPd</data>
+  <data encoding="base64" compression="zlib">eJytlLtOxDAQRZ2kQCzv7EdY4v2oqPk2Sr4Cyuzy+g4gQA9txMsBShruaGe0s4MdFoniaOKMfX2da2WQOTcEp+AMnIMLcAkGYLZwbiZCr+heR70rcA1uQA1uwR24556HRonazyYrve9aR71X8AYCaME7+ACf3CONyujTOHUeORNpLuTOLYIlsAxWQAn6+ajX5fuLPKM+OeeewYsbjalHmhtgE2yBbbADdsEe97zys6+e6X3NZ+phjzkwz2eiHmnqvMiHPV+t/KXqKuoaWM/GviVLP8X6qpisXfMlZ8lrGn+xWkXGXmWpM28iz61Z3xbdfnSWntfb+xD4GwTWabgG1m4SfnSWnufru1Syv8D7Nkq/VfvZ7yH76ixbc5fEt9a3NfY95HvpLIO5S+K7Suim7ov4liz9L/7+Wm2W/6UrvnWWqf9Oan1qvvwPKMsj6A/zcT3AHTkEJ+AYPGDeY/GzSl/P1zqxqnVpXUyXqtWlsdX7Bn4O9ok=</data>
  </layer>
  <objectgroup name="Labels">
   <object id="1" name="下层封铃" x="64" y="176" width="16" height="16" />
