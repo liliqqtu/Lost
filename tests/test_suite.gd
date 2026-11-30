@@ -23,7 +23,7 @@ func _ready() -> void:
 		test.completed.connect(func(code: int): result[0] = code)
 		add_child(test)
 		var started := Time.get_ticks_msec()
-		var timeout_ms := 180000 if case_name == "battle_animation_resources" else (90000 if case_name in ["story_campaign", "difficulty_and_new_features"] else 30000)
+		var timeout_ms := 180000 if case_name == "battle_animation_resources" else (90000 if case_name in ["story_campaign", "difficulty_and_new_features", "campaign_finale"] else 30000)
 		while result[0] == -1 and Time.get_ticks_msec() - started < timeout_ms:
 			await get_tree().process_frame
 		if result[0] != 0:

@@ -88,5 +88,5 @@ LevelN (Node2D)                   # 挂载继承自 Level 的脚本（如 level_
    ```
    并在 Godot 4.7 中运行自动化测试套件检查场景契约与战斗流：
    ```powershell
-   & "E:\Godot\Godot_v4.7-stable_mono_win64\Godot_v4.7-stable_mono_win64_console.exe" --headless --path "E:\Dream\Lost" res://tests/test_suite.tscn -- level_scenes tileset_resources story_maps story_campaign difficulty_and_new_features runner
+   & "E:\Godot\Godot_v4.7-stable_mono_win64\Godot_v4.7-stable_mono_win64_console.exe" --headless --path "E:\Dream\Lost" res://tests/test_suite.tscn -- level_scenes tileset_resources story_maps story_campaign campaign_finale difficulty_and_new_features runner
    ```

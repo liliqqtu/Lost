@@ -24,6 +24,7 @@ func _ready() -> void:
 	quit(1 if failures else 0)
 
 func _load_chapter(chapter: int, data: Dictionary = {}) -> void:
+	print("CAMPAIGN_FINALE load chapter %d (%s)" % [chapter, data.get("save_kind", "direct entry")])
 	if is_instance_valid(level):
 		level.queue_free()
 		await get_tree().process_frame

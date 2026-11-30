@@ -30,4 +30,3 @@ static func controls_complete(chapter: int, progress: Dictionary) -> bool:
 		if not progress.get(action.flag, false):
 			return false
 	return true
-
