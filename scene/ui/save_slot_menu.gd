@@ -377,7 +377,9 @@ func _load_and_start_game(slot_id: int) -> void:
 		return
 	var scene_path: String = data.get("chapter_scene", "res://scene/level/level_0/level_0.tscn")
 	if not ResourceLoader.exists(scene_path):
-		scene_path = "res://scene/level/level_0/level_0.tscn"
+		AudioManager.play_se(AudioCatalog.UI_SAVE_INVALID)
+		_is_transitioning = false
+		return
 	AudioManager.play_se(AudioCatalog.UI_CONFIRM)
 	AudioManager.stop_bgm(0.35)
 	SceneTransition.change_scene(scene_path, 0.35, 0.35)

@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
+from compile_ch5_blueprint import FERRY_BOAT
 from export_tmx_to_godot import export_to_godot
 from tmx_io import load_tsx_info, render_tmx_preview, write_tmx
 
@@ -34,6 +35,7 @@ TEMPLE = {
     "P": [(11, 29)],
     "G": [(24, 25)],
     "A": [(17, 8), (18, 8)],
+    "H": [(21, 24)],
 }
 
 
@@ -92,6 +94,9 @@ def salt_sluice() -> Board:
     board.put("S", (14, 5), (16, 6))
     board.put("C", (15, 2), (18, 2), (19, 4), (18, 5))
     board.stamp(19, 3, 6, 11, 1, 1)
+    board.stamp(18, 3, 14, 16, 1, 1)
+    board.stamp(17, 2, 3, 12, 1, 1)
+    board.stamp(2, 12, 3, 12, 1, 1)
     board.stamp(8, 1, 3, 29, 3, 2)
     board.put("T", (0, 0), (1, 0), (0, 1), (2, 2), (3, 3), (1, 4),
               (11, 0), (12, 1), (13, 2), (9, 6), (10, 6), (11, 6),
@@ -101,37 +106,44 @@ def salt_sluice() -> Board:
 
 
 def long_embankment() -> Board:
-    board = Board(24, 18)
-    for y in range(board.height):
-        west_edge = 5 if y < 5 else 4 if y < 15 else 5
-        west_bank = 9 if y < 8 else 8
-        east_bank = 14 if y < 6 else 15
-        east_edge = 18 if y < 5 else 19 if y < 13 else 18
-        board.box(west_edge, y, west_bank, y, "W")
-        board.box(east_bank, y, east_edge, y, "W")
-    board.box(10, 2, 13, 17, ",")
-    board.box(9, 14, 14, 17, ",")
-    board.box(2, 5, 3, 15, ",")
-    board.box(20, 3, 21, 13, ",")
-    board.box(4, 10, 8, 10, "B")
-    board.box(4, 11, 8, 11, "B")
-    board.box(15, 8, 19, 8, "=")
-    board.box(15, 12, 19, 12, "B")
-    board.put("S", (3, 10), (20, 8))
-    board.stamp(20, 8, 4, 12, 1, 1)
+    board = Board(26, 22, "W")
+    for y in range(17):
+        west_end = 4 if 5 <= y <= 12 else 3
+        east_start = 21 if 5 <= y <= 11 else 22
+        board.box(0, y, west_end, y, ".")
+        board.box(east_start, y, 25, y, ".")
+    board.box(9, 0, 16, 17, ",")
+    board.box(8, 8, 17, 17, ".")
+    board.box(10, 2, 15, 17, ",")
+    board.box(11, 2, 14, 3, "_")
+    board.box(11, 1, 14, 1, "#")
+    board.put("S", (11, 4), (14, 4))
+    board.put("C", (8, 8), (17, 7), (8, 12), (17, 12))
 
-    # Low embankment crown and separate guard platforms where each canal enters.
-    board.box(10, 1, 13, 1, "#")
-    board.box(10, 2, 13, 3, "_")
-    board.put("S", (10, 4), (13, 4))
+    # Keep one high crossing and one low crossing on each flank.
+    board.box(4, 9, 8, 10, "B")
+    board.box(3, 14, 8, 15, "=")
+    board.box(17, 8, 21, 9, "=")
+    board.box(17, 13, 22, 14, "B")
+    board.put("S", (4, 9), (21, 8))
+    board.stamp(4, 9, 4, 12, 1, 1)
+    board.stamp(21, 8, 4, 12, 1, 1)
+    board.put(",", (5, 6), (20, 6))
     board.stamp(0, 11, 3, 29, 3, 2)
-    board.stamp(21, 8, 3, 29, 3, 2)
-    board.put("C", (10, 6), (13, 6), (10, 10), (13, 8), (12, 12),
-              (3, 8), (3, 12), (22, 6), (22, 10))
-    board.put("T", (0, 0), (1, 0), (2, 1), (0, 2), (1, 3), (0, 4),
-              (3, 4), (0, 6), (0, 8), (0, 12), (1, 13), (0, 15), (2, 16),
-              (3, 17), (20, 0), (21, 0), (23, 0), (22, 1), (23, 3), (23, 6),
-              (22, 11), (23, 13), (20, 16), (21, 17), (23, 17))
+    board.stamp(23, 7, 3, 29, 3, 2)
+    board.put("C", (1, 9), (2, 10), (3, 12), (23, 10), (24, 10), (23, 12))
+    board.put("T", (0, 0), (1, 0), (2, 1), (0, 2), (1, 3), (0, 4), (3, 4),
+              (0, 6), (0, 8), (0, 13), (1, 14), (0, 15), (2, 16),
+              (22, 0), (23, 0), (25, 0), (24, 1), (25, 3), (25, 6), (25, 12))
+
+    # Either stone stair leads to the same landing beyond the Marquis's last step.
+    board.box(8, 18, 17, 18, "#")
+    board.put("S", (9, 18), (16, 18))
+    board.box(8, 19, 17, 20, "_")
+    board.stamp(12, 19, 6, 11, 1, 1)
+    for dy, row in enumerate(FERRY_BOAT):
+        for dx, atlas_cell in enumerate(row):
+            board.stamps[18 + dx, 15 + dy] = atlas_cell
     return board
 
 
@@ -156,11 +168,17 @@ def echo_sanctuary() -> Board:
     board.put("S", (4, 8), (7, 8), (10, 10), (11, 9), (12, 10), (15, 9), (17, 9), (20, 9))
     board.stamp(17, 3, 9, 7, 3, 3)
     board.stamp(3, 10, 9, 7, 3, 3)
+    board.put("H", (1, 6), (21, 6))
+    board.put("#", (2, 10), (2, 11), (2, 12), (3, 13), (4, 13), (6, 13), (7, 13))
+    board.put("S", (5, 13))
+    board.box(16, 5, 16, 6, "A")
+    board.box(20, 3, 20, 4, "A")
 
     # Sanctum walls are impassable even to fliers. The objective opens only the central gate.
     board.room(8, 0, 14, 4, "A", ())
     board.put("G", (11, 4))
     board.put("P", (9, 2), (13, 2))
+    board.stamp(11, 1, 11, 30, 1, 1)
     return board
 
 
@@ -169,10 +187,15 @@ CHAPTERS = {
         "账册": (19, 3), "维铎": (16, 4), "莉汀": (3, 10),
     }),
     8: (long_embankment, "FE8_Village.tsx", (13, 16), (12, 19), (11, 15), {
-        "西闸": (3, 10), "东闸": (20, 8), "灰侯": (11, 3),
+        "西闸": (4, 9), "东闸": (21, 8), "西浅滩": (5, 6), "东浅滩": (20, 6),
+        "西梯": (9, 18), "东梯": (16, 18), "伤员船": (12, 19),
+        "登船·西": (11, 20), "登船·东": (13, 20),
+        "灰侯·入堤": (12, 3), "灰侯·北段": (12, 6), "灰侯·堤腰": (12, 9),
+        "灰侯·南段": (12, 12), "灰侯·下梯前": (12, 15),
     }),
     9: (echo_sanctuary, "FE8_Abandoned_temple.tsx", (14, 31), (21, 25), (11, 15), {
         "下层封铃": (4, 11), "上层封铃": (18, 4), "赫珀": (11, 3), "封门": (11, 4),
+        "第三枚铃": (11, 1), "西墙裂缝": (1, 6), "东墙裂缝": (21, 6),
     }),
 }
 
@@ -270,7 +293,11 @@ def build(chapter: int) -> None:
     write_tmx(tmx_path, board.width, board.height, tsx_path, {"Main": gids}, objects)
     scene = ROOT / f"scene/level/level_{chapter}/level_{chapter}.tscn"
     create_scene(scene, chapter, start_cell)
-    export_to_godot(tmx_path, ROOT / f"data/terrain/chapter_{chapter}_tileset.tres", scene, floor, wall)
+    tileset = ROOT / f"data/terrain/chapter_{chapter}_tileset.tres"
+    export_to_godot(tmx_path, tileset, scene, floor, wall)
+    if chapter == 8:
+        with tileset.open("a", encoding="utf-8") as resource:
+            resource.write("metadata/story_water = Vector3i(0, 26, 16)\n")
     PREVIEWS.mkdir(parents=True, exist_ok=True)
     render_tmx_preview(tmx_path, PREVIEWS / f"level_{chapter}.png", scale=2)
 

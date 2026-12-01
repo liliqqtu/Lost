@@ -117,7 +117,8 @@ func _on_battle_victory() -> void:
 	await _prepare_chapter_clear()
 	await play_chapter_dialogue(get_ending_dialogue())
 	await _after_ending_dialogue()
-	if not _auto_save_chapter_clear():
+	var saved := _auto_save_chapter_clear()
+	if not saved:
 		await battle_manager.open_dialogue("系统", ["存档写入失败，未覆盖原存档。"] as Array[String])
 	var next_path := get_next_chapter_path()
 	if next_path != "" and ResourceLoader.exists(next_path):
@@ -127,6 +128,8 @@ func _on_battle_victory() -> void:
 		else:
 			get_tree().change_scene_to_file(next_path)
 	else:
+		if saved and next_path != "":
+			await battle_manager.open_dialogue("系统", ["进度已保存。%s的场景尚未可用。" % get_next_chapter_title()] as Array[String])
 		SceneTransition.change_scene("res://scene/ui/title_screen.tscn", 0.5, 0.5)
 
 

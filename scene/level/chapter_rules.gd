@@ -1,6 +1,7 @@
 extends RefCounted
 
 const FINALE := preload("res://scene/level/finale_objectives.gd")
+const LONG_DIKE := preload("res://scene/level/long_dike.gd")
 const FLOOR := Vector2i(14, 29)
 const WALL := Vector2i(6, 24)
 const EXIT_CELLS := [Vector2i(19, 14), Vector2i(20, 14)]
@@ -9,11 +10,14 @@ var level
 var bm: BattleManager
 var chapter: int
 var progress: Dictionary = {}
+var dike: LONG_DIKE
 
 func _init(owner, number: int) -> void:
 	level = owner
 	bm = level.battle_manager
 	chapter = number
+	if chapter == 8:
+		dike = LONG_DIKE.new(self, bm)
 
 func unit(id: String) -> Unit:
 	for actor in bm.units:
@@ -39,16 +43,25 @@ func outcome() -> int:
 		4: return 1 if progress.get("gate", false) else 0
 		5: return 1 if progress.get("pier", false) else 0
 		6: return 1 if progress.get("escaped_te", false) else 0
-		7, 8, 9: return 1 if unit("chief") == null and FINALE.controls_complete(chapter, progress) else 0
+		7: return 1 if unit("chief") == null and FINALE.controls_complete(chapter, progress) else 0
+		8: return 1 if progress.get("escaped_te", false) and progress.get("second_bell_aboard", false) else 0
+		9: return 1 if progress.get("bell_claimed", false) else 0
 		_: return 0 if enemies_left else 1
 
 func withdraw_on_defeat(actor: Unit) -> bool:
+	if captures(actor):
+		progress["herpo_captured"] = true
+		actor.hide()
+		return true
 	var id := str(actor.unit_id)
 	if chapter == 1 and id in ["reyn", "vera"]:
 		progress["withdrew_" + id] = true
 		actor.hide()
 		return true
 	return false
+
+func captures(actor: Unit) -> bool:
+	return chapter == 9 and actor.unit_id == &"chief"
 
 func after_defeat(id: StringName) -> void:
 	if chapter == 1 and id in [&"reyn", &"vera"]:
@@ -59,6 +72,9 @@ func after_defeat(id: StringName) -> void:
 
 func restore_progress(saved: Dictionary) -> void:
 	progress = saved.duplicate(true)
+	if dike != null:
+		dike.apply_flooded_shallows()
+		dike.show_warning()
 	if chapter == 9 and FINALE.controls_complete(chapter, progress):
 		_tile(FINALE.SANCTUARY_GATE_CELL, FLOOR)
 	if progress.get("ladder", false):
@@ -83,7 +99,7 @@ func _tile(cell: Vector2i, atlas_cell: Vector2i) -> void:
 	bm.tile_map.set_cell(cell, 0, atlas_cell)
 
 func command_at(actor: Unit) -> String:
-	if actor == null or actor.team != 0:
+	if actor == null or actor.team != 0 or actor.carried_by != null:
 		return ""
 	var cell := actor.cell
 	match chapter:
@@ -109,12 +125,19 @@ func command_at(actor: Unit) -> String:
 		6:
 			if cell in EXIT_CELLS and _can_escape(actor):
 				return "撤离"
+		8:
+			var boarding := dike.command_at(actor)
+			if not boarding.is_empty():
+				return boarding
 	return FINALE.action_at(chapter, cell, progress).get("command", "")
 
 func perform_command(actor: Unit, command: String) -> void:
 	if command_at(actor) != command or command.is_empty():
 		return
 	bm.commands.action_menu.close()
+	if command == "登船":
+		await dike.embark(actor)
+		return
 	var action := FINALE.action_at(chapter, actor.cell, progress)
 	if not action.is_empty():
 		await _perform_finale_command(action)
@@ -166,14 +189,29 @@ func perform_command(actor: Unit, command: String) -> void:
 func _perform_finale_command(action: Dictionary) -> void:
 	progress[action.flag] = true
 	var sections := [action.section]
-	if chapter == 9 and FINALE.controls_complete(chapter, progress):
+	if dike != null and LONG_DIKE.FLOOD_CELLS.has(action.flag):
+		dike.apply_flooded_shallows()
+	if chapter == 9 and action.command == "封铃" and FINALE.controls_complete(chapter, progress):
 		_tile(FINALE.SANCTUARY_GATE_CELL, FLOOR)
 		var boss := level.units_node.get_node("Enemy/Chief") as Unit
 		boss.show()
 		bm.add_unit(boss)
 		AudioManager.play_se(AudioCatalog.SE_DOOR_OPEN)
-		sections.append("终门开启")
+		sections.append("北厅门开")
+	if action.flag == "bell_claimed":
+		sections.append("取第三枚铃/" + ("伊萨尔在场" if unit("isar") != null else "伊萨尔不在场"))
 	await level.play_sections(sections)
+
+func on_player_turn(_turn: int) -> void:
+	if dike != null:
+		dike.show_warning()
+
+func on_enemy_turn(turn: int) -> void:
+	if dike != null:
+		await dike.advance(turn)
+
+func blocked_cells() -> Array[Vector2i]:
+	return dike.occupied_cells() if dike != null else []
 
 func _workers_safe() -> bool:
 	return progress.get("escaped_mason_a", false) and progress.get("escaped_mason_b", false)

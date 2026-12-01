@@ -13,7 +13,7 @@ filter_clip = true
 [resource]
 script = ExtResource("1_class")
 job_name = "守座司仪"
-job_info = "主持回声台的合鸣仪式，善用暗魔法守卫内室。"
+job_info = "主持回声台的试铃，善用暗魔法守卫北厅。"
 class_card = SubResource("AtlasTexture_portrait")
 is_promoted = true
 cap_hp = 60

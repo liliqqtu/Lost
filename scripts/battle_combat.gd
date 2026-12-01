@@ -92,13 +92,15 @@ func execute_attack(attacker: Unit, defender: Unit) -> void:
 				var defeat_quote: Dictionary = bm.get_boss_defeat_dialogue(d, a)
 				if not defeat_quote.is_empty() and defeat_quote.has("lines") and not defeat_quote["lines"].is_empty():
 					await bm.play_dialogue(defeat_quote["lines"], defeat_quote.get("portraits", {}))
-			COMBAT_AUDIO.play_defeat(d)
-			if d.is_boss and full_scene != null and full_scene.has_method("play_boss_defeat_fx"):
-				await full_scene.play_boss_defeat_fx(d)
-			if full_scene == null and d.is_inside_tree():
-				var fade := d.create_tween()
-				fade.tween_property(d, "modulate:a", 0.0, 0.22)
-				await fade.finished
+			var captured: bool = bm.chapter_rules != null and bm.chapter_rules.captures(d)
+			if not captured:
+				COMBAT_AUDIO.play_defeat(d)
+				if d.is_boss and full_scene != null and full_scene.has_method("play_boss_defeat_fx"):
+					await full_scene.play_boss_defeat_fx(d)
+				if full_scene == null and d.is_inside_tree():
+					var fade := d.create_tween()
+					fade.tween_property(d, "modulate:a", 0.0, 0.22)
+					await fade.finished
 			defeated_id = d.unit_id
 			bm.remove_unit(d)
 			print("%s 被击败！" % d.unit_name)

@@ -6,6 +6,8 @@ const ROSTER := preload("res://scene/level/chapter_roster.gd")
 const RULES := preload("res://scene/level/chapter_rules.gd")
 const MARKER := preload("res://scene/level/story_map_marker.gd")
 const FINALE := preload("res://scene/level/finale_objectives.gd")
+const SNAPSHOT := preload("res://scripts/campaign_snapshot.gd")
+const DIKE := preload("res://scene/level/long_dike.gd")
 
 @export_range(2, 9, 1) var chapter := 2
 @onready var story := DIALOGUE.new(chapter)
@@ -23,6 +25,11 @@ func _on_level_ready() -> void:
 	var entries: Array = markers.get(chapter, [])
 	for action in FINALE.ACTIONS.get(chapter, []):
 		entries.append([action.cell, action.flag, action.flag])
+	if chapter == 8:
+		for cell in DIKE.BOARD_CELLS:
+			entries.append([cell, "exit", "escaped_te"])
+	if chapter == 9:
+		entries.append([FINALE.BELL_PICKUP_CELL, "bell", "bell_claimed"])
 	for entry in entries:
 		var marker := MARKER.new()
 		marker.rules = rules
@@ -134,8 +141,8 @@ func _run_chapter_turn(event: MapEvent) -> void:
 		battle_manager.cutscene_focus = rules.unit("adaella")
 		await play_sections(["侧门回报"])
 		battle_manager.cutscene_focus = null
-	if turn == 2 and FINALE.TURN_TWO_SECTIONS.has(chapter):
-		await play_sections([FINALE.TURN_TWO_SECTIONS[chapter]])
+	if chapter == 8:
+		await rules.on_player_turn(turn)
 	if rules.progress.get("gate", false) and chapter in [3, 4]:
 		return
 	for entry in LAYOUTS.get_layout(chapter, SaveManager.is_hard_difficulty()):
@@ -178,8 +185,13 @@ func get_opening_dialogue() -> Dictionary:
 				[] if rules.unit("rohan") != null else ["罗安"])
 		6:
 			return story.collect(["军牌与调令", "核对箱子", "交接提前"])
-		7, 8, 9:
-			return story.collect(["开场"])
+		7:
+			return story.collect(["西岸交班"])
+		8:
+			var branch := "伊萨尔在场" if rules.unit("isar") != null else "伊萨尔不在场"
+			return story.collect(["堤上来人", "堤上来人/" + branch, "堤上来人/共同演出"])
+		9:
+			return story.collect(["回声台试铃", "把第二枚留在坡下"])
 	return {}
 
 func _chloe_follows() -> bool:
@@ -209,12 +221,14 @@ func _prepare_chapter_clear() -> void:
 			story_flags["second_bell_secured"] = true
 			story_flags["fort_orders_pending"] = true
 		7:
-			story_flags.erase("fort_orders_pending")
 			story_flags["sluice_ledger_copied"] = true
 		8:
-			story_flags["first_bell_recovered"] = true
+			story_flags["long_dike_evacuated"] = true
 		9:
-			story_flags["bells_separated"] = true
+			story_flags.erase("first_bell_recovered")
+			story_flags.erase("bells_separated")
+			story_flags["third_bell_returned"] = true
+			story_flags["herpo_detained"] = true
 
 func get_ending_dialogue() -> Dictionary:
 	match chapter:
@@ -243,17 +257,23 @@ func get_ending_dialogue() -> Dictionary:
 		6:
 			return story.collect(["撤离外堡", "留下的名字"])
 		7:
-			var keys := ["战后"]
-			if rules.unit("adaella") != null:
-				keys.append("战后/阿黛拉在场")
+			var keys := ["抄给白石关"]
+			if rules.unit("cade") != null:
+				keys.append("抄给白石关/凯德在场")
+			var liting: Unit = rules.unit("liting")
+			if liting != null:
+				keys.append("抄给白石关/莉汀已入队且在场" if liting.team == 0 else "抄给白石关/莉汀未入队且存活")
+			keys.append("抄给白石关/共同结尾")
 			return story.collect(keys)
 		8:
-			return story.collect(["战后"])
-		9:
-			var keys := ["战后"]
-			if rules.unit("isar") != null:
-				keys.append("战后/伊萨尔在场")
+			var keys := []
+			if rules.unit("cade") != null or rules.progress.get("escaped_cade", false):
+				keys.append("顺水离堤/凯德在场")
+			keys.append("顺水离堤/共同结尾")
 			return story.collect(keys)
+		9:
+			var branch := "凯德在场" if rules.unit("cade") != null else "凯德不在场"
+			return story.collect(["签收与送审", "签收与送审/" + branch, "签收与送审/共同演出", "旧神殿的水壶"])
 	return {}
 
 func _absent_party(names: Array) -> Array:
@@ -294,7 +314,7 @@ func get_boss_defeat_dialogue(boss: Unit, _killer: Unit) -> Dictionary:
 func _boss_lines(defeat: bool) -> Dictionary:
 	var sections := {2: "袭击队长交战与击破", 4: "闸房头目首战及击破",
 		5: "争渡中的地图事件/渡口头目首战及击破", 6: "夺铃领队首战及击破",
-		7: "首战与击破", 8: "首战与击破", 9: "首战与击破"}
+		7: "维铎首战与击破", 9: "赫珀首战、卸械"}
 	var data := story.collect([sections.get(chapter, "")])
 	var lines: Array = data.lines
 	if lines.size() > 1:
@@ -302,7 +322,7 @@ func _boss_lines(defeat: bool) -> Dictionary:
 	return data
 
 func get_next_chapter_path() -> String:
-	return "res://scene/level/level_%d/level_%d.tscn" % [chapter + 1, chapter + 1] if chapter + 1 < LAYOUTS.TITLES.size() else ""
+	return SNAPSHOT.CHAPTERS.get("level_%d" % (chapter + 1), {}).get("scene", "")
 
 func get_next_chapter_title() -> String:
-	return LAYOUTS.LABELS[chapter + 1] + " " + LAYOUTS.TITLES[chapter + 1] if chapter + 1 < LAYOUTS.TITLES.size() else ""
+	return SNAPSHOT.CHAPTERS.get("level_%d" % (chapter + 1), {}).get("title", "")

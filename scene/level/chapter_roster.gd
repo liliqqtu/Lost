@@ -36,7 +36,7 @@ static func build(level: Level, definitions: Array) -> void:
 		var actor := spawn(level, id, cell, team, options)
 		if options.get("hidden_start", false) or options.has("wave"):
 			actor.hide()
-		else:
+		elif not options.get("map_only", false):
 			level.battle_manager.add_unit(actor)
 
 

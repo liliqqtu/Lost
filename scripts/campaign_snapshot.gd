@@ -13,18 +13,36 @@ const CHAPTERS = {
 	"level_7": {"scene": "res://scene/level/level_7/level_7.tscn", "title": "第七章 水册上的名字"},
 	"level_8": {"scene": "res://scene/level/level_8/level_8.tscn", "title": "第八章 长堤回声"},
 	"level_9": {"scene": "res://scene/level/level_9/level_9.tscn", "title": "第九章 无人应铃"},
+	"level_10": {"scene": "res://scene/level/level_10/level_10.tscn", "title": "第十章 退回来的信"},
 }
+const BATTLE_REVISIONS := {"level_8": 2, "level_9": 2}
 
 static func resume_legacy_campaign(data: Dictionary) -> void:
 	var flags: Dictionary = data.get("story_flags", {}) if data.get("story_flags") is Dictionary else {}
-	if data.get("save_kind") != "cleared" or not flags.get("second_bell_secured", false) \
-			or flags.get("bells_separated", false):
+	var id: String = data.get("chapter_id", "")
+	var kind: String = data.get("save_kind", "")
+	var old_chapter: bool = int(data.get("chapter_revision", 1)) < int(BATTLE_REVISIONS.get(id, 1))
+	var old_finale: bool = kind == "cleared" and flags.get("first_bell_recovered", false) \
+		and flags.get("bells_separated", false) and not flags.get("third_bell_returned", false)
+	if old_chapter or old_finale:
+		if kind == "battle":
+			data["party"] = data.get("units", []).filter(func(record): return int(record.fields.get("team", -1)) == 0)
+		flags.erase("first_bell_recovered")
+		flags.erase("bells_separated")
+		data["story_flags"] = flags
+		_set_chapter_start(data, "level_8")
+	elif kind == "cleared" and flags.get("second_bell_secured", false) and not flags.get("bells_separated", false):
+		_set_chapter_start(data, "level_7")
+	else:
 		return
-	# 旧战役在第六章结束，槽位已经保存了可直接继承的队伍。
+
+static func _set_chapter_start(data: Dictionary, id: String) -> void:
 	data["save_kind"] = "chapter_start"
-	data["chapter_id"] = "level_7"
-	data["chapter_scene"] = CHAPTERS.level_7.scene
-	data["chapter_name"] = CHAPTERS.level_7.title
+	data["chapter_id"] = id
+	data["chapter_scene"] = CHAPTERS[id].scene
+	data["chapter_name"] = CHAPTERS[id].title
+	data["chapter_revision"] = BATTLE_REVISIONS.get(id, 1)
+	data["turn_count"] = 1
 
 static func chapter_id(scene: String) -> String:
 	return scene.get_file().get_basename()
@@ -71,6 +89,7 @@ static func capture(level: Node) -> Dictionary:
 		"support": SupportStore.export_state(), "fallen": SaveManager.fallen_units.duplicate(),
 		"play_time_seconds": SaveManager.play_time_seconds(), "difficulty": SaveManager.difficulty}
 	data["gold"] = maxi(0, int(SaveManager.party_funds.get("gold", 0)))
+	data["chapter_revision"] = BATTLE_REVISIONS.get(id, 1)
 	data["story_flags"] = level.story_flags.duplicate(true)
 	if bm.fog != null and bm.fog.enabled:
 		data["fog"] = bm.fog.export_state()
@@ -87,6 +106,7 @@ static func next_chapter(level: Node) -> Dictionary:
 	data.save_kind = "chapter_start" if level.get_next_chapter_path() != "" else "cleared"
 	data.chapter_scene = level.get_next_chapter_path()
 	data.chapter_id = chapter_id(data.chapter_scene) if data.chapter_scene != "" else "cleared"
+	data.chapter_revision = BATTLE_REVISIONS.get(data.chapter_id, 1)
 	data.chapter_name = level.get_next_chapter_title() if data.chapter_scene != "" else "已通关"
 	data.turn_count = 1
 	data["party"] = []

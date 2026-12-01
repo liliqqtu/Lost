@@ -65,6 +65,8 @@ func start_enemy_phase() -> void:
 	bm.turn_started.emit(1)
 	if bm.get_tree() != null:
 		await bm.get_tree().create_timer(1.35).timeout
+	if bm.chapter_rules != null:
+		await bm.chapter_rules.on_enemy_turn(bm.turn)
 	await _recover_on_forts(1)
 	##遍历快照：循环中敌人可能死于我方反击被移除
 	for enemy in bm.units.duplicate():

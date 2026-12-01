@@ -1,12 +1,23 @@
 <?xml version='1.0' encoding='utf-8'?>
-<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="24" height="18" tilewidth="16" tileheight="16" infinite="0">
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="26" height="22" tilewidth="16" tileheight="16" infinite="0">
  <tileset firstgid="1" source="FE8_Village.tsx" />
- <layer name="Main" width="24" height="18">
-  <data encoding="base64" compression="zlib">eJyllM1NA0EMhb2zypUGSB8o56WHiGM4caEMftrYCOhjEaST7QM7+Ik31jhZ4GDZiX/mmxdnhiJyrTaJyF5tVLvqRS71u3X59pu+zr97DfJrrznmO5HB51lstRbbGejdht4b/XxfatsGBqtBv80bfJ7NZa4p4b8otbX40c/z9n4G51r8cX6L3/pXGs+ui+nDGh0/J/yP3U+vxZn+s9eBFbPRG7nAj/zSOmg0lPrcyAX+Hc2+PXFPzNm5Njjnt/zZnnF+ot8WXNlezIHfep/VP3W1f1B70Z5Xtbf+vP5xL1jfjP9D/afagf6X2Iu7hlme9V+VZfobO99lTuaPDf5z+o+uId9lif64h/W2WFr7bzv6X/3x/nCe381s/zeN3YRn/bP3B+/cKa7WbPOxLs6eKOZ3NHIt5YcmfA+Okfsrf2Q1bb4AxPiyoQ==</data>
+ <layer name="Main" width="26" height="22">
+  <data encoding="base64" compression="zlib">eJydVUlOAzEQtCfiygcSll+gCAmQwhcgBC4kF3LhyHpkzQdYb4mAL8CVCPgEZ37BVk2mNJ3O2Ek4lNpuT3e5um1PJXFuGXh2znWAuYJzJcyLSc+WMZ+A/fBhKzH8vpjGSM421tquN+66HsefH7ZqYmqFLOe2Af1VszeJkT1LPuFifvq6Q/RMJv2I6WE+1qljdMX0WJ6YHs3BGtLX9nE9Zz7LfTakP+SgLs1Ln96f1hOy9nubT+aVZNAnsdQ1znkrp3uy+ewZ4D7G1VP3WV9r6gzcYXwPPBT6zwA59f7qaf9CHPJ9C+Nzn9nT9Cy/IP4VeEvPRV1plW+aBqxlHpfEaw5aWyfq4L4tRzONCemx70hZ3dGGzzToGtr+6Hsd0sP1vP7oXugaNvz/+tMw9473h/l4TzWvfg/0vY71J6/WTT/YH76rtpe6p7H+hHh07SpJxpvH0fKj9ecd40/YL+Ab+El9XCcH76ytM9dj/ZH1IuYlYAqYBmaAWVW7R4yffGZD726sP7I+73t9XwCOgUVgSeXV76y1okf+Z/I2238cwbUN2KOUR3ACbKr8IQ7qsf+cLT/oE6zAvwpUgTWgBqyr+gzTk5czDzvIuQvsAfvAAXA4oh6xtn8hewFcAlfANXAD3Co9v1ep+B0=</data>
  </layer>
  <objectgroup name="Labels">
-  <object id="1" name="西闸" x="48" y="160" width="16" height="16" />
-  <object id="2" name="东闸" x="320" y="128" width="16" height="16" />
-  <object id="3" name="灰侯" x="176" y="48" width="16" height="16" />
+  <object id="1" name="西闸" x="64" y="144" width="16" height="16" />
+  <object id="2" name="东闸" x="336" y="128" width="16" height="16" />
+  <object id="3" name="西浅滩" x="80" y="96" width="16" height="16" />
+  <object id="4" name="东浅滩" x="320" y="96" width="16" height="16" />
+  <object id="5" name="西梯" x="144" y="288" width="16" height="16" />
+  <object id="6" name="东梯" x="256" y="288" width="16" height="16" />
+  <object id="7" name="伤员船" x="192" y="304" width="16" height="16" />
+  <object id="8" name="登船·西" x="176" y="320" width="16" height="16" />
+  <object id="9" name="登船·东" x="208" y="320" width="16" height="16" />
+  <object id="10" name="灰侯·入堤" x="192" y="48" width="16" height="16" />
+  <object id="11" name="灰侯·北段" x="192" y="96" width="16" height="16" />
+  <object id="12" name="灰侯·堤腰" x="192" y="144" width="16" height="16" />
+  <object id="13" name="灰侯·南段" x="192" y="192" width="16" height="16" />
+  <object id="14" name="灰侯·下梯前" x="192" y="240" width="16" height="16" />
  </objectgroup>
 </map>

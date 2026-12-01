@@ -260,7 +260,10 @@ func handle_input(event: InputEvent) -> void:
 
 ## 通行阻挡查询；迷雾模式下对玩家隐藏未照亮敌军占位，防止范围边界泄密。
 func _get_blocked_cells(exclude_unit: Unit = null) -> Array:
-	return fog.get_blocked_cells(exclude_unit) if fog != null else Pathfinder.get_unit_blockers(exclude_unit, units)
+	var blocked: Array = fog.get_blocked_cells(exclude_unit) if fog != null else Pathfinder.get_unit_blockers(exclude_unit, units)
+	if chapter_rules != null:
+		blocked.append_array(chapter_rules.blocked_cells())
+	return blocked
 
 ##获取指定格子的单位
 func _get_unit_at(cell: Vector2i) -> Unit:
