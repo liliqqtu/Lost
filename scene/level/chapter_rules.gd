@@ -7,6 +7,8 @@ const FROSTGATE_RULES := preload("res://scene/level/frostgate_chapter_rules.gd")
 const FROSTMARCH_RULES := preload("res://scene/level/frostmarch_chapter_rules.gd")
 const GRAIN_ROAD_RULES := preload("res://scene/level/grain_road_rules.gd")
 const ECHO_STAIR_RULES := preload("res://scene/level/echo_stair_rules.gd")
+const WITNESS_HALL_RULES := preload("res://scene/level/witness_hall_rules.gd")
+const BELL_SEALING_RULES := preload("res://scene/level/bell_sealing_rules.gd")
 const FLOOR := Vector2i(14, 29)
 const WALL := Vector2i(6, 24)
 const EXIT_CELLS := [Vector2i(19, 14), Vector2i(20, 14)]
@@ -24,6 +26,10 @@ func _init(owner, number: int) -> void:
 	chapter = number
 	if chapter == 8:
 		dike = LONG_DIKE.new(self, bm)
+	elif chapter == 24:
+		late = BELL_SEALING_RULES.new(self)
+	elif chapter == 23:
+		late = WITNESS_HALL_RULES.new(self)
 	elif chapter == 22:
 		late = ECHO_STAIR_RULES.new(self)
 	elif chapter in [19, 20, 21]:
@@ -260,6 +266,10 @@ func on_unit_dropped(rescuer: Unit, target: Unit, cell: Vector2i) -> void:
 func on_unit_removed(actor: Unit) -> void:
 	if late != null and late.has_method("on_unit_removed"):
 		late.on_unit_removed(actor)
+
+func on_action_finalized(actor: Unit) -> void:
+	if chapter == 24:
+		late.remember_foothold(actor)
 
 func record_combat_hit(attacker: Unit, defender: Unit, weapon: Weapon) -> void:
 	if late != null and late.has_method("record_combat_hit"):

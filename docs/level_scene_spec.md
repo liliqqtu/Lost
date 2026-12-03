@@ -25,7 +25,7 @@ LevelN (Node2D)                   # 挂载继承自 Level 的脚本（如 level_
 以下节点均由 `Level._ready()` 与子系统动态实例化并挂入场景，制作 `.tscn` 时无需手工创建：
 - `BattleManager`、`LevelAudio`、`Interactables`（由 `scripts/map_tile_objects.gd` 按 `TileMapLayer` 与 `get_tile_objects()` 自动扫描生成）
 - `CanvasLayer` 下的面板：`TerrainInfoPanel`、`Battle Preview`、`Action Menu`、`WeaponSelectMenu`、`ItemMenu`、`TradeMenu`、`Convoy`、`BattleAnimation`、`UnitInfoPanel`、`InfoViewer`、`Talk` 及 `LevelSystemUI` 菜单
-- 第 2 至第 22 章的地图目标菱形标记 `StoryMapMarker`（由 `story_chapter.gd` 在 `_on_level_ready()` 中添加到 `TileMapLayer`）
+- 第 2 至第 24 章的地图目标菱形标记 `StoryMapMarker`（由 `story_chapter.gd` 在 `_on_level_ready()` 中添加到 `TileMapLayer`）
 
 ---
 
@@ -62,6 +62,7 @@ LevelN (Node2D)                   # 挂载继承自 Level 的脚本（如 level_
    - 第 7–15 章通过 `tools/map_pipeline/build_finale_maps.py`（7–9 章）、`build_chapters_10_12.py`（10–12 章）及 `build_chapters_13_15.py`（13–15 章）维护，从蓝图编译 Tiled 草图、导出 TileSet 并更新场景地形，再运行 `sync_level_units.py` 同步单位。可用 `--chapter N` 指定单章。
    - 第 16–18 章和第 19–21 章分别用 `tools/map_pipeline/build_chapters_16_18.py`、`build_chapters_19_21.py` 导出。第 20 章的雪地瓦片属性保存在 `tools/tiled/Lost_Snow_Quarry.tsx`。第 19–21 章的开门与护送由 `scene/level/grain_road_rules.gd` 调度。
    - 第 22 章用 `tools/map_pipeline/build_chapter_22.py` 导出。接应、撤离、敲轨和无面将破甲由 `scene/level/echo_stair_rules.gd` 调度。
+   - 第 23 章和终章用 `tools/map_pipeline/build_chapters_23_24.py` 导出。第 23 章的东栅门、护送与达宁加入由 `scene/level/witness_hall_rules.gd` 调度。终章的携铃、掉铃、压制魔王和落闸由 `scene/level/bell_sealing_rules.gd` 调度。
    - `HighLightMapLayer` 在 `.tscn` 内保持瓦片为空，仅携带高亮图集定义。
 3. **脚本职责与行数红线**：
    - 通用剧情章节在根节点挂载 `res://scene/level/story_chapter.gd` 并设置 `chapter` 导出变量。复杂跨章规则用独立的 `RefCounted` 子模块实现。
@@ -90,5 +91,5 @@ LevelN (Node2D)                   # 挂载继承自 Level 的脚本（如 level_
    ```
    并在 Godot 4.7 中运行自动化测试套件检查场景契约与战斗流：
    ```powershell
-   & "E:\Godot\Godot_v4.7-stable_mono_win64\Godot_v4.7-stable_mono_win64_console.exe" --headless --path "E:\Dream\Lost" res://tests/test_suite.tscn -- level_scenes tileset_resources story_maps story_campaign campaign_finale campaign_16_18 campaign_19_21 campaign_22 difficulty_and_new_features runner
+   & "E:\Godot\Godot_v4.7-stable_mono_win64\Godot_v4.7-stable_mono_win64_console.exe" --headless --path "E:\Dream\Lost" res://tests/test_suite.tscn -- level_scenes tileset_resources story_maps story_campaign campaign_finale campaign_16_18 campaign_19_21 campaign_22 campaign_ending difficulty_and_new_features runner
    ```

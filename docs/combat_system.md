@@ -90,6 +90,7 @@
 - 日耀概率为有效技术%，攻击保留普通必杀判定。按目标实际扣掉的 HP 回复施术者，回复量受其缺失 HP 限制。
 - 瞬杀概率为有效技术÷2%，发动时扣掉目标全部剩余 HP，并走正常的死亡与胜负流程。
 - 流星雨概率为有效技术%，把当前打击替换为至多五次半伤害打击。每击消耗一点耐久并结算武器经验，不再重复判定命中、必杀或特技。目标阵亡或武器损坏后停止。
+- 达宁主动用剑命中后，「存锋」使本场战斗中第一次命中他的反击伤害减 3，最低为 0。
 
 两种演出都显示发动的技能名。战斗特写的日耀还会同步恢复后的血条与数值。
 
@@ -99,6 +100,7 @@
 
 1. **武器特效克制 (`BattleCalculator.is_effective_against`)**：
    - 依据武器 `original_data["pEffectiveness"]` 与目标 `ClassData.has_trait()`（`armor` / `cavalry` / `flier` / `dragon` / `monster` / `swordsman`）及弓系对飞行兜底判定，克制生效时将 `weapon.might × 3`。
+   - S 级圣物对所有带有 `monster` 特征的单位生效。终章魔王的生命最低降至 1。圣物命中后，魔王在半血或以下时退回封口，随后可通过三处石轨完成封印。
    - 携带 `delphi_shield` 的飞行单位可免除飞行特效克制。
 2. **击破掉落 (`Unit.drop_last_item`)**：
    - `BattleCombat` 在击杀 `drop_last_item == true` 的敌方单位时提取其 `inventory.back()` 副本，战后（战斗画面 `close()` 之后）通过 `_deliver_drop()` 发放至击杀者背包，满包则自动转入 `ConvoyStore`。

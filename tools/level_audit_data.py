@@ -28,6 +28,7 @@ class WeaponSpec:
     weight: int = 0
     min_range: int = 1
     max_range: int = 1
+    required_rank: int = 0
     effectiveness: str = ""
     is_brave: bool = False
 
@@ -125,6 +126,7 @@ def load_items() -> dict[str, WeaponSpec]:
                 weight=int(props.get("weight", 0)),
                 min_range=int(props.get("min_range", 1)),
                 max_range=int(props.get("max_range", 1)),
+                required_rank=int(props.get("required_rank", 0)),
                 effectiveness=eff,
                 is_brave=props.get("is_brave", "false") == "true",
             )

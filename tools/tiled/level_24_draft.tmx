@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="33" height="26" tilewidth="16" tileheight="16" infinite="0">
+ <tileset firstgid="1" source="Lost_Black_Sanctuary.tsx" />
+ <layer name="Main" width="33" height="26">
+  <data encoding="base64" compression="zlib">eJy9V7txwzAMpaRLkTpFMoI4QXzez128hWeJJ/AUKq0yRYiz3hmGHr/yucDBpEE8EMQjqJNz7hzkEOQnyDHIFOT0wvmW9W+Dc2OQ92H9uyWOln0I3rVfi8xr+9L4WvI5RmKQedh/kDzNPfdfm7eLwf0zY/lf7P1wi0NwRWPM/Nee37j4A57Wftn30d3x9/09jrnn/lvqUfB+h7WgJsQeuFP/mI8SXujzY3Gw/Vt9cI+4Wud4YevIkzhy+NCzyRXqIccLW0cz2V8JfkzHzlePWR1ZHlyW2mM4PmKv+ZLjBfKg60j7YX6ZtiLzON8cL1gd5fD3mTiQH9RZbb8oyW9pHsC12n5h/Wt+f3bOfQfZBfnqbmP4gb2+N3AWtf2C8Rt4Fl+Pt/DCxsHqI4cvY7Yule/UPa3vGfgTPLHP7R91lLofS/pFqu+x/YMnk8o/1re+o2w+d13anvVTn3g3lPCCnSvjnu2jdt2Wd5R+/+h7MyeMT6n8lbwbYvdOzT3VygvMb8W/buAF5p+Rh2d/X5S8o2reyf8y1THi</data>
+ </layer>
+ <objectgroup name="Labels">
+  <object id="1" name="同鸣架" x="256" y="192" width="16" height="16" />
+  <object id="2" name="取铃西" x="240" y="192" width="16" height="16" />
+  <object id="3" name="取铃东" x="272" y="192" width="16" height="16" />
+  <object id="4" name="取铃北" x="256" y="176" width="16" height="16" />
+  <object id="5" name="取铃南" x="256" y="208" width="16" height="16" />
+  <object id="6" name="南旧铃架" x="320" y="288" width="16" height="16" />
+  <object id="7" name="南龛石轨" x="336" y="288" width="16" height="16" />
+  <object id="8" name="北旧铃架" x="384" y="80" width="16" height="16" />
+  <object id="9" name="北台石轨" x="384" y="96" width="16" height="16" />
+  <object id="10" name="西旧铃架" x="80" y="160" width="16" height="16" />
+  <object id="11" name="西廊石轨" x="80" y="176" width="16" height="16" />
+  <object id="12" name="魔王" x="256" y="112" width="16" height="16" />
+  <object id="13" name="王座退口" x="256" y="64" width="16" height="16" />
+ </objectgroup>
+</map>

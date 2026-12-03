@@ -1,7 +1,7 @@
 extends RefCounted
 
 const SPEAR := &"passward_lance"
-const RELIC_IDS := [SPEAR, &"snapped_string_bow"]
+const RELIC_IDS := [SPEAR, &"snapped_string_bow", &"mingjie"]
 const SPEAR_PATH := "res://data/items/weapon_passward_lance.tres"
 const HAINE_PATH := "res://scene/character/units/player_team/haine/haine.tscn"
 const DEPUTY := &"spear_deputy"

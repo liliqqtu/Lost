@@ -35,6 +35,15 @@ const CHAPTER_MARKERS := {
 		[Vector2i(6, 20), "exit", "escaped_keeper", {"west_contact": true}],
 		[Vector2i(22, 20), "exit", "escaped_rack_team", {"east_contact": true}],
 		[Vector2i(14, 17), "rail", "rail_struck", {"west_contact": true, "east_contact": true, "rail_available": true}]],
+	23: [[Vector2i(7, 9), "witnesses", "west_open"], [Vector2i(24, 13), "gate", "east_open"],
+		[Vector2i(6, 21), "exit", "escaped_witness_group", {"west_open": true}],
+		[Vector2i(24, 21), "exit", "escaped_guard_group", {"east_open": true}]],
+	24: [[Vector2i(16, 12), "bells", "all_bells_claimed"],
+		[Vector2i(20, 18), "south_rack", "south_placed"], [Vector2i(24, 5), "north_rack", "north_placed"],
+		[Vector2i(5, 10), "west_rack", "west_placed"],
+		[Vector2i(21, 18), "south_seal", "south_sealed", {"seals_ready": true}],
+		[Vector2i(24, 6), "north_seal", "north_sealed", {"seals_ready": true}],
+		[Vector2i(5, 11), "west_seal", "west_sealed", {"seals_ready": true}]],
 }
 
 const CHAPTER_OBJECTIVES := {
@@ -57,6 +66,10 @@ const CHAPTER_OBJECTIVES := {
 	21: ["在广场（8,9）「接应」，在运水巷（20,15）「开门」。两处可按任意顺序放行。", "护送两批军民抵达各自的南门外卸货场（10,19）和（18,19）。忒和两批军民均须存活，监交官仍在场时交接也能完成。"],
 	22: ["在西平台（7,12）与东平台（21,11）「接应」，护送台守和运架队从各自的出口（6,20）和（22,20）撤出。两组与忒均须存活。",
 		"用「断弦」或「守隘」命中无面将破甲，再击败它。两处完成接应后，可在外台石轨（14,17）引开守在正阶上的无面将。"],
+	23: ["在见证席侧廊（7,9）「接应」，在东栅门外（24,13）「开门」。护送见证人和受困近卫各从（6,21）与（24,21）撤出。",
+		"击退王卫统领。忒、见证人和受困近卫均须存活。"],
+	24: ["在同鸣架（16,12）相邻处「取铃」。每人可携一枚，按领铃提示到南龛（20,18）、北台（24,5）、西廊（5,10）「归位」。",
+		"用圣物命中魔王破甲，并将它的生命降至一半或以下。三铃归位且魔王退回封口时，在南（21,18）、北（24,6）、西（5,11）分别「落闸」。忒必须存活。"],
 }
 
 const BOSS_SECTIONS := {
@@ -67,6 +80,7 @@ const BOSS_SECTIONS := {
 	13: "潜伏魔将残部首战及击破", 14: "柯瑟首战与击破", 15: "瑟兰护卫队长首战及击破",
 	17: "首战与破甲/首次交战", 18: "瑟兰守桥官首战及击破",
 	20: "裂角将首战及击破", 21: "监交官首战及击破", 22: "无面将首战及击破",
+	23: "王卫统领首战及击破",
 }
 
 
@@ -153,6 +167,14 @@ static func opening_dialogue(level, rules, story, chapter: int) -> Dictionary:
 			return story.collect(["两边都认得的人"])
 		22:
 			return story.collect(["台下的石阶"])
+		23:
+			return story.collect(["见证席", "王座下的响声"])
+		24:
+			var keys := ["铃还在响"]
+			if rules.unit("isar") != null:
+				keys.append("铃还在响/伊萨尔在场")
+			keys.append("铃还在响/进入地图")
+			return story.collect(keys)
 	return {}
 
 
@@ -253,6 +275,12 @@ static func ending_dialogue(level, rules, story, chapter: int) -> Dictionary:
 		22:
 			var branch := "莱拉在场" if rules.unit("lyra") != null else "莱拉未随队"
 			return story.collect(["石槽下的拓图", "石槽下的拓图/" + branch, "石槽下的拓图/同往内厅"])
+		23:
+			return story.collect(["外台放行"])
+		24:
+			var branch := "艾莲在场" if rules.unit("elaine") != null else "艾莲未随队"
+			return story.collect(["接过岗的人", "三地各留一份", "旧神殿的水壶",
+				"旧神殿的水壶/" + branch, "旧神殿的水壶/战役结束"])
 	return {}
 
 
@@ -338,9 +366,17 @@ static func prepare_chapter_clear(level, rules, chapter: int) -> void:
 			level.story_flags["first_bell_handed_over"] = true
 		22:
 			level.story_flags["echo_gate_rubbing_recovered"] = true
+		23:
+			level.story_flags["demon_king_released"] = true
+		24:
+			level.story_flags["demon_king_resealed"] = true
+			level.story_flags["bells_separated"] = true
+			level.story_flags["third_bell_returned"] = true
 
 
 static func boss_lines(story, chapter: int, defeat: bool) -> Dictionary:
+	if chapter == 24:
+		return {} if defeat else story.collect(["王座前的交战/首战"])
 	if chapter == 17:
 		var sec := "灰侯击破" if defeat else "首战与破甲/首次交战"
 		var data: Dictionary = story.collect([sec])

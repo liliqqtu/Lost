@@ -56,13 +56,20 @@ static func calculate_damage(attacker: Unit, defender: Unit, tile_map: TileMapLa
 	var atk := _get_attack_power(attacker, units, might_mult) + get_triangle(attacker, defender) * TRIANGLE_DAMAGE
 	var defense := _get_defense(attacker, defender, units) + _terrain_def_bonus(defender, tile_map)
 	var dmg := maxi(atk - defense, 0)
-	if defender != null and bool(defender.get_meta("armor_intact", false)):
-		if bool(defender.get_meta("armor_exposed", false)):
-			return dmg if is_sacred_weapon(attacker.current_weapon) else mini(dmg, mini(2, maxi(0, defender.hp - 1)))
+	if bool(defender.get_meta("armor_intact", false)) and not bool(defender.get_meta("armor_exposed", false)):
 		var sluices_drained := bool(defender.get_meta("sluices_drained", false))
 		if not sluices_drained or not is_sacred_weapon(attacker.current_weapon):
-			return mini(dmg, 2)
-	return dmg
+			dmg = mini(dmg, 2)
+	return limit_protected_damage(attacker.current_weapon, defender, dmg)
+
+
+static func limit_protected_damage(weapon: Weapon, defender: Unit, damage: int) -> int:
+	if defender.get_meta("armor_intact", false) and defender.get_meta("armor_exposed", false) and not is_sacred_weapon(weapon):
+		damage = mini(damage, 2)
+		return mini(damage, maxi(0, defender.hp - 1))
+	if defender.get_meta("seal_bound", false):
+		return mini(damage, maxi(0, defender.hp - 1))
+	return damage
 
 
 ## 武器特效判定（FE8：武器威力 × 3）
@@ -70,6 +77,8 @@ static func is_effective_against(weapon: WeaponRef, defender: Unit) -> bool:
 	if weapon == null or defender == null or defender.class_data == null:
 		return false
 	var cd := defender.class_data
+	if is_sacred_weapon(weapon) and cd.has_trait(&"monster"):
+		return true
 	var has_delphi := defender.inventory.any(func(item): return item != null and item.item_id == &"delphi_shield")
 	var eff: String = str(weapon.original_data.get("pEffectiveness", ""))
 	match eff:

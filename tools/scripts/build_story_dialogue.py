@@ -68,6 +68,9 @@ BACKGROUNDS = [
     ("外城南门·临时伤棚", "south_street_aid"),
     ("回声台外侧·新石阶", "ruined_shrine"),
     ("外台·旧石轨下", "shrine_courtyard"),
+    ("回声台·见证席·夜", "loting_north_hall"),
+    ("回声台·阶下平台·夜|回声台脚·晨", "shrine_courtyard"),
+    ("回声台·外台·天将亮", "ruined_shrine"),
 ]
 
 

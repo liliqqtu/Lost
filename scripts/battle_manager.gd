@@ -390,6 +390,8 @@ func mark_attack_action() -> void:
 
 ##行动收尾唯一出口：清空选中上下文并检查胜负与玩家回合结束
 func finalize_action() -> void:
+	if chapter_rules != null and is_instance_valid(selected_unit) and not selected_unit.is_queued_for_deletion():
+		chapter_rules.on_action_finalized(selected_unit)
 	selected_unit = null
 	move_range = {}
 	attack_range = []

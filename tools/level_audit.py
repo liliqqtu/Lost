@@ -35,6 +35,7 @@ STORY_OPEN_CELLS = {
     19: {(10, 5), (22, 11), (17, 2)},
     20: {(6, 13), (21, 9)},
     21: {(20, 16)},
+    23: {(24, 12)},
 }
 
 TERRAIN_BONUS = {
@@ -82,6 +83,8 @@ def is_effective(w: WeaponSpec | None, defender: UnitSpec) -> bool:
         return False
     eff = w.effectiveness
     t = defender.traits
+    if "monster" in t and (w.required_rank >= 5 or w.item_id == "snapped_string_bow"):
+        return True
     return {
         "ItemEffectiveness_Armor": "armor" in t,
         "ItemEffectiveness_Horse": "cavalry" in t,

@@ -1,6 +1,6 @@
 extends RefCounted
 
-## 第十六至二十二章布局表（从 chapter_layouts.gd 拆分以保持单脚本 <= 500 行）。
+## 第十六至二十四章布局表（从 chapter_layouts.gd 拆分以保持单脚本 <= 500 行）。
 
 const CHAPTERS := {
 	16: {
@@ -225,6 +225,68 @@ const CHAPTERS := {
 			["stair_soldier", 13, 12, 1, {"type": "knight", "lv": 18, "items": ["short_spear"], "ai_mode": Unit.AIMode.HOLD}],
 			["east_stair_mage", 20, 15, 1, {"type": "mage", "lv": 18, "items": ["elfire"], "ai_mode": Unit.AIMode.ALERT, "ai_alert_range": 4}],
 			["west_pursuit_wave", 4, 12, 1, {"type": "beast_stone", "name": "西坡甲魔", "lv": 18, "items": ["steel_axe"], "wave": 5, "ai_mode": Unit.AIMode.ALERT, "ai_alert_range": 4}],
+		],
+	},
+	23: {
+		"base": [
+			["te", 14, 20, 0], ["isar", 13, 20, 0, {"optional": true, "standalone": true}],
+			["eve", 15, 20, 0, {"optional": true, "standalone": true}], ["haine", 14, 19, 0, {"optional": true, "standalone": true}],
+			["vera", 14, 21, 0, {"optional": true, "standalone": true}], ["reyn", 13, 19, 0, {"optional": true, "standalone": true}],
+			["elaine", 13, 21, 0, {"optional": true, "standalone": true}], ["miko", 15, 21, 0, {"optional": true, "standalone": true}],
+			["adaella", 15, 19, 0, {"optional": true, "standalone": true}], ["cade", 14, 18, 0, {"optional": true, "standalone": true}],
+			["yarui", 15, 18, 0, {"optional": true, "standalone": true}], ["chloe", 12, 19, 0, {"optional": true}],
+			["rohan", 12, 20, 0, {"optional": true}], ["bren", 16, 19, 0, {"optional": true}],
+			["lyra", 16, 21, 0, {"optional": true}], ["liting", 12, 21, 0, {"optional": true}],
+			["shuoen", 13, 18, 0, {"optional": true}], ["shuluo", 16, 20, 0, {"optional": true}],
+			["witness_group", 5, 7, 2, {"scene_path": "res://scene/character/units/npc/villager_f.tscn", "name": "见证人", "info": "留在西侧见证席的书记与使者，等我方接应后循回廊下山。", "lv": 13, "hp": 40, "str": 0, "def": 13, "res": 9, "con": 8, "move": 4, "items": [], "ai_mode": Unit.AIMode.HOLD}],
+			["guard_group", 24, 8, 2, {"scene_path": "res://scene/character/units/enemy/soldier_m.tscn", "name": "受困近卫", "info": "在军廊等候开门的近卫，双手架住一名伤兵。", "lv": 13, "hp": 42, "str": 0, "def": 14, "res": 9, "con": 10, "move": 4, "items": [], "ai_mode": Unit.AIMode.HOLD}],
+			["chief", 15, 8, 1, {"type": "general", "name": "王卫统领", "info": "守在观台内门的统领，等塞勒亲自下令才肯放行。", "boss": true, "lv": 16, "hp": 59, "str": 21, "skl": 17, "spd": 13, "def": 19, "res": 14, "luk": 10, "con": 15, "move": 0, "items": ["silver_lance", "short_spear"], "ai_mode": Unit.AIMode.HOLD}],
+			["seat_soldier", 12, 8, 1, {"type": "soldier", "name": "观台近卫", "lv": 18, "items": ["steel_lance"], "ai_mode": Unit.AIMode.HOLD}],
+			["throne_archer", 18, 9, 1, {"type": "archer", "lv": 18, "items": ["longbow"], "ai_mode": Unit.AIMode.HOLD}],
+			["center_guard", 13, 11, 1, {"type": "knight", "lv": 18, "items": ["steel_lance"], "ai_mode": Unit.AIMode.ALERT, "ai_alert_range": 4}],
+			["center_duelist", 16, 12, 1, {"type": "myrmidon", "lv": 18, "items": ["steel_sword"], "ai_mode": Unit.AIMode.ALERT, "ai_alert_range": 4}],
+			["west_guard", 8, 10, 1, {"type": "mercenary", "lv": 18, "items": ["steel_sword"], "ai_mode": Unit.AIMode.HOLD}],
+			["upper_guard", 21, 10, 1, {"type": "soldier", "lv": 18, "items": ["steel_lance"], "ai_mode": Unit.AIMode.HOLD}],
+			["east_guard", 22, 14, 1, {"type": "knight", "name": "栅门守卫", "lv": 18, "items": ["steel_lance", "javelin"], "ai_mode": Unit.AIMode.HOLD}],
+			["corridor_mage", 12, 14, 1, {"type": "mage", "lv": 18, "items": ["thunder", "elixir"], "drop": true, "ai_mode": Unit.AIMode.ALERT, "ai_alert_range": 4}],
+			["west_wave", 8, 14, 1, {"type": "soldier", "name": "西廊巡卫", "lv": 18, "items": ["steel_lance"], "wave": 4, "ai_mode": Unit.AIMode.ALERT, "ai_alert_range": 4}],
+			["east_wave", 24, 15, 1, {"type": "mercenary", "name": "东廊巡卫", "lv": 18, "items": ["steel_sword"], "wave": 4, "ai_mode": Unit.AIMode.ALERT, "ai_alert_range": 4}],
+		],
+		"hard_override": {"chief": {"hp": 63, "str": 22, "skl": 18, "spd": 14, "def": 20, "res": 15}},
+		"hard_extra": [
+			["center_bow", 18, 14, 1, {"type": "archer", "lv": 19, "items": ["steel_bow"], "ai_mode": Unit.AIMode.ALERT, "ai_alert_range": 4}],
+			["center_wave", 14, 8, 1, {"type": "fighter", "name": "内阶追兵", "lv": 18, "items": ["hand_axe"], "wave": 5, "ai_mode": Unit.AIMode.ALERT, "ai_alert_range": 4}],
+		],
+	},
+	24: {
+		"base": [
+			["te", 16, 22, 0], ["daning", 15, 22, 0, {"optional": true, "standalone": true}],
+			["eve", 17, 22, 0, {"optional": true, "standalone": true}], ["haine", 16, 21, 0, {"optional": true, "standalone": true}],
+			["isar", 16, 23, 0, {"optional": true, "standalone": true}], ["reyn", 15, 21, 0, {"optional": true, "standalone": true}],
+			["vera", 15, 23, 0, {"optional": true, "standalone": true}], ["miko", 17, 23, 0, {"optional": true, "standalone": true}],
+			["adaella", 17, 21, 0, {"optional": true, "standalone": true}], ["cade", 16, 20, 0, {"optional": true, "standalone": true}],
+			["yarui", 17, 20, 0, {"optional": true, "standalone": true}], ["elaine", 14, 22, 0, {"optional": true, "standalone": true}],
+			["chloe", 14, 21, 0, {"optional": true}], ["rohan", 14, 23, 0, {"optional": true}],
+			["bren", 18, 21, 0, {"optional": true}], ["lyra", 18, 23, 0, {"optional": true}],
+			["liting", 15, 20, 0, {"optional": true}], ["shuoen", 19, 21, 0, {"optional": true}],
+			["shuluo", 18, 22, 0, {"optional": true}],
+			["chief", 16, 7, 1, {"type": "beast_stone", "name": "魔王", "info": "自三铃同鸣的封口现身，圣物命中后可将它压回王座下。", "boss": true, "lv": 20, "hp": 84, "str": 23, "skl": 19, "spd": 13, "def": 20, "res": 16, "luk": 10, "con": 17, "move": 4, "items": ["throne_sweep"], "ai_mode": Unit.AIMode.ALERT, "ai_alert_range": 6}],
+			["west_throne_guard", 14, 8, 1, {"type": "beast_stone", "name": "守座甲魔", "lv": 19, "items": ["steel_axe"], "ai_mode": Unit.AIMode.HOLD}],
+			["east_throne_guard", 18, 8, 1, {"type": "beast_prowler", "name": "王座浮灰魔", "lv": 19, "items": ["steel_axe"], "ai_mode": Unit.AIMode.ALERT, "ai_alert_range": 4}],
+			["fork_prowler", 14, 10, 1, {"type": "beast_prowler", "name": "裂阶魔物", "lv": 18, "items": ["steel_axe"], "ai_mode": Unit.AIMode.ALERT, "ai_alert_range": 4}],
+			["bell_attack", 18, 10, 1, {"type": "beast_stone", "name": "向铃甲魔", "lv": 19, "items": ["steel_axe"], "ai_mode": Unit.AIMode.ALERT, "ai_alert_range": 4}],
+			["west_gallery_guard", 12, 12, 1, {"type": "beast_prowler", "name": "西廊魔物", "lv": 18, "items": ["hand_axe"], "ai_mode": Unit.AIMode.HOLD}],
+			["east_gallery_guard", 22, 13, 1, {"type": "beast_prowler", "name": "东廊魔物", "lv": 18, "items": ["steel_axe"], "ai_mode": Unit.AIMode.ALERT, "ai_alert_range": 4}],
+			["lower_west_guard", 10, 17, 1, {"type": "beast_stone", "name": "外台魔物", "lv": 18, "items": ["steel_axe"], "ai_mode": Unit.AIMode.ALERT, "ai_alert_range": 4}],
+			["lower_east_guard", 23, 17, 1, {"type": "beast_prowler", "name": "外台伏魔", "lv": 18, "items": ["hand_axe", "elixir"], "drop": true, "ai_mode": Unit.AIMode.HOLD}],
+			["north_rack_guard", 23, 7, 1, {"type": "beast_stone", "name": "北台甲魔", "lv": 19, "items": ["steel_axe"], "ai_mode": Unit.AIMode.HOLD}],
+			["west_wave", 9, 12, 1, {"type": "beast_prowler", "name": "石缝追魔", "lv": 18, "items": ["steel_axe"], "wave": 4, "ai_mode": Unit.AIMode.ALERT, "ai_alert_range": 4}],
+			["north_wave", 25, 8, 1, {"type": "beast_prowler", "name": "北台追魔", "lv": 18, "items": ["steel_axe"], "wave": 5, "ai_mode": Unit.AIMode.ALERT, "ai_alert_range": 4}],
+		],
+		"hard_override": {"chief": {"hp": 90, "str": 24, "skl": 20, "spd": 14, "def": 21, "res": 17}},
+		"hard_extra": [
+			["east_bell_guard", 20, 12, 1, {"type": "beast_stone", "name": "东台甲魔", "lv": 19, "items": ["hand_axe"], "ai_mode": Unit.AIMode.HOLD}],
+			["east_wave", 22, 14, 1, {"type": "beast_prowler", "name": "断阶追魔", "lv": 19, "items": ["steel_axe"], "wave": 5, "ai_mode": Unit.AIMode.ALERT, "ai_alert_range": 4}],
 		],
 	},
 }

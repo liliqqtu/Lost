@@ -25,6 +25,8 @@ const BOSS_CLASS_DATA := {
 	20: "res://data/class_data/story_boss_16.tres",
 	21: "res://data/class_data/story_boss_21.tres",
 	22: "res://data/class_data/story_boss_22.tres",
+	23: "res://data/class_data/story_boss_23.tres",
+	24: "res://data/class_data/story_boss_24.tres",
 }
 const CLASS_TRAITS: Array[StringName] = [
 	&"armor", &"cavalry", &"flier", &"dragon", &"monster", &"swordsman",
@@ -259,6 +261,8 @@ static func _set_inventory(actor: Unit, ids: Array) -> void:
 		var path := "res://data/items/fe8/%s.tres" % id
 		if not ResourceLoader.exists(path):
 			path = "res://data/items/%s.tres" % id
+		if not ResourceLoader.exists(path):
+			path = "res://data/items/weapon_%s.tres" % id
 		var template := load(path) as Item
 		if template == null:
 			continue

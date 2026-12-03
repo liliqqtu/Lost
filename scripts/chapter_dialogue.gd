@@ -15,6 +15,7 @@ const PORTRAITS := {
 	"舒洛": "shuluo", "瑟兰守桥官": "bridge_officer", "裂角将": "cracked_horn",
 	"海涅": "haine", "监交官": "exchange_officer",
 	"无面将": "faceless_general",
+	"达宁": "daning", "塞勒": "seller", "王卫统领": "royal_guard_commander", "魔王": "demon_king",
 }
 const MOUTH_ORIGINS := {
 	"elaine": Vector2i(19, 30), "chloe": Vector2i(25, 30), "oren": Vector2i(21, 29),
@@ -29,6 +30,8 @@ const MOUTH_ORIGINS := {
 	"modan": Vector2i(19, 31), "yarui": Vector2i(19, 30), "kose": Vector2i(17, 31), "eve": Vector2i(18, 32),
 	"shuluo": Vector2i(18, 33), "bridge_officer": Vector2i(19, 26), "cracked_horn": Vector2i(14, 30),
 	"haine": Vector2i(18, 31), "exchange_officer": Vector2i(13, 30),
+	"daning": Vector2i(21, 28), "seller": Vector2i(18, 29),
+	"royal_guard_commander": Vector2i(19, 29), "demon_king": Vector2i(17, 27),
 }
 var _sections: Dictionary
 var _textures := {}

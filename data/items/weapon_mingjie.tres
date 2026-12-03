@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="Weapon" format=3]
+
+[ext_resource type="Script" path="res://scripts/weapon.gd" id="1_weapon"]
+[ext_resource type="Texture2D" path="res://assets/graphics/Item Icons/Swords/明界.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_weapon")
+icon = ExtResource("2_icon")
+item_id = &"mingjie"
+display_name = "明界"
+description = "瑟兰王室保存的圣剑。对魔物威力三倍，可破除魔王的护甲。"
+can_sell = false
+item_kind = &"sword"
+effect_implemented = true
+remaining_uses = 38
+max_uses = 38
+original_data = {"attributes": "IA_WEAPON", "pEffectiveness": "ItemEffectiveness_Monsters", "weaponType": "ITYPE_SWORD"}
+weapon_type = 0
+required_rank = 5
+weapon_exp = 3
+might = 16
+hit = 90
+crit = 5
+weight = 9
+durability = 38
+max_durability = 38
+min_range = 1
+max_range = 1

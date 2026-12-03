@@ -3,6 +3,7 @@ extends RefCounted
 
 const MAP_FX := preload("res://scripts/map_combat_fx.gd")
 const COMBAT_AUDIO := preload("res://scripts/combat_audio.gd")
+const SWORD_GUARD := preload("res://scripts/battle_sword_guard.gd")
 
 ##战斗结算执行（自 battle_manager.gd 分包）：
 ##读取战斗序列逐次掷骰结算（命中 -> 必杀 -> 伤害），阶段五 5A 结算期间切入战斗动画场景，
@@ -75,6 +76,7 @@ func execute_attack(attacker: Unit, defender: Unit) -> void:
 	var defeated_id: StringName
 	var pending_drops: Array[Dictionary] = []
 	var consumed_hold_string := false
+	var sword_guard := SWORD_GUARD.new(attacker)
 
 	for strike in sequence:
 		var a: Unit = strike["attacker"]
@@ -86,7 +88,7 @@ func execute_attack(attacker: Unit, defender: Unit) -> void:
 			consumed_hold_string = true
 			if bm.tactical_skills != null:
 				bm.tactical_skills.consume_hold_string(a)
-		await _resolve_strike(a, d, strike, exp_stats[a], full_scene)
+		await _resolve_strike(a, d, strike, exp_stats[a], full_scene, sword_guard)
 
 		if d.hp <= 0:
 			exp_stats[a]["kill"] = true
@@ -154,9 +156,12 @@ func _roll_strike_skill(unit: Unit) -> Skill:
 			return skill
 	return null
 
-func _resolve_strike(attacker: Unit, defender: Unit, strike: Dictionary, stats: Dictionary, full_scene: Node) -> void:
+func _resolve_strike(attacker: Unit, defender: Unit, strike: Dictionary, stats: Dictionary, full_scene: Node,
+		sword_guard: SWORD_GUARD = null) -> void:
 	var weapon: Weapon = strike.weapon
 	var hit: bool = randi_range(1, 100) <= strike.hit
+	if hit and sword_guard != null:
+		sword_guard.record_hit(attacker, weapon)
 	var skill := _roll_strike_skill(attacker) if hit else null
 	var effect := skill.strike_effect if skill != null else Skill.StrikeEffect.NONE
 	if skill != null:
@@ -187,9 +192,16 @@ func _resolve_strike(attacker: Unit, defender: Unit, strike: Dictionary, stats: 
 				_:
 					critical = randi_range(1, 100) <= strike.crit
 					damage = strike.damage * (3 if critical else 1)
-			if defender.get_meta("armor_intact", false) and defender.get_meta("armor_exposed", false) \
-					and not BattleCalculator.is_sacred_weapon(weapon):
-				damage = mini(damage, clampi(defender.hp - 1, 0, 2))
+			damage = BattleCalculator.limit_protected_damage(weapon, defender, damage)
+			if sword_guard != null:
+				var guard_skill := sword_guard.consume_counter_guard(attacker, defender)
+				if guard_skill != null:
+					damage = maxi(0, damage - SWORD_GUARD.DAMAGE_REDUCTION)
+					AudioManager.play_se(AudioCatalog.SE_SKILL)
+					if full_scene != null and full_scene.has_method("show_skill_activation"):
+						await full_scene.show_skill_activation(defender, guard_skill)
+					else:
+						await play_map_text(defender, guard_skill.display_name, Color("#9ee6ff"))
 			if bm.tactical_skills != null:
 				var hold_pass: Skill = bm.tactical_skills.consume_hold_pass(attacker, defender, weapon)
 				if hold_pass != null:
@@ -231,6 +243,7 @@ func _resolve_bulwark_hit(attacker: Unit, defender: Unit, guard: Unit, weapon: W
 		_:
 			critical = randi_range(1, 100) <= strike.crit
 			damage = base_dmg * (3 if critical else 1)
+	damage = BattleCalculator.limit_protected_damage(weapon, guard, damage)
 	if full_scene != null:
 		await full_scene.play_strike(attacker, false, false, 0)
 	else:

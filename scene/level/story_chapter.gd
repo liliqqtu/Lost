@@ -7,7 +7,7 @@ const RULES := preload("res://scene/level/chapter_rules.gd")
 const CATALOG := preload("res://scene/level/story_chapter_catalog.gd")
 const SNAPSHOT := preload("res://scripts/campaign_snapshot.gd")
 
-@export_range(2, 22, 1) var chapter := 2
+@export_range(2, 24, 1) var chapter := 2
 @onready var story := DIALOGUE.new(chapter)
 var rules: RefCounted
 
@@ -96,6 +96,8 @@ func chapter_objectives() -> Array[String]:
 	if CATALOG.CHAPTER_OBJECTIVES.has(chapter):
 		var out: Array[String] = []
 		out.assign(CATALOG.CHAPTER_OBJECTIVES[chapter])
+		if chapter == 24:
+			out.append_array(rules.late.bell_status())
 		return out
 	return Array(CATALOG.FINALE.OBJECTIVES.get(chapter, []), TYPE_STRING, "", null)
 

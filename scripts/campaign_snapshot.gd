@@ -27,6 +27,7 @@ const CHAPTERS = {
 	"level_21": {"scene": "res://scene/level/level_21/level_21.tscn", "title": "第二十一章 出城的人"},
 	"level_22": {"scene": "res://scene/level/level_22/level_22.tscn", "title": "第二十二章 内门失守"},
 	"level_23": {"scene": "res://scene/level/level_23/level_23.tscn", "title": "第二十三章 王的证人"},
+	"level_24": {"scene": "res://scene/level/level_24/level_24.tscn", "title": "终章 换夜的人来了"},
 }
 const BATTLE_REVISIONS := {"level_8": 2, "level_9": 2}
 
@@ -34,6 +35,8 @@ static func resume_legacy_campaign(data: Dictionary) -> void:
 	var flags: Dictionary = data.get("story_flags", {}) if data.get("story_flags") is Dictionary else {}
 	var id: String = data.get("chapter_id", "")
 	var kind: String = data.get("save_kind", "")
+	if kind == "cleared" and flags.get("demon_king_resealed", false):
+		return
 	var old_chapter: bool = int(data.get("chapter_revision", 1)) < int(BATTLE_REVISIONS.get(id, 1))
 	var old_finale: bool = kind == "cleared" and flags.get("first_bell_recovered", false) \
 		and flags.get("bells_separated", false) and not flags.get("third_bell_returned", false)
