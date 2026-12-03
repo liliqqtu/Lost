@@ -119,7 +119,11 @@ func get_weapon_rank(type: int) -> int:
 
 func can_use_weapon(type: int) -> bool:
 	return get_weapon_rank(type) >= Weapon.WeaponRank.E
-var cell: Vector2i = Vector2i.ZERO
+var cell: Vector2i = Vector2i.ZERO:
+	set(value):
+		if cell != value and has_meta("hold_pass_cell"):
+			remove_meta("hold_pass_cell")
+		cell = value
 var has_acted := false
 var ai_alerted := false
 var canto_remaining: int = 0

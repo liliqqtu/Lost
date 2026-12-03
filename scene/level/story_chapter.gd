@@ -7,7 +7,7 @@ const RULES := preload("res://scene/level/chapter_rules.gd")
 const CATALOG := preload("res://scene/level/story_chapter_catalog.gd")
 const SNAPSHOT := preload("res://scripts/campaign_snapshot.gd")
 
-@export_range(2, 18, 1) var chapter := 2
+@export_range(2, 21, 1) var chapter := 2
 @onready var story := DIALOGUE.new(chapter)
 var rules: RefCounted
 
@@ -188,6 +188,8 @@ func _chloe_follows() -> bool:
 
 func _prepare_chapter_clear() -> void:
 	CATALOG.prepare_chapter_clear(self, rules, chapter)
+	if rules.late != null and rules.late.has_method("prepare_chapter_clear"):
+		rules.late.prepare_chapter_clear()
 
 
 func get_ending_dialogue() -> Dictionary:

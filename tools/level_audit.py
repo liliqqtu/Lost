@@ -28,6 +28,15 @@ else:
         parse_map_terrain, parse_tres_kv, project_player, res_to_path, terrain_cost, unquote,
     )
 
+# 地形可达性按关卡事件开门后的地图验证。
+STORY_OPEN_CELLS = {
+    9: {(11, 4)},
+    11: {(5, 5), (18, 5)},
+    19: {(10, 5), (22, 11), (17, 2)},
+    20: {(6, 13), (21, 9)},
+    21: {(20, 16)},
+}
+
 TERRAIN_BONUS = {
     "平原": (0, 0),
     "道路": (0, 0),
@@ -206,14 +215,14 @@ def audit_chapter(
 
     # BFS reachability from Te (or player) to all enemies
     te = next((u for u in units if u.unit_id == "te"), units[0])
+    story_open_cells = STORY_OPEN_CELLS.get(ch, set())
     seen = {te.cell}
     q = deque([te.cell])
     while q:
         cx, cy = q.popleft()
         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             nc = (cx + dx, cy + dy)
-            # 两处封铃机关均可在终门外操作，按开启后的地板验证内殿可达性；第 11 章外院北侧运粮门/换班哨口亦可从内侧开启。
-            name = "地板" if (ch == 9 and nc == (11, 4)) or (ch == 11 and nc in ((5, 5), (18, 5))) else terrain.get(nc)
+            name = "地板" if nc in story_open_cells else terrain.get(nc)
             if nc not in seen and terrain_cost(name, DEFAULT_MOVE_TABLE) >= 0:
                 seen.add(nc)
                 q.append(nc)

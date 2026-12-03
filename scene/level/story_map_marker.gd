@@ -3,10 +3,15 @@ extends Node2D
 var rules: RefCounted
 var marker := ""
 var flag := ""
+var required_progress := {}
 var wave := 0.0
 
 func _process(delta: float) -> void:
 	visible = not rules.progress.get(flag, false)
+	for key in required_progress:
+		if rules.progress.get(key) != required_progress[key]:
+			visible = false
+			break
 	if visible and marker != "boat":
 		wave = fmod(wave + delta * 1.8, 1.0)
 		queue_redraw()

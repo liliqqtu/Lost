@@ -60,6 +60,12 @@ BACKGROUNDS = [
     ("军管渡口·大船与石台·白日", "ferry_military_quay_day"),
     ("渡口背岸·装过粮的旧棚·傍晚", "ferry_backshore_shed_dusk"),
     ("杉岭救援营·雨棚与马车·入夜", "frostgate_relief_camp_night"),
+    ("杉岭·灰桦祖厅", "frostgate_council"),
+    ("粮栈·卸车处", "fir_fort_yard"),
+    ("杉岭山口·军市告示栏", "dike_west_market_stall"),
+    ("霜门外·车道|采石场外·西南避风坡", "frostgate_pine_ridge_morning"),
+    ("瑟兰外城·交接广场", "white_gate_exterior"),
+    ("外城南门·临时伤棚", "south_street_aid"),
 ]
 
 

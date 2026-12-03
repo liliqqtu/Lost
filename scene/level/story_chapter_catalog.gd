@@ -22,6 +22,15 @@ const CHAPTER_MARKERS := {
 	17: [[Vector2i(4, 9), "west", "west"], [Vector2i(21, 8), "east", "east"], [Vector2i(12, 5), "boss", "armor_broken"]],
 	18: [[Vector2i(10, 11), "south_dock", "south_mooring"], [Vector2i(10, 6), "north_dock", "north_mooring"],
 		[Vector2i(20, 11), "towrope", "stranded_safe"]],
+	19: [[Vector2i(9, 5), "north_road", "north_open"], [Vector2i(22, 12), "east_road", "east_open"],
+		[Vector2i(14, 6), "meeting", "grain_loading", {"grain_route": "north"}],
+		[Vector2i(21, 8), "meeting", "grain_loading", {"grain_route": "east"}],
+		[Vector2i(17, 1), "exit", "grain_delivered", {"grain_loaded": true}]],
+	20: [[Vector2i(6, 14), "flag_lower", "lower_signal"], [Vector2i(21, 10), "flag_upper", "upper_signal"],
+		[Vector2i(3, 19), "exit", "escaped_lower_rescue", {"lower_signal": true}],
+		[Vector2i(4, 19), "exit", "escaped_upper_rescue", {"upper_signal": true}]],
+	21: [[Vector2i(8, 9), "plaza", "plaza_open"], [Vector2i(20, 15), "water_gate", "water_open"],
+		[Vector2i(10, 19), "exit", "escaped_registry_group"], [Vector2i(18, 19), "exit", "escaped_water_group"]],
 }
 
 const CHAPTER_OBJECTIVES := {
@@ -39,6 +48,9 @@ const CHAPTER_OBJECTIVES := {
 	16: ["派人到旧运粮道口（7,6）旁执行「清障」，并前往东坡（20,6）「接应」北线旗手。持有「断弦」且能用 S 弓者可在窄桥掩护位（7,10）选择「掩护」牵制裂角将。", "掩护村民与北线旗手过窄桥撤至背坡（2,17），再让存活我方撤离（忒最后撤离）。忒、村民与旗手均不可阵亡。"],
 	17: ["分兵关闭西闸（4,9）与东闸（21,8）「断流」以隔开浅滩援军。双闸全关后，使用 S 级圣物命中灰侯以破开其甲壳。", "破甲前普通武器难伤灰侯，破甲后全队均可输出。击破灰侯即可夺回第一枚召魔铃。"],
 	18: ["派兵同时控制南岸靠点（10,11）与北岸靠点（10,6）「接船」（敌军占领靠点会暂停下一趟开船），并在外河「送小艇」（20,11）或派飞行单位救起断台（5,8）上的滞留者。", "三批渡客随船工依次转运过河即获胜；忒可与上岸后的舒洛「对话」邀请其加入。"],
+	19: ["从北口（9,5）或东口（22,12）开通一条粮道，在相应卸粮处（14,6）或（21,8）让两家碰面。", "护住卸粮场，等粮车装好后护送它驶出山口（17,1）。忒必须存活，且至少保住一批可运的粮食。"],
+	20: ["在卸石坡（6,14）和碎车道（21,10）「举旗」，接应救援队从西南撤出。至少须有一名救援队员安全撤离。", "用圣枪「守隘」或圣弓「断弦」命中裂角将破甲，之后所有单位均可近前接战。两处举旗、救援队撤离完毕且裂角将被击破后获胜。"],
+	21: ["在广场（8,9）「接应」，在运水巷（20,15）「开门」。两处可按任意顺序放行。", "护送两批军民抵达各自的南门外卸货场（10,19）和（18,19）。忒和两批军民均须存活，监交官仍在场时交接也能完成。"],
 }
 
 const BOSS_SECTIONS := {
@@ -48,6 +60,7 @@ const BOSS_SECTIONS := {
 	10: "花亭袭队队长首战及击破", 11: "押解队长首战及击破", 12: "岸道队长首战及击破",
 	13: "潜伏魔将残部首战及击破", 14: "柯瑟首战与击破", 15: "瑟兰护卫队长首战及击破",
 	17: "首战与破甲/首次交战", 18: "瑟兰守桥官首战及击破",
+	20: "裂角将首战及击破", 21: "监交官首战及击破",
 }
 
 
@@ -65,6 +78,8 @@ static func attach_markers(level, rules, chapter: int, tile_map: TileMapLayer) -
 		marker.rules = rules
 		marker.marker = entry[1]
 		marker.flag = entry[2]
+		if entry.size() > 3:
+			marker.required_progress = entry[3]
 		marker.position = Vector2(entry[0]) * Global.TILE_SIZE
 		marker.z_index = 1 if entry[1] == "boat" else 2
 		tile_map.add_child(marker)
@@ -123,6 +138,13 @@ static func opening_dialogue(level, rules, story, chapter: int) -> Dictionary:
 			return story.collect(["开场", "堤脚回话"])
 		18:
 			return story.collect(["开场", "摆稳两头"])
+		19:
+			return story.collect(["开场"])
+		20:
+			var branch := "海涅在场" if rules.unit("haine") != null else "海涅未随队"
+			return story.collect(["翻车底下的旗/" + branch, "翻车底下的旗/进入地图"])
+		21:
+			return story.collect(["两边都认得的人"])
 	return {}
 
 
@@ -210,6 +232,16 @@ static func ending_dialogue(level, rules, story, chapter: int) -> Dictionary:
 				["战后", "战后/" + ("娅芮在场" if has_yarui else "娅芮不在场"), "战后/去祖厅"],
 				[] if has_yarui else ["娅芮"]
 			)
+		19:
+			var branch := "海涅在场" if rules.unit("haine") != null else "海涅已退场"
+			return story.collect(["战后", "战后/" + branch])
+		20:
+			return story.collect(["车袋里的差令"])
+		21:
+			var keys := ["城外接应", "火盆边的换防图"]
+			if rules.unit("chloe") != null:
+				keys.append("火盆边的换防图/克洛伊在场")
+			return story.collect(keys)
 	return {}
 
 
@@ -290,6 +322,9 @@ static func prepare_chapter_clear(level, rules, chapter: int) -> void:
 			var shuluo: Unit = rules.unit("shuluo")
 			if shuluo != null and shuluo.team == 0:
 				level.story_flags["shuluo_joined"] = true
+		21:
+			level.story_flags.erase("first_bell_in_convoy")
+			level.story_flags["first_bell_handed_over"] = true
 
 
 static func boss_lines(story, chapter: int, defeat: bool) -> Dictionary:

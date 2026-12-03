@@ -22,6 +22,10 @@ const CHAPTERS = {
 	"level_16": {"scene": "res://scene/level/level_16/level_16.tscn", "title": "第十六章 霜门初响"},
 	"level_17": {"scene": "res://scene/level/level_17/level_17.tscn", "title": "第十七章 再过长堤"},
 	"level_18": {"scene": "res://scene/level/level_18/level_18.tscn", "title": "第十八章 渡口不认印"},
+	"level_19": {"scene": "res://scene/level/level_19/level_19.tscn", "title": "第十九章 守枪人的席位"},
+	"level_20": {"scene": "res://scene/level/level_20/level_20.tscn", "title": "第二十章 雪线上的车辙"},
+	"level_21": {"scene": "res://scene/level/level_21/level_21.tscn", "title": "第二十一章 出城的人"},
+	"level_22": {"scene": "res://scene/level/level_22/level_22.tscn", "title": "第二十二章 内门失守"},
 }
 const BATTLE_REVISIONS := {"level_8": 2, "level_9": 2}
 
@@ -32,7 +36,10 @@ static func resume_legacy_campaign(data: Dictionary) -> void:
 	var old_chapter: bool = int(data.get("chapter_revision", 1)) < int(BATTLE_REVISIONS.get(id, 1))
 	var old_finale: bool = kind == "cleared" and flags.get("first_bell_recovered", false) \
 		and flags.get("bells_separated", false) and not flags.get("third_bell_returned", false)
-	if old_chapter or old_finale:
+	if kind == "cleared" and flags.get("ferry_ledger_handed", false) \
+			and not flags.get("first_bell_handed_over", false) and not flags.get("bells_separated", false):
+		_set_chapter_start(data, "level_19")
+	elif old_chapter or old_finale:
 		if kind == "battle":
 			data["party"] = data.get("units", []).filter(func(record): return int(record.fields.get("team", -1)) == 0)
 		flags.erase("first_bell_recovered")
@@ -77,6 +84,7 @@ static func capture(level: Node) -> Dictionary:
 			"clear_insight_halved": bool(unit.get_meta("clear_insight_halved", false)),
 			"hold_string_ready": bool(unit.get_meta("hold_string_ready", false)),
 			"hold_string_cell": CODEC.encode(unit.get_meta("hold_string_cell", Unit.OFF_MAP_CELL)),
+			"hold_pass_cell": CODEC.encode(unit.get_meta("hold_pass_cell", Unit.OFF_MAP_CELL)),
 			"carried": unit_key(level, unit.carried_unit) if is_instance_valid(unit.carried_unit) else ""})
 		records.append(record)
 	var events: Array = []
@@ -169,6 +177,11 @@ static func restore(level: Node, data: Dictionary) -> bool:
 		else:
 			unit.remove_meta("hold_string_ready")
 			unit.remove_meta("hold_string_cell")
+		var hold_pass_cell: Vector2i = CODEC.decode(record.get("hold_pass_cell", CODEC.encode(Unit.OFF_MAP_CELL)))
+		if hold_pass_cell != Unit.OFF_MAP_CELL:
+			unit.set_meta("hold_pass_cell", hold_pass_cell)
+		else:
+			unit.remove_meta("hold_pass_cell")
 		unit.carried_by = null
 		unit.carried_unit = null
 		unit.rescue = false

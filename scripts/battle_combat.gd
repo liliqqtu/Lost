@@ -187,6 +187,18 @@ func _resolve_strike(attacker: Unit, defender: Unit, strike: Dictionary, stats: 
 				_:
 					critical = randi_range(1, 100) <= strike.crit
 					damage = strike.damage * (3 if critical else 1)
+			if defender.get_meta("armor_intact", false) and defender.get_meta("armor_exposed", false) \
+					and not BattleCalculator.is_sacred_weapon(weapon):
+				damage = mini(damage, clampi(defender.hp - 1, 0, 2))
+			if bm.tactical_skills != null:
+				var hold_pass: Skill = bm.tactical_skills.consume_hold_pass(attacker, defender, weapon)
+				if hold_pass != null:
+					damage = maxi(damage - 4, 0)
+					AudioManager.play_se(AudioCatalog.SE_SKILL)
+					if full_scene != null and full_scene.has_method("show_skill_activation"):
+						await full_scene.show_skill_activation(defender, hold_pass)
+					else:
+						await play_map_text(defender, hold_pass.display_name, Color("#9ee6ff"))
 		if full_scene != null:
 			await full_scene.play_strike(attacker, hit, critical, damage)
 		else:

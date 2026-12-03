@@ -5,6 +5,7 @@ const LONG_DIKE := preload("res://scene/level/long_dike.gd")
 const LATE_RULES := preload("res://scene/level/late_chapter_rules.gd")
 const FROSTGATE_RULES := preload("res://scene/level/frostgate_chapter_rules.gd")
 const FROSTMARCH_RULES := preload("res://scene/level/frostmarch_chapter_rules.gd")
+const GRAIN_ROAD_RULES := preload("res://scene/level/grain_road_rules.gd")
 const FLOOR := Vector2i(14, 29)
 const WALL := Vector2i(6, 24)
 const EXIT_CELLS := [Vector2i(19, 14), Vector2i(20, 14)]
@@ -22,6 +23,8 @@ func _init(owner, number: int) -> void:
 	chapter = number
 	if chapter == 8:
 		dike = LONG_DIKE.new(self, bm)
+	elif chapter in [19, 20, 21]:
+		late = GRAIN_ROAD_RULES.new(self)
 	elif chapter >= 16:
 		late = FROSTMARCH_RULES.new(self)
 	elif chapter >= 13:
@@ -64,7 +67,7 @@ func withdraw_on_defeat(actor: Unit) -> bool:
 	if late != null and late.withdraw_on_defeat(actor):
 		return true
 	if captures(actor):
-		progress["herpo_captured"] = true
+		progress["herpo_captured" if chapter == 9 else "inspector_withdrew"] = true
 		actor.hide()
 		return true
 	var id := str(actor.unit_id)
@@ -75,7 +78,7 @@ func withdraw_on_defeat(actor: Unit) -> bool:
 	return false
 
 func captures(actor: Unit) -> bool:
-	return chapter == 9 and actor.unit_id == &"chief"
+	return chapter in [9, 21] and actor.unit_id == &"chief"
 
 func after_defeat(id: StringName) -> void:
 	if chapter == 1 and id in [&"reyn", &"vera"]:
@@ -226,25 +229,25 @@ func _perform_finale_command(action: Dictionary) -> void:
 	await level.play_sections(sections)
 
 func on_player_turn(turn: int) -> void:
-	if late != null:
+	if late != null and late.has_method("on_player_turn"):
 		await late.on_player_turn(turn)
 	if dike != null:
 		dike.show_warning()
 
 func on_enemy_phase_end(turn: int) -> void:
-	if late != null:
+	if late != null and late.has_method("on_enemy_phase_end"):
 		await late.on_enemy_phase_end(turn)
 
 func on_relay_used(actor: Unit, target: Unit) -> void:
-	if late != null:
+	if late != null and late.has_method("on_relay_used"):
 		await late.on_relay_used(actor, target)
 
 func after_wall_broken(cell: Vector2i) -> void:
-	if late != null:
+	if late != null and late.has_method("after_wall_broken"):
 		await late.after_wall_broken(cell)
 
 func on_sergeant_talked() -> void:
-	if late != null:
+	if late != null and late.has_method("on_sergeant_talked"):
 		late.on_sergeant_talked()
 
 func on_unit_dropped(rescuer: Unit, target: Unit, cell: Vector2i) -> void:

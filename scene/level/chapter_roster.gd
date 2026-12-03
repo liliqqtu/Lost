@@ -22,6 +22,8 @@ const BOSS_CLASS_DATA := {
 	16: "res://data/class_data/story_boss_16.tres",
 	17: "res://data/class_data/story_boss_17.tres",
 	18: "res://data/class_data/story_boss_18.tres",
+	20: "res://data/class_data/story_boss_16.tres",
+	21: "res://data/class_data/story_boss_21.tres",
 }
 const CLASS_TRAITS: Array[StringName] = [
 	&"armor", &"cavalry", &"flier", &"dragon", &"monster", &"swordsman",
@@ -35,12 +37,14 @@ const RANK_FIELDS := [
 static func build(level: Level, definitions: Array) -> void:
 	_clear_preauthored_units(level)
 	var saved_party := _collect_saved_party(level)
+	var restoring: bool = SaveManager.pending_restore.get("chapter_scene", "") == level.scene_file_path
 	for entry in definitions:
 		var id: String = entry[0]
 		var cell := Vector2i(entry[1], entry[2])
 		var team: int = entry[3]
 		var options: Dictionary = entry[4] if entry.size() > 4 else {}
-		if options.get("optional", false) and not saved_party.has(id):
+		var include_standalone: bool = not restoring and options.get("standalone", false)
+		if options.get("optional", false) and not saved_party.has(id) and not include_standalone:
 			continue
 		var actor := spawn(level, id, cell, team, options)
 		if options.get("hidden_start", false) or options.has("wave"):

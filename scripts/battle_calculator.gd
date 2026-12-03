@@ -57,6 +57,8 @@ static func calculate_damage(attacker: Unit, defender: Unit, tile_map: TileMapLa
 	var defense := _get_defense(attacker, defender, units) + _terrain_def_bonus(defender, tile_map)
 	var dmg := maxi(atk - defense, 0)
 	if defender != null and bool(defender.get_meta("armor_intact", false)):
+		if bool(defender.get_meta("armor_exposed", false)):
+			return dmg if is_sacred_weapon(attacker.current_weapon) else mini(dmg, mini(2, maxi(0, defender.hp - 1)))
 		var sluices_drained := bool(defender.get_meta("sluices_drained", false))
 		if not sluices_drained or not is_sacred_weapon(attacker.current_weapon):
 			return mini(dmg, 2)

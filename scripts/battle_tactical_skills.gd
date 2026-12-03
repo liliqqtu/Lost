@@ -1,11 +1,12 @@
 class_name BattleTacticalSkills
 extends RefCounted
 
-## 第 10-15 章专属战术技能运行时模块：
+## 专属战术技能运行时模块。
 ## 1. 「递令」（米珂）：对上一名完成非攻击行动的相邻我方赋予至多 2 移动力的位移（不解除已行动）。
 ## 2. 「稳阵」（朔恩）：在桥梁或楼梯上指定相邻友军，替其承受下次我方回合前首次命中的射程 1 物理攻击。
 ## 3. 「明鉴」（娅芮）：令邻接且具地形回避加成的敌军地形回避减半，持续至下次我方回合开始。
 ## 4. 「留弦」（伊芙）：原地待机后待发，下次主动用弓首次射击命中 +15（触发或离格/被携带即清除）。
+## 5. 「固槛」（海涅）：在狭口结束行动后，为首次射程 1 的物理命中减伤。
 
 enum Mode { NONE, RELAY_MOVE, BULWARK_SELECT, CLEAR_INSIGHT_SELECT }
 
@@ -29,6 +30,9 @@ func on_player_turn_started() -> void:
 	_relay_used_by.clear()
 	_bulwark_guards.clear()
 	_wait_armed_this_action = null
+	for unit in bm.units:
+		if unit.has_meta("hold_pass_cell"):
+			unit.remove_meta("hold_pass_cell")
 	for target in _clear_insight_targets:
 		if is_instance_valid(target):
 			target.remove_meta("clear_insight_halved")
@@ -43,6 +47,7 @@ func on_unit_removed(unit: Unit) -> void:
 	clear_hold_string(unit)
 	if unit != null:
 		unit.remove_meta("clear_insight_halved")
+		unit.remove_meta("hold_pass_cell")
 	_clear_insight_targets.erase(unit)
 	_bulwark_guards.erase(unit)
 	for guard in _bulwark_guards.keys():
@@ -77,6 +82,8 @@ func record_action_finished(unit: Unit, was_attack: bool) -> void:
 		clear_hold_string(unit)
 	if unit.carried_by != null or not unit.has_acted:
 		return
+	if unit.hp > 0 and has_skill(unit, &"hold_pass") and _is_tight_pass(unit):
+		unit.set_meta("hold_pass_cell", unit.cell)
 	if not was_attack:
 		last_non_attack_ally = unit
 
@@ -133,6 +140,36 @@ func _is_bridge_or_stairs(cell: Vector2i) -> bool:
 	if data != null and data.has_custom_data("地形ID"):
 		return str(data.get_custom_data("地形ID")) in ["bridge", "stairs"]
 	return false
+
+
+func _is_tight_pass(unit: Unit) -> bool:
+	if bm.tile_map == null or Pathfinder.get_terrain_cost(bm.tile_map, unit.cell, unit.move_table) < 0:
+		return false
+	if _is_bridge_or_stairs(unit.cell):
+		return true
+	var horizontal: bool = [Vector2i.LEFT, Vector2i.RIGHT].all(func(offset: Vector2i) -> bool:
+		return Pathfinder.get_terrain_cost(bm.tile_map, unit.cell + offset, unit.move_table) < 0)
+	var vertical: bool = [Vector2i.UP, Vector2i.DOWN].all(func(offset: Vector2i) -> bool:
+		return Pathfinder.get_terrain_cost(bm.tile_map, unit.cell + offset, unit.move_table) < 0)
+	return horizontal != vertical
+
+
+func consume_hold_pass(attacker: Unit, defender: Unit, weapon: Weapon) -> Skill:
+	if defender.carried_by != null or not defender.has_meta("hold_pass_cell"):
+		return null
+	if defender.cell != defender.get_meta("hold_pass_cell") or not _is_melee_physical(attacker, defender, weapon):
+		return null
+	defender.remove_meta("hold_pass_cell")
+	for skill in defender.get_all_active_skills():
+		if skill != null and skill.skill_id == &"hold_pass":
+			return skill
+	return null
+
+
+func _is_melee_physical(attacker: Unit, defender: Unit, weapon: Weapon) -> bool:
+	if attacker == null or defender == null or weapon == null or weapon.weapon_type > Weapon.WeaponType.BOW:
+		return false
+	return absi(attacker.cell.x - defender.cell.x) + absi(attacker.cell.y - defender.cell.y) == 1
 
 
 func _bulwark_candidates(unit: Unit) -> Array[Unit]:
@@ -320,12 +357,7 @@ func _confirm_selected_candidate() -> void:
 
 ## 查询并消耗对 defender 的一次射程 1 物理攻击护卫（命中时触发）。
 func consume_bulwark_guard(attacker: Unit, defender: Unit) -> Unit:
-	if attacker == null or defender == null or attacker.current_weapon == null:
-		return null
-	var wt: int = attacker.current_weapon.weapon_type
-	if wt in [Weapon.WeaponType.ANIMA, Weapon.WeaponType.DARK, Weapon.WeaponType.LIGHT, Weapon.WeaponType.STAFF]:
-		return null
-	if absi(attacker.cell.x - defender.cell.x) + absi(attacker.cell.y - defender.cell.y) != 1:
+	if attacker == null or not _is_melee_physical(attacker, defender, attacker.current_weapon):
 		return null
 	for guard in _bulwark_guards.keys():
 		if not is_instance_valid(guard) or guard.hp <= 0 or guard.carried_by != null or not bm.units.has(guard):
