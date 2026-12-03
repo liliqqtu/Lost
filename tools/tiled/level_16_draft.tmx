@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="24" height="20" tilewidth="16" tileheight="16" infinite="0">
+ <tileset firstgid="1" source="FE8_Fields.tsx" />
+ <layer name="Main" width="24" height="20">
+  <data encoding="base64" compression="zlib">eJytVU1OAlEM7swTE9jwcw03LNzpHhJdeQcyJLAxXEI9ia6QcAgTYCPxCGhYkHAF27w28019EzFx0cyj03792q9v2GVEn2xfbLua82tONM/j8xii2e/fcs84psF2nv88G+6EiMZsa7Znxn5h21D0zyEuhePrYnyHcQaMMaWIuaLSnqCG1JZYy6vjL++nmtPl+CXbkM/vbI+Kf5lFk/MD+/Yav+Xcnsan+EtdedcOEe+OfcMs5otf+tgDX/QLp36I/oKqulitsWK/QU4ri37ppQezshri/1De6C9UF+Q/Uf0OVM7kIsQ+zEah7GuY6E9qjKAP5I987zlmFqJfdENegtXU+R+cfwC9ih/5DxRfsBaqrfi3oLnMz7Akdqo+my32MXH8Mcf4ik59nXs7VO/BTZbWA3U6h3tZaN8byLl18zeT/TSdDMt2DvUQ/leMfZ2XzwZVf//lid+R1P6PdUbIy3ZwFtIamh5rdz/8/ttMBL/QeeN8F6G8n+g3zVugRztU+Us/9s40KICnvzveL9xXyt9wkD/2eMpeYzzqbf5OqN5fy2lqHPL1e92BGq2aHV2Gcn9s/nKvR4n5+j4W0If/Nvh4//2Rd8dETrdGW18bNT/l/+s/zt8uXcNc</data>
+ </layer>
+ <objectgroup name="Labels">
+  <object id="1" name="山道障壁" x="112" y="96" width="16" height="16" />
+  <object id="2" name="旗手山坡" x="320" y="96" width="16" height="16" />
+  <object id="3" name="掩护点" x="112" y="160" width="16" height="16" />
+  <object id="4" name="山背窄桥" x="64" y="176" width="16" height="16" />
+  <object id="5" name="南坡撤离口" x="32" y="272" width="32" height="16" />
+ </objectgroup>
+</map>

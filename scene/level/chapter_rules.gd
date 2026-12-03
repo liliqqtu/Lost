@@ -2,6 +2,9 @@ extends RefCounted
 
 const FINALE := preload("res://scene/level/finale_objectives.gd")
 const LONG_DIKE := preload("res://scene/level/long_dike.gd")
+const LATE_RULES := preload("res://scene/level/late_chapter_rules.gd")
+const FROSTGATE_RULES := preload("res://scene/level/frostgate_chapter_rules.gd")
+const FROSTMARCH_RULES := preload("res://scene/level/frostmarch_chapter_rules.gd")
 const FLOOR := Vector2i(14, 29)
 const WALL := Vector2i(6, 24)
 const EXIT_CELLS := [Vector2i(19, 14), Vector2i(20, 14)]
@@ -11,6 +14,7 @@ var bm: BattleManager
 var chapter: int
 var progress: Dictionary = {}
 var dike: LONG_DIKE
+var late: RefCounted
 
 func _init(owner, number: int) -> void:
 	level = owner
@@ -18,6 +22,12 @@ func _init(owner, number: int) -> void:
 	chapter = number
 	if chapter == 8:
 		dike = LONG_DIKE.new(self, bm)
+	elif chapter >= 16:
+		late = FROSTMARCH_RULES.new(self)
+	elif chapter >= 13:
+		late = FROSTGATE_RULES.new(self)
+	elif chapter >= 10:
+		late = LATE_RULES.new(self)
 
 func unit(id: String) -> Unit:
 	for actor in bm.units:
@@ -26,6 +36,8 @@ func unit(id: String) -> Unit:
 	return null
 
 func outcome() -> int:
+	if late != null:
+		return late.outcome()
 	if progress.get("burnt", false):
 		bm.defeat_message = "渡船被烧毁了。"
 		return -1
@@ -49,6 +61,8 @@ func outcome() -> int:
 		_: return 0 if enemies_left else 1
 
 func withdraw_on_defeat(actor: Unit) -> bool:
+	if late != null and late.withdraw_on_defeat(actor):
+		return true
 	if captures(actor):
 		progress["herpo_captured"] = true
 		actor.hide()
@@ -72,6 +86,9 @@ func after_defeat(id: StringName) -> void:
 
 func restore_progress(saved: Dictionary) -> void:
 	progress = saved.duplicate(true)
+	if late != null:
+		late.restore_progress()
+		return
 	if dike != null:
 		dike.apply_flooded_shallows()
 		dike.show_warning()
@@ -129,10 +146,16 @@ func command_at(actor: Unit) -> String:
 			var boarding := dike.command_at(actor)
 			if not boarding.is_empty():
 				return boarding
+	if late != null:
+		return late.command_at(actor)
 	return FINALE.action_at(chapter, cell, progress).get("command", "")
 
 func perform_command(actor: Unit, command: String) -> void:
 	if command_at(actor) != command or command.is_empty():
+		return
+	if late != null:
+		bm.commands.action_menu.close()
+		await late.perform_command(actor, command)
 		return
 	bm.commands.action_menu.close()
 	if command == "登船":
@@ -202,16 +225,58 @@ func _perform_finale_command(action: Dictionary) -> void:
 		sections.append("取第三枚铃/" + ("伊萨尔在场" if unit("isar") != null else "伊萨尔不在场"))
 	await level.play_sections(sections)
 
-func on_player_turn(_turn: int) -> void:
+func on_player_turn(turn: int) -> void:
+	if late != null:
+		await late.on_player_turn(turn)
 	if dike != null:
 		dike.show_warning()
+
+func on_enemy_phase_end(turn: int) -> void:
+	if late != null:
+		await late.on_enemy_phase_end(turn)
+
+func on_relay_used(actor: Unit, target: Unit) -> void:
+	if late != null:
+		await late.on_relay_used(actor, target)
+
+func after_wall_broken(cell: Vector2i) -> void:
+	if late != null:
+		await late.after_wall_broken(cell)
+
+func on_sergeant_talked() -> void:
+	if late != null:
+		late.on_sergeant_talked()
+
+func on_unit_dropped(rescuer: Unit, target: Unit, cell: Vector2i) -> void:
+	if late != null and late.has_method("on_unit_dropped"):
+		await late.on_unit_dropped(rescuer, target, cell)
+
+func on_unit_removed(actor: Unit) -> void:
+	if late != null and late.has_method("on_unit_removed"):
+		late.on_unit_removed(actor)
+
+func record_combat_hit(attacker: Unit, defender: Unit, weapon: Weapon) -> void:
+	if late != null and late.has_method("record_combat_hit"):
+		late.record_combat_hit(attacker, defender, weapon)
+
+func after_combat(attacker: Unit, defender: Unit) -> void:
+	if late != null and late.has_method("after_combat"):
+		await late.after_combat(attacker, defender)
 
 func on_enemy_turn(turn: int) -> void:
 	if dike != null:
 		await dike.advance(turn)
+	elif late != null and late.has_method("on_enemy_turn"):
+		await late.on_enemy_turn(turn)
 
 func blocked_cells() -> Array[Vector2i]:
-	return dike.occupied_cells() if dike != null else []
+	if dike != null:
+		return dike.occupied_cells()
+	if late != null and late.has_method("blocked_cells"):
+		var cells: Array[Vector2i] = []
+		cells.assign(late.blocked_cells())
+		return cells
+	return []
 
 func _workers_safe() -> bool:
 	return progress.get("escaped_mason_a", false) and progress.get("escaped_mason_b", false)
@@ -238,6 +303,9 @@ func _escape(actor: Unit) -> void:
 	actor.hide()
 
 func end_round(turn: int) -> void:
+	if late != null:
+		await late.end_round(turn)
+		return
 	if chapter == 2 and turn >= 6:
 		progress["defended"] = true
 	if chapter == 3 and progress.get("ladder", false):
@@ -253,6 +321,8 @@ func end_round(turn: int) -> void:
 				await bm.open_dialogue("", ["瓦匠　" + text])
 
 func handle_ai(actor: Unit) -> bool:
+	if late != null and late.handle_ai(actor):
+		return true
 	var id := str(actor.unit_id)
 	if (chapter == 1 and id.begins_with("convoy_") and actor.team == 2) \
 			or (chapter == 2 and id in PROTECTED[2]) \

@@ -95,28 +95,24 @@ var staff_mgr: BattleStaff
 var dance_mgr: BattleDance
 ##夜间迷雾控制器
 var fog: RefCounted
+##专属战术技能控制器（递令 / 稳阵）
+var tactical_skills: RefCounted
 
 func _init() -> void:
 	movement = preload("res://scripts/battle_movement.gd").new()
 	movement.bm = self
 	commands = BattleUnitCommands.new()
-	commands.bm = self
 	interaction = BattleMapInteraction.new()
-	interaction.bm = self
 	rescue = BattleRescue.new()
-	rescue.bm = self
 	range_inspect = BattleRangeInspect.new()
-	range_inspect.bm = self
 	canto = BattleCanto.new()
-	canto.bm = self
 	combat = BattleCombat.new()
-	combat.bm = self
 	phases = BattlePhases.new()
-	phases.bm = self
 	staff_mgr = BattleStaff.new()
-	staff_mgr.bm = self
 	dance_mgr = BattleDance.new()
-	dance_mgr.bm = self
+	tactical_skills = preload("res://scripts/battle_tactical_skills.gd").new()
+	for mgr in [commands, interaction, rescue, range_inspect, canto, combat, phases, staff_mgr, dance_mgr, tactical_skills]:
+		mgr.bm = self
 	fog = preload("res://scripts/battle_fog.gd").new()
 	fog.bm = self
 
@@ -240,7 +236,8 @@ func handle_input(event: InputEvent) -> void:
 		State.UNIT_INFO:
 			commands.handle_unit_info_input(event)
 		State.CANTO_MOVING:
-			canto.handle_input(event)
+			if not tactical_skills.handle_input(event):
+				canto.handle_input(event)
 		State.CONVOY:
 			if commands.convoy_panel != null:
 				commands.convoy_panel.handle_input(event)
@@ -253,7 +250,8 @@ func handle_input(event: InputEvent) -> void:
 		State.EVENT:
 			pass
 		State.RESCUE_SELECT:
-			rescue.handle_input(event)
+			if not tactical_skills.handle_input(event):
+				rescue.handle_input(event)
 		State.TRADE:
 			if commands.trade_menu != null:
 				commands.trade_menu.handle_input(event)
@@ -275,6 +273,9 @@ func _get_unit_at(cell: Vector2i) -> Unit:
 ##移除单位，并检查是否有一方全灭
 func _remove_unit(unit: Unit) -> void:
 	rescue.on_unit_removed(unit)
+	tactical_skills.on_unit_removed(unit)
+	if chapter_rules != null:
+		chapter_rules.on_unit_removed(unit)
 	if chapter_rules != null and chapter_rules.withdraw_on_defeat(unit):
 		_finish_unit_removal(unit, false)
 		return
@@ -371,8 +372,7 @@ func _finish_move(destination: Vector2i) -> void:
 func _move_unit(unit: Unit, destination: Vector2i) -> void:
 	await movement._move_unit(unit, destination)
 
-##行动结束公开入口（P2）：子模块统一经此结束行动，不再调用 _end_action
-##allow_canto=false 时跳过再移动（待机=主动放弃，测试问题3）
+##行动结束公开入口；allow_canto=false 跳过再移动
 func end_action(allow_canto := true) -> void:
 	_end_action(allow_canto)
 
@@ -388,8 +388,7 @@ func is_action_spent() -> bool:
 func mark_attack_action() -> void:
 	_last_action_was_attack = true
 
-##行动收尾唯一出口（P2）：清空选中上下文/范围层/光标限制并回 CURSOR，
-##再检查胜负与玩家回合是否结束；_end_action 与 BattleCanto._finish_canto 共用
+##行动收尾唯一出口：清空选中上下文并检查胜负与玩家回合结束
 func finalize_action() -> void:
 	selected_unit = null
 	move_range = {}
@@ -445,7 +444,6 @@ func _end_action(allow_canto := true) -> void:
 	var was_attack := _last_action_was_attack
 	_last_action_was_attack = false
 	if selected_unit != null and is_instance_valid(selected_unit) and not selected_unit.is_queued_for_deletion():
-
 		##【笃行】特技判定：攻击后可以再次行动并攻击，每回合限一次
 		if was_attack and selected_unit.has_method("has_act_again_skill") and selected_unit.has_act_again_skill() \
 				and not selected_unit.relentless_advance_triggered_this_turn:
@@ -464,16 +462,15 @@ func _end_action(allow_canto := true) -> void:
 		else:
 			can_canto = selected_unit.can_canto_after_non_attack()
 		if allow_canto and can_canto and selected_unit.canto_remaining > 0:
-			canto.enter_phase()
+			canto.enter_phase(was_attack)
 			return
 		selected_unit.has_acted = true
 		selected_unit.apply_grayscale()
 		selected_unit.play_idle_animation()
+		tactical_skills.record_action_finished(selected_unit, was_attack)
 	finalize_action()
 
-##撤回移动：单位回到移动前位置并重新进入选中状态（行动菜单按 no 且未执行子行动时）
-##坐标还原 + 重新选中（重算移动/攻击范围、重置子行动标记）收进 BM，外部不再触碰 _pre_move_cell / _select_unit
-##调用方负责先关闭行动菜单
+##撤回移动：还原坐标并重算范围（行动菜单按 no 且未执行子行动时）
 func undo_move() -> void:
 	if selected_unit == null or not is_instance_valid(selected_unit) \
 			or selected_unit.is_queued_for_deletion():

@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scene/character/unit.tscn" id="1_unit"]
+[ext_resource type="Resource" path="res://data/class_data/shuluo.tres" id="3_class"]
+[ext_resource type="SpriteFrames" path="res://data/map_sprite_frames/Wyvern_Rider_M_map_sprite.tres" id="4_map"]
+[ext_resource type="SpriteFrames" path="res://data/battle_animation_tres/Wyvern_Rider_M_frames.tres" id="5_battle"]
+[ext_resource type="Script" path="res://scripts/item.gd" id="6_item"]
+[ext_resource type="Resource" path="res://data/items/fe8/javelin.tres" id="7_javelin"]
+[ext_resource type="Resource" path="res://data/items/fe8/steel_lance.tres" id="8_steel"]
+[ext_resource type="Resource" path="res://data/items/fe8/vulnerary.tres" id="9_heal"]
+
+[node name="Shuluo" instance=ExtResource("1_unit")]
+unit_name = "舒洛"
+unit_id = &"shuluo"
+info = "瑟兰河峡的挽索龙骑，常年飞过断台与峡口替渡口牵索接人。"
+class_data = ExtResource("3_class")
+lv = 14
+move = 7
+max_hp = 34
+hp = 34
+str = 14
+mag = 1
+skl = 13
+spd = 13
+def_h = 12
+res = 5
+luk = 8
+con = 11
+inventory = Array[ExtResource("6_item")]([ExtResource("7_javelin"), ExtResource("8_steel"), ExtResource("9_heal")])
+rank_lance = 3
+weapon_xp = {
+1: 121
+}
+battle_frames = ExtResource("5_battle")
+
+[node name="MapSprite2D" parent="." index="0"]
+sprite_frames = ExtResource("4_map")
+
+[node name="hp" type="ProgressBar" parent="." index="1"]
+custom_maximum_size = Vector2(-1, 2)
+offset_top = 14.0
+offset_right = 16.0
+offset_bottom = 16.0
+show_percentage = false

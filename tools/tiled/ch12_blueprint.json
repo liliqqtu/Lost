@@ -1,0 +1,40 @@
+{
+  "width": 26,
+  "height": 20,
+  "legend": {
+    ".": "grass",
+    ",": "road",
+    "T": "tree",
+    "W": "river",
+    "g": "gravel_bar",
+    "B": "bridge_v",
+    "H": "bridge_h",
+    "P": "plank_deck",
+    "s": "stairs"
+  },
+  "area_grid": [
+    "TT...,,,,...........TT....",
+    "T....,,,,....,,......T...T",
+    "....,,,,,,,..,,,,,........",
+    "...T.,,..........,,,....TT",
+    ".....,,..T.......,,.......",
+    ".....,,..........,,......T",
+    "WWWWWBBWWWWWWWWWWWWWWWWWWW",
+    "WWWWWBBWWWWWWWWWWWWWWWWWWW",
+    "WWWWWBBWWWWWWWWWWWWWWWWWWW",
+    "WWWWWPPPHHHHHHHHHWWWWWWWWW",
+    "WWWWWPPPHHHHHHHHHWWWWWWWWW",
+    "WWWWWWssWWWWWWWBBWWWWWWWWW",
+    "WWWWWWgggggWWWWBBWWWWWWWWW",
+    "......gggggggggBB....T....",
+    "...T..,,,,,,,,ggg,........",
+    ".....,,,,,,,,,,,,,........",
+    "..T...XXX,,,,,,,,..,,,,...",
+    "......XXX,,,,,,,,,,,,,,,..",
+    "T......,,,,,,......,,,,..T",
+    "TT.....,,,,.........,,..TT"
+  ],
+  "stamps": [
+    {"name": "village_single_open", "x": 6, "y": 16}
+  ]
+}

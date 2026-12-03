@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Skill" format=3]
+
+[ext_resource type="Script" path="res://scripts/skill.gd" id="1_skill"]
+[ext_resource type="Texture2D" path="res://assets/graphics/skill/明鉴.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_skill")
+skill_id = &"clear_insight"
+display_name = "明鉴"
+icon = ExtResource("2_icon")
+description = "消耗行动，选择一名邻接且具备地形回避加成的敌军，令其地形回避加成减半至下次我方回合开始。"

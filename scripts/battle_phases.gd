@@ -78,6 +78,8 @@ func start_enemy_phase() -> void:
 			continue
 		await _execute_enemy_action(enemy)
 	bm.current_ai_unit = null
+	if not bm.battle_over and bm.chapter_rules != null and bm.chapter_rules.has_method("on_enemy_phase_end"):
+		await bm.chapter_rules.on_enemy_phase_end(bm.turn)
 	if not bm.battle_over:
 		await start_ally_phase()
 
@@ -128,6 +130,8 @@ func start_player_phase() -> void:
 			unit.remove_grayscale()
 	if bm.fog != null and bm.fog.enabled:
 		bm.fog.tick_player_turn()
+	if bm.tactical_skills != null:
+		bm.tactical_skills.on_player_turn_started()
 	bm.cursor.visible = true
 	bm.turn_started.emit(0)
 	await bm.get_tree().create_timer(1.35).timeout

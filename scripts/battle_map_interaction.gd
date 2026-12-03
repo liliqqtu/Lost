@@ -232,6 +232,8 @@ func attack_wall(unit: Unit, wall: Interactable) -> void:
 	if wall.wall_hp == 0:
 		wall.used = true
 		await bm.combat.play_wall_collapse(wall)
+		if bm.chapter_rules != null and bm.chapter_rules.has_method("after_wall_broken"):
+			await bm.chapter_rules.after_wall_broken(wall.cell)
 	bm.state = BattleManager.State.TARGET_SELECT
 	bm.mark_attack_action()
 	bm.end_action()

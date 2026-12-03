@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Skill" format=3]
+
+[ext_resource type="Script" path="res://scripts/skill.gd" id="1_skill"]
+[ext_resource type="Texture2D" path="res://assets/graphics/skill/稳阵.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_skill")
+skill_id = &"steady_bulwark"
+display_name = "稳阵"
+icon = ExtResource("2_icon")
+description = "在桥梁或楼梯上选择稳阵待机，护卫一名相邻友军，替其承受下回合前首次命中的射程1物理攻击。"

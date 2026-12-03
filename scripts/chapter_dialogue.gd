@@ -8,6 +8,11 @@ const PORTRAITS := {
 	"神父": "priest", "船工": "ferryman", "守备官": "gate_officer", "车队商人": "merchant", "车夫": "merchant",
 	"袭击队长": "chapel_captain", "闸房头目": "gate_chief", "渡口头目": "ferry_chief", "夺铃领队": "fort_raider",
 	"莉汀": "liting", "维铎": "vidor", "灰侯": "gray_marquis", "赫珀": "herpo",
+	"米珂": "miko", "朔恩": "shuoen", "军需官": "quartermaster",
+	"花亭袭队队长": "market_captain", "押解队长": "fort_captain", "岸道队长": "bridge_captain",
+	"莫丹": "modan", "娅芮": "yarui", "柯瑟": "kose", "伊芙": "eve",
+	"潜伏魔将残部": "fort_raider", "瑟兰护卫队长": "fort_captain",
+	"舒洛": "shuluo", "瑟兰守桥官": "bridge_officer", "裂角将": "cracked_horn",
 }
 const MOUTH_ORIGINS := {
 	"elaine": Vector2i(19, 30), "chloe": Vector2i(25, 30), "oren": Vector2i(21, 29),
@@ -17,6 +22,10 @@ const MOUTH_ORIGINS := {
 	"ferry_chief": Vector2i(19, 35), "fort_raider": Vector2i(26, 34),
 	"liting": Vector2i(19, 34), "vidor": Vector2i(16, 34),
 	"gray_marquis": Vector2i(22, 34), "herpo": Vector2i(21, 35),
+	"miko": Vector2i(20, 29), "shuoen": Vector2i(21, 25), "quartermaster": Vector2i(19, 28),
+	"market_captain": Vector2i(21, 28), "fort_captain": Vector2i(19, 26), "bridge_captain": Vector2i(19, 25),
+	"modan": Vector2i(19, 31), "yarui": Vector2i(19, 30), "kose": Vector2i(17, 31), "eve": Vector2i(18, 32),
+	"shuluo": Vector2i(18, 33), "bridge_officer": Vector2i(19, 26), "cracked_horn": Vector2i(14, 30),
 }
 var _sections: Dictionary
 var _textures := {}

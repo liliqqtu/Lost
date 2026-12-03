@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ClassData" format=3]
+
+[ext_resource type="Script" path="res://scripts/class_data.gd" id="1_class"]
+[ext_resource type="Texture2D" path="res://assets/graphics/Character Portrait/fort_captain.png" id="2_portrait"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_portrait"]
+atlas = ExtResource("2_portrait")
+region = Rect2(0, 0, 96, 80)
+filter_clip = true
+
+[resource]
+script = ExtResource("1_class")
+job_name = "押解队长"
+job_info = "奉灰桦管事之命看守冷杉堡外院押解处的重甲头目。"
+class_card = SubResource("AtlasTexture_portrait")
+cap_hp = 56
+class_traits = Array[StringName]([&"armor"])

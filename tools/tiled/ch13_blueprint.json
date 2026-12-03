@@ -1,0 +1,43 @@
+{
+  "width": 20,
+  "height": 20,
+  "legend": {
+    ".": "grass",
+    ",": "dirt_road",
+    "T": "forest",
+    "M": "mountain",
+    "P": "peak",
+    "F": "fort",
+    "R": "ruins",
+    "W": "wall",
+    "H": "house",
+    "K": "outpost_gate"
+  },
+  "area_grid": [
+    "PPPPPPPPPWWKWWPPPPPP",
+    "PPPPPPPPPWWWWWPPPPPP",
+    "PPPPMMM..,,,,,..MPPP",
+    "PPPM...,,,,,,,,,...P",
+    "PPM..,F....H.....,.P",
+    "PM..,...........T,.P",
+    "PM.,..MM.....MM..,MP",
+    "P..,..MPM...MPM...,P",
+    "P..,..MMM...MMM...,P",
+    "P..,F..RR...TTT..F,P",
+    "P..,T..RR...RRR...,P",
+    "P..,..MMM...MMM...,P",
+    "P..,..MPM...MPM...,P",
+    "P...,...........T,MP",
+    "PM...,,,,...,,,,..MP",
+    "PPM......,,,......PP",
+    "PM...T.........T..MP",
+    "P......,,,,,,,.....P",
+    "PT.....,,,,,,,....TP",
+    "PPPM...,,,,,,,..MPPP"
+  ],
+  "notes": {
+    "west_brazier": [4, 9],
+    "east_brazier": [17, 9],
+    "outpost_cellar": [11, 2]
+  }
+}

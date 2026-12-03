@@ -14,6 +14,14 @@ const CHAPTERS = {
 	"level_8": {"scene": "res://scene/level/level_8/level_8.tscn", "title": "第八章 长堤回声"},
 	"level_9": {"scene": "res://scene/level/level_9/level_9.tscn", "title": "第九章 无人应铃"},
 	"level_10": {"scene": "res://scene/level/level_10/level_10.tscn", "title": "第十章 退回来的信"},
+	"level_11": {"scene": "res://scene/level/level_11/level_11.tscn", "title": "第十一章 谁签的字"},
+	"level_12": {"scene": "res://scene/level/level_12/level_12.tscn", "title": "第十二章 白桥两端"},
+	"level_13": {"scene": "res://scene/level/level_13/level_13.tscn", "title": "第十三章 迟到的军号"},
+	"level_14": {"scene": "res://scene/level/level_14/level_14.tscn", "title": "第十四章 交铃之日"},
+	"level_15": {"scene": "res://scene/level/level_15/level_15.tscn", "title": "第十五章 弓架下的印"},
+	"level_16": {"scene": "res://scene/level/level_16/level_16.tscn", "title": "第十六章 霜门初响"},
+	"level_17": {"scene": "res://scene/level/level_17/level_17.tscn", "title": "第十七章 再过长堤"},
+	"level_18": {"scene": "res://scene/level/level_18/level_18.tscn", "title": "第十八章 渡口不认印"},
 }
 const BATTLE_REVISIONS := {"level_8": 2, "level_9": 2}
 
@@ -66,6 +74,9 @@ static func capture(level: Node) -> Dictionary:
 		record.merge({"id": unit_key(level, unit), "cell": CODEC.encode(unit.cell),
 			"visible": unit.visible, "registered": bm.units.has(unit),
 			"casual_withdrawn": unit.get_meta("casual_withdrawn", false),
+			"clear_insight_halved": bool(unit.get_meta("clear_insight_halved", false)),
+			"hold_string_ready": bool(unit.get_meta("hold_string_ready", false)),
+			"hold_string_cell": CODEC.encode(unit.get_meta("hold_string_cell", Unit.OFF_MAP_CELL)),
 			"carried": unit_key(level, unit.carried_unit) if is_instance_valid(unit.carried_unit) else ""})
 		records.append(record)
 	var events: Array = []
@@ -146,6 +157,18 @@ static func restore(level: Node, data: Dictionary) -> bool:
 			unit.set_meta("casual_withdrawn", true)
 		else:
 			unit.remove_meta("casual_withdrawn")
+		if record.get("clear_insight_halved", false):
+			unit.set_meta("clear_insight_halved", true)
+			if bm.tactical_skills != null and not bm.tactical_skills._clear_insight_targets.has(unit):
+				bm.tactical_skills._clear_insight_targets.append(unit)
+		else:
+			unit.remove_meta("clear_insight_halved")
+		if record.get("hold_string_ready", false):
+			unit.set_meta("hold_string_ready", true)
+			unit.set_meta("hold_string_cell", CODEC.decode(record.get("hold_string_cell", CODEC.encode(unit.cell))))
+		else:
+			unit.remove_meta("hold_string_ready")
+			unit.remove_meta("hold_string_cell")
 		unit.carried_by = null
 		unit.carried_unit = null
 		unit.rescue = false

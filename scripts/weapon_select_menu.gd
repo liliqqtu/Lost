@@ -292,10 +292,14 @@ func _calc_stats_for_weapon(w: Weapon) -> Dictionary:
 	var magic := w.weapon_type in [Weapon.WeaponType.ANIMA, Weapon.WeaponType.LIGHT, Weapon.WeaponType.DARK]
 	var support := SupportStore.get_support_bonus(preview, context)
 	var terrain_avoid := Global.get_terrain_bonus(Pathfinder.get_terrain_name(tile_map, unit.cell))["avoid"] as int if tile_map != null else 0
+	if bool(unit.get_meta("clear_insight_halved", false)):
+		@warning_ignore("integer_division")
+		terrain_avoid = terrain_avoid / 2
+	var hold_hit := 15 if BattleCalculator.is_hold_string_ready(unit, w) else 0
 	var stats := {
 		"atk": (preview.get_effective_mag(context) if magic else preview.get_effective_str(context)) + w.might,
 		"crit": maxi(0, w.crit + int(preview.get_effective_skl(context) / 2) + int(support.crit)),
-		"hit": w.hit + preview.get_effective_skl(context) * 2 + int(preview.get_effective_luk(context) / 2) + int(support.hit),
+		"hit": w.hit + hold_hit + preview.get_effective_skl(context) * 2 + int(preview.get_effective_luk(context) / 2) + int(support.hit),
 		"avoid": maxi(0, BattleCalculator.get_attack_speed(preview, context) * 2 + preview.get_effective_luk(context) + terrain_avoid + int(support.avoid)),
 	}
 	preview.free()

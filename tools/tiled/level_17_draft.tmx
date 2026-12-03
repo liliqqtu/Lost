@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="26" height="22" tilewidth="16" tileheight="16" infinite="0">
+ <tileset firstgid="1" source="FE8_Village.tsx" />
+ <layer name="Main" width="26" height="22">
+  <data encoding="base64" compression="zlib">eJytlTlOA0EQRXvcIvUFWG9hWUiAZK4AxpAAEQkha8hifAHWzBaQE+HUFnAJYm7B9r9miim3a2ZsieCp7G5P/flV1e1aybm+c64Havhc8c5NIU6WBuNH5NyEEcPfMVZ9nIu0k7zUaOOZjovX6t5+ljl3A6hlvVPDJ/mi1APh2nKimeenjPgapZRz/PCd+yp/R/nqFfixdLL8aA2pn6zRZ56fptJoFvRHNCQ/66XX8vxoL0Jef+4RH8CjT+dMdK054vcnH+eVfX7mWjgLss98L3wGvPlBb1vJ3NX98LNaQ2tZteM6e6DrJHOm1yrerll4fkS7BS5UPE/28jT4m52AIj+hDtfDGdMa24nXVjSI9Cf0Y/Wn6ofzWTPBvf/oT1gnPRPUyOrPOH60D7kD+sH91v+Heeti/TmKY8MP90fOXtjXonmzzqqO3WAusnSkRuFdILVkrnd8/0SOL/ANfly8Jlpto3ZZ58fizw8jmAYzYBbMRWkeqaOOWfeb9V8n+/NR3P8FcAoWwZLaz6srI//PeDdL1Oi9DcSTRIecgU31zkU9LI/ICnKu8uyBNc4ZWB/Dz6g6e8i5Dw7AITgCx2P4sfpnxUtwBa7BDbgFd8rPL5Xc7Ho=</data>
+ </layer>
+ <objectgroup name="Labels">
+  <object id="1" name="西闸" x="64" y="144" width="16" height="16" />
+  <object id="2" name="东闸" x="336" y="128" width="16" height="16" />
+  <object id="3" name="西浅滩" x="80" y="96" width="16" height="16" />
+  <object id="4" name="东浅滩" x="320" y="96" width="16" height="16" />
+  <object id="5" name="灰侯" x="192" y="80" width="16" height="16" />
+  <object id="6" name="被冲断的东桥" x="304" y="208" width="32" height="32" />
+ </objectgroup>
+</map>

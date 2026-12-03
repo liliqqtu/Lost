@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="24" height="20" tilewidth="16" tileheight="16" infinite="0">
+ <tileset firstgid="1" source="FE8_Castle.tsx" />
+ <layer name="Main" width="24" height="20">
+  <data encoding="base64" compression="zlib">eJytlc0NwjAMhd0wAT8bcYAzG9DOxYEjYoyWG0gNnaBswAYkIhYP4/yAOHwyiZ8fjhOpLRG1wNLRODbVJ+uQ13Ir4cOMgNekPFI0UI+eXYD7Zo2skXlcey2uO6AJ50jVyNnJ/8DZcR5r5GxkDZ81dg6ev8z7mqPL1YZoa17xXun7sXhw2r2i9/tnx2JCNAcG89z3sQTW9mL/EvynznMGXEONNc/ffYgxYlr03yX8c8S0qf79/P7Zv/Q/VWW9l/RvYY33bzP1DOq192NBh/ef649BvfZ+LOQ0v9q8r3P3EZtPzG8o9Cv1l37fvNWcv3b2En+tLta/9j5+7X908WbSUc4rp3+LlEd+q0pqmAc+HD/O</data>
+ </layer>
+ <objectgroup name="Labels">
+  <object id="1" name="押解处" x="64" y="208" width="16" height="16" />
+  <object id="2" name="卸车棚" x="320" y="208" width="16" height="16" />
+  <object id="3" name="旧仓宝箱" x="32" y="128" width="16" height="16" />
+  <object id="4" name="运粮门" x="80" y="80" width="16" height="16" />
+  <object id="5" name="换班哨口" x="288" y="80" width="16" height="16" />
+  <object id="6" name="旧班军士" x="304" y="112" width="16" height="16" />
+  <object id="7" name="坡口" x="192" y="16" width="16" height="16" />
+ </objectgroup>
+</map>

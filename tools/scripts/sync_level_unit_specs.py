@@ -101,6 +101,37 @@ def resolve_scene_path(uid: str, team: int, opts: dict, archetypes: dict) -> tup
     return (UNIT_FALLBACK, False)
 
 
+def _append_inventory_props(
+    raw_items: list, item_details: dict[str, dict], props: list[tuple[str, str]], extra_res: list[str]
+) -> None:
+    inv_paths: list[str] = []
+    primary_weapon: str | None = None
+    rank_map: dict[int, int] = {}
+    for iid in raw_items:
+        idet = item_details.get(str(iid))
+        if not idet:
+            continue
+        inv_paths.append(idet["path"])
+        extra_res.append(idet["path"])
+        if idet["is_weapon"]:
+            wt = idet["weapon_type"]
+            rk = max(0, idet["required_rank"])
+            rank_map[wt] = max(rank_map.get(wt, -1), rk)
+            if primary_weapon is None and wt != 7:
+                primary_weapon = idet["path"]
+    if inv_paths:
+        extra_res.append(ITEM_SCRIPT)
+        inv_expr = ", ".join(f"@RES:{p}" for p in inv_paths)
+        props.append(("inventory", f"Array[@RES:{ITEM_SCRIPT}]([{inv_expr}])"))
+    if primary_weapon is not None:
+        props.append(("current_weapon", f"@RES:{primary_weapon}"))
+    for wt, rk in sorted(rank_map.items()):
+        props.append((RANK_FIELDS[wt], str(rk)))
+    if rank_map:
+        wxp_entries = ", ".join(f"{wt}: {WEXP_THRESHOLDS[rk]}" for wt, rk in sorted(rank_map.items()))
+        props.append(("weapon_xp", "{\n" + wxp_entries + "\n}"))
+
+
 def build_unit_specs(
     chapter: int,
     chapters: dict,
@@ -196,32 +227,7 @@ def build_unit_specs(
             props.append(("con", str(con_val)))
 
             raw_items = opts.get("items", [opts.get("weapon", arch["weapon"])])
-            inv_paths: list[str] = []
-            primary_weapon: str | None = None
-            rank_map: dict[int, int] = {}
-            for iid in raw_items:
-                idet = item_details.get(str(iid))
-                if not idet:
-                    continue
-                inv_paths.append(idet["path"])
-                extra_res.append(idet["path"])
-                if idet["is_weapon"]:
-                    wt = idet["weapon_type"]
-                    rk = max(0, idet["required_rank"])
-                    rank_map[wt] = max(rank_map.get(wt, -1), rk)
-                    if primary_weapon is None and wt != 7:
-                        primary_weapon = idet["path"]
-            if inv_paths:
-                extra_res.append(ITEM_SCRIPT)
-                inv_expr = ", ".join(f"@RES:{p}" for p in inv_paths)
-                props.append(("inventory", f"Array[@RES:{ITEM_SCRIPT}]([{inv_expr}])"))
-            if primary_weapon is not None:
-                props.append(("current_weapon", f"@RES:{primary_weapon}"))
-            for wt, rk in sorted(rank_map.items()):
-                props.append((RANK_FIELDS[wt], str(rk)))
-            if rank_map:
-                wxp_entries = ", ".join(f"{wt}: {WEXP_THRESHOLDS[rk]}" for wt, rk in sorted(rank_map.items()))
-                props.append(("weapon_xp", "{\n" + wxp_entries + "\n}"))
+            _append_inventory_props(raw_items, item_details, props, extra_res)
 
             if opts.get("drop", False):
                 props.append(("drop_last_item", "true"))
@@ -274,6 +280,12 @@ def build_unit_specs(
                 props.append(("con", str(int(opts["con"]))))
             if "move" in opts:
                 props.append(("move", str(int(opts["move"]))))
+            if "class_data" in opts:
+                cd_path = str(opts["class_data"])
+                props.append(("class_data", f"@RES:{cd_path}"))
+                extra_res.append(cd_path)
+            if "items" in opts:
+                _append_inventory_props(list(opts["items"]), item_details, props, extra_res)
             ai_raw = opts.get("ai_mode", "ADVANCE")
             ai_val = AI_MODES.get(str(ai_raw), int(ai_raw) if str(ai_raw).isdigit() else 0)
             if ai_val != 0:

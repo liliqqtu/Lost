@@ -74,12 +74,18 @@ func execute_attack(attacker: Unit, defender: Unit) -> void:
 	}
 	var defeated_id: StringName
 	var pending_drops: Array[Dictionary] = []
+	var consumed_hold_string := false
 
 	for strike in sequence:
 		var a: Unit = strike["attacker"]
 		var d: Unit = strike["defender"]
 		if not BattleCalculator.can_attack(a, d) or a.current_weapon != strike.weapon:
 			continue
+		if not consumed_hold_string and not bool(strike.get("is_counter", false)) and not bool(strike.get("is_double", false)) \
+				and BattleCalculator.is_hold_string_ready(a, strike.get("weapon")):
+			consumed_hold_string = true
+			if bm.tactical_skills != null:
+				bm.tactical_skills.consume_hold_string(a)
 		await _resolve_strike(a, d, strike, exp_stats[a], full_scene)
 
 		if d.hp <= 0:
@@ -117,6 +123,10 @@ func execute_attack(attacker: Unit, defender: Unit) -> void:
 		await _deliver_drop(drop_entry.receiver, drop_entry.item)
 	if bm.chapter_rules != null and defeated_id != &"":
 		await bm.chapter_rules.after_defeat(defeated_id)
+	if bm.chapter_rules != null:
+		var safe_a: Unit = attacker if is_instance_valid(attacker) and not attacker.is_queued_for_deletion() else null
+		var safe_d: Unit = defender if is_instance_valid(defender) and not defender.is_queued_for_deletion() else null
+		await bm.chapter_rules.after_combat(safe_a, safe_d)
 
 	bm.state = prev_state
 	bm.cursor.set_process(prev_state != BattleManager.State.ENEMY_TURN)
@@ -158,9 +168,14 @@ func _resolve_strike(attacker: Unit, defender: Unit, strike: Dictionary, stats: 
 			await play_map_text(attacker, skill.display_name, Color("#f9db84"))
 
 	var strikes := 5 if effect == Skill.StrikeEffect.ASTRA else 1
+	var bulwark_guard: Unit = bm.tactical_skills.consume_bulwark_guard(attacker, defender) if (hit and bm.tactical_skills != null) else null
 	for i in strikes:
 		if attacker.current_weapon != weapon or defender.hp <= 0:
 			break
+		if i == 0 and bulwark_guard != null:
+			await _resolve_bulwark_hit(attacker, defender, bulwark_guard, weapon, effect, strike, stats, full_scene)
+			bulwark_guard = null
+			continue
 		var critical := false
 		var damage := 0
 		if hit:
@@ -181,6 +196,8 @@ func _resolve_strike(attacker: Unit, defender: Unit, strike: Dictionary, stats: 
 			var actual_damage := mini(defender.hp, damage)
 			_apply_damage(defender, actual_damage)
 			stats["damage"] = stats["damage"] or actual_damage > 0
+			if bm.chapter_rules != null:
+				bm.chapter_rules.record_combat_hit(attacker, defender, weapon)
 			if attacker.team == 0:
 				attacker.gain_weapon_exp(weapon)
 			if effect == Skill.StrikeEffect.SOL:
@@ -188,6 +205,41 @@ func _resolve_strike(attacker: Unit, defender: Unit, strike: Dictionary, stats: 
 			print("%s 命中：伤害 %d（%d/%d）" % [attacker.unit_name, actual_damage, defender.hp, defender.max_hp])
 		else:
 			print("%s 未命中（命中 %d%%）" % [attacker.unit_name, strike.hit])
+
+
+func _resolve_bulwark_hit(attacker: Unit, defender: Unit, guard: Unit, weapon: Weapon, effect: Skill.StrikeEffect, strike: Dictionary, stats: Dictionary, full_scene: Node) -> void:
+	var critical := false
+	var base_dmg := BattleCalculator.calculate_damage(attacker, guard, bm.tile_map, bm.units)
+	var damage := 0
+	match effect:
+		Skill.StrikeEffect.LETHALITY:
+			damage = guard.hp
+		Skill.StrikeEffect.ASTRA:
+			damage = floori(base_dmg * 0.5)
+		_:
+			critical = randi_range(1, 100) <= strike.crit
+			damage = base_dmg * (3 if critical else 1)
+	if full_scene != null:
+		await full_scene.play_strike(attacker, false, false, 0)
+	else:
+		await play_map_text(guard, "稳阵", Color("#9ee6ff"))
+		await play_map_strike(attacker, guard.global_position, guard, true, damage, critical)
+	_consume_weapon(attacker)
+	var actual_damage := mini(guard.hp, damage)
+	_apply_damage(guard, actual_damage)
+	stats["damage"] = stats["damage"] or actual_damage > 0
+	if attacker.team == 0:
+		attacker.gain_weapon_exp(weapon)
+	if effect == Skill.StrikeEffect.SOL:
+		await _apply_sol(attacker, actual_damage, full_scene)
+	print("%s 发动【稳阵】替 %s 承受伤害 %d（%d/%d）" % [guard.unit_name, defender.unit_name, actual_damage, guard.hp, guard.max_hp])
+	if guard.hp <= 0:
+		COMBAT_AUDIO.play_defeat(guard)
+		if full_scene == null and guard.is_inside_tree():
+			var fade := guard.create_tween()
+			fade.tween_property(guard, "modulate:a", 0.0, 0.22)
+			await fade.finished
+		bm.remove_unit(guard)
 
 func _apply_sol(attacker: Unit, actual_damage: int, full_scene: Node) -> void:
 	var healing := mini(maxi(attacker.max_hp - attacker.hp, 0), actual_damage)

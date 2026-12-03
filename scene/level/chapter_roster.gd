@@ -13,6 +13,15 @@ const BOSS_CLASS_DATA := {
 	7: "res://data/class_data/story_boss_7.tres",
 	8: "res://data/class_data/story_boss_8.tres",
 	9: "res://data/class_data/story_boss_9.tres",
+	10: "res://data/class_data/story_boss_10.tres",
+	11: "res://data/class_data/story_boss_11.tres",
+	12: "res://data/class_data/story_boss_12.tres",
+	13: "res://data/class_data/story_boss_13.tres",
+	14: "res://data/class_data/story_boss_14.tres",
+	15: "res://data/class_data/story_boss_15.tres",
+	16: "res://data/class_data/story_boss_16.tres",
+	17: "res://data/class_data/story_boss_17.tres",
+	18: "res://data/class_data/story_boss_18.tres",
 }
 const CLASS_TRAITS: Array[StringName] = [
 	&"armor", &"cavalry", &"flier", &"dragon", &"monster", &"swordsman",
@@ -177,7 +186,13 @@ static func _configure_enemy_or_npc(level: Level, actor: Unit, team: int, option
 	for stat in [&"mag", &"skl", &"spd", &"res", &"luk", &"con"]:
 		if options.has(stat):
 			actor.set(stat, options[stat])
+	if options.has("class_data"):
+		actor.class_data = load(str(options["class_data"]))
+	if options.has("map_sprite") or options.has("battle_sprite"):
+		_set_sprites(actor, str(options.get("map_sprite", "")), str(options.get("battle_sprite", "")))
 	if team != 1:
+		if options.has("items"):
+			_set_inventory(actor, options["items"])
 		return
 	var ch := _level_chapter(level)
 	if options.get("boss", false):

@@ -45,12 +45,22 @@ static func get_attack_speed(unit: Unit, units: Array = []) -> int:
 	return spd - maxi(0, weapon.weight - con)
 
 
+## 圣物与 S 阶专属武器判定（第十七章破甲用）
+static func is_sacred_weapon(weapon: Weapon) -> bool:
+	return weapon != null and (weapon.required_rank >= Weapon.WeaponRank.S or weapon.item_id == &"snapped_string_bow")
+
+
 ##伤害：攻击力 + 三角相克 - 防御（按攻击武器类型选择守备/魔防，含防御方地形加成与特效三倍武器威力）
 static func calculate_damage(attacker: Unit, defender: Unit, tile_map: TileMapLayer = null, units: Array = []) -> int:
 	var might_mult := 3 if is_effective_against(attacker.current_weapon, defender) else 1
 	var atk := _get_attack_power(attacker, units, might_mult) + get_triangle(attacker, defender) * TRIANGLE_DAMAGE
 	var defense := _get_defense(attacker, defender, units) + _terrain_def_bonus(defender, tile_map)
-	return max(atk - defense, 0)
+	var dmg := maxi(atk - defense, 0)
+	if defender != null and bool(defender.get_meta("armor_intact", false)):
+		var sluices_drained := bool(defender.get_meta("sluices_drained", false))
+		if not sluices_drained or not is_sacred_weapon(attacker.current_weapon):
+			return mini(dmg, 2)
+	return dmg
 
 
 ## 武器特效判定（FE8：武器威力 × 3）
@@ -85,18 +95,33 @@ static func is_effective_against(weapon: WeaponRef, defender: Unit) -> bool:
 
 ##命中率：武器命中 + 技巧*2 + 幸运/2 + 三角相克 + 支援加成(命中)，减去回避（攻速*2 + 幸运 + 地形回避 + 支援加成(回避)）
 ##units 传入当前地图全部单位时结算支援加成（支援对象 3 格内生效，SupportStore 查表），为空则支援按 0（旧调用兼容）
-static func calculate_hit_rate(attacker: Unit, defender: Unit, tile_map: TileMapLayer = null, units: Array = []) -> int:
+static func calculate_hit_rate(attacker: Unit, defender: Unit, tile_map: TileMapLayer = null, units: Array = [], include_hold_string: bool = false) -> int:
 	var weapon := attacker.current_weapon
 	var a_skl: int = attacker.get_effective_skl(units) if attacker.has_method("get_effective_skl") else attacker.skl
 	var a_luk: int = attacker.get_effective_luk(units) if attacker.has_method("get_effective_luk") else attacker.luk
 	var d_luk: int = defender.get_effective_luk(units) if defender.has_method("get_effective_luk") else defender.luk
 	var hit := (weapon.hit + a_skl * 2 + a_luk / 2) if weapon else 0
+	if include_hold_string and is_hold_string_ready(attacker, weapon):
+		hit += 15
 	hit += get_triangle(attacker, defender) * TRIANGLE_HIT
 	var support_a := SupportStore.get_support_bonus(attacker, units)
 	var support_d := SupportStore.get_support_bonus(defender, units)
 	hit += support_a["hit"]
-	var avoid := get_attack_speed(defender, units) * 2 + d_luk + _terrain_avoid_bonus(defender, tile_map) + support_d["avoid"] as int
+	var d_terr_avoid := _terrain_avoid_bonus(defender, tile_map)
+	if defender != null and bool(defender.get_meta("clear_insight_halved", false)):
+		@warning_ignore("integer_division")
+		d_terr_avoid = d_terr_avoid / 2
+	var avoid := get_attack_speed(defender, units) * 2 + d_luk + d_terr_avoid + support_d["avoid"] as int
 	return clampi(hit - avoid, 0, 100)
+
+
+##「留弦」待发判定：未离开原位、未被救援携带且使用弓主动发起攻击。
+static func is_hold_string_ready(attacker: Unit, weapon: Weapon) -> bool:
+	if attacker == null or weapon == null or weapon.weapon_type != WeaponRef.WeaponType.BOW:
+		return false
+	if attacker.carried_by != null or not bool(attacker.get_meta("hold_string_ready", false)):
+		return false
+	return attacker.cell == attacker.get_meta("hold_string_cell", Unit.OFF_MAP_CELL)
 
 
 ##必杀率：武器必杀 + 技巧/2 + 支援加成(必杀)，减去必杀回避（幸运）
@@ -188,12 +213,13 @@ static func _append_strike(sequence: Array[Dictionary], a: Unit, d: Unit, is_cou
 	if a.current_weapon == null or used >= a.current_weapon.durability:
 		return
 	var damage := calculate_damage(a, d, tile_map, units)
+	var first_active_bow := not is_counter and not is_double and used == 0
 	sequence.append({
 		"attacker": a,
 		"defender": d,
 		"damage": damage,
 		"weapon": a.current_weapon,
-		"hit": calculate_hit_rate(a, d, tile_map, units),
+		"hit": calculate_hit_rate(a, d, tile_map, units, first_active_bow),
 		"crit": calculate_crit_rate(a, d, units),
 		"is_counter": is_counter,
 		"is_double": is_double,

@@ -273,7 +273,13 @@ def load_archetypes() -> dict[str, dict]:
 
 def load_chapters() -> dict[int, dict]:
     txt = (ROOT / "scene/level/chapter_layouts.gd").read_text(encoding="utf-8")
-    return gd_to_py(parse_gd_literal_dict(txt, "const CHAPTERS"))  # type: ignore[return-value]
+    raw = re.sub(r'^\s*\d+:\s*LATE\.CHAPTERS\[\d+\],?\s*$', '', parse_gd_literal_dict(txt, "const CHAPTERS"), flags=re.M)
+    chapters: dict[int, dict] = gd_to_py(raw)  # type: ignore[assignment]
+    late_path = ROOT / "scene/level/chapter_layouts_late.gd"
+    if late_path.exists():
+        late_txt = late_path.read_text(encoding="utf-8")
+        chapters.update(gd_to_py(parse_gd_literal_dict(late_txt, "const CHAPTERS")))  # type: ignore[arg-type]
+    return chapters
 
 
 def parse_map_terrain(ch: int) -> dict[tuple[int, int], str]:

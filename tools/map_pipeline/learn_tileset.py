@@ -70,6 +70,17 @@ PROFILES = {
         "learned_json": ROOT / "tools/tiled/FE8_Castle_learned.json",
         "prefix": "fe8_castle",
     },
+    "fields": {
+        "image": ROOT / "assets/graphics/Tilesets/FE8 - Fields - 01000203.png",
+        "mapchip": Path(
+            r"E:\Dream\资源\FE-Repo-main\FE-Repo-main\Tilesets\[A] Vanilla + Custom Palettes - Tilesets\[FE8] Fields + Customs - Tileset\1. Fields + Customs - Tileset.mapchip_config"
+        ),
+        "tmx_tokens": ["0100", "01 00"],
+        "tsx": ROOT / "tools/tiled/FE8_Fields.tsx",
+        "catalog_json": ROOT / "tools/tiled/FE8_Fields_catalog.json",
+        "learned_json": ROOT / "tools/tiled/FE8_Fields_learned.json",
+        "prefix": "fe8_fields",
+    },
 }
 
 

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Skill" format=3]
+
+[ext_resource type="Script" path="res://scripts/skill.gd" id="1_skill"]
+[ext_resource type="Texture2D" path="res://assets/graphics/skill/留弦.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_skill")
+skill_id = &"hold_string"
+display_name = "留弦"
+icon = ExtResource("2_icon")
+description = "上一我方回合未移动并以「待机」结束行动后待发，仍在原格时主动用弓的首次射击命中 +15。"

@@ -13,23 +13,31 @@ func _ready() -> void:
 		add_child(level)
 		var map: TileMapLayer = level.tile_map
 		var images := {}
+		var visible_cache := {}
+		var has_floor_tile := _tileset_has_floor(map.tile_set)
 		for cell in map.get_used_cells():
-			var source := map.tile_set.get_source(map.get_cell_source_id(cell)) as TileSetAtlasSource
+			var source_id := map.get_cell_source_id(cell)
+			var source := map.tile_set.get_source(source_id) as TileSetAtlasSource
 			var data := map.get_cell_tile_data(cell)
 			check(data != null and data.get_custom_data("Name") != "", "Missing terrain in chapter %d at %s" % [chapter, cell])
 			if not images.has(source):
 				images[source] = source.texture.get_image()
 			var image: Image = images[source]
 			var atlas_cell := map.get_cell_atlas_coords(cell)
+			var cache_key := Vector3i(source_id, atlas_cell.x, atlas_cell.y)
 			var visible := false
-			for y in range(16):
-				for x in range(16):
-					var color := image.get_pixel(atlas_cell.x*16+x, atlas_cell.y*16+y)
-					if color.a > 0.1 and maxf(color.r, maxf(color.g, color.b)) > 0.08:
-						visible = true
+			if visible_cache.has(cache_key):
+				visible = bool(visible_cache[cache_key])
+			else:
+				for y in range(16):
+					for x in range(16):
+						var color := image.get_pixel(atlas_cell.x*16+x, atlas_cell.y*16+y)
+						if color.a > 0.1 and maxf(color.r, maxf(color.g, color.b)) > 0.08:
+							visible = true
+							break
+					if visible:
 						break
-				if visible:
-					break
+				visible_cache[cache_key] = visible
 			check(visible, "Blank atlas cell in chapter %d at %s" % [chapter, cell])
 			if chapter <= 6 and data != null and data.get_custom_data("Name") == "墙壁":
 				var texture_path := source.texture.resource_path
@@ -40,7 +48,8 @@ func _ready() -> void:
 		var saved_atlas := map.get_cell_atlas_coords(event_cell)
 		var saved_alternative := map.get_cell_alternative_tile(event_cell)
 		level.rules._tile(event_cell, level.rules.FLOOR)
-		check(Pathfinder.get_terrain_name(map, event_cell) == "地板", "Chapter floor replacement failed")
+		var expected_floor := "地板" if has_floor_tile else "平原"
+		check(Pathfinder.get_terrain_name(map, event_cell) == expected_floor, "Chapter floor replacement failed")
 		level.rules._tile(event_cell, level.rules.WALL)
 		check(Pathfinder.get_terrain_name(map, event_cell) == "墙壁", "Chapter wall replacement failed")
 		map.set_cell(event_cell, saved_source, saved_atlas, saved_alternative)
@@ -50,6 +59,20 @@ func _ready() -> void:
 		SaveManager.activate_game_data({})
 	print("STORY_MAPS: %d failures" % failures)
 	quit(1 if failures else 0)
+
+func _tileset_has_floor(tile_set: TileSet) -> bool:
+	if tile_set == null:
+		return false
+	for i in range(tile_set.get_source_count()):
+		var src := tile_set.get_source(tile_set.get_source_id(i)) as TileSetAtlasSource
+		if src == null:
+			continue
+		for t in range(src.get_tiles_count()):
+			var data := src.get_tile_data(src.get_tile_id(t), 0)
+			if data != null and data.get_custom_data("Name") == "地板":
+				return true
+	return false
+
 
 func check(condition: bool, message: String) -> void:
 	if not condition:

@@ -23,6 +23,7 @@ var enabled: bool = false
 var base_vision: int = 4
 var thief_bonus: int = 4
 var torch_bonuses: Dictionary = {}
+var light_sources: Array = []
 var _lit_cells: Dictionary = {}
 var _overlay: FogOverlay = null
 
@@ -77,6 +78,13 @@ func refresh() -> void:
 			for dy in range(-radius, radius + 1):
 				if absi(dx) + absi(dy) <= radius:
 					_lit_cells[u.cell + Vector2i(dx, dy)] = true
+	for src in light_sources:
+		var origin: Vector2i = src.get("cell", Vector2i.ZERO)
+		var rad: int = int(src.get("radius", 5))
+		for dx in range(-rad, rad + 1):
+			for dy in range(-rad, rad + 1):
+				if absi(dx) + absi(dy) <= rad:
+					_lit_cells[origin + Vector2i(dx, dy)] = true
 	for u in bm.units:
 		if not is_instance_valid(u):
 			continue
@@ -157,14 +165,36 @@ func trim_path_at_ambush(mover: Unit, path: Array) -> Dictionary:
 	return {"path": path, "ambushed": false, "blocker": null}
 
 
+func add_light_source(cell: Vector2i, radius: int) -> void:
+	for src in light_sources:
+		if src.get("cell") == cell:
+			src["radius"] = maxi(int(src.get("radius", 0)), radius)
+			refresh()
+			return
+	light_sources.append({"cell": cell, "radius": radius})
+	refresh()
+
+
+func clear_light_sources() -> void:
+	light_sources.clear()
+	refresh()
+
+
 func export_state() -> Dictionary:
-	return {"enabled": enabled, "base_vision": base_vision, "thief_bonus": thief_bonus, "torch": torch_bonuses.duplicate()}
+	var saved_lights := []
+	for src in light_sources:
+		var c: Vector2i = src.get("cell", Vector2i.ZERO)
+		saved_lights.append({"x": c.x, "y": c.y, "radius": int(src.get("radius", 5))})
+	return {"enabled": enabled, "base_vision": base_vision, "thief_bonus": thief_bonus, "torch": torch_bonuses.duplicate(), "lights": saved_lights}
 
 
 func import_state(data: Dictionary) -> void:
 	if data.is_empty():
 		return
 	torch_bonuses = data.get("torch", {}).duplicate()
+	light_sources.clear()
+	for entry in data.get("lights", []):
+		light_sources.append({"cell": Vector2i(int(entry.get("x", 0)), int(entry.get("y", 0))), "radius": int(entry.get("radius", 5))})
 	configure(bool(data.get("enabled", enabled)), int(data.get("base_vision", base_vision)), int(data.get("thief_bonus", thief_bonus)))
 
 

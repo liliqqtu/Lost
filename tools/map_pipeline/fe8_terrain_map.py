@@ -71,6 +71,17 @@ PROFILE_TERRAIN_OVERRIDES: dict[str, dict[int, tuple[str, str]]] = {
     "castle": {
         0x3C: ("墙壁", "wall"),
     },
+    "fields": {
+        0x10: ("河流", "river"),
+        0x11: ("山地", "mountain"),
+        0x12: ("高山", "peak"),
+        0x16: ("湖泊", "lake"),
+        0x23: ("要塞", "fort"),
+        0x26: ("高山", "peak"),
+        0x33: ("墙壁", "wall"),
+        0x34: ("桥梁", "bridge"),
+        0x37: ("门", "door"),
+    },
 }
 
 PROFILE_TILE_OVERRIDES: dict[str, dict[tuple[int, int], tuple[str, str]]] = {

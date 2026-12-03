@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="20" height="20" tilewidth="16" tileheight="16" infinite="0">
+ <tileset firstgid="1" source="FE8_Fields.tsx" />
+ <layer name="Main" width="20" height="20">
+  <data encoding="base64" compression="zlib">eJx9VFFKxDAQnTQqbH8WvYM38A4u7J+XUFgPokLXU/ihsG1vUVgFETzCKv0Q6xGcIXl0Om368Uj6+mbyMpPk4Ii+GN+MQ2L+7olKRsWoffhO6Y8yomPGSRbmFaM2Y8fxvz6Mf3HU/xErefQa8v+RsWOUjBURXTJeGSvX4y3ytxT0yKv9VTGPaDaMG8YH44o1FxMQvqWhHv5q40fyPPmguaaeP/d9rOabmBP+xBs0ndrLVKzll7xG7gIPf9ssaBoVW2Q9b3NuY53Bt1EPf1hX1oEGdS5NzhTfKH9YV/JBU8Y6FKZHKT5X5w97WbjQB2ieef7ih3U75e9PjjlTvMSsXe8PnmUNqS9i73n+4Ie9uPPTvPanPUOj96V7keJz5Q9+WtPf2vRxjm9p3N9NPH9z583yUp8u9h3+KpMT92zqTtl/uu/wB/8pP8jRzvislL+dqe0ycU+n7pp+Z2x/bax9p/R7NaWHv5QfOd97GmPtxnrJYd/nypyBReLt+1F7L8z7/A+/8bgH</data>
+ </layer>
+ <objectgroup name="Labels">
+  <object id="1" name="西火盆" x="64" y="144" width="16" height="16" />
+  <object id="2" name="东火盆" x="272" y="144" width="16" height="16" />
+  <object id="3" name="旱石哨地窖口" x="176" y="16" width="16" height="16" />
+ </objectgroup>
+</map>

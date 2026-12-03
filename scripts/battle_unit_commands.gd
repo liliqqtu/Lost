@@ -116,6 +116,8 @@ func show_action_menu() -> void:
 		extras.append_array(bm.dance_mgr.gather_menu_extras(bm.selected_unit))
 	extras.append_array(bm.interaction.gather_menu_extras(bm.selected_unit))
 	extras.append_array(bm.rescue.gather_menu_extras(bm.selected_unit))
+	if bm.tactical_skills != null:
+		extras.append_array(bm.tactical_skills.gather_menu_extras(bm.selected_unit))
 	if bm.chapter_rules != null:
 		var command: String = bm.chapter_rules.command_at(bm.selected_unit)
 		if not command.is_empty():
@@ -181,6 +183,8 @@ func _on_menu_confirmed(index: int) -> void:
 			"交换":
 				bm.rescue.enter_select(BattleRescue.Mode.TRADE)
 			_:
+				if bm.tactical_skills != null and await bm.tactical_skills.perform_extra(bm.selected_unit, _extra_actions[index]):
+					return
 				if bm.chapter_rules != null:
 					await bm.chapter_rules.perform_command(bm.selected_unit, _extra_actions[index])
 		return
@@ -203,6 +207,8 @@ func _on_menu_confirmed(index: int) -> void:
 			AudioManager.play_se(AudioCatalog.UI_CONFIRM)
 			##待机（测试问题3）：主动结束行动，不触发焕发再移动
 			action_menu.close()
+			if bm.tactical_skills != null:
+				bm.tactical_skills.arm_hold_string(bm.selected_unit, bm._pre_move_cell)
 			bm.end_action(false)
 		2:
 			if bm.selected_unit != null and bm.selected_unit.has_convoy and convoy_panel != null:

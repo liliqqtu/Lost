@@ -212,8 +212,8 @@ def audit_chapter(
         cx, cy = q.popleft()
         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             nc = (cx + dx, cy + dy)
-            # 两处封铃机关均可在终门外操作，按开启后的地板验证内殿可达性。
-            name = "地板" if ch == 9 and nc == (11, 4) else terrain.get(nc)
+            # 两处封铃机关均可在终门外操作，按开启后的地板验证内殿可达性；第 11 章外院北侧运粮门/换班哨口亦可从内侧开启。
+            name = "地板" if (ch == 9 and nc == (11, 4)) or (ch == 11 and nc in ((5, 5), (18, 5))) else terrain.get(nc)
             if nc not in seen and terrain_cost(name, DEFAULT_MOVE_TABLE) >= 0:
                 seen.add(nc)
                 q.append(nc)
