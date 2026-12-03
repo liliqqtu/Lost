@@ -24,6 +24,7 @@ const BOSS_CLASS_DATA := {
 	18: "res://data/class_data/story_boss_18.tres",
 	20: "res://data/class_data/story_boss_16.tres",
 	21: "res://data/class_data/story_boss_21.tres",
+	22: "res://data/class_data/story_boss_22.tres",
 }
 const CLASS_TRAITS: Array[StringName] = [
 	&"armor", &"cavalry", &"flier", &"dragon", &"monster", &"swordsman",

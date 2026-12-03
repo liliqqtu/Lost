@@ -31,6 +31,10 @@ const CHAPTER_MARKERS := {
 		[Vector2i(4, 19), "exit", "escaped_upper_rescue", {"upper_signal": true}]],
 	21: [[Vector2i(8, 9), "plaza", "plaza_open"], [Vector2i(20, 15), "water_gate", "water_open"],
 		[Vector2i(10, 19), "exit", "escaped_registry_group"], [Vector2i(18, 19), "exit", "escaped_water_group"]],
+	22: [[Vector2i(7, 12), "west_platform", "west_contact"], [Vector2i(21, 11), "east_platform", "east_contact"],
+		[Vector2i(6, 20), "exit", "escaped_keeper", {"west_contact": true}],
+		[Vector2i(22, 20), "exit", "escaped_rack_team", {"east_contact": true}],
+		[Vector2i(14, 17), "rail", "rail_struck", {"west_contact": true, "east_contact": true, "rail_available": true}]],
 }
 
 const CHAPTER_OBJECTIVES := {
@@ -51,6 +55,8 @@ const CHAPTER_OBJECTIVES := {
 	19: ["从北口（9,5）或东口（22,12）开通一条粮道，在相应卸粮处（14,6）或（21,8）让两家碰面。", "护住卸粮场，等粮车装好后护送它驶出山口（17,1）。忒必须存活，且至少保住一批可运的粮食。"],
 	20: ["在卸石坡（6,14）和碎车道（21,10）「举旗」，接应救援队从西南撤出。至少须有一名救援队员安全撤离。", "用圣枪「守隘」或圣弓「断弦」命中裂角将破甲，之后所有单位均可近前接战。两处举旗、救援队撤离完毕且裂角将被击破后获胜。"],
 	21: ["在广场（8,9）「接应」，在运水巷（20,15）「开门」。两处可按任意顺序放行。", "护送两批军民抵达各自的南门外卸货场（10,19）和（18,19）。忒和两批军民均须存活，监交官仍在场时交接也能完成。"],
+	22: ["在西平台（7,12）与东平台（21,11）「接应」，护送台守和运架队从各自的出口（6,20）和（22,20）撤出。两组与忒均须存活。",
+		"用「断弦」或「守隘」命中无面将破甲，再击败它。两处完成接应后，可在外台石轨（14,17）引开守在正阶上的无面将。"],
 }
 
 const BOSS_SECTIONS := {
@@ -60,7 +66,7 @@ const BOSS_SECTIONS := {
 	10: "花亭袭队队长首战及击破", 11: "押解队长首战及击破", 12: "岸道队长首战及击破",
 	13: "潜伏魔将残部首战及击破", 14: "柯瑟首战与击破", 15: "瑟兰护卫队长首战及击破",
 	17: "首战与破甲/首次交战", 18: "瑟兰守桥官首战及击破",
-	20: "裂角将首战及击破", 21: "监交官首战及击破",
+	20: "裂角将首战及击破", 21: "监交官首战及击破", 22: "无面将首战及击破",
 }
 
 
@@ -145,6 +151,8 @@ static func opening_dialogue(level, rules, story, chapter: int) -> Dictionary:
 			return story.collect(["翻车底下的旗/" + branch, "翻车底下的旗/进入地图"])
 		21:
 			return story.collect(["两边都认得的人"])
+		22:
+			return story.collect(["台下的石阶"])
 	return {}
 
 
@@ -242,6 +250,9 @@ static func ending_dialogue(level, rules, story, chapter: int) -> Dictionary:
 			if rules.unit("chloe") != null:
 				keys.append("火盆边的换防图/克洛伊在场")
 			return story.collect(keys)
+		22:
+			var branch := "莱拉在场" if rules.unit("lyra") != null else "莱拉未随队"
+			return story.collect(["石槽下的拓图", "石槽下的拓图/" + branch, "石槽下的拓图/同往内厅"])
 	return {}
 
 
@@ -325,6 +336,8 @@ static func prepare_chapter_clear(level, rules, chapter: int) -> void:
 		21:
 			level.story_flags.erase("first_bell_in_convoy")
 			level.story_flags["first_bell_handed_over"] = true
+		22:
+			level.story_flags["echo_gate_rubbing_recovered"] = true
 
 
 static func boss_lines(story, chapter: int, defeat: bool) -> Dictionary:

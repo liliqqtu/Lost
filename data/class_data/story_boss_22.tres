@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ClassData" format=3]
+
+[ext_resource type="Script" path="res://scripts/class_data.gd" id="1_class"]
+[ext_resource type="Texture2D" path="res://assets/graphics/Character Portrait/faceless_general.png" id="2_portrait"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_portrait"]
+atlas = ExtResource("2_portrait")
+region = Rect2(0, 0, 96, 80)
+filter_clip = true
+
+[resource]
+script = ExtResource("1_class")
+job_name = "无面魔将"
+job_info = "回声台旧内门下的第三位魔将，听见召魔铃后追着石阶上的脚步出门。"
+class_card = SubResource("AtlasTexture_portrait")
+is_promoted = true
+cap_hp = 80
+cap_str = 28
+cap_def_h = 28
+cap_res = 25
+class_traits = Array[StringName]([&"monster", &"armor"])

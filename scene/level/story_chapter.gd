@@ -7,7 +7,7 @@ const RULES := preload("res://scene/level/chapter_rules.gd")
 const CATALOG := preload("res://scene/level/story_chapter_catalog.gd")
 const SNAPSHOT := preload("res://scripts/campaign_snapshot.gd")
 
-@export_range(2, 21, 1) var chapter := 2
+@export_range(2, 22, 1) var chapter := 2
 @onready var story := DIALOGUE.new(chapter)
 var rules: RefCounted
 

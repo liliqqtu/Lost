@@ -194,8 +194,8 @@ func handle_ai(actor: Unit) -> bool:
 	actor.has_acted = true
 	return true
 
-func withdraw_on_defeat(_actor: Unit) -> bool:
-	return false
+func withdraw_on_defeat(actor: Unit) -> bool:
+	return chapter == 20 and relics.withdraw_deputy(actor)
 
 func on_unit_dropped(_rescuer: Unit, target: Unit, cell: Vector2i) -> void:
 	var routes := QUARRY_SIGNAL if chapter == 20 else CITY_ROUTES

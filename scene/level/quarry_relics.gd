@@ -8,10 +8,12 @@ const DEPUTY := &"spear_deputy"
 
 var bm: BattleManager
 var level: Level
+var deputy_origin_cell: Vector2i
 
-func _init(manager: BattleManager, owner: Level) -> void:
+func _init(manager: BattleManager, owner: Level, origin_cell := Vector2i(13, 19)) -> void:
 	bm = manager
 	level = owner
+	deputy_origin_cell = origin_cell
 
 func grant_spear(haine: Unit) -> void:
 	var loan := _spear_record()
@@ -48,12 +50,20 @@ func recover_from(unit: Unit) -> void:
 			_rehome_weapon(unit, item as Weapon)
 
 func dismiss_deputy() -> void:
-	for unit in bm.units.duplicate():
-		if unit.unit_id != DEPUTY:
+	for child in level.units_node.get_children():
+		var unit := child as Unit
+		if unit == null or unit.unit_id != DEPUTY:
 			continue
 		recover_from(unit)
 		bm.units.erase(unit)
 		unit.queue_free()
+
+func withdraw_deputy(actor: Unit) -> bool:
+	if actor.unit_id != DEPUTY:
+		return false
+	actor.hide()
+	actor.queue_free()
+	return true
 
 func _rehome_weapon(owner: Unit, weapon: Weapon) -> void:
 	if ConvoyStore.add(weapon):
@@ -99,12 +109,14 @@ func _transfer(loan: Dictionary, carrier: Unit) -> void:
 	carrier.equip_item(weapon)
 
 func _spawn_deputy() -> Unit:
+	for child in level.units_node.get_children():
+		if child is Unit and child.unit_id == DEPUTY and not bm.units.has(child):
+			child.queue_free()
 	var deputy := (load(HAINE_PATH) as PackedScene).instantiate() as Unit
-	var origin := Vector2i(13, 19)
 	for radius in range(0, 8):
 		for row in range(-radius, radius + 1):
 			for column in range(-radius, radius + 1):
-				var cell := origin + Vector2i(column, row)
+				var cell := deputy_origin_cell + Vector2i(column, row)
 				if Pathfinder.get_terrain_cost(bm.tile_map, cell, deputy.move_table) > 0 and bm.get_unit_at(cell) == null:
 					deputy.name = "SpearDeputy"
 					deputy.unit_id = DEPUTY

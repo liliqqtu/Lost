@@ -26,6 +26,7 @@ const CHAPTERS = {
 	"level_20": {"scene": "res://scene/level/level_20/level_20.tscn", "title": "第二十章 雪线上的车辙"},
 	"level_21": {"scene": "res://scene/level/level_21/level_21.tscn", "title": "第二十一章 出城的人"},
 	"level_22": {"scene": "res://scene/level/level_22/level_22.tscn", "title": "第二十二章 内门失守"},
+	"level_23": {"scene": "res://scene/level/level_23/level_23.tscn", "title": "第二十三章 王的证人"},
 }
 const BATTLE_REVISIONS := {"level_8": 2, "level_9": 2}
 

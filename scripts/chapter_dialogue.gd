@@ -14,6 +14,7 @@ const PORTRAITS := {
 	"潜伏魔将残部": "fort_raider", "瑟兰护卫队长": "fort_captain",
 	"舒洛": "shuluo", "瑟兰守桥官": "bridge_officer", "裂角将": "cracked_horn",
 	"海涅": "haine", "监交官": "exchange_officer",
+	"无面将": "faceless_general",
 }
 const MOUTH_ORIGINS := {
 	"elaine": Vector2i(19, 30), "chloe": Vector2i(25, 30), "oren": Vector2i(21, 29),

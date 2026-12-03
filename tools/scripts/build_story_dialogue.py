@@ -66,6 +66,8 @@ BACKGROUNDS = [
     ("霜门外·车道|采石场外·西南避风坡", "frostgate_pine_ridge_morning"),
     ("瑟兰外城·交接广场", "white_gate_exterior"),
     ("外城南门·临时伤棚", "south_street_aid"),
+    ("回声台外侧·新石阶", "ruined_shrine"),
+    ("外台·旧石轨下", "shrine_courtyard"),
 ]
 
 

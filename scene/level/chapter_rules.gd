@@ -6,6 +6,7 @@ const LATE_RULES := preload("res://scene/level/late_chapter_rules.gd")
 const FROSTGATE_RULES := preload("res://scene/level/frostgate_chapter_rules.gd")
 const FROSTMARCH_RULES := preload("res://scene/level/frostmarch_chapter_rules.gd")
 const GRAIN_ROAD_RULES := preload("res://scene/level/grain_road_rules.gd")
+const ECHO_STAIR_RULES := preload("res://scene/level/echo_stair_rules.gd")
 const FLOOR := Vector2i(14, 29)
 const WALL := Vector2i(6, 24)
 const EXIT_CELLS := [Vector2i(19, 14), Vector2i(20, 14)]
@@ -23,6 +24,8 @@ func _init(owner, number: int) -> void:
 	chapter = number
 	if chapter == 8:
 		dike = LONG_DIKE.new(self, bm)
+	elif chapter == 22:
+		late = ECHO_STAIR_RULES.new(self)
 	elif chapter in [19, 20, 21]:
 		late = GRAIN_ROAD_RULES.new(self)
 	elif chapter >= 16:
@@ -324,7 +327,7 @@ func end_round(turn: int) -> void:
 				await bm.open_dialogue("", ["瓦匠　" + text])
 
 func handle_ai(actor: Unit) -> bool:
-	if late != null and late.handle_ai(actor):
+	if late != null and await late.handle_ai(actor):
 		return true
 	var id := str(actor.unit_id)
 	if (chapter == 1 and id.begins_with("convoy_") and actor.team == 2) \
