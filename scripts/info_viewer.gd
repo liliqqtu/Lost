@@ -48,12 +48,15 @@ func open(provider, nav: Callable) -> bool:
 	if _provider is Control and _provider.has_method("grab_focus"):
 		_provider.grab_focus()
 	_nav = nav
+	AudioManager.play_se(AudioCatalog.UI_INFO_OPEN)
 	focused_changed.emit(_provider)
 	return true
 
 
 ##退出信息查看，收起文字框
 func close() -> void:
+	if active:
+		AudioManager.play_se(AudioCatalog.UI_INFO_CLOSE)
 	active = false
 	_nav = Callable()
 	_textbox.hide_box()

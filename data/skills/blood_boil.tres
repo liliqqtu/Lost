@@ -9,5 +9,6 @@ skill_id = &"blood_boil"
 display_name = "热血重燃"
 icon = ExtResource("2_icon")
 description = "自身HP<=50%时，必杀意志爆发，自身技巧+5，速度+3"
+hp_threshold_percent = 50
 bonus_skl = 5
 bonus_spd = 3

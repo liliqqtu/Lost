@@ -93,28 +93,28 @@ var phases: BattlePhases
 var staff_mgr: BattleStaff
 ##舞者/吟游诗人管理（跳舞/奏乐）
 var dance_mgr: BattleDance
+##夜间迷雾控制器
+var fog: RefCounted
+##专属战术技能控制器（递令 / 稳阵）
+var tactical_skills: RefCounted
 
 func _init() -> void:
 	movement = preload("res://scripts/battle_movement.gd").new()
 	movement.bm = self
 	commands = BattleUnitCommands.new()
-	commands.bm = self
 	interaction = BattleMapInteraction.new()
-	interaction.bm = self
 	rescue = BattleRescue.new()
-	rescue.bm = self
 	range_inspect = BattleRangeInspect.new()
-	range_inspect.bm = self
 	canto = BattleCanto.new()
-	canto.bm = self
 	combat = BattleCombat.new()
-	combat.bm = self
 	phases = BattlePhases.new()
-	phases.bm = self
 	staff_mgr = BattleStaff.new()
-	staff_mgr.bm = self
 	dance_mgr = BattleDance.new()
-	dance_mgr.bm = self
+	tactical_skills = preload("res://scripts/battle_tactical_skills.gd").new()
+	for mgr in [commands, interaction, rescue, range_inspect, canto, combat, phases, staff_mgr, dance_mgr, tactical_skills]:
+		mgr.bm = self
+	fog = preload("res://scripts/battle_fog.gd").new()
+	fog.bm = self
 
 ##初始化战斗地图
 func setup(p_tile_map: TileMapLayer, p_highlight: TileMapLayer, p_cursor: Node2D, p_camera: Camera2D) -> void:
@@ -207,9 +207,10 @@ func begin_battle() -> void:
 ##添加单位
 func add_unit(unit: Unit) -> void:
 	units.append(unit)
-	##5G 支援：记录我方登场（章节结算"共同出战一章 +1 支援值"用；增援登场也走此入口）
 	if unit.team == 0:
 		SupportStore.mark_deployed(unit.unit_name)
+	if fog != null and fog.enabled:
+		fog.refresh()
 
 ##处理输入
 func handle_input(event: InputEvent) -> void:
@@ -235,7 +236,8 @@ func handle_input(event: InputEvent) -> void:
 		State.UNIT_INFO:
 			commands.handle_unit_info_input(event)
 		State.CANTO_MOVING:
-			canto.handle_input(event)
+			if not tactical_skills.handle_input(event):
+				canto.handle_input(event)
 		State.CONVOY:
 			if commands.convoy_panel != null:
 				commands.convoy_panel.handle_input(event)
@@ -248,14 +250,18 @@ func handle_input(event: InputEvent) -> void:
 		State.EVENT:
 			pass
 		State.RESCUE_SELECT:
-			rescue.handle_input(event)
+			if not tactical_skills.handle_input(event):
+				rescue.handle_input(event)
 		State.TRADE:
 			if commands.trade_menu != null:
 				commands.trade_menu.handle_input(event)
 
-## 通行阻挡查询；传入移动者时仅敌对单位阻路，未传入时返回所有占用格。
+## 通行阻挡查询；迷雾模式下对玩家隐藏未照亮敌军占位，防止范围边界泄密。
 func _get_blocked_cells(exclude_unit: Unit = null) -> Array:
-	return Pathfinder.get_unit_blockers(exclude_unit, units)
+	var blocked: Array = fog.get_blocked_cells(exclude_unit) if fog != null else Pathfinder.get_unit_blockers(exclude_unit, units)
+	if chapter_rules != null:
+		blocked.append_array(chapter_rules.blocked_cells())
+	return blocked
 
 ##获取指定格子的单位
 func _get_unit_at(cell: Vector2i) -> Unit:
@@ -267,14 +273,29 @@ func _get_unit_at(cell: Vector2i) -> Unit:
 ##移除单位，并检查是否有一方全灭
 func _remove_unit(unit: Unit) -> void:
 	rescue.on_unit_removed(unit)
+	tactical_skills.on_unit_removed(unit)
+	if chapter_rules != null:
+		chapter_rules.on_unit_removed(unit)
 	if chapter_rules != null and chapter_rules.withdraw_on_defeat(unit):
-		units.erase(unit)
-		_check_battle_end()
+		_finish_unit_removal(unit, false)
+		return
+	if unit.team == 0 and not SaveManager.is_hard_difficulty():
+		unit.set_meta("casual_withdrawn", true)
+		unit.hide()
+		unit.cell = Unit.OFF_MAP_CELL
+		_finish_unit_removal(unit, false)
 		return
 	if unit.team == 0 and unit.unit_id != &"" and not SaveManager.fallen_units.has(str(unit.unit_id)):
 		SaveManager.fallen_units.append(str(unit.unit_id))
+	_finish_unit_removal(unit, true)
+
+
+func _finish_unit_removal(unit: Unit, free_unit: bool) -> void:
 	units.erase(unit)
-	unit.queue_free()
+	if fog != null and fog.enabled:
+		fog.refresh()
+	if free_unit:
+		unit.queue_free()
 	_check_battle_end()
 
 ##查询：指定格子上是否有单位（rescue / interaction / commands 等子模块统一走此入口）
@@ -311,7 +332,7 @@ func _handle_cursor_input(event: InputEvent) -> void:
 				return
 		##光标停在敌人上（测试问题2）：显示其移动范围（蓝）+最外围攻击范围（红），再按一次取消
 		var enemy := _get_unit_at(cursor.cell)
-		if enemy != null and enemy.team == 1 and enemy.carried_by == null:
+		if enemy != null and enemy.team == 1 and enemy.carried_by == null and fog.is_unit_visible(enemy):
 			range_inspect.toggle_single(enemy)
 			return
 		##空地点击：触发地图系统菜单
@@ -325,7 +346,7 @@ func _handle_cursor_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("R"):
 		##光标停在任意单位上（不分敌我）打开人物信息面板
 		var unit := _get_unit_at(cursor.cell)
-		if unit != null and commands.unit_info_panel != null:
+		if unit != null and fog.is_unit_visible(unit) and commands.unit_info_panel != null:
 			commands.unit_info_panel.show_panel(unit, false, units)
 			state = State.UNIT_INFO
 			cursor.set_process(false)
@@ -351,8 +372,7 @@ func _finish_move(destination: Vector2i) -> void:
 func _move_unit(unit: Unit, destination: Vector2i) -> void:
 	await movement._move_unit(unit, destination)
 
-##行动结束公开入口（P2）：子模块统一经此结束行动，不再调用 _end_action
-##allow_canto=false 时跳过再移动（待机=主动放弃，测试问题3）
+##行动结束公开入口；allow_canto=false 跳过再移动
 func end_action(allow_canto := true) -> void:
 	_end_action(allow_canto)
 
@@ -368,15 +388,18 @@ func is_action_spent() -> bool:
 func mark_attack_action() -> void:
 	_last_action_was_attack = true
 
-##行动收尾唯一出口（P2）：清空选中上下文/范围层/光标限制并回 CURSOR，
-##再检查胜负与玩家回合是否结束；_end_action 与 BattleCanto._finish_canto 共用
+##行动收尾唯一出口：清空选中上下文并检查胜负与玩家回合结束
 func finalize_action() -> void:
+	if chapter_rules != null and is_instance_valid(selected_unit) and not selected_unit.is_queued_for_deletion():
+		chapter_rules.on_action_finalized(selected_unit)
 	selected_unit = null
 	move_range = {}
 	attack_range = []
 	current_path = []
 	cursor.restrict_to = {}
 	range_drawer.clear_all(high_light_layer)
+	if fog != null and fog.enabled:
+		fog.refresh()
 	state = State.CURSOR
 	if not battle_over:
 		_check_battle_end()
@@ -407,9 +430,7 @@ func restore_selection_context(data: Dictionary, restored: Dictionary) -> void:
 func prompt_return_to_title() -> void:
 	return_to_title_requested.emit()
 
-##行动结束（selected_unit 可能已死于反击被移除，需判空）
-##若单位拥有再移动技能且有剩余力，根据行动类型（攻击/非攻击）判断是否进入 CANTO 阶段
-##allow_canto=false 时跳过再移动（待机：测试问题3，选择待机=主动放弃再移动）
+##行动结束（selected_unit 可能已死于反击被移除）；allow_canto=false 表示待机放弃再移动
 func _end_action(allow_canto := true) -> void:
 	commands.hide_forecast()
 	commands.reset_forecast_cache()
@@ -425,7 +446,6 @@ func _end_action(allow_canto := true) -> void:
 	var was_attack := _last_action_was_attack
 	_last_action_was_attack = false
 	if selected_unit != null and is_instance_valid(selected_unit) and not selected_unit.is_queued_for_deletion():
-
 		##【笃行】特技判定：攻击后可以再次行动并攻击，每回合限一次
 		if was_attack and selected_unit.has_method("has_act_again_skill") and selected_unit.has_act_again_skill() \
 				and not selected_unit.relentless_advance_triggered_this_turn:
@@ -444,16 +464,15 @@ func _end_action(allow_canto := true) -> void:
 		else:
 			can_canto = selected_unit.can_canto_after_non_attack()
 		if allow_canto and can_canto and selected_unit.canto_remaining > 0:
-			canto.enter_phase()
+			canto.enter_phase(was_attack)
 			return
 		selected_unit.has_acted = true
 		selected_unit.apply_grayscale()
 		selected_unit.play_idle_animation()
+		tactical_skills.record_action_finished(selected_unit, was_attack)
 	finalize_action()
 
-##撤回移动：单位回到移动前位置并重新进入选中状态（行动菜单按 no 且未执行子行动时）
-##坐标还原 + 重新选中（重算移动/攻击范围、重置子行动标记）收进 BM，外部不再触碰 _pre_move_cell / _select_unit
-##调用方负责先关闭行动菜单
+##撤回移动：还原坐标并重算范围（行动菜单按 no 且未执行子行动时）
 func undo_move() -> void:
 	if selected_unit == null or not is_instance_valid(selected_unit) \
 			or selected_unit.is_queued_for_deletion():
@@ -463,8 +482,8 @@ func undo_move() -> void:
 	_select_unit(selected_unit)
 
 ##简单对话/系统提示（无肖像）：村庄宝箱发奖提示、事件对话用（action_dialogue 经此调用）
-func open_dialogue(speaker: String, lines: Array[String]) -> void:
-	await interaction.open_dialogue(speaker, lines)
+func open_dialogue(speaker: String, lines: Array[String], cue: StringName = &"") -> void:
+	await interaction.open_dialogue(speaker, lines, cue)
 
 ##正式对话（5E 重构）：lines 每项 {"speaker","text","side"}，portraits 说话人->肖像，bg 背景CG
 ##DIALOGUE 状态阻塞输入，播完恢复原状态

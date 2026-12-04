@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="Weapon" format=3]
+
+[ext_resource type="Script" path="res://scripts/weapon.gd" id="1_weapon"]
+[ext_resource type="Texture2D" path="res://assets/graphics/Item Icons/Lances/守隘.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_weapon")
+icon = ExtResource("2_icon")
+item_id = &"passward_lance"
+display_name = "守隘"
+description = "灰桦家保管的圣枪。对魔物威力三倍，可破除魔将的旧甲。"
+can_sell = false
+item_kind = &"lance"
+effect_implemented = true
+remaining_uses = 40
+max_uses = 40
+original_data = {"attributes": "IA_WEAPON", "pEffectiveness": "ItemEffectiveness_Monsters", "weaponType": "ITYPE_LANCE"}
+weapon_type = 1
+required_rank = 5
+weapon_exp = 3
+might = 15
+hit = 85
+crit = 5
+weight = 11
+durability = 40
+max_durability = 40
+min_range = 1
+max_range = 1

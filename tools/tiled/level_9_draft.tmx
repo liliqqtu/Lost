@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="23" height="18" tilewidth="16" tileheight="16" infinite="0">
+ <tileset firstgid="1" source="FE8_Abandoned_temple.tsx" />
+ <layer name="Main" width="23" height="18">
+  <data encoding="base64" compression="zlib">eJyVlLlSwzAQhhWrYBxuZyavoBnuo6Lm2Sh5CiidcL0Gh4EeWg+XTVKm4d/x7nhHkQwU3/yWVvtrpVUy6hkzBhfgElyBa3ADRiC1xiwE6NvuPIrdgXvwAArwCJ7AM8ccPDLoANzaRjOe78qj2Cf4AhWowTeYgCnHyCNX/qQ0jp1HzkSey4kxK2AVrIF1kIFB0sSc56vrnlHN0DdjzDv4ME2cYuS5DXbALtgD++AAHHLMqXqO1DfNF3ymPvwWwZLalzzp3mX9rDd/vkLVF1KqcwNsgi2ed7bt5fCXfKlPq8xngfVD2/bS/aG+mOaBsVO91D0vA9+1l1/b7np0Lx3n+++h4juo2Kdkrdi7jNSje5nym9RvKeP6Kt63VP612s+/D9lXeine+i1J3drf19B9yH1JL1Me67ckdecRX/+9iErd0ku571A/u+qOqd/L/+Z3qe6l/l37xPJj6+X/gHp5Cv9x0uox3sgJOAdn4AXrXu28Slyv1z4h1b6UF/Il9X1p7Pv9AP6K7Yg=</data>
+ </layer>
+ <objectgroup name="Labels">
+  <object id="1" name="下层封铃" x="64" y="176" width="16" height="16" />
+  <object id="2" name="上层封铃" x="288" y="64" width="16" height="16" />
+  <object id="3" name="赫珀" x="176" y="48" width="16" height="16" />
+  <object id="4" name="封门" x="176" y="64" width="16" height="16" />
+  <object id="5" name="第三枚铃" x="176" y="16" width="16" height="16" />
+  <object id="6" name="西墙裂缝" x="16" y="96" width="16" height="16" />
+  <object id="7" name="东墙裂缝" x="336" y="96" width="16" height="16" />
+ </objectgroup>
+</map>

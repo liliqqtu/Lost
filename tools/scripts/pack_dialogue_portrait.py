@@ -48,6 +48,7 @@ def main() -> None:
     parser.add_argument("open", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--mouth-origin", type=int, nargs=2, required=True, metavar=("X", "Y"))
+    parser.add_argument("--flip-horizontal", action="store_true", help="Flip right-facing source bust and mouth tiles to project-standard left-facing")
     parser.add_argument("--motion-preview", type=Path)
     args = parser.parse_args()
 
@@ -82,6 +83,10 @@ def main() -> None:
             visible.add(rgb.tobytes())
         if len(visible) != len(mouths):
             raise ValueError("closed, half and open mouth poses must be distinct")
+        if args.flip_horizontal:
+            bust = bust.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+            mouths = {k: v.transpose(Image.Transpose.FLIP_LEFT_RIGHT) for k, v in mouths.items()}
+            x = BUST_SIZE[0] - TILE_SIZE[0] - x
     except (OSError, ValueError) as error:
         parser.error(str(error))
 

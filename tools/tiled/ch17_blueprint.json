@@ -1,0 +1,48 @@
+{
+  "chapter": 17,
+  "title": "再过长堤",
+  "width": 26,
+  "height": 22,
+  "legend": {
+    "W": "deep river water",
+    ".": "grassland bank / embankment turf",
+    ",": "dike / shoal path",
+    "=": "paved dike road / crossing",
+    "_": "stone terrace / boat landing",
+    "#": "parapet wall",
+    "S": "stone stairs / sluice stair",
+    "B": "bridge planks",
+    "L": "walkable stone parapet pillar (DEF/AVO cover)",
+    "C": "supply crate barricade",
+    "T": "trees"
+  },
+  "area_grid": [
+    "T..TWWWWWW,,,,,,WWWWWWTT.T",
+    ".T..WWWWWW,####,WWWWWW.T..",
+    "..T.WWWWWW,_===_WWWWWW....",
+    ".T..WWWWWW,_===_WWWWWW...T",
+    "...TWWWWWW,S==S,WWWWWW....",
+    "T...WWWWWW,=====WWWWWW....",
+    ".T..,,WWW,L=,,=L,WWW,,....",
+    "...C.WWWW,=,,,,=,WWWW=T...",
+    "T....WWWW,=,,,,=,====S=..T",
+    "....SBBBB,=,,,,=,=====T...",
+    "...C.BBBB,L,,,,L,WWWW..C..",
+    "....CWWWW,=,,,,=,WWWW=....",
+    "...C.WWWW,L,,,,L,WWWWC..T.",
+    ".T...WWWW,=,,,,=,WWWWWWWW.",
+    "...======,=,,,,=,WWWWWWWWW",
+    "T..======,L====L,WWWWWWWWW",
+    "..T..WWWW,======,WWWWWWWWW",
+    "WWWWWWWWWW,,,,,,WWWWWWWWWW",
+    "WWWWWWWW#S#SSSS#S#WWWWWWWW",
+    "WWWWWWWW__________WWWWWWWW",
+    "WWWWWWWW__________WWWWWWWW",
+    "WWWWWWWWWWWWWWWWWWWWWWWWWW"
+  ],
+  "notes": [
+    "West Sluice (4,9) and East Sluice (21,8) -> story floods (5,6) and (20,6).",
+    "East lower bridge (17..21,13..14) is washed out -> open water W.",
+    "Central Dike boss Gray Marquis (12,5); walkable pillar perches L along dike."
+  ]
+}

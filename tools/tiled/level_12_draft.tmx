@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="26" height="20" tilewidth="16" tileheight="16" infinite="0">
+ <tileset firstgid="1" source="FE8_Village.tsx" />
+ <layer name="Main" width="26" height="20">
+  <data encoding="base64" compression="zlib">eJytVcsNwjAMzUdM0e6BuHAJ7MIkwBopQ8C1RYzCFHDAIbJoXDvph8OT60/8YqeJnVHKAVqlVAfwgKdO0ajUn9Mdky/4vR7GPnQKyS9y070xsSsjA9dyvlKdtOam17fSWtRzPcY+cmuxL6hzdefiub1wPuzF2LMvxe/Ad4V93HQqT4AzY18ia+CqTCqRh9qXSM6GPP/iqAXbVv9wGIG59UzlmVtPkEcdEfQX4L3wHDnbxsb7sDdRVqDXgLWdf47S/UCOnESe4vtGvsN9ondPQp9z6vvGvVdjIfUFdfz2JNbDWTSAix3OCQrMRe39fNI+WsjfAe623MMcMJ/L/AtTeyTN4e9c0MOe4drSXOV0bqYEfAAYLQN1</data>
+ </layer>
+ <objectgroup name="Labels">
+  <object id="1" name="南巡站取账" x="112" y="288" width="16" height="16" />
+  <object id="2" name="桥头哨位" x="256" y="224" width="16" height="16" />
+  <object id="3" name="石滩哨位" x="128" y="208" width="16" height="16" />
+  <object id="4" name="朔恩" x="80" y="96" width="16" height="16" />
+  <object id="5" name="北岸安全区" x="80" y="32" width="16" height="16" />
+ </objectgroup>
+</map>

@@ -57,7 +57,10 @@ func _ready() -> void:
 	var start := InputEventAction.new()
 	start.action = "start"
 	start.pressed = true
-	bm.handle_input(start)
+	for _i in range(4):
+		if bm.state != BattleManager.State.DIALOGUE:
+			break
+		bm.handle_input(start)
 	check(reyn.team == 0 and reyn.talk.is_empty() and te.talk == "伊萨尔", "recruitment consumes only the matching talk request")
 	check(bm.state == BattleManager.State.CANTO_MOVING and bm.selected_unit == te and te.canto_remaining == 2,
 		"Flourish immediately enters Canto with the remaining movement")

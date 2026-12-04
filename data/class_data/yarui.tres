@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="ClassData" format=3]
+
+[ext_resource type="Script" path="res://scripts/class_data.gd" id="1_class"]
+[ext_resource type="Texture2D" path="res://assets/graphics/Character Portrait/yarui.png" id="2_portrait"]
+[ext_resource type="Script" path="res://scripts/skill.gd" id="3_skill"]
+[ext_resource type="Resource" path="res://data/skills/clear_insight.tres" id="4_insight"]
+[ext_resource type="Resource" path="res://data/affinity/light.tres" id="5_affinity"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_portrait"]
+atlas = ExtResource("2_portrait")
+region = Rect2(0, 0, 96, 80)
+filter_clip = true
+
+[resource]
+script = ExtResource("1_class")
+job_name = "誓司"
+job_info = "看守灰桦家誓录的轻装光魔法行者，可用「明鉴」照破邻接敌军的地形回避。"
+class_card = SubResource("AtlasTexture_portrait")
+affinity = ExtResource("5_affinity")
+cap_hp = 46
+cap_str = 14
+cap_mag = 24
+cap_skl = 24
+cap_spd = 23
+cap_luk = 30
+cap_def_h = 16
+cap_res = 26
+growths_hp = 60
+growths_str = 10
+growths_mag = 55
+growths_skl = 55
+growths_spd = 50
+growths_luk = 50
+growths_def_h = 20
+growths_res = 65
+skills = Array[ExtResource("3_skill")]([ExtResource("4_insight")])

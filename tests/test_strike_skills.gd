@@ -3,6 +3,8 @@ extends "res://tests/test_case.gd"
 const SOL := preload("res://data/skills/sol.tres")
 const LETHALITY := preload("res://data/skills/lethality.tres")
 const ASTRA := preload("res://data/skills/astra.tres")
+const KEEP_EDGE := preload("res://data/skills/keep_edge.tres")
+const SWORD_GUARD := preload("res://scripts/battle_sword_guard.gd")
 
 class PresentationProbe extends Node:
 	var names: Array[String] = []
@@ -80,8 +82,39 @@ func _ready() -> void:
 	check(captions.count("流星雨") == 1 and captions.count("6") == 2 and full.damages.is_empty(),
 		"map mode displays Astra and both hits without using the full scene")
 	check(actor.current_weapon == null and enemy.hp == 58, "Astra stops when the weapon breaks")
+	Global.map_battle_enabled = false
+	await _check_sword_guard(bm, full)
 	Global.map_battle_enabled = previous_mode
 	quit(1 if failures else 0)
+
+func _check_sword_guard(bm: BattleManager, full: PresentationProbe) -> void:
+	var actor := _unit("存锋测试", 0, Vector2i.ZERO)
+	var enemy := _unit("反击测试", 1, Vector2i.RIGHT)
+	actor.max_hp = 100
+	actor.hp = actor.max_hp
+	enemy.hp = enemy.max_hp
+	actor.spd = 12
+	enemy.spd = 12
+	actor.personal_skills.assign([KEEP_EDGE])
+	var sword := _equip(actor, 10)
+	var counter_weapon := _equip(enemy, 10)
+	counter_weapon.is_brave = true
+	bm.units.assign([actor, enemy])
+	var counter_damage := BattleCalculator.calculate_damage(enemy, actor)
+	full.damages.clear()
+	full.names.clear()
+	await bm.combat.execute_attack(actor, enemy)
+	check(full.damages.size() == 3 and full.damages.slice(1) == [maxi(counter_damage - 3, 0), counter_damage],
+		"Keep Edge reduces only the first successful counter by three")
+	check(full.names == ["存锋"], "Keep Edge shows the defending sword user's activation exactly once")
+	var enemy_initiated := SWORD_GUARD.new(enemy)
+	enemy_initiated.record_hit(actor, sword)
+	check(enemy_initiated.consume_counter_guard(enemy, actor) == null, "Keep Edge never arms on defense")
+	var melee := SWORD_GUARD.new(actor)
+	check(melee.consume_counter_guard(enemy, actor) == null, "without a sword hit no counter damage is reduced")
+	sword.weapon_type = Weapon.WeaponType.LANCE
+	melee.record_hit(actor, sword)
+	check(melee.consume_counter_guard(enemy, actor) == null, "a nonsword hit cannot arm Keep Edge")
 
 func _unit(unit_name: String, team: int, cell: Vector2i) -> Unit:
 	var unit := Unit.new()

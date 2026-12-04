@@ -1,40 +1,22 @@
 extends Level
 
 const DIALOGUE := preload("res://scripts/chapter_dialogue.gd")
+const LAYOUTS := preload("res://scene/level/chapter_layouts.gd")
+const ROSTER := preload("res://scene/level/chapter_roster.gd")
 const RULES := preload("res://scene/level/chapter_rules.gd")
 const MAP_EVENT_SCRIPT := preload("res://scripts/map_event.gd")
 const ACTION_REINFORCE_SCRIPT := preload("res://scripts/action_reinforce.gd")
+const PROLOGUE_OPENING := preload("res://scene/level/level_0/prologue_opening.gd")
+const SECRET_BOOK_TRES := preload("res://data/items/fe8/secret_book.tres")
+var chapter := 0
 var story := DIALOGUE.new(0)
 @onready var enemy_node: Node2D = $Units/Enemy
 
 func _setup_units() -> void:
-	_setup_player_unit()
-	_setup_enemies()
+	ROSTER.build(self, LAYOUTS.get_layout(chapter, SaveManager.is_hard_difficulty()))
 	##支援系统测试（5G）：预置 1 点支援值——忒与伊萨尔相邻即可触发"支援"升 C（对话内容 "1"）
 	##正式门槛按支援对在 data/support/te_isar.tres 里配置（共同出战一章 +1 点）
 	SupportStore.add_points("忒", "伊萨尔", 1)
-
-
-func _setup_player_unit() -> void:
-	var player: Unit = $Units/Te
-	##武器不再单独 new：Unit 进树时 _own_inventory 会把 current_weapon
-	##归位到背包内的铁弓实例（攻击扣耐久与 UI 显示才是同一把武器）
-	player.global_position = Vector2(player.cell) * Global.TILE_SIZE
-	battle_manager.add_unit(player)
-
-
-func _setup_enemies() -> void:
-	for enemy in enemy_node.get_children():
-		enemy.cell = Vector2i(enemy.global_position) / Global.TILE_SIZE
-		##场景摆放的敌人默认配铁斧，属性可在检查器里按实例单独调整
-		if enemy.inventory.is_empty() and enemy.can_use_weapon(Weapon.WeaponType.AXE):
-			var axe := _create_iron_axe()
-			##P0-2：装备并入背包统一走 Unit 接口（add_item + equip_item 保持不变量）
-			enemy.add_item(axe)
-			enemy.equip_item(axe)
-		battle_manager.add_unit(enemy)
-	#_create_enemy(Vector2i(5, 5), "山贼", _create_iron_axe(), 18, 6, 3, 2, 3)
-	#_create_enemy(Vector2i(6, 7), "山贼", _create_iron_axe(), 18, 6, 3, 2, 3)
 
 
 func get_talk_dialogue(unit: Unit, target: Unit) -> Dictionary:
@@ -44,7 +26,24 @@ func get_talk_dialogue(unit: Unit, target: Unit) -> Dictionary:
 	return {}
 
 func get_opening_dialogue() -> Dictionary:
-	return story.collect(["驿站没点灯"])
+	return story.collect(["驿站没点灯/进门", "驿站没点灯/围堵", "驿站没点灯/饮药", "驿站没点灯/北林"])
+
+
+func _start_level_flow() -> void:
+	await PROLOGUE_OPENING.play(self, story)
+
+
+func get_village_reward(cell: Vector2i) -> Item:
+	if cell == Vector2i(-2, -2):
+		return SECRET_BOOK_TRES
+	return super.get_village_reward(cell)
+
+
+func get_village_dialogue(cell: Vector2i, unit: Unit) -> Dictionary:
+	if cell == Vector2i(-2, -2):
+		var branch := "荒沙驿站民居/伊萨尔访问" if unit != null and unit.unit_id == &"isar" else "荒沙驿站民居/忒访问"
+		return story.collect([branch])
+	return {}
 
 func get_ending_dialogue() -> Dictionary:
 	return story.collect(["两壶水"])

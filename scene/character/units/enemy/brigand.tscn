@@ -8,18 +8,19 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_71hhi"]
 shader = ExtResource("2_ctso3")
+shader_parameter/team = 1
 shader_parameter/grayscale = false
 shader_parameter/red_tint = false
 shader_parameter/remove_background = true
 
 [node name="Brigand" type="Node2D" unique_id=2028581135]
 script = ExtResource("1_g0vfb")
-class_data = ExtResource("4_class")
 unit_name = "依玻尔慝山贼"
 info = "地区盘头蛇"
 team = 1
-rank_axe = 0
+class_data = ExtResource("4_class")
 con = 11
+rank_axe = 0
 battle_frames = ExtResource("2_1rlg1")
 
 [node name="MapSprite2D" type="AnimatedSprite2D" parent="." unique_id=1848687586]

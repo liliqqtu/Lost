@@ -22,6 +22,7 @@ ConvoyStore="*res://scripts/convoy_store.gd"
 SupportStore="*res://scripts/support_store.gd"
 SaveManager="*res://scripts/save_manager.gd"
 SceneTransition="*res://scripts/scene_transition.gd"
+AudioManager="*res://scripts/audio_manager.gd"
 
 [display]
 
@@ -32,6 +33,17 @@ window/stretch/mode="canvas_items"
 [dotnet]
 
 project/assembly_name="仿徨"
+
+[file_customization]
+
+folder_colors={
+"res://assets/": "green",
+"res://scene/": "red"
+}
+
+[gui]
+
+theme/custom_font="res://assets/fonts/default_font.tres"
 
 [input]
 

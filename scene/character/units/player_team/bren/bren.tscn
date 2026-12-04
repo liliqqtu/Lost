@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://db8bh81fjlex2"]
+
+[ext_resource type="PackedScene" uid="uid://cx0lkcbo2loqh" path="res://scene/character/unit.tscn" id="1_unit"]
+[ext_resource type="Resource" path="res://data/class_data/fighter_m.tres" id="3_class"]
+[ext_resource type="SpriteFrames" uid="uid://lhv34h2bq8cm" path="res://data/map_sprite_frames/Fighter_M_map_sprite.tres" id="4_map"]
+[ext_resource type="SpriteFrames" path="res://data/battle_animation_tres/Fighter_M_frames.tres" id="5_battle"]
+[ext_resource type="Script" uid="uid://ki2tfb5awnwe" path="res://scripts/item.gd" id="6_item"]
+[ext_resource type="Resource" path="res://data/items/fe8/iron_axe.tres" id="7_weapon"]
+[ext_resource type="Resource" uid="uid://d1dvhals2hcah" path="res://data/items/fe8/vulnerary.tres" id="8_heal"]
+
+[node name="Bren" unique_id=129071111 instance=ExtResource("1_unit")]
+unit_name = "布伦"
+unit_id = &"bren"
+info = "常年在南山伐木烧炭的柴夫"
+class_data = ExtResource("3_class")
+lv = 4
+max_hp = 29
+hp = 29
+str = 11
+skl = 7
+spd = 7
+def_h = 6
+res = 1
+luk = 4
+con = 11
+inventory = Array[ExtResource("6_item")]([ExtResource("7_weapon"), ExtResource("8_heal")])
+rank_axe = 3
+weapon_xp = {
+2: 31
+}
+battle_frames = ExtResource("5_battle")
+
+[node name="MapSprite2D" parent="." index="0" unique_id=1848687586]
+sprite_frames = ExtResource("4_map")
+
+[node name="hp" type="ProgressBar" parent="." index="1" unique_id=334072046]
+custom_maximum_size = Vector2(-1, 2)
+offset_top = 14.0
+offset_right = 16.0
+offset_bottom = 16.0
+show_percentage = false

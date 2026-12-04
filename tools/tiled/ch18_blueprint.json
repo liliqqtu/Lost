@@ -1,0 +1,45 @@
+{
+  "chapter": 18,
+  "title": "渡口不认印",
+  "width": 24,
+  "height": 20,
+  "legend": {
+    "W": "broad river",
+    ".": "meadow / shore grass",
+    ",": "packed dirt path / ferry road",
+    "=": "military stone causeway",
+    "_": "stone quay / mooring deck",
+    "#": "masonry fortification wall",
+    "C": "supply barricade / crate",
+    "B": "military plank bridge",
+    "R": "isolated broken shoal turf (4..6, 8..9)",
+    "T": "trees / backshore woodland"
+  },
+  "area_grid": [
+    "TT..,,,,..,,,,...===..TT",
+    "T...,..,...,,...====..T.",
+    "....,,,,..,,....===....,",
+    "T..T......,,,..#_===#...",
+    "..T...T..,,,,..======...",
+    ".....T...,,,,..======...",
+    ".........,_,,..======...",
+    "WWWWWWWWWWWWWWWWBBWWWWWW",
+    "WWWWRRRWWWWWWWWWBBWWWWWW",
+    "WWWWRRRWWWWWWWWWBBWWWWWW",
+    "WWWWWWWWWWWWWWWWBBWWWWWW",
+    "T.T......,_.....===_...T",
+    ".T.T..#.#,,,...====,...T",
+    "T..T..#__,====,====,....",
+    "..T...#__,=======,,.....",
+    "......#___=======,....TT",
+    ".TT.....,========,....T.",
+    "..T......,======,......T",
+    "....T....,======,.......",
+    "TTTTTTTTT========TTTTTTT"
+  ],
+  "notes": [
+    "Broken shoal R at (4..6,8..9) holds stranded_elder at (5,8).",
+    "South Mooring (10,11), North Mooring (10,6), Military Bridge (16..17,7..10), Boss (16,4).",
+    "Downstream Towrope _ at (20,11) on SE bend; Shuluo perched in backshore woods (4,14)."
+  ]
+}

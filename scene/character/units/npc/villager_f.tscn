@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scene/character/units/npc/villager.tscn" id="1_unit"]
+[ext_resource type="SpriteFrames" path="res://data/map_sprite_frames/Villager_F_map_sprite.tres" id="2_map"]
+[ext_resource type="SpriteFrames" path="res://data/battle_animation_tres/Villager_F_frames.tres" id="3_battle"]
+
+[node name="VillagerF" instance=ExtResource("1_unit")]
+battle_frames = ExtResource("3_battle")
+
+[node name="MapSprite2D" parent="." index="0"]
+sprite_frames = ExtResource("2_map")

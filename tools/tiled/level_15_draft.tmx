@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="24" height="20" tilewidth="16" tileheight="16" infinite="0">
+ <tileset firstgid="1" source="FE8_Castle.tsx" />
+ <layer name="Main" width="24" height="20">
+  <data encoding="base64" compression="zlib">eJydlT0OwjAMhV1zAn7Ow9KhzNwAOBcDI+IYiI1K/TkBnIRYdVTj2iR0eIocl9eXL0a9A8ApqAq6FQAHBDiivXr9hqX7VO+C774Y3vEM62YBsHbk9TscRP0eR9XFkJv8S/ZfhudXjiiX1Y/+1G9xrGvOvedzSP+t4UOZPO+OM3fMKvqX7F8p/7OTs8FvT113Kr/m/4sP9VvHy3qP5p+aH8n3V+6oN075y/u3dMDpGWoj140za/7yt1bG3tizckX2mr/HV3rpZyI3mYfOUcF0/uf4W2d6cGbJ/2pwbFWdO0O1w18ybEQ+635zZl/yv2TwsVh4/in+Vj5rPj0+mn/O/f6TPzX/c9XwOTV/+j+/cP4qs/W8H/mnVIrv3A7S9Z3rl1J8Ru/n9rU+m2codg==</data>
+ </layer>
+ <objectgroup name="Labels">
+  <object id="1" name="弓库防线" x="96" y="48" width="16" height="16" />
+  <object id="2" name="北院墙缺口" x="272" y="0" width="32" height="16" />
+  <object id="3" name="马厩偏门" x="48" y="208" width="16" height="16" />
+  <object id="4" name="外街撤离点" x="16" y="272" width="16" height="16" />
+  <object id="5" name="正院门接管" x="352" y="160" width="16" height="16" />
+ </objectgroup>
+</map>

@@ -3,6 +3,7 @@ extends RefCounted
 
 const Actions = preload("res://scripts/battle_animation_actions.gd")
 const MAP_FX := preload("res://scripts/map_combat_fx.gd")
+const COMBAT_AUDIO := preload("res://scripts/combat_audio.gd")
 
 
 ## 战斗画面附加特效与辅助特写（自 battle_animation.gd 分包，严格保持单文件 500 行以内）：
@@ -51,8 +52,11 @@ func show_exp(parent: Node2D, old_exp: int, new_exp: int) -> void:
 	var tween := parent.create_tween()
 	tween.tween_method(func(val: float):
 		if _exp_box != null:
+			var displayed := str(int(val))
+			if label.text != displayed:
+				AudioManager.play_se(AudioCatalog.SE_EXP_TICK, 0.0, 0.09, -12.0)
 			bar.value = val
-			label.text = str(int(val)), float(old_v), float(new_v), fill_time)
+			label.text = displayed, float(old_v), float(new_v), fill_time)
 	await tween.finished
 	await parent.get_tree().create_timer(EXP_STAY).timeout
 	_exp_box.visible = false
@@ -94,7 +98,7 @@ func play_boss_defeat_fx(parent: Node2D, sprite: AnimatedSprite2D) -> void:
 
 
 ## 播放法杖治愈特写（神职人员举杖施法 -> 治愈光环升腾 -> 同伴生命回复）
-func play_staff_heal(ba: Node2D, caster: Unit, target: Unit, _staff: Weapon, heal_amount: int) -> void:
+func play_staff_heal(ba: Node2D, caster: Unit, target: Unit, staff: Weapon, heal_amount: int) -> void:
 	ba.player_unit = caster
 	ba.enemy_unit = target
 	ba.player_display_hp = caster.hp
@@ -123,6 +127,7 @@ func play_staff_heal(ba: Node2D, caster: Unit, target: Unit, _staff: Weapon, hea
 		ba.player_anim.frame = 0
 		ba.player_anim.play()
 
+	COMBAT_AUDIO.play_staff(staff)
 	# 2. 目标处播放治愈光效（目标在右侧，需水平翻转对齐目标同伴脚下）
 	if ba.magic_anim.sprite_frames != null and ba.magic_anim.sprite_frames.has_animation(&"heal"):
 		ba.magic_anim.animation = &"heal"
@@ -133,6 +138,8 @@ func play_staff_heal(ba: Node2D, caster: Unit, target: Unit, _staff: Weapon, hea
 		await ba.get_tree().create_timer(0.35).timeout
 
 	# 3. 目标血量增长与受击闪白明灭
+	if heal_amount > 0:
+		AudioManager.play_se(AudioCatalog.SE_HP_RECOVERY)
 	var new_hp := mini(target.hp + heal_amount, target.max_hp)
 	ba._set_display_hp(target, new_hp)
 	ba._flash_white(ba.enemy_anim, 2)
@@ -168,6 +175,7 @@ func play_dance_refresh(ba: Node2D, dancer: Unit, target: Unit, _action_label: S
 	ba.enemy_terrain.texture = ba.DEFAULT_TERRAIN
 	await ba.get_tree().create_timer(ba.INTRO_DELAY).timeout
 
+	AudioManager.play_se(AudioCatalog.SE_DANCE)
 	var anim := &"refresh"
 	if ba.player_anim.sprite_frames != null:
 		if ba.player_anim.sprite_frames.has_animation(&"dance"):

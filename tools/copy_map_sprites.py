@@ -1,6 +1,9 @@
 import os
 import shutil
 
+from PIL import Image
+from scripts.map_idle_sheets import pad_legacy_idle
+
 repo_dir = r"E:\Dream\资源\FE-Repo-main\FE-Repo-main\Map Sprites"
 dest_dir = r"E:\Dream\Lost\assets\graphics\map spirt"
 
@@ -97,7 +100,13 @@ for tag, s_name, w_name in manifest:
     s_dst = os.path.join(dest_dir, s_name)
     w_dst = os.path.join(dest_dir, w_name)
     
-    shutil.copy2(s_src, s_dst)
+    with Image.open(s_src) as stand_sheet:
+        if stand_sheet.size == (16, 48):
+            pad_legacy_idle(stand_sheet).save(s_dst)
+        elif stand_sheet.size == (16, 96):
+            shutil.copy2(s_src, s_dst)
+        else:
+            raise ValueError(f"Unexpected idle sheet size for {s_name}: {stand_sheet.size}")
     shutil.copy2(w_src, w_dst)
     copied_count += 2
 

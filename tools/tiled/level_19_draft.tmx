@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="27" height="22" tilewidth="16" tileheight="16" infinite="0">
+ <tileset firstgid="1" source="FE8_Village.tsx" />
+ <layer name="Main" width="27" height="22">
+  <data encoding="base64" compression="zlib">eJy1VstRxDAMdZzJNaUsRYRGljttbAF0kAxwcxHsAJ3QB9ZEDz80EjHDcNBIluWn6Lu75JRuK61DSluqvNK10ktSvZ5Flvslt/uSd5pykwUH9yIzHjj7Ae6qsr3HGfgfQ5M9vCX/jOPh3hsC/gPJng3whMt33VTdXOmUd3nS7wUvqr+r8lnthcN+1jPuoS9Uh1Xx+M3J+EE9PH3EgcN5vWpc8j3Ru8uw52l24o044i5UJ+Ge/dn4Rw574zppvr16Hb0v6p/zY2vM+Z8pLu7viXAifyW3OCMfkCfqI69evXEdxWTlnnpFfch9zbjQo06zUy/eQxaf59qbU2+uvfn+mi/aDzaeLR3vE5ytr4vG9Dim9FTpeWz7yuvHXj/Yw7ZmonutPt4qvY/f39m4ev1sqc2f3Vtsz+9659TjUR8yvuzDJff3Y8TZB/ehrRfi/Etc0Zz9R72iHNp64Xfdmy+ev16/0Rkcfe/ZRf9HcF6yg+vY8zv+3/Ib3F77T0sYL7o=</data>
+ </layer>
+ <objectgroup name="Labels">
+  <object id="1" name="北口移桩" x="144" y="80" width="16" height="16" />
+  <object id="2" name="北口横桩" x="160" y="80" width="16" height="16" />
+  <object id="3" name="北口会合" x="224" y="96" width="16" height="16" />
+  <object id="4" name="东口开侧门" x="352" y="192" width="16" height="16" />
+  <object id="5" name="粮栈侧门" x="352" y="176" width="16" height="16" />
+  <object id="6" name="东口会合" x="336" y="128" width="16" height="16" />
+  <object id="7" name="粮车甲" x="256" y="128" width="16" height="16" />
+  <object id="8" name="粮车乙" x="288" y="128" width="16" height="16" />
+  <object id="9" name="海涅" x="256" y="160" width="16" height="16" />
+  <object id="10" name="山口栅门" x="272" y="32" width="16" height="16" />
+  <object id="11" name="山口交接" x="272" y="16" width="16" height="16" />
+ </objectgroup>
+</map>

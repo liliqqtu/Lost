@@ -1,0 +1,36 @@
+{
+  "width": 24,
+  "height": 18,
+  "legend": {
+    "#": "castle_wall",
+    "_": "vault_teal_floor",
+    "f": "hall_blue_floor",
+    "r": "gold_rug",
+    "p": "pillar",
+    "s": "stairs",
+    "g": "side_gate",
+    ".": "grass",
+    ",": "dirt_slope_road",
+    "T": "fir_tree"
+  },
+  "area_grid": [
+    "##################TTTTTT",
+    "#ffffffffffffffff#TTT..T",
+    "#ffffffffffffffff#T....T",
+    "#ffpffpffffpfpfff#..T...",
+    "#####s######ss####....T.",
+    "#_____#fffff___ff#TT....",
+    "#__rr_#ff_###_####,....T",
+    "#__rr_ffffffffff_#,....T",
+    "#_____##f#__#ffff#,..T..",
+    "#_____#ffffffffff#.....T",
+    "####s##ffffffffpf#...TTT",
+    "#ffffffffffffffffg,,..TT",
+    "#ffpffffffffpfpffg,,..TT",
+    "#ffffffffffffffff#..,,,T",
+    "#ffffffffffffffff#..,,,.",
+    "##################TT,,..",
+    "TTTT...TT...TTTTT..TT,,.",
+    "TTTTT.....TTTTTTT..TTT,,"
+  ]
+}

@@ -11,6 +11,8 @@
 [sub_resource type="Theme" id="Theme_shop"]
 default_font_size = 10
 
+[sub_resource type="FontFile" id="FontFile_text"]
+
 [node name="Shop" type="Control" unique_id=1493221251]
 layout_mode = 3
 anchors_preset = 15
@@ -46,6 +48,7 @@ offset_left = 8.0
 offset_top = 53.0
 offset_right = 80.0
 offset_bottom = 65.0
+theme_override_fonts/font = SubResource("FontFile_text")
 text = "武器店"
 
 [node name="Gold" type="Label" parent="." unique_id=758339028]
@@ -54,6 +57,7 @@ offset_left = 120.0
 offset_top = 53.0
 offset_right = 230.0
 offset_bottom = 65.0
+theme_override_fonts/font = SubResource("FontFile_text")
 text = "0 G"
 horizontal_alignment = 2
 
@@ -77,6 +81,7 @@ offset_left = 8.0
 offset_top = 149.0
 offset_right = 240.0
 offset_bottom = 160.0
+theme_override_fonts/font = SubResource("FontFile_text")
 theme_override_font_sizes/font_size = 8
 text = "Z确定 X返回 R说明"
 
@@ -96,6 +101,7 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 13.0
 theme_override_colors/font_color = Color(0.16, 0.16, 0.16, 1)
+theme_override_fonts/font = SubResource("FontFile_text")
 text = "买入"
 
 [node name="Second" type="Label" parent="Choices" unique_id=1017231705]
@@ -104,6 +110,7 @@ offset_left = 46.0
 offset_right = 86.0
 offset_bottom = 13.0
 theme_override_colors/font_color = Color(0.16, 0.16, 0.16, 1)
+theme_override_fonts/font = SubResource("FontFile_text")
 text = "卖出"
 
 [node name="Third" type="Label" parent="Choices" unique_id=1054052815]
@@ -112,6 +119,7 @@ offset_left = 92.0
 offset_right = 132.0
 offset_bottom = 13.0
 theme_override_colors/font_color = Color(0.16, 0.16, 0.16, 1)
+theme_override_fonts/font = SubResource("FontFile_text")
 text = "离开"
 
 [node name="Cursor" parent="." unique_id=457539451 instance=ExtResource("5")]

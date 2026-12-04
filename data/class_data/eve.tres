@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="ClassData" format=3]
+
+[ext_resource type="Script" path="res://scripts/class_data.gd" id="1_class"]
+[ext_resource type="Texture2D" path="res://assets/graphics/Character Portrait/eve.png" id="2_portrait"]
+[ext_resource type="Script" path="res://scripts/skill.gd" id="3_skill"]
+[ext_resource type="Resource" path="res://data/skills/hold_string.tres" id="4_hold"]
+[ext_resource type="Resource" path="res://data/affinity/ice.tres" id="5_affinity"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_portrait"]
+atlas = ExtResource("2_portrait")
+region = Rect2(0, 0, 96, 80)
+filter_clip = true
+
+[resource]
+script = ExtResource("1_class")
+job_name = "弓师"
+job_info = "洛汀北院的教弓士，善用长弓扼守要道，未动待机后可用「留弦」稳住第一箭命中。"
+class_card = SubResource("AtlasTexture_portrait")
+is_promoted = true
+affinity = ExtResource("5_affinity")
+cap_hp = 58
+cap_str = 25
+cap_mag = 12
+cap_skl = 30
+cap_spd = 28
+cap_luk = 30
+cap_def_h = 22
+cap_res = 20
+growths_hp = 70
+growths_str = 45
+growths_mag = 5
+growths_skl = 60
+growths_spd = 50
+growths_luk = 45
+growths_def_h = 30
+growths_res = 25
+skills = Array[ExtResource("3_skill")]([ExtResource("4_hold")])

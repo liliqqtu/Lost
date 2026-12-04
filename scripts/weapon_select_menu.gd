@@ -170,6 +170,7 @@ func close() -> void:
 
 func handle_input(event: InputEvent) -> void:
 	if weapons.is_empty():
+		AudioManager.play_se(AudioCatalog.UI_INVALID)
 		cancelled.emit()
 		return
 	if event.is_action_pressed("ui_up"):
@@ -179,12 +180,15 @@ func handle_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("yes"):
 		_confirm()
 	elif event.is_action_pressed("no"):
+		AudioManager.play_se(AudioCatalog.UI_CANCEL)
 		cancelled.emit()
 
 
 func _cycle_index(dir: int) -> void:
 	if weapons.is_empty():
 		return
+	if weapons.size() > 1:
+		AudioManager.play_se(AudioCatalog.UI_MOVE)
 	_index = wrapi(_index + dir, 0, weapons.size())
 	_cursor.position = Vector2(0, 12 + _index * 16)
 	_update_preview_stats()
@@ -192,11 +196,14 @@ func _cycle_index(dir: int) -> void:
 
 func _confirm() -> void:
 	if _index < 0 or _index >= weapons.size():
+		AudioManager.play_se(AudioCatalog.UI_INVALID)
 		return
 	var selected_weapon := weapons[_index]
 	if not _can_weapon_attack(selected_weapon):
+		AudioManager.play_se(AudioCatalog.UI_INVALID)
 		print("该武器无法攻击任何目标！")
 		return
+	AudioManager.play_se(AudioCatalog.UI_CONFIRM)
 	weapon_confirmed.emit(selected_weapon)
 
 
@@ -285,10 +292,14 @@ func _calc_stats_for_weapon(w: Weapon) -> Dictionary:
 	var magic := w.weapon_type in [Weapon.WeaponType.ANIMA, Weapon.WeaponType.LIGHT, Weapon.WeaponType.DARK]
 	var support := SupportStore.get_support_bonus(preview, context)
 	var terrain_avoid := Global.get_terrain_bonus(Pathfinder.get_terrain_name(tile_map, unit.cell))["avoid"] as int if tile_map != null else 0
+	if bool(unit.get_meta("clear_insight_halved", false)):
+		@warning_ignore("integer_division")
+		terrain_avoid = terrain_avoid / 2
+	var hold_hit := 15 if BattleCalculator.is_hold_string_ready(unit, w) else 0
 	var stats := {
 		"atk": (preview.get_effective_mag(context) if magic else preview.get_effective_str(context)) + w.might,
 		"crit": maxi(0, w.crit + int(preview.get_effective_skl(context) / 2) + int(support.crit)),
-		"hit": w.hit + preview.get_effective_skl(context) * 2 + int(preview.get_effective_luk(context) / 2) + int(support.hit),
+		"hit": w.hit + hold_hit + preview.get_effective_skl(context) * 2 + int(preview.get_effective_luk(context) / 2) + int(support.hit),
 		"avoid": maxi(0, BattleCalculator.get_attack_speed(preview, context) * 2 + preview.get_effective_luk(context) + terrain_avoid + int(support.avoid)),
 	}
 	preview.free()

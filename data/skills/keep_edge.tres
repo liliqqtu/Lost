@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Skill" format=3]
+
+[ext_resource type="Script" path="res://scripts/skill.gd" id="1_skill"]
+[ext_resource type="Texture2D" path="res://assets/graphics/skill/存锋.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_skill")
+skill_id = &"keep_edge"
+display_name = "存锋"
+icon = ExtResource("2_icon")
+description = "主动用剑命中后，本次交战中首次命中的敌方反击少造成3点伤害，最低减至0。"

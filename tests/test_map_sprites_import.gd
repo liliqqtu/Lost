@@ -1,6 +1,8 @@
 extends SceneTree
 
 const SPRITE_DIR := "res://assets/graphics/map spirt/"
+const FRAMES_DIR := "res://data/map_sprite_frames/"
+const IDLE_REGIONS := [Rect2(0, 0, 16, 32), Rect2(0, 32, 16, 32), Rect2(0, 64, 16, 32)]
 
 const SPRITES_MANIFEST: Array[Dictionary] = [
 	{"job": "Archer-Base[F]", "stand": "Archer (F) {IS}-stand.png", "walk": "Archer (F) {IS}-walk.png"},
@@ -90,7 +92,7 @@ func _init() -> void:
 		if stand_tex == null:
 			push_error("FAILED: Could not load stand texture for %s: %s" % [job, stand_path])
 			failed_count += 1
-		elif stand_tex.get_width() <= 0 or stand_tex.get_height() <= 0:
+		elif stand_tex.get_size() != Vector2(16, 96):
 			push_error("FAILED: Invalid dimensions for stand texture %s: %s" % [job, str(stand_tex.get_size())])
 			failed_count += 1
 		else:
@@ -106,10 +108,33 @@ func _init() -> void:
 		else:
 			verified_count += 1
 
-	print("Verification summary: %d textures verified, %d failed." % [verified_count, failed_count])
+	failed_count += _verify_idle_frames()
+	print("Verification summary: %d textures verified, %d errors." % [verified_count, failed_count])
 	if failed_count > 0:
 		push_error("TEST FAILED with %d errors" % failed_count)
 		quit(1)
 	else:
-		print("--- Test Passed: All 71 jobs (142 textures) imported and verified successfully! ---")
+		print("--- Test Passed: All map sprite resources verified. ---")
 		quit(0)
+
+
+func _verify_idle_frames() -> int:
+	var failures := 0
+	var checked := 0
+	for filename in DirAccess.get_files_at(FRAMES_DIR):
+		if not filename.ends_with(".tres"):
+			continue
+		checked += 1
+		var sprite_frames := load(FRAMES_DIR + filename) as SpriteFrames
+		if sprite_frames == null or not sprite_frames.has_animation(&"idle") or sprite_frames.get_frame_count(&"idle") == 0:
+			push_error("Missing idle animation in %s" % filename)
+			failures += 1
+			continue
+		for index in range(sprite_frames.get_frame_count(&"idle")):
+			var texture := sprite_frames.get_frame_texture(&"idle", index) as AtlasTexture
+			if texture == null or texture.atlas == null or texture.atlas.get_size() != Vector2(16, 96) \
+				or texture.region not in IDLE_REGIONS or texture.get_size() != Vector2(16, 32):
+				push_error("Invalid 16×32 idle frame %d in %s" % [index, filename])
+				failures += 1
+	print("Idle frame dimensions and slices verified for %d SpriteFrames resources." % checked)
+	return failures

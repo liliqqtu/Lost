@@ -1,18 +1,29 @@
 [gd_resource type="Resource" script_class="ClassData" format=3 uid="uid://b8f1nomad0001"]
 
 [ext_resource type="Script" uid="uid://b7tgj14glu46f" path="res://scripts/class_data.gd" id="1_class"]
-[ext_resource type="Texture2D" uid="uid://cpgiprf8hee02" path="res://assets/graphics/Class Card/忒_v1.png" id="1_ydai7"]
+[ext_resource type="Texture2D" uid="uid://6wf8q3imqpjl" path="res://assets/graphics/Class Card/Rath.png" id="2_cd66g"]
 [ext_resource type="Script" uid="uid://ya11tcahbnio" path="res://scripts/skill.gd" id="3_nkukt"]
 [ext_resource type="Resource" uid="uid://bp3mkp8hwdl41" path="res://data/skills/flourish.tres" id="4_wki4m"]
 [ext_resource type="Resource" uid="uid://caffireaff001" path="res://data/affinity/fire.tres" id="6_aff"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n2y3h"]
+atlas = ExtResource("2_cd66g")
+region = Rect2(0, 0, 96, 80)
 
 [resource]
 script = ExtResource("1_class")
 job_name = "游牧民"
 job_info = "在草原上驰骋弓的牧民，移动力优秀"
-class_card = ExtResource("1_ydai7")
+class_card = SubResource("AtlasTexture_n2y3h")
 affinity = ExtResource("6_aff")
-growths_spd = 40
+growths_hp = 75
+growths_str = 45
+growths_mag = 5
+growths_skl = 50
+growths_spd = 55
+growths_luk = 45
+growths_def_h = 25
+growths_res = 20
 cap_con = 15
 skills = Array[ExtResource("3_nkukt")]([ExtResource("4_wki4m")])
 mount_type = 1

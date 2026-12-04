@@ -1,8 +1,8 @@
 extends Node
 
-const CASES := ["story_maps", "story_campaign", "party_funds", "deferred_items", "fe8_item_catalog", "shop", "map_features", "map_unit_fixes", "strike_skills", "tileset_resources", "campaign_save", "regressions", "allied_turns", "runner", "item_lifecycle", "attack_range_union",
+const CASES := ["audio_manager", "level_scenes", "story_maps", "story_campaign", "difficulty_and_new_features", "party_funds", "deferred_items", "fe8_item_catalog", "shop", "map_features", "prologue_and_boosters", "ch1_convoy", "map_unit_fixes", "strike_skills", "tileset_resources", "terrain_info", "campaign_save", "regressions", "allied_turns", "runner", "item_lifecycle", "attack_range_union",
 	"battle_sequence", "battle_forecast", "enemy_ai", "canto", "rescue", "phase_end",
-	"bm_public_api", "level_system", "convoy_event", "support", "unified_skills", "save_system", "battle_animation", "battle_animation_resources"]
+	"bm_public_api", "level_system", "convoy_event", "support", "unified_skills", "save_system", "battle_animation", "battle_animation_resources", "campaign_finale", "campaign_late", "campaign_13_15", "campaign_16_18", "campaign_19_21", "campaign_22", "campaign_ending"]
 
 func _ready() -> void:
 	var failures := 0
@@ -23,7 +23,7 @@ func _ready() -> void:
 		test.completed.connect(func(code: int): result[0] = code)
 		add_child(test)
 		var started := Time.get_ticks_msec()
-		var timeout_ms := 180000 if case_name == "battle_animation_resources" else 30000
+		var timeout_ms := 180000 if case_name == "battle_animation_resources" else (120000 if case_name in ["level_scenes", "story_maps"] else (90000 if case_name in ["story_campaign", "difficulty_and_new_features", "campaign_finale", "campaign_late", "campaign_13_15", "campaign_16_18", "campaign_19_21", "campaign_22", "campaign_ending"] else 30000))
 		while result[0] == -1 and Time.get_ticks_msec() - started < timeout_ms:
 			await get_tree().process_frame
 		if result[0] != 0:

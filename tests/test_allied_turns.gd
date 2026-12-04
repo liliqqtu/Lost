@@ -46,6 +46,10 @@ func _ready() -> void:
 	check(path.has(healer.cell) and path.has(blocker.cell), "actual movement path passes through allies")
 	healer.team = 0
 	check(not bm.get_blocked_cells(player).has(healer.cell), "same-team blue unit permits passage")
+	fighter.hp -= 1
+	check("杖" in bm.staff_mgr.gather_menu_extras(healer) and fighter in bm.staff_mgr.get_heal_targets(healer, staff),
+		"blue healer can select a wounded green ally with the staff command")
+	fighter.hp += 1
 	healer.team = 2
 	check(not Pathfinder.can_stop_at(player, healer.cell, bm.units), "occupied friendly cell cannot be a destination")
 	bm.movement._select_unit(player)
@@ -87,8 +91,43 @@ func _ready() -> void:
 	phases.clear()
 	await bm.phases.start_enemy_phase()
 	check(phases == [1, 0], "green phase is skipped when all green units have been recruited")
+	await _check_fort_recovery()
 	print("ALLIED TURN FAILURES: ", failures)
 	quit(1 if failures else 0)
+
+func _check_fort_recovery() -> void:
+	var bm := BattleManager.new()
+	bm.tile_map = TileMapLayer.new()
+	bm.tile_map.tile_set = load("res://data/Tilesets/Abandoned_temple.tres") as TileSet
+	bm.cursor = Node2D.new()
+	add_child(bm.tile_map)
+	add_child(bm.cursor)
+	add_child(bm)
+	var player := _unit(0, 0)
+	var road_unit := _unit(0, 1)
+	var enemy := _unit(1, 2)
+	var ally := _unit(2, 3)
+	var carried := _unit(0, 4)
+	var defeated := _unit(0, 5)
+	bm.units.assign([player, road_unit, enemy, ally, carried, defeated])
+	bm.tile_map.set_cell(road_unit.cell, 0, Vector2i(26, 13))
+	for unit in [player, enemy, ally, carried, defeated]:
+		bm.tile_map.set_cell(unit.cell, 0, Vector2i(0, 30))
+		unit.max_hp = 20
+		unit.hp = 10
+	player.max_hp = 23
+	road_unit.hp = 5
+	enemy.has_acted = true
+	ally.hp = 18
+	ally.move = 0
+	carried.carried_by = player
+	defeated.hp = 0
+	await bm.phases.begin_battle()
+	check(player.hp == 14, "fort heals 20% of max HP rounded down at the start of the opening phase")
+	check(ally.hp == 18 and enemy.hp == 10, "opening player phase heals only blue units")
+	await bm.phases.start_enemy_phase()
+	check(enemy.hp == 14 and ally.hp == 20 and player.hp == 18, "each faction heals once at its own phase start and recovery caps at max HP")
+	check(road_unit.hp == 5 and carried.hp == 10 and defeated.hp == 0, "roads, rescued units and defeated units do not receive fort healing")
 
 func _unit(team: int, x: int) -> Unit:
 	var unit: Unit = load("res://scene/character/unit.tscn").instantiate()

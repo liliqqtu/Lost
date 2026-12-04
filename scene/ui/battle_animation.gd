@@ -2,6 +2,7 @@ extends Node2D
 
 const Actions = preload("res://scripts/battle_animation_actions.gd")
 const Playback = preload("res://scene/ui/battle_animation_playback.gd")
+const COMBAT_AUDIO := preload("res://scripts/combat_audio.gd")
 
 ##"""战斗动画场景脚本（阶段五 5A）：地图 -> 战斗画面切换的演出"""
 ##"""读取 BattleManager 传入的战斗序列数据渲染（与预览同源，禁止重新计算数值）"""
@@ -247,7 +248,10 @@ func play_strike(attacker: Unit, is_hit: bool, is_crit: bool, damage: int) -> vo
 	_strike_damage = damage
 	_impact_done = false
 	var atk_sprite := player_anim if attacker == player_unit else enemy_anim
-	if _is_magic_strike(attacker, atk_sprite):
+	var segmented_cast := _is_magic_strike(attacker, atk_sprite)
+	if not segmented_cast:
+		COMBAT_AUDIO.play_cast(attacker.current_weapon, Actions.distance_is_ranged(player_unit, enemy_unit))
+	if segmented_cast:
 		await _play_magic_strike(atk_sprite, is_crit)
 	elif atk_sprite.sprite_frames != null:
 		var action := Actions.attack(atk_sprite.sprite_frames, attacker,
@@ -339,6 +343,8 @@ func on_impact() -> void:
 	if _impact_done or _strike_def_sprite == null:
 		return
 	_impact_done = true
+	COMBAT_AUDIO.play_impact(_strike_attacker.current_weapon, _strike_is_hit, _strike_is_crit, _strike_damage,
+		Actions.distance_is_ranged(player_unit, enemy_unit))
 	if _strike_is_hit:
 		var new_hp := maxi(_get_display_hp(_strike_def_unit) - _strike_damage, 0)
 		_set_display_hp(_strike_def_unit, new_hp)

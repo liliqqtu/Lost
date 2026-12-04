@@ -1,0 +1,133 @@
+{
+  "profile": "abandoned_temple",
+  "reference_maps": [
+    "Ruins 1 (24x17; 6C 00 6D 6E).tmx",
+    "Ruins 2 (19x24; 6C 00 A3 6E).tmx",
+    "Ruins 3 (16x12; 6C 00 A3 6E).tmx",
+    "Ruins 4 (18x21; 6C 00 A3 6E).tmx",
+    "Ruins 5 (27x12; 6C 00 A3 6E).tmx",
+    "Ruins 6 (23x24; 6C 00 A3 6E).tmx",
+    "Ruins 7 (32x26; 6C 00 A3 6E).tmx",
+    "Ruins 8 (23x32; 6C 00 A3 6E).tmx",
+    "Nobles Evil Doers 4 (6C 00 A3 6E).tmx",
+    "Nobles Evil Doers 5 (6C 00 A3 6E).tmx",
+    "Nobles Evil Doers 6 (6C 00 A3 6E).tmx",
+    "Nobles Evil Doers 7 (6C 00 A3 6E).tmx",
+    "Nobles Evil Doers 8 (6C 00 A3 6E).tmx"
+  ],
+  "shadow_tables": {
+    "p1_floor_0": {
+      "none": [
+        [
+          26,
+          12
+        ],
+        [
+          26,
+          14
+        ]
+      ],
+      "w": [],
+      "n": [],
+      "nw": []
+    },
+    "p1_floor_1": {
+      "none": [
+        [
+          27,
+          14
+        ],
+        [
+          27,
+          13
+        ]
+      ],
+      "w": [],
+      "n": [],
+      "nw": []
+    },
+    "p3_floor_0": {
+      "none": [
+        [
+          14,
+          31
+        ],
+        [
+          15,
+          31
+        ]
+      ],
+      "w": [
+        [
+          14,
+          29
+        ],
+        [
+          15,
+          29
+        ]
+      ],
+      "n": [
+        [
+          15,
+          28
+        ]
+      ],
+      "nw": [
+        [
+          14,
+          30
+        ]
+      ]
+    },
+    "p3_floor_1": {
+      "none": [],
+      "w": [],
+      "n": [
+        [
+          22,
+          11
+        ]
+      ],
+      "nw": []
+    },
+    "p4_floor_0": {
+      "none": [
+        [
+          21,
+          14
+        ],
+        [
+          24,
+          15
+        ],
+        [
+          22,
+          14
+        ],
+        [
+          21,
+          15
+        ]
+      ],
+      "w": [
+        [
+          20,
+          14
+        ]
+      ],
+      "n": [
+        [
+          21,
+          13
+        ],
+        [
+          22,
+          13
+        ]
+      ],
+      "nw": []
+    }
+  },
+  "learned_blocks_count": 16
+}

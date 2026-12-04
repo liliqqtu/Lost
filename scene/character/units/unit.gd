@@ -8,6 +8,7 @@ const move_animation := {
 	Vector2i.RIGHT: "move_left"
 }
 const MAP_HP_BAR := preload("res://scene/character/units/unit_hp_bar.gd")
+const MAP_MOVEMENT_AUDIO := preload("res://scripts/map_movement_audio.gd")
 enum AIMode { ADVANCE, HOLD, ALERT }
 
 @export_group("身份与阵营")
@@ -61,6 +62,8 @@ const LEVEL_CAP := 20
 @export var inventory: Array[Item] = []
 ## 初始装备：应引用背包中的同一武器；留空时入场自动选择可装备武器。
 @export var current_weapon: Weapon
+## 敌军被击破时是否掉落背包最后一件物品（FE8 掉落标记）。
+@export var drop_last_item := false
 ## 角色固有技能：与职业技能、当前装备武器技能共同生效。
 @export var personal_skills: Array[Skill] = []
 @export_group("武器等级上限")
@@ -116,7 +119,11 @@ func get_weapon_rank(type: int) -> int:
 
 func can_use_weapon(type: int) -> bool:
 	return get_weapon_rank(type) >= Weapon.WeaponRank.E
-var cell: Vector2i = Vector2i.ZERO
+var cell: Vector2i = Vector2i.ZERO:
+	set(value):
+		if cell != value and has_meta("hold_pass_cell"):
+			remove_meta("hold_pass_cell")
+		cell = value
 var has_acted := false
 var ai_alerted := false
 var canto_remaining: int = 0
@@ -190,24 +197,17 @@ func get_all_active_skills() -> Array[Skill]:
 	return get_skills_with_weapon(current_weapon)
 
 func get_skills_with_weapon(weapon: Weapon) -> Array[Skill]:
-	var all: Array[Skill] = []
+	var candidates: Array[Skill] = []
 	if class_data:
-		for s in class_data.skills:
-			if s != null and not all.has(s):
-				all.append(s)
-	for s in personal_skills:
-		if s != null and not all.has(s):
-			all.append(s)
+		candidates.append_array(class_data.skills)
+	candidates.append_array(personal_skills)
 	if weapon != null:
-		if weapon.has_method("get_skills"):
-			for s in weapon.get_skills():
-				if s != null and not all.has(s):
-					all.append(s)
-		elif "skills" in weapon:
-			for s in weapon.skills:
-				if s != null and not all.has(s):
-					all.append(s)
-	return all
+		candidates.append_array(weapon.get_skills())
+	var active: Array[Skill] = []
+	for skill in candidates:
+		if skill != null and skill.is_active_at_hp(hp, max_hp) and not active.has(skill):
+			active.append(skill)
+	return active
 
 func _all_skills() -> Array[Skill]:
 	return get_all_active_skills()
@@ -294,7 +294,7 @@ func _ensure_unique_material() -> void:
 		_material_duplicated = true
 signal _end_move()
 
-func _animate_step(path: Array, index: int) -> void:
+func _animate_step(path: Array, index: int, step_duration: float = 0.12) -> void:
 	if path.is_empty():
 		_end_move.emit()
 		return
@@ -306,9 +306,11 @@ func _animate_step(path: Array, index: int) -> void:
 	var from = path[index]
 	var to = path[index + 1]
 	play_move_animation(to - from)
+	if is_visible_in_tree():
+		MAP_MOVEMENT_AUDIO.play_step(class_data, index)
 	var tween = create_tween()
-	tween.tween_property(self, "global_position", Vector2(to) * Global.TILE_SIZE, 0.12)
-	tween.finished.connect(func(): _animate_step(path, index + 1))
+	tween.tween_property(self, "global_position", Vector2(to) * Global.TILE_SIZE, step_duration)
+	tween.finished.connect(func(): _animate_step(path, index + 1, step_duration))
 
 func play_move_animation(direction: Vector2i) -> void:
 	$MapSprite2D.play(move_animation[direction])
@@ -318,6 +320,8 @@ func play_idle_animation() -> void: $MapSprite2D.play("idle")
 func play_selected_animation() -> void: $MapSprite2D.play("idle_selected")
 @onready var hp_bar: ProgressBar = get_node_or_null("hp")
 func _ready() -> void:
+	if class_data != null and class_data.has_trait(&"flier"):
+		move_table.merge({"河流": 1, "河": 1, "湖": 1, "高山": 1, "山地": 1, "森林": 1}, true)
 	_own_inventory()
 	MAP_HP_BAR.setup(hp_bar)
 	update_hp_bar()

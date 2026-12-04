@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="27" height="22" tilewidth="16" tileheight="16" infinite="0">
+ <tileset firstgid="1" source="Lost_Snow_Quarry.tsx" />
+ <layer name="Main" width="27" height="22">
+  <data encoding="base64" compression="zlib">eJy1lU1SwzAMhR1nUWAoCTkFsMwlsodDJHfhLPweojsg4RadDhA4AU9Ta6wKmXoBi2/aKLIk69nKwjl3Wzh3B+7BA3gEN8Xf25/AM3gBI5jA6z/Z38A7+AAz+ARfyn6VQU6cpXfuBFSgBqeg8bv2nFwDtOjBCv4HpXOH4AhsRBzuZwV7B9+F266jNfy8Lw+tZX/6fwbOwUWwa73Yj+vrQr5N5r5oLdWl/cmu9Zr9bh7eX2+st9j42A9t13oNiV53xvoUfeiNtK0MvfpEr1mvnHxdoodar9nQhvXL2ROxCD1YlvG8UEyt1+TtXtN+1+Ba9ITsFGsd6rgMNIHjMv637teQ6HW3Z1+UrxL5JG2xe0+lXlYPc+5XKg/VYc1DeZ8ox7KM55ji1cW2j3IPtdhXK3LURYwj5+EUzv/ot+tkz/lZ6qHrb1Qd/Mt1p/TqVe+t2CkalZvjpfSSsbk/rehPLm0R54/Ui/LPPDeVv5xTqbOmqUUe0kXqRfYpzIdK+I9qPupc7S+MPtYp9ZJzVms1iu+KPn/WnJb+/H4WeaWfro/7MLif72Se0dvfB/1MfpNRz756+XnKzEP7+wb00v9S</data>
+ </layer>
+ <objectgroup name="Labels">
+  <object id="1" name="卸石坡信号" x="96" y="224" width="16" height="16" />
+  <object id="2" name="下层栅门" x="96" y="208" width="16" height="16" />
+  <object id="3" name="下层救援队" x="80" y="160" width="16" height="16" />
+  <object id="4" name="碎车道信号" x="336" y="160" width="16" height="16" />
+  <object id="5" name="上层栅门" x="336" y="144" width="16" height="16" />
+  <object id="6" name="上层救援队" x="352" y="96" width="16" height="16" />
+  <object id="7" name="裂角将" x="208" y="48" width="16" height="16" />
+  <object id="8" name="西南避风坡一" x="48" y="304" width="16" height="16" />
+  <object id="9" name="西南避风坡二" x="64" y="304" width="16" height="16" />
+ </objectgroup>
+</map>

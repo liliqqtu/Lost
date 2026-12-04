@@ -53,7 +53,7 @@ func _rescue_candidates(unit: Unit) -> Array[Unit]:
 		return out
 	for d in Global.directions:
 		var other := bm.get_unit_at(unit.cell + d)
-		if other == null or other == unit or other.team != unit.team:
+		if other == null or other == unit or (other.team != unit.team and not (unit.team == 0 and other.team == 2)):
 			continue
 		if unit.can_rescue(other):
 			out.append(other)
@@ -84,7 +84,7 @@ func _give_candidates(unit: Unit) -> Array[Unit]:
 		return out
 	for d in Global.directions:
 		var other := bm.get_unit_at(unit.cell + d)
-		if other == null or other == unit or other.team != unit.team:
+		if other == null or other == unit or (other.team != unit.team and not (unit.team == 0 and other.team == 2)):
 			continue
 		if other.carried_unit == null and other.get_aid() >= unit.carried_unit.con:
 			out.append(other)
@@ -175,6 +175,8 @@ func _confirm() -> void:
 ##救援者的速度技巧惩罚（FE8 携带惩罚）暂未实现
 func _execute_rescue(target: Unit) -> void:
 	var rescuer := bm.selected_unit
+	if bm.tactical_skills != null:
+		bm.tactical_skills.clear_hold_string(target)
 	rescuer.carried_unit = target
 	target.carried_by = rescuer
 	##人物面板"救出"状态
@@ -201,6 +203,8 @@ func _execute_drop(cell: Vector2i) -> void:
 	target.play_idle_animation()
 	bm.range_drawer.clear_all(bm.high_light_layer)
 	print("%s 放下了 %s" % [rescuer.unit_name, target.unit_name])
+	if bm.chapter_rules != null:
+		await bm.chapter_rules.on_unit_dropped(rescuer, target, cell)
 	bm.end_action()
 
 

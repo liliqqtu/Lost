@@ -115,7 +115,10 @@ func close() -> void:
 
 ##移动选中项，dir 为 -1（上）或 1（下）；边界=最后一个可见项（运输队可隐藏、附加项可变）
 func move_selection(dir: int) -> void:
-	_selected = clampi(_selected + dir, 0, _max_visible_index())
+	var next := clampi(_selected + dir, 0, _max_visible_index())
+	if next != _selected:
+		AudioManager.play_se(AudioCatalog.UI_MOVE)
+	_selected = next
 	_refresh()
 
 

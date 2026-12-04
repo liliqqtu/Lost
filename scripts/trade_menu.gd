@@ -142,6 +142,7 @@ func handle_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("yes"):
 		_confirm()
 	elif event.is_action_pressed("no"):
+		AudioManager.play_se(AudioCatalog.UI_CANCEL)
 		if _held_side >= 0:
 			##放回：取消拾取，光标回到拾取侧
 			_held_side = -1
@@ -153,12 +154,14 @@ func handle_input(event: InputEvent) -> void:
 
 ##移动选择（可在全部 5 个槽位间移动，空槽位是转移落点）
 func _move(dir: int) -> void:
+	AudioManager.play_se(AudioCatalog.UI_MOVE)
 	_index[_side] = wrapi(_index[_side] + dir, 0, BAG_SLOTS)
 	_refresh()
 
 
 ##切换操作侧（仅两侧，左右键都是切换）
 func _switch_side() -> void:
+	AudioManager.play_se(AudioCatalog.UI_MOVE)
 	_side = 1 - _side
 	_refresh()
 
@@ -170,15 +173,20 @@ func _confirm() -> void:
 	if _held_side < 0:
 		##拾取当前物品（空槽位不可拾取），光标跳到另一侧
 		if row < inv.size() and inv[row] != null:
+			AudioManager.play_se(AudioCatalog.UI_CONFIRM)
 			_held_side = _side
 			_held_index = row
 			_side = 1 - _side
 			_refresh()
+		else:
+			AudioManager.play_se(AudioCatalog.UI_INVALID)
 		return
 	if row >= inv.size() or inv[row] == null:
 		##目标空槽位：把拾取的物品转移到对方背包末尾
 		if _held_side != _side:
 			_transfer_append(_held_side, _held_index, _side)
+		else:
+			AudioManager.play_se(AudioCatalog.UI_INVALID)
 		return
 	if _held_side == _side:
 		##同侧：调换两件物品位置（整理背包）
@@ -250,6 +258,7 @@ func _swap_within(side: int, a: int, b: int) -> void:
 
 ##结束拾取并全量刷新（物品变动后宽度可能变化，需要重新布局）
 func _clear_held_and_refresh() -> void:
+	AudioManager.play_se(AudioCatalog.UI_CONFIRM)
 	_held_side = -1
 	_held_index = -1
 	_fill_rows()

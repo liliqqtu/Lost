@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="ClassData" format=3]
+
+[ext_resource type="Script" path="res://scripts/class_data.gd" id="1_class"]
+[ext_resource type="Texture2D" path="res://assets/graphics/Character Portrait/daning.png" id="2_portrait"]
+[ext_resource type="Script" path="res://scripts/skill.gd" id="3_skill"]
+[ext_resource type="Resource" path="res://data/skills/keep_edge.tres" id="4_keep_edge"]
+[ext_resource type="Resource" path="res://data/affinity/light.tres" id="5_affinity"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_portrait"]
+atlas = ExtResource("2_portrait")
+region = Rect2(0, 0, 96, 80)
+filter_clip = true
+
+[resource]
+script = ExtResource("1_class")
+job_name = "王家剑卫"
+job_info = "曾替瑟兰王室教习执剑，擅长先出剑后收锋护身。"
+class_card = SubResource("AtlasTexture_portrait")
+is_promoted = true
+affinity = ExtResource("5_affinity")
+cap_hp = 58
+cap_str = 25
+cap_skl = 29
+cap_spd = 28
+cap_def_h = 24
+cap_res = 23
+cap_luk = 30
+growths_hp = 65
+growths_str = 40
+growths_mag = 10
+growths_skl = 55
+growths_spd = 45
+growths_def_h = 35
+growths_res = 30
+growths_luk = 40
+class_traits = Array[StringName]([&"swordsman"])
+skills = Array[ExtResource("3_skill")]([ExtResource("4_keep_edge")])

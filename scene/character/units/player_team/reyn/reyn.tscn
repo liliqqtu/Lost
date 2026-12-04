@@ -29,13 +29,13 @@ unit_id = &"reyn"
 info = "满脑子英雄童话的热血少年佣兵"
 team = 2
 lv = 2
-rank_sword = 0
+rank_sword = 3
 weapon_xp = {
-0: 1
+0: 31
 }
-max_hp = 24
+max_hp = 23
 hp = 12
-str = 8
+str = 6
 skl = 9
 spd = 10
 def_h = 6

@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="22" height="20" tilewidth="16" tileheight="16" infinite="0">
+ <tileset firstgid="1" source="FE8_Fields.tsx" />
+ <layer name="Main" width="22" height="20">
+  <data encoding="base64" compression="zlib">eJyNVTFOw0AQ3POZwjR5BA1Q+w9YoqOFNiJAfkC+EH4SJb9ACm74Q0Au/Ah25RvdsrmzXYxWHq/Hc7t7dydH9MPYFwO2jA/GHRGtGW+MFePaE90wbn3kNSf50DixXsnxEJ6h8cxoyGjzty+MVx95zen8Mmjvlb9vxoMb0Kncip+PHGsX39eBu3fRy8JHv+A+zdq1b9GV7+fw8Avu0kV/8l+dW7notQmA51552ar6ghPdVM9sveHR8qK5Un6hIflLH+s0pyYLf95j+JX/rIPflL9UTaRfS5/OL8N8Ye3dyNo1X6lZaBP5MrePjCcVr+j/81iU3Fz+O2OjouRtEnwqQjf1Xs/D1KzZmqB/Nt/OA2YtV1fLQzc3D7sicl1G44uGvdCaOe4z82DPB9HAGdEooP9HiueD3mfQ3hXn50OqfjhXxvaZ1YZfqXeufvDZKL/txN6B34tiuu+1Qj+xd+BX7ovfcOboXPEwNg96nbhnRAc9w32BKDlzZw35VucPTQytWQ==</data>
+ </layer>
+ <objectgroup name="Labels">
+  <object id="1" name="接管桥头" x="240" y="128" width="16" height="16" />
+  <object id="2" name="接管西坡" x="64" y="96" width="16" height="16" />
+  <object id="3" name="柯瑟" x="240" y="112" width="16" height="16" />
+  <object id="4" name="卸粮西位" x="176" y="32" width="16" height="16" />
+  <object id="5" name="卸粮东位" x="256" y="32" width="16" height="16" />
+ </objectgroup>
+</map>

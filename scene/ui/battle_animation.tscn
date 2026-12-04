@@ -4,10 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://ded3n37btmpk2" path="res://assets/graphics/Battle bg/草地.png" id="2_08d3c"]
 [ext_resource type="Texture2D" uid="uid://c2sotv3nxakeh" path="res://assets/graphics/Battle bg/草地地形.png" id="3_2bulg"]
 [ext_resource type="Shader" uid="uid://qeoaocgnntu7" path="res://data/shader/battle_animation.gdshader" id="4_jt41f"]
-[ext_resource type="SpriteFrames" path="res://data/battle_animation_tres/Mercenary_M_frames.tres" id="5_y0ncb"]
-[ext_resource type="SpriteFrames" uid="uid://c3oji4bmxra71" path="res://data/battle_animation_tres/Brigand_M_frames.tres" id="6_l1lng"]
+[ext_resource type="SpriteFrames" uid="uid://b7t5rumikrt7h" path="res://data/battle_animation_tres/Transporter_frames.tres" id="5_08d3c"]
+[ext_resource type="SpriteFrames" uid="uid://cjfucaeqdw32o" path="res://data/battle_animation_tres/Isar.tres" id="6_y0ncb"]
 [ext_resource type="Shader" uid="uid://duqbxaw5jaxv1" path="res://data/shader/magic.gdshader" id="7_n85w1"]
-[ext_resource type="SpriteFrames" uid="uid://y0bhqolok4ke" path="res://data/battle_animation_tres/Magic_frames.tres" id="8_05pam"]
+[ext_resource type="SpriteFrames" uid="uid://y0bhqolok4ke" path="res://data/battle_animation_tres/Magic_frames.tres" id="8_y0ncb"]
 [ext_resource type="Texture2D" uid="uid://cg6eqy4ghvh3q" path="res://assets/graphics/UI/battle screen.png" id="9_57uj0"]
 [ext_resource type="Texture2D" uid="uid://cd4254lvf51f2" path="res://assets/graphics/UI/空血条.png" id="10_c1gxk"]
 [ext_resource type="Texture2D" uid="uid://c74xvi8ibaxlg" path="res://assets/graphics/UI/满血条.png" id="11_fbpwc"]
@@ -165,6 +165,8 @@ _data = {
 &"bow_crit": SubResource("Animation_4b10v")
 }
 
+[sub_resource type="FontFile" id="FontFile_text"]
+
 [node name="BattleAnimation" type="Node2D" unique_id=421918766]
 script = ExtResource("1_y0ncb")
 
@@ -185,22 +187,24 @@ metadata/_edit_lock_ = true
 
 [node name="PlayTreamAnimation" type="AnimatedSprite2D" parent="." unique_id=815879019]
 material = SubResource("ShaderMaterial_3bg2x")
-sprite_frames = ExtResource("5_y0ncb")
-animation = &"sword_idle"
+sprite_frames = ExtResource("5_08d3c")
+animation = &"sword_ranged_crit"
+frame = 11
+frame_progress = 1.0
 metadata/_edit_lock_ = true
 
 [node name="EnemyTreamAnimation" type="AnimatedSprite2D" parent="." unique_id=133287141]
 material = SubResource("ShaderMaterial_h10f2")
-sprite_frames = ExtResource("6_l1lng")
-animation = &"axe_idle"
+sprite_frames = ExtResource("6_y0ncb")
+animation = &"magic_start"
 flip_h = true
 metadata/_edit_lock_ = true
 
 [node name="MagicAnimation" type="AnimatedSprite2D" parent="." unique_id=1255692894]
 material = SubResource("ShaderMaterial_85uid")
-sprite_frames = ExtResource("8_05pam")
-animation = &"wind"
-frame = 26
+sprite_frames = ExtResource("8_y0ncb")
+animation = &"fire"
+frame = 23
 frame_progress = 1.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1272396142]
@@ -223,6 +227,7 @@ theme_override_colors/font_color = Color(1, 1, 0.56078434, 0.9843137)
 theme_override_constants/line_spacing = 0
 theme_override_constants/outline_size = 5
 theme_override_constants/shadow_outline_size = 1
+theme_override_fonts/font = SubResource("FontFile_text")
 theme_override_font_sizes/font_size = 8
 text = "100
 "
@@ -238,6 +243,7 @@ theme_override_colors/font_color = Color(1, 1, 0.56078434, 0.9843137)
 theme_override_constants/line_spacing = 0
 theme_override_constants/outline_size = 5
 theme_override_constants/shadow_outline_size = 1
+theme_override_fonts/font = SubResource("FontFile_text")
 theme_override_font_sizes/font_size = 8
 text = "忒
 "
@@ -251,6 +257,7 @@ offset_bottom = 62.0
 theme_override_colors/font_color = Color(1, 1, 0.56078434, 0.9843137)
 theme_override_constants/line_spacing = 0
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = SubResource("FontFile_text")
 theme_override_font_sizes/font_size = 8
 text = "10
 "
@@ -265,6 +272,7 @@ theme_override_colors/font_color = Color(1, 1, 0.56078434, 0.9843137)
 theme_override_constants/line_spacing = 0
 theme_override_constants/outline_size = 5
 theme_override_constants/shadow_outline_size = 1
+theme_override_fonts/font = SubResource("FontFile_text")
 theme_override_font_sizes/font_size = 8
 text = "10
 "
@@ -286,6 +294,7 @@ grow_vertical = 2
 theme_override_constants/line_spacing = 0
 theme_override_constants/outline_size = 5
 theme_override_constants/shadow_outline_size = 1
+theme_override_fonts/font = SubResource("FontFile_text")
 theme_override_font_sizes/font_size = 8
 text = "铁剑
 "
@@ -301,6 +310,7 @@ theme_override_colors/font_color = Color(1, 1, 0.56078434, 0.9843137)
 theme_override_constants/line_spacing = 0
 theme_override_constants/outline_size = 5
 theme_override_constants/shadow_outline_size = 1
+theme_override_fonts/font = SubResource("FontFile_text")
 theme_override_font_sizes/font_size = 8
 text = "80"
 horizontal_alignment = 1
@@ -317,6 +327,7 @@ theme_override_colors/font_shadow_color = Color(0.80321616, 0.72430897, 0.253615
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/line_spacing = 0
 theme_override_constants/outline_size = 7
+theme_override_fonts/font = SubResource("FontFile_text")
 theme_override_font_sizes/font_size = 12
 text = "MISS!
 "
@@ -349,6 +360,7 @@ theme_override_colors/font_color = Color(1, 1, 0.56078434, 0.9843137)
 theme_override_constants/line_spacing = 0
 theme_override_constants/outline_size = 5
 theme_override_constants/shadow_outline_size = 1
+theme_override_fonts/font = SubResource("FontFile_text")
 theme_override_font_sizes/font_size = 8
 text = "山贼
 "
@@ -364,6 +376,7 @@ theme_override_colors/font_color = Color(1, 1, 0.56078434, 0.9843137)
 theme_override_constants/line_spacing = 0
 theme_override_constants/outline_size = 5
 theme_override_constants/shadow_outline_size = 1
+theme_override_fonts/font = SubResource("FontFile_text")
 theme_override_font_sizes/font_size = 8
 text = "100
 "
@@ -378,6 +391,7 @@ theme_override_colors/font_color = Color(1, 1, 0.56078434, 0.9843137)
 theme_override_constants/line_spacing = 0
 theme_override_constants/outline_size = 5
 theme_override_constants/shadow_outline_size = 1
+theme_override_fonts/font = SubResource("FontFile_text")
 theme_override_font_sizes/font_size = 8
 text = "10
 "
@@ -392,6 +406,7 @@ theme_override_colors/font_color = Color(1, 1, 0.56078434, 0.9843137)
 theme_override_constants/line_spacing = 0
 theme_override_constants/outline_size = 5
 theme_override_constants/shadow_outline_size = 1
+theme_override_fonts/font = SubResource("FontFile_text")
 theme_override_font_sizes/font_size = 8
 text = "10"
 horizontal_alignment = 2
@@ -412,6 +427,7 @@ grow_vertical = 2
 theme_override_constants/line_spacing = 0
 theme_override_constants/outline_size = 5
 theme_override_constants/shadow_outline_size = 1
+theme_override_fonts/font = SubResource("FontFile_text")
 theme_override_font_sizes/font_size = 8
 text = "铁斧
 "
@@ -427,6 +443,7 @@ theme_override_colors/font_color = Color(1, 1, 0.56078434, 0.9843137)
 theme_override_constants/line_spacing = 0
 theme_override_constants/outline_size = 5
 theme_override_constants/shadow_outline_size = 1
+theme_override_fonts/font = SubResource("FontFile_text")
 theme_override_font_sizes/font_size = 8
 text = "80"
 horizontal_alignment = 1
@@ -443,6 +460,7 @@ theme_override_colors/font_shadow_color = Color(0.80321616, 0.72430897, 0.253615
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/line_spacing = 0
 theme_override_constants/outline_size = 7
+theme_override_fonts/font = SubResource("FontFile_text")
 theme_override_font_sizes/font_size = 12
 text = "MISS!
 "

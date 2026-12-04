@@ -2,7 +2,28 @@
 
 [ext_resource type="Texture2D" uid="uid://bhblo8as1k2rg" path="res://assets/graphics/UI/Dialogue.png" id="1_j0ivf"]
 [ext_resource type="Texture2D" uid="uid://cqj2gg0t3uq3" path="res://assets/graphics/UI/Dialogue Arrow.png" id="2_tqdn3"]
-[ext_resource type="Script" path="res://scene/ui/textbox.gd" id="3_script"]
+[ext_resource type="Script" uid="uid://c3ytvvpx0aumf" path="res://scene/ui/textbox.gd" id="3_script"]
+
+[sub_resource type="FontFile" id="FontFile_l1lng"]
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/12/0/ascent = 0.0
+cache/0/12/0/descent = 0.0
+cache/0/12/0/underline_position = 0.0
+cache/0/12/0/underline_thickness = 0.0
+cache/0/12/0/scale = 1.0
 
 [node name="TextBox" type="NinePatchRect" unique_id=480522078]
 custom_minimum_size = Vector2(91, 48)
@@ -37,7 +58,6 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
-grow_vertical = 1
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 7
 theme_override_constants/margin_right = 8
@@ -56,5 +76,6 @@ theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 0
 theme_override_constants/outline_size = 0
 theme_override_constants/shadow_outline_size = 0
+theme_override_fonts/font = SubResource("FontFile_l1lng")
 theme_override_font_sizes/font_size = 12
 autowrap_mode = 2

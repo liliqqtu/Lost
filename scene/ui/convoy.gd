@@ -186,13 +186,16 @@ func _handle_mode_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_up") or event.is_action_pressed("ui_down") \
 		or event.is_action_pressed("ui_left") or event.is_action_pressed("ui_right"):
 		_mode_index = 1 - _mode_index
+		AudioManager.play_se(AudioCatalog.UI_MOVE)
 		_update_mode_cursor()
 	elif event.is_action_pressed("yes"):
+		AudioManager.play_se(AudioCatalog.UI_CONFIRM)
 		if _mode_index == Mode.TAKE:
 			_enter_take_phase()
 		else:
 			_enter_deposit_phase()
 	elif event.is_action_pressed("no"):
+		AudioManager.play_se(AudioCatalog.UI_CANCEL)
 		hide_panel()
 		closed.emit()
 
@@ -210,6 +213,7 @@ func _handle_take_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("yes"):
 		_take_item()
 	elif event.is_action_pressed("no"):
+		AudioManager.play_se(AudioCatalog.UI_CANCEL)
 		_enter_mode_select()
 	elif event.is_action_pressed("R"):
 		_open_info()
@@ -224,6 +228,7 @@ func _handle_deposit_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("yes"):
 		_deposit_item()
 	elif event.is_action_pressed("no"):
+		AudioManager.play_se(AudioCatalog.UI_CANCEL)
 		_enter_mode_select()
 	elif event.is_action_pressed("R"):
 		_open_info()
@@ -302,7 +307,10 @@ func _enter_mode_select() -> void:
 func _move_cursor(delta: int) -> void:
 	if _current_items.is_empty():
 		return
-	_cursor_index = clampi(_cursor_index + delta, 0, _current_items.size() - 1)
+	var next := clampi(_cursor_index + delta, 0, _current_items.size() - 1)
+	if next != _cursor_index:
+		AudioManager.play_se(AudioCatalog.UI_MOVE)
+	_cursor_index = next
 	if _cursor_index < _top_index:
 		_top_index = _cursor_index
 	elif _cursor_index >= _top_index + VISIBLE_ROWS:
@@ -313,6 +321,7 @@ func _move_cursor(delta: int) -> void:
 ## 切换类别（9 类循环）
 func _switch_category(delta: int) -> void:
 	var n := $ItemIconClass.get_child_count()
+	AudioManager.play_se(AudioCatalog.UI_MOVE)
 	_category = wrapi(_category + delta, 0, n)
 	_cursor_index = 0
 	_top_index = 0
@@ -323,15 +332,17 @@ func _switch_category(delta: int) -> void:
 func _move_bag_cursor(delta: int) -> void:
 	if unit == null or unit.inventory.is_empty():
 		return
-	_bag_index = clampi(_bag_index + delta, 0, unit.inventory.size() - 1)
+	var next := clampi(_bag_index + delta, 0, unit.inventory.size() - 1)
+	if next != _bag_index:
+		AudioManager.play_se(AudioCatalog.UI_MOVE)
+	_bag_index = next
 	_refresh_all()
 
 
 ## 执行取出
 func _take_item() -> void:
-	if _current_items.is_empty():
-		return
-	if unit == null:
+	if _current_items.is_empty() or unit == null:
+		AudioManager.play_se(AudioCatalog.UI_INVALID)
 		return
 	if unit.inventory.size() >= BAG_SLOTS:
 		_flash_message("背包已满")
@@ -342,12 +353,14 @@ func _take_item() -> void:
 		_flash_message("背包已满")
 		return
 	ConvoyStore.remove_item(item)
+	AudioManager.play_se(AudioCatalog.UI_CONFIRM)
 	_refresh_after_change()
 
 
 ## 执行寄存（装备中的武器也可寄存：寄存后 current_weapon 由 remove_item_at 内部置空）
 func _deposit_item() -> void:
 	if unit == null or _bag_index >= unit.inventory.size():
+		AudioManager.play_se(AudioCatalog.UI_INVALID)
 		return
 	var item := unit.inventory[_bag_index]
 	if not ConvoyStore.add(item):
@@ -355,6 +368,7 @@ func _deposit_item() -> void:
 		return
 	##P0-2：remove_item_at 自动卸装装备中的武器
 	unit.remove_item_at(_bag_index)
+	AudioManager.play_se(AudioCatalog.UI_CONFIRM)
 	_refresh_after_change()
 
 
@@ -443,6 +457,7 @@ func _update_class_cursor() -> void:
 
 ## 底部消息闪一下
 func _flash_message(text: String) -> void:
+	AudioManager.play_se(AudioCatalog.UI_INVALID)
 	_message_label.text = text
 	_message_label.visible = true
 	_message_timer.start(1.0)

@@ -97,6 +97,7 @@ func _on_map_menu_end_turn() -> void:
 
 func save_game() -> bool:
 	var ok := SaveManager.save_level(_level)
+	AudioManager.play_se(AudioCatalog.UI_SAVE_WRITE if ok else AudioCatalog.UI_SAVE_INVALID)
 	_show_save_toast("进度已保存！" if ok else "保存失败")
 	_restore_menu_context()
 	return ok

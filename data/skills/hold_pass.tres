@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Skill" format=3]
+
+[ext_resource type="Script" path="res://scripts/skill.gd" id="1_skill"]
+[ext_resource type="Texture2D" path="res://assets/graphics/skill/固槛.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_skill")
+skill_id = &"hold_pass"
+display_name = "固槛"
+icon = ExtResource("2_icon")
+description = "在狭口结束行动后，到下一我方回合开始前，首次受到射程1的物理命中时少受4点伤害。移动或被救起时解除。"

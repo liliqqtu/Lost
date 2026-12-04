@@ -1,0 +1,41 @@
+{
+  "width": 18,
+  "height": 16,
+  "legend": {
+    ".": "grass",
+    ",": "road",
+    "T": "forest",
+    "#": "chapel_wall",
+    "_": "floor_cobble",
+    "w": "floor_ward_tan",
+    "r": "floor_reliquary_tan",
+    "d": "door_opening",
+    "p": "pillar_spot"
+  },
+  "area_grid": [
+    "TT..,,......,,..TT",
+    "TT..,,......,,..TT",
+    "T...,,......,,...T",
+    "T...,,,,,,,,,,...T",
+    "....,,,,,,,,,,....",
+    "..##d###dd######..",
+    "..#____________#..",
+    "..#____________#..",
+    "..#_p________p_#..",
+    "..#____________#..",
+    "..#####dd#######..",
+    "..#rr#wwwwwwwww#..",
+    "..#rr#wwwwwwwww#..",
+    "..#rr#wwwwwwwww#..",
+    "..##############..",
+    "TT##############TT"
+  ],
+  "stamps": [
+    {"name": "pillar_cobble_1x2", "x": 6, "y": 7},
+    {"name": "pillar_cobble_1x2", "x": 11, "y": 7},
+    {"name": "bookshelf_wall_1x1", "x": 13, "y": 10},
+    {"name": "bookshelf_wall_1x1", "x": 3, "y": 10},
+    {"name": "chest_open_1x1", "x": 3, "y": 12},
+    {"name": "window_arch_1x1", "x": 3, "y": 15}
+  ]
+}

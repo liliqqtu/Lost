@@ -2,6 +2,8 @@ class_name BattleCombat
 extends RefCounted
 
 const MAP_FX := preload("res://scripts/map_combat_fx.gd")
+const COMBAT_AUDIO := preload("res://scripts/combat_audio.gd")
+const SWORD_GUARD := preload("res://scripts/battle_sword_guard.gd")
 
 ##战斗结算执行（自 battle_manager.gd 分包）：
 ##读取战斗序列逐次掷骰结算（命中 -> 必杀 -> 伤害），阶段五 5A 结算期间切入战斗动画场景，
@@ -52,6 +54,7 @@ func execute_attack(attacker: Unit, defender: Unit) -> void:
 	var full_scene := get_full_scene()
 	bm.state = BattleManager.State.BATTLE_ANIM
 	bm.cursor.set_process(false)
+	var music := AudioManager.push_scoped_bgm(bm, COMBAT_AUDIO.battle_theme(attacker, defender))
 
 	##开场：填充战斗画面标签/动画/地形背景
 	if full_scene != null:
@@ -71,29 +74,41 @@ func execute_attack(attacker: Unit, defender: Unit) -> void:
 		defender: {"damage": false, "kill": false},
 	}
 	var defeated_id: StringName
+	var pending_drops: Array[Dictionary] = []
+	var consumed_hold_string := false
+	var sword_guard := SWORD_GUARD.new(attacker)
 
 	for strike in sequence:
 		var a: Unit = strike["attacker"]
 		var d: Unit = strike["defender"]
 		if not BattleCalculator.can_attack(a, d) or a.current_weapon != strike.weapon:
 			continue
-		await _resolve_strike(a, d, strike, exp_stats[a], full_scene)
+		if not consumed_hold_string and not bool(strike.get("is_counter", false)) and not bool(strike.get("is_double", false)) \
+				and BattleCalculator.is_hold_string_ready(a, strike.get("weapon")):
+			consumed_hold_string = true
+			if bm.tactical_skills != null:
+				bm.tactical_skills.consume_hold_string(a)
+		await _resolve_strike(a, d, strike, exp_stats[a], full_scene, sword_guard)
 
 		if d.hp <= 0:
 			exp_stats[a]["kill"] = true
-			if d.is_boss:
-				## 1. 播放 Boss 临终遗言
-				if bm.has_method("get_boss_defeat_dialogue"):
-					var defeat_quote: Dictionary = bm.get_boss_defeat_dialogue(d, a)
-					if not defeat_quote.is_empty() and defeat_quote.has("lines") and not defeat_quote["lines"].is_empty():
-						await bm.play_dialogue(defeat_quote["lines"], defeat_quote.get("portraits", {}))
-				## 2. 播放 Boss 击破专属动画
-				if full_scene != null and full_scene.has_method("play_boss_defeat_fx"):
+			if d.team == 1 and d.drop_last_item and not d.inventory.is_empty():
+				var drop_item := (d.inventory.back() as Item).duplicate() as Item
+				if drop_item != null:
+					pending_drops.append({"receiver": a, "item": drop_item})
+			if d.is_boss and bm.has_method("get_boss_defeat_dialogue"):
+				var defeat_quote: Dictionary = bm.get_boss_defeat_dialogue(d, a)
+				if not defeat_quote.is_empty() and defeat_quote.has("lines") and not defeat_quote["lines"].is_empty():
+					await bm.play_dialogue(defeat_quote["lines"], defeat_quote.get("portraits", {}))
+			var captured: bool = bm.chapter_rules != null and bm.chapter_rules.captures(d)
+			if not captured:
+				COMBAT_AUDIO.play_defeat(d)
+				if d.is_boss and full_scene != null and full_scene.has_method("play_boss_defeat_fx"):
 					await full_scene.play_boss_defeat_fx(d)
-			if full_scene == null and d.is_inside_tree():
-				var fade := d.create_tween()
-				fade.tween_property(d, "modulate:a", 0.0, 0.22)
-				await fade.finished
+				if full_scene == null and d.is_inside_tree():
+					var fade := d.create_tween()
+					fade.tween_property(d, "modulate:a", 0.0, 0.22)
+					await fade.finished
 			defeated_id = d.unit_id
 			bm.remove_unit(d)
 			print("%s 被击败！" % d.unit_name)
@@ -105,11 +120,33 @@ func execute_attack(attacker: Unit, defender: Unit) -> void:
 	##收尾：淡出战斗画面回地图
 	if full_scene != null:
 		await full_scene.close()
+	AudioManager.pop_scoped_bgm(music)
+	for drop_entry in pending_drops:
+		await _deliver_drop(drop_entry.receiver, drop_entry.item)
 	if bm.chapter_rules != null and defeated_id != &"":
 		await bm.chapter_rules.after_defeat(defeated_id)
+	if bm.chapter_rules != null:
+		var safe_a: Unit = attacker if is_instance_valid(attacker) and not attacker.is_queued_for_deletion() else null
+		var safe_d: Unit = defender if is_instance_valid(defender) and not defender.is_queued_for_deletion() else null
+		await bm.chapter_rules.after_combat(safe_a, safe_d)
 
 	bm.state = prev_state
 	bm.cursor.set_process(prev_state != BattleManager.State.ENEMY_TURN)
+
+
+func _deliver_drop(receiver: Unit, item: Item) -> void:
+	if item == null:
+		return
+	var delivered := false
+	var sent_to_convoy := false
+	if is_instance_valid(receiver) and receiver.team == 0:
+		delivered = receiver.add_item(item)
+	if not delivered:
+		sent_to_convoy = ConvoyStore.add(item)
+		delivered = sent_to_convoy
+	if delivered:
+		var suffix := "（已送入运输队）" if sent_to_convoy else ""
+		await bm.open_dialogue("", ["获得了%s！%s" % [item.display_name, suffix]], AudioCatalog.UI_ITEM_GET)
 
 ## 先掷命中，再按生效特技顺序各掷一次。成功后只执行该特技。
 func _roll_strike_skill(unit: Unit) -> Skill:
@@ -119,12 +156,16 @@ func _roll_strike_skill(unit: Unit) -> Skill:
 			return skill
 	return null
 
-func _resolve_strike(attacker: Unit, defender: Unit, strike: Dictionary, stats: Dictionary, full_scene: Node) -> void:
+func _resolve_strike(attacker: Unit, defender: Unit, strike: Dictionary, stats: Dictionary, full_scene: Node,
+		sword_guard: SWORD_GUARD = null) -> void:
 	var weapon: Weapon = strike.weapon
 	var hit: bool = randi_range(1, 100) <= strike.hit
+	if hit and sword_guard != null:
+		sword_guard.record_hit(attacker, weapon)
 	var skill := _roll_strike_skill(attacker) if hit else null
 	var effect := skill.strike_effect if skill != null else Skill.StrikeEffect.NONE
 	if skill != null:
+		AudioManager.play_se(AudioCatalog.SE_SKILL)
 		print("%s 发动【%s】" % [attacker.unit_name, skill.display_name])
 		if full_scene != null and full_scene.has_method("show_skill_activation"):
 			await full_scene.show_skill_activation(attacker, skill)
@@ -132,9 +173,14 @@ func _resolve_strike(attacker: Unit, defender: Unit, strike: Dictionary, stats: 
 			await play_map_text(attacker, skill.display_name, Color("#f9db84"))
 
 	var strikes := 5 if effect == Skill.StrikeEffect.ASTRA else 1
+	var bulwark_guard: Unit = bm.tactical_skills.consume_bulwark_guard(attacker, defender) if (hit and bm.tactical_skills != null) else null
 	for i in strikes:
 		if attacker.current_weapon != weapon or defender.hp <= 0:
 			break
+		if i == 0 and bulwark_guard != null:
+			await _resolve_bulwark_hit(attacker, defender, bulwark_guard, weapon, effect, strike, stats, full_scene)
+			bulwark_guard = null
+			continue
 		var critical := false
 		var damage := 0
 		if hit:
@@ -146,6 +192,25 @@ func _resolve_strike(attacker: Unit, defender: Unit, strike: Dictionary, stats: 
 				_:
 					critical = randi_range(1, 100) <= strike.crit
 					damage = strike.damage * (3 if critical else 1)
+			damage = BattleCalculator.limit_protected_damage(weapon, defender, damage)
+			if sword_guard != null:
+				var guard_skill := sword_guard.consume_counter_guard(attacker, defender)
+				if guard_skill != null:
+					damage = maxi(0, damage - SWORD_GUARD.DAMAGE_REDUCTION)
+					AudioManager.play_se(AudioCatalog.SE_SKILL)
+					if full_scene != null and full_scene.has_method("show_skill_activation"):
+						await full_scene.show_skill_activation(defender, guard_skill)
+					else:
+						await play_map_text(defender, guard_skill.display_name, Color("#9ee6ff"))
+			if bm.tactical_skills != null:
+				var hold_pass: Skill = bm.tactical_skills.consume_hold_pass(attacker, defender, weapon)
+				if hold_pass != null:
+					damage = maxi(damage - 4, 0)
+					AudioManager.play_se(AudioCatalog.SE_SKILL)
+					if full_scene != null and full_scene.has_method("show_skill_activation"):
+						await full_scene.show_skill_activation(defender, hold_pass)
+					else:
+						await play_map_text(defender, hold_pass.display_name, Color("#9ee6ff"))
 		if full_scene != null:
 			await full_scene.play_strike(attacker, hit, critical, damage)
 		else:
@@ -155,6 +220,8 @@ func _resolve_strike(attacker: Unit, defender: Unit, strike: Dictionary, stats: 
 			var actual_damage := mini(defender.hp, damage)
 			_apply_damage(defender, actual_damage)
 			stats["damage"] = stats["damage"] or actual_damage > 0
+			if bm.chapter_rules != null:
+				bm.chapter_rules.record_combat_hit(attacker, defender, weapon)
 			if attacker.team == 0:
 				attacker.gain_weapon_exp(weapon)
 			if effect == Skill.StrikeEffect.SOL:
@@ -163,12 +230,49 @@ func _resolve_strike(attacker: Unit, defender: Unit, strike: Dictionary, stats: 
 		else:
 			print("%s 未命中（命中 %d%%）" % [attacker.unit_name, strike.hit])
 
+
+func _resolve_bulwark_hit(attacker: Unit, defender: Unit, guard: Unit, weapon: Weapon, effect: Skill.StrikeEffect, strike: Dictionary, stats: Dictionary, full_scene: Node) -> void:
+	var critical := false
+	var base_dmg := BattleCalculator.calculate_damage(attacker, guard, bm.tile_map, bm.units)
+	var damage := 0
+	match effect:
+		Skill.StrikeEffect.LETHALITY:
+			damage = guard.hp
+		Skill.StrikeEffect.ASTRA:
+			damage = floori(base_dmg * 0.5)
+		_:
+			critical = randi_range(1, 100) <= strike.crit
+			damage = base_dmg * (3 if critical else 1)
+	damage = BattleCalculator.limit_protected_damage(weapon, guard, damage)
+	if full_scene != null:
+		await full_scene.play_strike(attacker, false, false, 0)
+	else:
+		await play_map_text(guard, "稳阵", Color("#9ee6ff"))
+		await play_map_strike(attacker, guard.global_position, guard, true, damage, critical)
+	_consume_weapon(attacker)
+	var actual_damage := mini(guard.hp, damage)
+	_apply_damage(guard, actual_damage)
+	stats["damage"] = stats["damage"] or actual_damage > 0
+	if attacker.team == 0:
+		attacker.gain_weapon_exp(weapon)
+	if effect == Skill.StrikeEffect.SOL:
+		await _apply_sol(attacker, actual_damage, full_scene)
+	print("%s 发动【稳阵】替 %s 承受伤害 %d（%d/%d）" % [guard.unit_name, defender.unit_name, actual_damage, guard.hp, guard.max_hp])
+	if guard.hp <= 0:
+		COMBAT_AUDIO.play_defeat(guard)
+		if full_scene == null and guard.is_inside_tree():
+			var fade := guard.create_tween()
+			fade.tween_property(guard, "modulate:a", 0.0, 0.22)
+			await fade.finished
+		bm.remove_unit(guard)
+
 func _apply_sol(attacker: Unit, actual_damage: int, full_scene: Node) -> void:
 	var healing := mini(maxi(attacker.max_hp - attacker.hp, 0), actual_damage)
 	if healing <= 0:
 		return
 	attacker.hp += healing
 	attacker.update_hp_bar()
+	AudioManager.play_se(AudioCatalog.SE_HP_RECOVERY)
 	if full_scene != null and full_scene.has_method("show_skill_recovery"):
 		await full_scene.show_skill_recovery(attacker, healing)
 	else:
@@ -195,6 +299,7 @@ func _settle_exp(attacker: Unit, defender: Unit, stats: Dictionary) -> void:
 func award_exp(unit: Unit, gain: int) -> void:
 	var full_scene := get_full_scene()
 	if Global.map_battle_enabled and gain > 0 and unit.lv < Unit.LEVEL_CAP:
+		AudioManager.play_se(AudioCatalog.SE_EXP_TICK, 0.0, 0.09, -12.0)
 		await play_map_text(unit, "EXP +%d" % gain, Color("#f8ec9d"))
 	var remaining := gain
 	while remaining > 0 and unit.lv < Unit.LEVEL_CAP:
@@ -211,12 +316,13 @@ func award_exp(unit: Unit, gain: int) -> void:
 			if full_scene != null:
 				await full_scene.show_level_up(unit, gains)
 			elif Global.map_battle_enabled:
+				AudioManager.play_se(AudioCatalog.SE_LEVEL_UP)
 				await play_map_text(unit, "升级 Lv.%d" % unit.lv, Color("#f8ec9d"))
 
 
 ##消耗攻击方武器耐久（每次打击后调）；归零由 Unit.consume_weapon_durability 内部负责移除背包并卸装
 func _consume_weapon(unit: Unit) -> void:
-	unit.consume_weapon_durability()
+	COMBAT_AUDIO.consume_weapon(unit)
 
 
 ##对单位造成伤害

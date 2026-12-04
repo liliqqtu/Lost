@@ -41,6 +41,7 @@ func play_for(unit: Unit, gains: Dictionary) -> void:
 	for child in _add.get_children():
 		child.visible = false
 	visible = true
+	var music := AudioManager.push_scoped_bgm(self, AudioCatalog.SE_LEVEL_UP)
 	#var anim_done
 	for i in STAT_KEYS.size():
 		if gains.get(STAT_KEYS[i], 0) > 0:
@@ -54,3 +55,4 @@ func play_for(unit: Unit, gains: Dictionary) -> void:
 
 	await get_tree().create_timer(FINISH_STAY).timeout
 	visible = false
+	AudioManager.pop_scoped_bgm(music)

@@ -7,6 +7,8 @@
 [ext_resource type="SpriteFrames" path="res://data/battle_animation_tres/Pegasus_Knight_F_frames.tres" id="5_battle"]
 [ext_resource type="Script" path="res://scripts/item.gd" id="6_item"]
 [ext_resource type="Resource" path="res://data/items/fe8/iron_lance.tres" id="7_weapon"]
+[ext_resource type="Resource" path="res://data/items/fe8/javelin.tres" id="8_jav"]
+[ext_resource type="Resource" path="res://data/items/fe8/vulnerary.tres" id="9_heal"]
 
 [node name="Adaella" instance=ExtResource("1_unit")]
 script = ExtResource("2_adaella")
@@ -14,18 +16,22 @@ unit_name = "阿黛拉"
 unit_id = &"adaella"
 info = "出身贵族的天马骑士，受白石关派遣侦察，言辞锋利。"
 class_data = ExtResource("3_class")
-lv = 4
+lv = 6
 move = 7
-max_hp = 23
-hp = 23
-str = 7
-skl = 7
-spd = 11
-def_h = 5
-luk = 5
+max_hp = 25
+hp = 25
+str = 8
+skl = 9
+spd = 13
+def_h = 6
+res = 8
+luk = 6
 con = 6
-inventory = Array[ExtResource("6_item")]([ExtResource("7_weapon")])
-rank_lance = 2
+inventory = Array[ExtResource("6_item")]([ExtResource("7_weapon"), ExtResource("8_jav"), ExtResource("9_heal")])
+rank_lance = 3
+weapon_xp = {
+1: 71
+}
 battle_frames = ExtResource("5_battle")
 
 [node name="MapSprite2D" parent="." index="0"]

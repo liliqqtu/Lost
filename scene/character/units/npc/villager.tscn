@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scene/character/unit.tscn" id="1_unit"]
+[ext_resource type="SpriteFrames" path="res://data/map_sprite_frames/Villager_M_map_sprite.tres" id="2_map"]
+[ext_resource type="SpriteFrames" path="res://data/battle_animation_tres/Villager_M_frames.tres" id="3_battle"]
+[ext_resource type="Shader" path="res://data/shader/UnitShader.gdshader" id="4_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_villager"]
+shader = ExtResource("4_shader")
+shader_parameter/team = 2
+shader_parameter/grayscale = false
+
+[node name="Villager" instance=ExtResource("1_unit")]
+unit_name = "村民"
+team = 2
+lv = 4
+max_hp = 15
+hp = 15
+def_h = 3
+battle_frames = ExtResource("3_battle")
+
+[node name="MapSprite2D" parent="." index="0"]
+material = SubResource("ShaderMaterial_villager")
+sprite_frames = ExtResource("2_map")

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="28" height="24" tilewidth="16" tileheight="16" infinite="0">
+ <tileset firstgid="1" source="FE8_Village.tsx" />
+ <layer name="Main" width="28" height="24">
+  <data encoding="base64" compression="zlib">eJy1VktSwzAMdZLJQdgAS+4QCqx6BzrM8D1HGYZNr5D++F4iaSnfDdyhSzgDT2A1ikdOUoYu3siyZD3r47RJaEwCZMaYHEiBvinrLdgfAt2ehMvhJwZifWL9FeqSuOIK+zKyB3xExrxHZdm2IH0r/IXmJ2W7gZ34YpvDPCjWfA93P/b4z4MiFq1bwp/1ngX7U12rzs4tNK7YxqJ13/YoDcrnmU+bkZ5yTwLp3UDPo2ftdF7at8PCXlVPd1/2w+XqBkWtfDVlvro50Pp4ptynaf80G+turbk/HcgDYN/6Z54eVPXvEHkcAcfACXAa6WfJn7k6dn76li/3xGE7+1CMc+yvQV5Q/YDLSL8n5+nWgeqeeeKkgo9rVdXr/9CZbwj+ETC2c3cLeQfcO3Mo97XYQ8gRMFa4MpHf1OY9s/16gXwF3pz+yX0tjymtgZkyp7J/q6yh9v4W3xWaI2Dgmcsm+jrObgCbTs1zkR+/rww+OTBxfFPyAQYNuHdwdhfYi/z9q7t3Rm8GmNR8G+p09/01OStnWdqvgGvgxjMPSfi39ydnWdofIZ+AZ895t3+rfuuyf4mYGe1e/H1dzLFH9+WVmnI9+beYY7j3asrpcrGd4xNXk/9VdTVb5v/ZNzPUhik=</data>
+ </layer>
+</map>

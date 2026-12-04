@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scene/character/unit.tscn" id="1_unit"]
+[ext_resource type="Resource" path="res://data/class_data/haine.tres" id="2_class"]
+[ext_resource type="SpriteFrames" path="res://data/map_sprite_frames/General_F_map_sprite.tres" id="3_map"]
+[ext_resource type="SpriteFrames" path="res://data/battle_animation_tres/General_F_frames.tres" id="4_battle"]
+[ext_resource type="Script" path="res://scripts/item.gd" id="5_item"]
+[ext_resource type="Resource" path="res://data/items/fe8/silver_lance.tres" id="6_lance"]
+[ext_resource type="Resource" path="res://data/items/fe8/javelin.tres" id="7_javelin"]
+[ext_resource type="Resource" path="res://data/items/fe8/elixir.tres" id="8_elixir"]
+
+[node name="Haine" instance=ExtResource("1_unit")]
+unit_name = "海涅"
+unit_id = &"haine"
+info = "灰桦家的枪将，带着两份交接簿进霜门接回救援队。"
+class_data = ExtResource("2_class")
+lv = 7
+max_hp = 42
+hp = 42
+str = 17
+mag = 2
+skl = 17
+spd = 11
+def_h = 17
+res = 10
+luk = 12
+con = 13
+move = 5
+rank_lance = 5
+weapon_xp = {1: 251}
+inventory = Array[ExtResource("5_item")]([ExtResource("6_lance"), ExtResource("7_javelin"), ExtResource("8_elixir")])
+battle_frames = ExtResource("4_battle")
+
+[node name="MapSprite2D" parent="." index="0"]
+sprite_frames = ExtResource("3_map")
+
+[node name="hp" type="ProgressBar" parent="." index="1"]
+custom_maximum_size = Vector2(-1, 2)
+offset_top = 14.0
+offset_right = 16.0
+offset_bottom = 16.0
+show_percentage = false

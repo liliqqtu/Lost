@@ -1,5 +1,6 @@
 class_name BattleStaff
 extends RefCounted
+const COMBAT_AUDIO := preload("res://scripts/combat_audio.gd")
 
 ## 法杖行动管理（治愈/状态法杖）：
 ## 探测背包内可用法杖与射程内需救治友军、目标选择高亮与循环、战斗动画/治愈结算。
@@ -57,9 +58,9 @@ func get_heal_targets(unit: Unit, staff: Weapon) -> Array[Unit]:
 	var min_r := staff.min_range
 	var max_r := staff.max_range
 	for other in bm.units:
-		if not is_instance_valid(other) or other == unit or other.team != unit.team:
+		if not is_instance_valid(other) or other == unit or BattleCalculator.is_hostile(unit, other):
 			continue
-		if other.carried_by != null or other.hp >= other.max_hp:
+		if other.carried_by != null or other.hp <= 0 or other.hp >= other.max_hp:
 			continue
 		var dist := absi(unit.cell.x - other.cell.x) + absi(unit.cell.y - other.cell.y)
 		if dist >= min_r and dist <= max_r:
@@ -189,11 +190,15 @@ func execute_heal(caster: Unit, target: Unit, staff: Weapon) -> void:
 	var prev_state := bm.state
 	var full_scene := bm.combat.get_full_scene()
 	bm.state = BattleManager.State.BATTLE_ANIM
+	var music := AudioManager.push_scoped_bgm(bm, COMBAT_AUDIO.staff_theme(staff))
 
 	# 1. 播放战斗特写或治愈特效
 	if full_scene != null and full_scene.has_method("play_staff_heal"):
 		await full_scene.play_staff_heal(caster, target, staff, actual_heal)
 	else:
+		COMBAT_AUDIO.play_staff(staff)
+		if actual_heal > 0:
+			AudioManager.play_se(AudioCatalog.SE_HP_RECOVERY)
 		await bm.combat.play_map_text(target, "+%d" % actual_heal, Color("#a0f6ab"))
 
 	# 真实血量统一结算，演出只负责显示。
@@ -201,7 +206,7 @@ func execute_heal(caster: Unit, target: Unit, staff: Weapon) -> void:
 	target.update_hp_bar()
 
 	# 2. 扣除法杖耐久并增加武器熟练度
-	caster.consume_weapon_durability()
+	COMBAT_AUDIO.consume_weapon(caster)
 	caster.gain_weapon_exp(staff)
 
 	# 3. 施法者获得经验值（FE 经验公式：基础 10 + 治愈量的一半，单次 10~35 经验）
@@ -212,6 +217,7 @@ func execute_heal(caster: Unit, target: Unit, staff: Weapon) -> void:
 	# 4. 关闭特写并收尾行动
 	if full_scene != null and full_scene.visible:
 		await full_scene.close()
+	AudioManager.pop_scoped_bgm(music)
 
 	bm.state = prev_state
 

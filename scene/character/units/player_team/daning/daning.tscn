@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scene/character/unit.tscn" id="1_unit"]
+[ext_resource type="Resource" path="res://data/class_data/daning.tres" id="2_class"]
+[ext_resource type="SpriteFrames" path="res://data/map_sprite_frames/Swordmaster_M_map_sprite.tres" id="3_map"]
+[ext_resource type="SpriteFrames" path="res://data/battle_animation_tres/Swordmaster_M_frames.tres" id="4_battle"]
+[ext_resource type="Script" path="res://scripts/item.gd" id="5_item"]
+[ext_resource type="Resource" path="res://data/items/fe8/silver_sword.tres" id="6_sword"]
+[ext_resource type="Resource" path="res://data/items/fe8/steel_sword.tres" id="7_sword"]
+[ext_resource type="Resource" path="res://data/items/fe8/elixir.tres" id="8_elixir"]
+
+[node name="Daning" instance=ExtResource("1_unit")]
+unit_name = "达宁"
+unit_id = &"daning"
+info = "瑟兰的剑术教官。出城前先把遗漏的人添到名册上。"
+class_data = ExtResource("2_class")
+lv = 8
+max_hp = 40
+hp = 40
+str = 17
+mag = 0
+skl = 21
+spd = 18
+def_h = 13
+res = 10
+luk = 12
+con = 10
+move = 6
+rank_sword = 5
+weapon_xp = {0: 251}
+inventory = Array[ExtResource("5_item")]([ExtResource("6_sword"), ExtResource("7_sword"), ExtResource("8_elixir")])
+battle_frames = ExtResource("4_battle")
+
+[node name="MapSprite2D" parent="." index="0"]
+sprite_frames = ExtResource("3_map")
+
+[node name="hp" type="ProgressBar" parent="." index="1"]
+custom_maximum_size = Vector2(-1, 2)
+offset_top = 14.0
+offset_right = 16.0
+offset_bottom = 16.0
+show_percentage = false

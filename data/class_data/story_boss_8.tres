@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ClassData" format=3]
+
+[ext_resource type="Script" path="res://scripts/class_data.gd" id="1_class"]
+[ext_resource type="Texture2D" path="res://assets/graphics/Character Portrait/gray_marquis.png" id="2_portrait"]
+[ext_resource type="Script" path="res://scripts/skill.gd" id="3_skill"]
+[ext_resource type="Resource" path="res://data/skills/blood_boil.tres" id="4_blood_boil"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_portrait"]
+atlas = ExtResource("2_portrait")
+region = Rect2(0, 0, 96, 80)
+filter_clip = true
+
+[resource]
+script = ExtResource("1_class")
+job_name = "溺潮魔将"
+job_info = "从旧神殿苏醒的魔将，在长堤调遣沿水而来的魔物。"
+class_card = SubResource("AtlasTexture_portrait")
+is_promoted = true
+cap_hp = 60
+class_traits = Array[StringName]([&"monster", &"armor"])
+skills = Array[ExtResource("3_skill")]([ExtResource("4_blood_boil")])

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="24" height="18" tilewidth="16" tileheight="16" infinite="0">
+ <tileset firstgid="1" source="FE8_Castle.tsx" />
+ <layer name="Main" width="24" height="18">
+  <data encoding="base64" compression="zlib">eJytVMFxgzAQlEQFdtwRD/xWB4krirvw5BW3AM4rzACugFTgEnxK7sbrtQgzIY8dSWjZO63udPDOvQTnnsPfxzfRqF0en7J3DsvQisbobigFO50n/V44wwIk/UY1K8FWYzSk38E/XUanm9hL+qZZU4xDxv8Pn/+expP/2Wf/UdO82Wr+m8K5J8C6mL6Xte4nHvrfqB8Yo1L9lf7zKty9aqS8zDdbW76r4jH/6B/9r0n/XbhH1TuTx3gGXKdztKpf0h2PpI9o1f9e8zQOngvvN/r7uqnA/5y++T+E+7PwuUyfvdmpP1wnJ1jP9YXVaeKjN9hrXCcDzX/DBeaR7tjqaaq/5nJmbqQ7xvenz+QzlzNy0X+LE/3/vj+WN+p/97Hsf4Xlo/kRqVZHl39bsQ64ZxjMxxhNBtyH5QSP+fjNYlwBRs0ODA==</data>
+ </layer>
+</map>

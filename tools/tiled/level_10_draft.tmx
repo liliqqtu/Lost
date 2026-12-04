@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="22" height="18" tilewidth="16" tileheight="16" infinite="0">
+ <tileset firstgid="1" source="FE8_Village.tsx" />
+ <layer name="Main" width="22" height="18">
+  <data encoding="base64" compression="zlib">eJytVMtRAzEM9dqTK+kC6GPD50QPMLTC3S14AxyAJkxIDsAl9MARauApK2XsWMuaz+GNRrb0JD1rt7XGtEA0xjwCAeiAD5x92nEr8ZLfMt+Gq8nvKPbM9VgDb4qV+7SXyFzBlH2K722fvwc7Ba6a3opP/F6ZU/zdPsVfJ5xkj2zuT7nuUL7nnCX6mcC+N3/3idOz9oFqA3NXzjTk3yH2HnhwpYYEqhPpDYCFy/vYh38AHLqyr2ecvQCvLu9beL+b7Rg5J8Cpq9dCeMf0ugTOf6mv6NMqu06cF02p73b/lR31yV1ad/OWsB0w5z6uYW+AW5vHazuW7rZwRs6JVBNYsFZPxAOs2CeuiS3nEN7O/N/+BqPrK3XTnN37lLNG31kyU22fEj+zw/qmdWtn177DrQ7KDkUzzqlpEHh/a//fP7Vfcdrsrg==</data>
+ </layer>
+ <objectgroup name="Labels">
+  <object id="1" name="西巷接应" x="48" y="112" width="16" height="16" />
+  <object id="2" name="车棚东口" x="256" y="112" width="16" height="16" />
+  <object id="3" name="守备所验印" x="160" y="48" width="16" height="16" />
+  <object id="4" name="道具店" x="128" y="176" width="16" height="16" />
+  <object id="5" name="武器店" x="192" y="176" width="16" height="16" />
+ </objectgroup>
+</map>

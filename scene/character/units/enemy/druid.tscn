@@ -8,6 +8,7 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_unit"]
 shader = ExtResource("3_shader")
+shader_parameter/team = 1
 shader_parameter/grayscale = false
 shader_parameter/red_tint = false
 shader_parameter/remove_background = true

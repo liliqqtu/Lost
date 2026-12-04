@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Skill" format=3]
+
+[ext_resource type="Script" path="res://scripts/skill.gd" id="1_skill"]
+[ext_resource type="Texture2D" path="res://assets/graphics/skill/同潮.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_skill")
+skill_id = &"tideward"
+display_name = "同潮"
+icon = ExtResource("2_icon")
+description = "相邻的其他同阵营单位魔防 +2。"
+aura_range = 1
+bonus_res = 2

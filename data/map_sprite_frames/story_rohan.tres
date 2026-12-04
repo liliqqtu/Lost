@@ -1,6 +1,12 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://btvrd364cy1og"]
 
-[ext_resource type="Texture2D" path="res://assets/graphics/map spirt/story/rohan.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://cvcwksnpdqtd" path="res://assets/graphics/map spirt/story/rohan.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://dfrbxqsg1m70w" path="res://assets/graphics/map spirt/story/rohan-stand.png" id="2_idle"]
+
+[sub_resource type="AtlasTexture" id="IdleFrame_0"]
+atlas = ExtResource("2_idle")
+region = Rect2(0, 0, 16, 32)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="Frame_0"]
 atlas = ExtResource("1")
@@ -18,10 +24,74 @@ region = Rect2(64, 0, 32, 32)
 filter_clip = true
 
 [resource]
-animations = [
-{"frames": [{"duration": 1.0, "texture": SubResource("Frame_0")}], "loop": true, "name": &"idle", "speed": 3.0},
-{"frames": [{"duration": 1.0, "texture": SubResource("Frame_0")}, {"duration": 1.0, "texture": SubResource("Frame_1")}], "loop": true, "name": &"idle_selected", "speed": 4.0},
-{"frames": [{"duration": 1.0, "texture": SubResource("Frame_0")}, {"duration": 1.0, "texture": SubResource("Frame_1")}, {"duration": 1.0, "texture": SubResource("Frame_2")}, {"duration": 1.0, "texture": SubResource("Frame_1")}], "loop": true, "name": &"move_up", "speed": 8.0},
-{"frames": [{"duration": 1.0, "texture": SubResource("Frame_0")}, {"duration": 1.0, "texture": SubResource("Frame_1")}, {"duration": 1.0, "texture": SubResource("Frame_2")}, {"duration": 1.0, "texture": SubResource("Frame_1")}], "loop": true, "name": &"move_down", "speed": 8.0},
-{"frames": [{"duration": 1.0, "texture": SubResource("Frame_0")}, {"duration": 1.0, "texture": SubResource("Frame_1")}, {"duration": 1.0, "texture": SubResource("Frame_2")}, {"duration": 1.0, "texture": SubResource("Frame_1")}], "loop": true, "name": &"move_left", "speed": 8.0}
-]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("IdleFrame_0")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_1")
+}],
+"loop": 1,
+"name": &"idle_selected",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_1")
+}],
+"loop": 1,
+"name": &"move_down",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_1")
+}],
+"loop": 1,
+"name": &"move_left",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_1")
+}],
+"loop": 1,
+"name": &"move_up",
+"speed": 8.0
+}]

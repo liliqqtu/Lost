@@ -1,0 +1,40 @@
+{
+  "width": 22,
+  "height": 20,
+  "legend": {
+    ".": "grass",
+    ",": "dirt_road",
+    "=": "paved_road",
+    "T": "forest",
+    "M": "mountain",
+    "P": "peak",
+    "W": "river",
+    "B": "bridge",
+    "F": "fort",
+    "R": "ruins",
+    "H": "house",
+    "V": "village"
+  },
+  "area_grid": [
+    "PPPMMM....VVV..VVV.MPP",
+    "PPM.......===..===...P",
+    "PM..,,,,..========..TP",
+    "P..,......==....==...P",
+    "P..,..T...========..MP",
+    "P..,M........==....M.P",
+    "P..,F.T......==.T....P",
+    "PM.,.....T...==F.....P",
+    "PM.,.........====....P",
+    "WWWWBWWWWWWWWWWBBWWWWW",
+    "WWWWBWWWWWWWWWWBBWWWWW",
+    "P...,..T.......==..T.P",
+    "P...,..........==....P",
+    "PM..,.....,,,..==....P",
+    "PM...,,,,,,,====....MP",
+    "P......,,,.,,........P",
+    "PT.....,,,,,,,....T..P",
+    "PP.......,,,,,.......P",
+    "PPPM...T.......T..MMPP",
+    "PPPPPM..........MMPPPP"
+  ]
+}

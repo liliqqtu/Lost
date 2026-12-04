@@ -7,11 +7,13 @@ extends RefCounted
 
 var bm: BattleManager
 var _moving := false
+var _entered_from_attack := true
 
 
 ##进入再移动阶段：用剩余力重算移动范围，攻击范围置空（再移动不能攻击）
-func enter_phase() -> void:
+func enter_phase(was_attack := true) -> void:
 	_moving = false
+	_entered_from_attack = was_attack
 	bm.state = BattleManager.State.CANTO_MOVING
 	var blocked := bm.get_blocked_cells(bm.selected_unit)
 	bm.move_range = Pathfinder.get_move_range(bm.tile_map, bm.selected_unit.cell,
@@ -81,4 +83,6 @@ func _finish_canto(_destination: Vector2i) -> void:
 		bm.selected_unit.has_acted = true
 		bm.selected_unit.apply_grayscale()
 		bm.selected_unit.play_idle_animation()
+		if bm.tactical_skills != null:
+			bm.tactical_skills.record_action_finished(bm.selected_unit, _entered_from_attack)
 	bm.finalize_action()

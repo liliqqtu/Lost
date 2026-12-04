@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="24" height="20" tilewidth="16" tileheight="16" infinite="0">
+ <tileset firstgid="1" source="FE8_Village.tsx" />
+ <layer name="Main" width="24" height="20">
+  <data encoding="base64" compression="zlib">eJytVUtSwzAMVZzpNhcoZ2GTXIQD9BxwDXeAXdewbYZwE+6B3LHw66uUMAwLjWJ9nn62MiaRUeksIkelr05klxrPKpsdudkX/dI1Mvux4uau2T73Ii9Kr32LVWzPpIuwF7DPNRbafqjvovTZ3+aJOrOfxcc2/c5qgJrQl225Zwf9HtJ1jEO69rfvUs8xOCM29ox749XBeZbzRHVEs43wEY+xvfOD+txDjGi2Ruj/puf37u/8UelpRb/XnO5S47n2o3CUR9zwIz3LrLbCt7D3gB/pWYb1/Uf+U+3JlOJZ23w9Pc51SLf3MEvbP/jWTtW2vBfvbXn3n/W8fzK8jVN9m0PF9rBYhm+P73+pBXWI72FxLA97DvZmJnzeMb/J+2c/027k2Xq98fLnvG1/GZbN2qtxLYaHjT1nnbej1/qP+8jL7fKf2aCt/qz5fgOr7BZd</data>
+ </layer>
+ <objectgroup name="Labels">
+  <object id="1" name="南岸系泊点" x="160" y="176" width="16" height="16" />
+  <object id="2" name="北岸系泊点" x="160" y="96" width="16" height="16" />
+  <object id="3" name="下游牵绳位" x="320" y="176" width="16" height="16" />
+  <object id="4" name="孤立断台" x="80" y="128" width="16" height="16" />
+  <object id="5" name="东侧军用栈桥" x="256" y="112" width="32" height="64" />
+  <object id="6" name="瑟兰守桥官" x="256" y="64" width="16" height="16" />
+ </objectgroup>
+</map>

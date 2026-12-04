@@ -1,7 +1,7 @@
 extends RefCounted
 
 ## JSON 边界：只重建已知物品类型，其他资源按项目内路径引用。
-const UNIT_FIELDS := ["unit_id", "unit_name", "info", "team", "is_boss", "has_convoy",
+const UNIT_FIELDS := ["unit_id", "unit_name", "info", "team", "is_boss", "has_convoy", "drop_last_item",
 	"lv", "exp", "max_hp", "hp", "str", "mag", "skl", "spd", "def_h", "res", "luk", "con", "move",
 	"rank_sword", "rank_lance", "rank_axe", "rank_bow", "rank_anima", "rank_dark", "rank_light", "rank_staff",
 	"status", "talk", "cmd", "class_data", "battle_frames", "personal_skills", "weapon_xp", "move_table",

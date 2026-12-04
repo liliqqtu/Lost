@@ -29,6 +29,7 @@ var _choice := 0
 var _pending: Item
 var _rows: Array[ItemRow] = []
 var _prices: Array[Label] = []
+var _music_pushed := false
 
 func _ready() -> void:
 	if merchant_portrait != null:
@@ -46,6 +47,11 @@ func open(p_unit: Unit, stock: Array[Item], p_shop_type: int = ShopType.ARMORY, 
 	unit = p_unit
 	_stock = stock.duplicate()
 	shop_type = clampi(p_shop_type, 0, 2)
+	var music := AudioCatalog.BGM_ARMORY if shop_type == ShopType.ARMORY else AudioCatalog.BGM_SHOP
+	if _music_pushed:
+		AudioManager.play_bgm(music)
+	else:
+		_music_pushed = AudioManager.push_bgm(music)
 	_transactions = ShopTransactions.new(SaveManager.party_funds if wallet.is_empty() else wallet, ConvoyStore if convoy == null else convoy)
 	_index = 0
 	_top = 0
@@ -61,6 +67,7 @@ func open_stock_ids(p_unit: Unit, ids: Array, p_shop_type: int) -> void:
 	open(p_unit, ShopCatalog.stock_for_ids(ids), p_shop_type)
 
 func close() -> void:
+	_restore_music()
 	if info_viewer.active:
 		info_viewer.close()
 	_phase = Phase.CLOSED
@@ -70,6 +77,15 @@ func close() -> void:
 	_stock.clear()
 	_pending = null
 	closed.emit()
+
+func _exit_tree() -> void:
+	_restore_music()
+
+func _restore_music() -> void:
+	if _music_pushed:
+		_music_pushed = false
+		if is_instance_valid(AudioManager):
+			AudioManager.pop_bgm()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if capture_input and visible and event.is_pressed():
@@ -100,11 +116,13 @@ func handle_input(event: InputEvent) -> void:
 		var direction := int(event.is_action_pressed("ui_right") or event.is_action_pressed("ui_down")) - int(event.is_action_pressed("ui_left") or event.is_action_pressed("ui_up"))
 		if direction != 0:
 			_choice = posmod(_choice + direction, 3 if _phase == Phase.MODE else 2)
+			AudioManager.play_se(AudioCatalog.UI_MOVE)
 			_refresh_choices()
 		elif event.is_action_pressed("yes"):
 			_accept_choice()
 
 func _cancel() -> void:
+	AudioManager.play_se(AudioCatalog.UI_CANCEL)
 	if _phase == Phase.MODE:
 		_say(ShopCatalog.dialogue("bye", shop_type), Phase.CLOSED)
 	elif _phase == Phase.BUY or _phase == Phase.SELL:
@@ -113,6 +131,7 @@ func _cancel() -> void:
 		_enter(Phase.SELL if _phase == Phase.CONFIRM_SELL else Phase.BUY)
 
 func _accept_choice() -> void:
+	AudioManager.play_se(AudioCatalog.UI_CONFIRM)
 	match _phase:
 		Phase.MODE:
 			_index = 0
@@ -139,6 +158,7 @@ func _accept_choice() -> void:
 			else:
 				var result := _transactions.sell(unit, _pending)
 				if result == &"ok":
+					AudioManager.play_se(AudioCatalog.UI_GOLD)
 					transaction_completed.emit(&"sell", _pending)
 				_say(ShopCatalog.dialogue("sold" if result == &"ok" else "unsellable", shop_type), Phase.SELL if not unit.inventory.is_empty() else Phase.MODE)
 		Phase.CONVOY:
@@ -150,19 +170,25 @@ func _accept_choice() -> void:
 func _select_item() -> void:
 	var items := _items()
 	if items.is_empty():
+		AudioManager.play_se(AudioCatalog.UI_INVALID)
 		return
 	_pending = items[_index]
 	if _phase == Phase.SELL:
 		if ShopTransactions.sell_price(_pending) <= 0:
+			AudioManager.play_se(AudioCatalog.UI_INVALID)
 			_say(ShopCatalog.dialogue("unsellable", shop_type), Phase.SELL)
 		else:
+			AudioManager.play_se(AudioCatalog.UI_CONFIRM)
 			_enter(Phase.CONFIRM_SELL)
 	else:
 		if ShopTransactions.buy_price(_pending) <= 0:
+			AudioManager.play_se(AudioCatalog.UI_INVALID)
 			_say(ShopCatalog.dialogue("unavailable", shop_type), Phase.BUY)
 		elif _transactions.gold() < ShopTransactions.buy_price(_pending):
+			AudioManager.play_se(AudioCatalog.UI_INVALID)
 			_say(ShopCatalog.dialogue("funds", shop_type), Phase.BUY)
 		else:
+			AudioManager.play_se(AudioCatalog.UI_CONFIRM)
 			_enter(Phase.CONFIRM_BUY)
 
 func _complete_purchase(send_to_convoy: bool) -> void:
@@ -170,6 +196,7 @@ func _complete_purchase(send_to_convoy: bool) -> void:
 	var key := String(result)
 	if result == &"ok":
 		key = "sent" if send_to_convoy else "bought"
+		AudioManager.play_se(AudioCatalog.UI_GOLD)
 		transaction_completed.emit(&"buy", _pending)
 	_say(ShopCatalog.dialogue(key, shop_type), Phase.BUY)
 
@@ -213,6 +240,8 @@ func _items() -> Array[Item]:
 func _move_selection(direction: int) -> void:
 	var count := _items().size()
 	if count > 0:
+		if count > 1:
+			AudioManager.play_se(AudioCatalog.UI_MOVE)
 		_index = posmod(_index + direction, count)
 	_refresh()
 

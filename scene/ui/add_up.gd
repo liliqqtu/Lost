@@ -35,13 +35,12 @@ func play() -> void:
 	await play_arrowt()
 	
 
-func play_arrowt():
-	var n := 6
-	$Arrowt.frame = 0
-	while n :
-		n = n - 1
-		await get_tree().create_timer(0.2).timeout
-		$Arrowt.frame += 1
+func play_arrowt() -> void:
+	var arrow: Sprite2D = $Arrowt
+	for frame in range(arrow.hframes * arrow.vframes):
+		arrow.frame = frame
+		await get_tree().create_timer(arrowt_spawn).timeout
+	AudioManager.play_se(AudioCatalog.SE_STAT_UP)
 	$"1".visible = true
 	$"+".visible = true
 

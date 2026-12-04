@@ -14,9 +14,13 @@ signal slot_updated(slot_id: int)
 const MAX_SLOTS := 3
 const STARTING_GOLD := 5000
 const SAVE_PATH_TEMPLATE := "user://save_slot_%d.json"
+const DIFFICULTY_NORMAL := "正常"
+const DIFFICULTY_HARD := "困难"
 
 ##当前会话使用的槽位
 var current_slot: int = 1
+##当前游戏难度（"正常" / "困难"）
+var difficulty: String = DIFFICULTY_NORMAL
 ##当前加载的存档数据缓存
 var active_game_data: Dictionary = {}
 var pending_restore: Dictionary = {}
@@ -56,6 +60,7 @@ static func get_slot_meta(slot_id: int) -> Dictionary:
 		if error != OK or not json.data is Dictionary or not _valid_data(json.data):
 			continue
 		var data: Dictionary = json.data
+		SNAPSHOT.resume_legacy_campaign(data)
 		if not data.has("chapter_scene"):
 			data["chapter_scene"] = SNAPSHOT.CHAPTERS.get(data.chapter_id, {}).get("scene", "")
 		data["is_empty"] = false
@@ -135,12 +140,24 @@ func load_from_slot(slot_id: int) -> Dictionary:
 
 func activate_game_data(data: Dictionary) -> void:
 	pending_restore = data.duplicate(true)
+	difficulty = normalize_difficulty(data.get("difficulty", DIFFICULTY_NORMAL))
 	party_funds = {"gold": maxi(0, int(data.get("gold", STARTING_GOLD)))}
 	fallen_units = data.get("fallen", []).duplicate()
 	ConvoyStore.reset_state(CODEC.decode(data.get("convoy", [])))
 	SupportStore.reset_state(data.get("support", {}))
 	_play_base = int(data.get("play_time_seconds", 0))
 	_play_started = Time.get_ticks_msec()
+
+
+static func normalize_difficulty(value: Variant) -> String:
+	var text := str(value).strip_edges()
+	if text == DIFFICULTY_HARD or text.to_lower() == "hard":
+		return DIFFICULTY_HARD
+	return DIFFICULTY_NORMAL
+
+
+func is_hard_difficulty() -> bool:
+	return difficulty == DIFFICULTY_HARD
 
 func play_time_seconds() -> int:
 	return _play_base + int((Time.get_ticks_msec() - _play_started) / 1000)
@@ -189,10 +206,11 @@ func delete_slot(slot_id: int) -> bool:
 	return true
 
 
-##开始新游戏并初始化指定槽位
-func start_new_game(slot_id: int) -> Dictionary:
+##开始新游戏并初始化指定槽位（默认正常难度，兼容旧调用）
+func start_new_game(slot_id: int, p_difficulty: String = DIFFICULTY_NORMAL) -> Dictionary:
 	if slot_id < 1 or slot_id > MAX_SLOTS:
 		return {}
+	var normalized := normalize_difficulty(p_difficulty)
 	var initial_data: Dictionary = {
 		"version": 2,
 		"save_kind": "new_game",
@@ -206,7 +224,7 @@ func start_new_game(slot_id: int) -> Dictionary:
 		"protagonist_class": "游牧民",
 		"play_time_seconds": 0,
 		"turn_count": 1,
-		"difficulty": "普通",
+		"difficulty": normalized,
 		"party": [],
 		"convoy": [],
 		"gold": STARTING_GOLD

@@ -53,10 +53,10 @@ Lost/
 ├── scene/             # 场景与视图控制
 │   ├── ui/            # UI 界面（信息面板、运输队、战斗动画、通用文本框）
 │   ├── character/     # 角色实例与职业数据模板
-│   └── level/         # 关卡骨架模板（Level）与第一关场景（level_0）
+│   └── level/         # 关卡基类、章节场景与事件规则
 ├── tests/             # Headless 自动化测试集
 ├── docs/              # 详细架构与领域设计文档（战斗、单位、UI交互）
-├── gemini.md          # Agent 行为准则、开发约束与当前任务看板
+├── AGENTS.md          # 开发约束与当前任务看板
 └── README.md          # 项目门面文档（本文件）
 ```
 
@@ -64,7 +64,8 @@ Lost/
 
 ## 四、文档导航
 
-- **项目规则与开发规范**：参见 [`gemini.md`](./gemini.md)
+- 玩家流程、架构与交接、玩法确定，以及 UI、资源和关卡的修改入口。 [项目总览与改动定位](./docs/project_overview.md)
+- [项目规则与开发规范](./AGENTS.md)
 - **战斗公式与计算流**：参见 [`docs/combat_system.md`](./docs/combat_system.md)
 - **单位模型与背包生命周期**：参见 [`docs/unit_and_items.md`](./docs/unit_and_items.md)
 - **UI 焦点与排版规范**：参见 [`docs/ui_and_interaction.md`](./docs/ui_and_interaction.md)

@@ -7,11 +7,16 @@ var failures := 0
 func _ready() -> void:
 	var catalog: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/terrain/tileset_catalog.json"))
 	var checked := 0
+	var checked_tilesets: Array[TileSet] = []
 	for path in SCENES:
 		var tileset := _load_tileset(path)
 		check(tileset != null, "Cannot load TileSet from " + path)
 		if tileset == null:
 			continue
+		print("%s TileMapLayer -> %s" % [path, tileset.resource_path])
+		if tileset in checked_tilesets:
+			continue
+		checked_tilesets.append(tileset)
 		check(tileset.get_custom_data_layers_count() == catalog.fields.size(), "Incorrect metadata schema")
 		for layer in catalog.fields.size():
 			check(tileset.get_custom_data_layer_name(layer) == catalog.fields[layer].name, "Metadata field mismatch")
@@ -60,28 +65,18 @@ func check(condition: bool, message: String) -> void:
 		failures += 1
 		push_error(message)
 
-## Isolate the exact embedded resource text instead of loading chapter scripts,
-## actors, shops and UI. All texture IDs, atlas properties and metadata are kept.
+## Read the terrain layer's serialized property without instantiating the chapter.
 func _load_tileset(path: String) -> TileSet:
-	var text := FileAccess.get_file_as_string(path)
-	var textures: Array[String] = []
-	var atlas := ""
-	var definition := ""
-	for part in text.split("\n["):
-		var block := "[" + part if not part.begins_with("[") else str(part)
-		if block.begins_with('[ext_resource type="Texture2D"'):
-			textures.append(block)
-		elif block.begins_with('[sub_resource type="TileSetAtlasSource"') and 'texture = ExtResource("3_' in block:
-			atlas = block
-		elif block.begins_with('[sub_resource type="TileSet"') and 'custom_data_layer_0/name = "Name"' in block:
-			definition = block.substr(block.find("\n") + 1)
-	if atlas.is_empty() or definition.is_empty():
+	var scene := load(path) as PackedScene
+	if scene == null:
 		return null
-	var directory := "res://tests/.runtime_saves/tileset_review/"
-	DirAccess.make_dir_recursive_absolute(directory)
-	var destination := directory + path.get_base_dir().get_file() + ".tres"
-	var file := FileAccess.open(destination, FileAccess.WRITE)
-	file.store_string('[gd_resource type="TileSet" format=3]\n\n' + "\n".join(textures)
-		+ "\n" + atlas + "\n[resource]\n" + definition)
-	file.close()
-	return load(destination) as TileSet
+	var state := scene.get_state()
+	while state != null:
+		for node_index in state.get_node_count():
+			if state.get_node_path(node_index) != ^"./TileMapLayer":
+				continue
+			for property_index in state.get_node_property_count(node_index):
+				if state.get_node_property_name(node_index, property_index) == &"tile_set":
+					return state.get_node_property_value(node_index, property_index) as TileSet
+		state = state.get_base_scene_state()
+	return null

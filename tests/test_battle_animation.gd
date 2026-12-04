@@ -77,13 +77,19 @@ func _run() -> void:
 	print("标签/血条 OK")
 
 ##--- 命中：命中帧 on_impact 即时扣血（画面血条同步） ---
+	var hit_path := AudioCatalog.path_for(AudioCatalog.SE_HIT)
+	AudioManager._last_se_sec.erase(hit_path)
 	await scene.play_strike(player, true, false, p_strike["damage"])
+	assert(AudioManager._last_se_sec.has(hit_path))
 	assert(scene.enemy_display_hp == 18 - p_strike["damage"])
 	assert(scene.enemy_hp_label.text == str(18 - p_strike["damage"]))
 	print("命中扣血 OK（18 -> %d）" % scene.enemy_display_hp)
 
 	##--- 未命中：不动血量 ---
+	var miss_path := AudioCatalog.path_for(AudioCatalog.SE_MISS)
+	AudioManager._last_se_sec.erase(miss_path)
 	await scene.play_strike(enemy, false, false, 0)
+	assert(AudioManager._last_se_sec.has(miss_path))
 	assert(scene.player_display_hp == player.hp)
 	print("未命中不掉血 OK")
 
@@ -101,9 +107,36 @@ func _run() -> void:
 	print("击杀淡出 OK")
 
 	##--- 收尾：整场淡出隐藏 ---
+	var exp_path := AudioCatalog.path_for(AudioCatalog.SE_EXP_TICK)
+	AudioManager._last_se_sec.erase(exp_path)
+	await scene.show_exp(33, 38)
+	assert(AudioManager._last_se_sec.has(exp_path))
 	await scene.close()
 	assert(scene.visible == false)
 	print("收尾隐藏 OK")
+
+	var transporter: Unit = preload("res://scene/character/units/enemy/transporter.tscn").instantiate()
+	transporter.cell = Vector2i(4, 3)
+	add_child(transporter)
+	assert(transporter.current_weapon == null)
+	await scene.play(player, transporter, [], "平原", "平原")
+	assert(scene.enemy_anim.animation == &"unarmed_idle")
+	var poses: Array[StringName] = []
+	scene.enemy_anim.animation_changed.connect(func(): poses.append(scene.enemy_anim.animation))
+	await scene.play_strike(player, true, false, 1)
+	assert(scene.enemy_display_hp == transporter.hp - 1)
+	assert(scene.enemy_anim.animation == &"unarmed_idle")
+	await scene.play_strike(player, false, false, 0)
+	assert(poses.has(&"unarmed_dodge"))
+	assert(scene.enemy_anim.animation == &"unarmed_idle")
+	transporter.rank_sword = Weapon.WeaponRank.E
+	var equipped_sword := sword.duplicate() as Weapon
+	assert(transporter.add_item(equipped_sword) and transporter.equip_item(equipped_sword))
+	await scene.play(player, transporter, [], "平原", "平原")
+	assert(scene.enemy_anim.animation == &"sword_idle")
+	await scene.close()
+	transporter.free()
+	print("运输马车空手待机、受击、回避与装备切换 OK")
 
 	print("=== test_battle_animation 全部通过 ===")
 	player.free()

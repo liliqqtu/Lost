@@ -50,6 +50,7 @@ func _process(delta: float) -> void:
 	if restrict_to.is_empty() or restrict_to.has(new_cell):
 		cell = new_cell
 		global_position = Vector2(cell) * Global.TILE_SIZE
+		AudioManager.play_se(AudioCatalog.UI_MAP_MOVE, 0.0, 0.08)
 		timer += move_delay
 		move_delay = repeat_delay
 

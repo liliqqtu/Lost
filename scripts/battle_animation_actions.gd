@@ -30,6 +30,8 @@ static func prefix(frames: SpriteFrames, unit: Unit) -> String:
 		for suffix in ["", "_start", "_ranged", "_idle"]:
 			if resolve(frames, preferred + suffix) != &"":
 				return preferred
+	elif resolve(frames, "unarmed_idle") != &"":
+		return "unarmed"
 	for candidate in PREFIXES:
 		for suffix in ["", "_start", "_ranged", "_idle"]:
 			if resolve(frames, candidate + suffix) != &"":

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="24" height="18" tilewidth="16" tileheight="16" infinite="0">
+ <tileset firstgid="1" source="FE8_Village.tsx" />
+ <layer name="Main" width="24" height="18">
+  <data encoding="base64" compression="zlib">eJydlEtSwzAMhmV7OEXL4xYdNsBM2iNAKGyYrnoBnktgwQV47tIB7kGHcgnW3ILXbxI1QrGTTBffaCzbkixZSixRAl6IaAo+DNEA6xnkks3XE+h7jqiLdceG5brL7yf2PxnuZ5Tb8D7YpvTh91MXt+3l0JUx/tksmOsKHzJu9tFrsM3xc4x9W9pjHft4xLkn8OzKM2lDbjj+LGBP615xbgbeXPmOtvFz/aS9qfIxMtX8X0GOTbOU9WJ7vsbax6L5H9hqPbnOdTVum38+L/+Rr7Wuif7/i+Tf2+2L3IxMvMd0/O/Qf+LcF/gGP5TrQvmP9VRd/jvQdcEyWAGrYC3Qk5NIvvV6w5SMCzkq5AXYBFvq33FeElvvg+OQb9jH3rnweQkOAvf1/NE+ZM3l/NnG/g5IwS4Ygj1TnYk8K2L/X/4rOT8PsXcEjsEJOAVnkXfzHNU+9FrGfw0bN+AW3IF78BDI/zw/qsdCc7Xt/Nd9y32g+0G+o23/8nlp7xfw1sDF</data>
+ </layer>
+</map>

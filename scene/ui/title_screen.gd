@@ -14,6 +14,7 @@ var _is_transitioning: bool = false
 
 func _ready() -> void:
 	_is_transitioning = false
+	AudioManager.play_bgm(AudioCatalog.BGM_TITLE)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -36,6 +37,7 @@ func _is_confirm_action(event: InputEvent) -> bool:
 
 func _on_start_pressed() -> void:
 	_is_transitioning = true
+	AudioManager.play_se(AudioCatalog.UI_TITLE_START)
 	get_viewport().set_input_as_handled()
 
 	##加速闪烁 3 次反馈效果

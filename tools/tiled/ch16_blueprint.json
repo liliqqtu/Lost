@@ -1,0 +1,49 @@
+{
+  "chapter": 16,
+  "title": "霜门初响",
+  "width": 24,
+  "height": 20,
+  "legend": {
+    "P": "alpine ridge mountain (impassable to ground)",
+    "M": "highland slope / foothill",
+    "T": "pine forest",
+    ".": "frostgate highland grass",
+    ",": "mountain dirt trail",
+    "=": "old pine supply road",
+    "R": "ruined frostgate camp ground",
+    "F": "frostgate lookout / fort",
+    "H": "bridgehead cover lookout (7,10)",
+    "X": "timber wagon barricade (7,6 -> story_floor)",
+    "K": "frostgate northern arch",
+    "W": "rushing gorge stream",
+    "B": "narrow vertical bridge (4,11)"
+  },
+  "area_grid": [
+    "PPPPPPPPPPPPKKPPPPPPPPPP",
+    "PPPPPPPPP..=RR,.PPPPPPPP",
+    "PPPPPPPT..R,==R,..TPPPPP",
+    "PPPP..TT.,R====R,.TT.PPP",
+    "PPP.T====..,..,...T..PPP",
+    "PP.T=..=.TT....TTT....PP",
+    "PP.==.=X===F=====...F..P",
+    "PP.=.TTPT....,,,....TT.P",
+    "PP.=.TTPT..T..,.T.T....P",
+    "PP.=...PT.T..,,....TT..P",
+    "PP.==..H===,,,,...,,,..P",
+    "WWWWBWWWWWWWWWWWWWWPPPPP",
+    "PPP.,...TTT..TT...,,..PP",
+    "PP..,.T...TT....T.,..TPP",
+    "PP..,,.TT....TT..,,,..PP",
+    "P..,,,....TT...,,,,..TPP",
+    "P..==...T...T..=....TT.P",
+    "PPFF........TT.=.......P",
+    "PP..=....TT..........TPP",
+    "PPPPPPPPPPPPPPPPPPPPPPPP"
+  ],
+  "notes": [
+    "Barricade X at (7,6) blocks upper old supply road == across x=7 mountain spine (y=0..5,7..9).",
+    "Cover ridge H at (7,10) adjoins bridge approach (4..6,10) and camp descent (8..15,10).",
+    "Bannerman slope F at (20,6) east of pine ridge; narrow vertical bridge B at (4,11).",
+    "Escape apron F==(2,17)/(3,17) at SW pine outlet."
+  ]
+}

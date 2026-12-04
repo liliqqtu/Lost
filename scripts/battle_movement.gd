@@ -2,11 +2,13 @@ extends RefCounted
 
 ## 移动选择、寻路、动画和落点收尾。门面保留旧接口。
 var bm
+var _ambushed := false
 
 func _handle_unit_selected_input(event: InputEvent) -> void:
 	if event.is_action_pressed("yes"):
 		var cursor_cell: Vector2i = bm.cursor.cell
-		if not bm.move_range.has(cursor_cell) or not Pathfinder.can_stop_at(bm.selected_unit, cursor_cell, bm.units):
+		var can_stop: bool = bm.fog.can_attempt_stop(bm.selected_unit, cursor_cell) if bm.fog != null else Pathfinder.can_stop_at(bm.selected_unit, cursor_cell, bm.units)
+		if not bm.move_range.has(cursor_cell) or not can_stop:
 			return
 		bm._pre_move_cell = bm.selected_unit.cell
 		if cursor_cell == bm.selected_unit.cell:
@@ -66,7 +68,16 @@ func _start_move(destination: Vector2i) -> void:
 	bm._pre_move_cell = bm.selected_unit.cell
 
 	var blocked = bm._get_blocked_cells(bm.selected_unit)
-	bm.current_path = Pathfinder.find_path(bm.tile_map, bm.selected_unit.cell, destination, bm.selected_unit.move_table, blocked)
+	var raw_path := Pathfinder.find_path(bm.tile_map, bm.selected_unit.cell, destination, bm.selected_unit.move_table, blocked)
+	_ambushed = false
+	if bm.fog != null and bm.fog.enabled:
+		var res: Dictionary = bm.fog.trim_path_at_ambush(bm.selected_unit, raw_path)
+		raw_path = res.path
+		_ambushed = res.ambushed
+	bm.current_path = raw_path
+	if bm.current_path.size() <= 1 and _ambushed:
+		_finish_move(bm.selected_unit.cell)
+		return
 
 	bm.range_drawer.clear_all(bm.high_light_layer)
 	bm.selected_unit._end_move.connect(_on_move_complete)
@@ -83,6 +94,8 @@ func _on_move_complete() -> void:
 
 func _finish_move(destination: Vector2i) -> void:
 	bm.selected_unit.cell = destination
+	if bm.fog != null and bm.fog.enabled:
+		bm.fog.refresh()
 
 	# 按已走路程的消耗更新再移动剩余力
 	var used = 0
@@ -93,9 +106,16 @@ func _finish_move(destination: Vector2i) -> void:
 	bm.current_path = []
 	bm.move_range = {}
 
+	if _ambushed:
+		_ambushed = false
+		await bm.combat.play_map_text(bm.selected_unit, "遭遇伏兵！", Color("#ff8888"))
+		bm.end_action(false)
+		return
+
 	# 从新位置计算攻击范围（攻击可用性由行动菜单弹出时判定）
 	##P0-1：统一接口——背包所有可用武器射程并集
 	bm.attack_range = bm.selected_unit.get_attack_range(bm.tile_map, [bm.selected_unit.cell])
+	bm.selected_unit.play_selected_animation()
 
 	bm.commands.show_action_menu()
 
