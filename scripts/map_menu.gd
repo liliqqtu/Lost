@@ -9,6 +9,7 @@ signal end_turn_selected
 signal save_selected
 signal return_to_title_selected
 signal objectives_selected
+signal weather_selected
 signal closed
 
 const ITEMSBOX_SCENE := preload("res://scene/ui/itemsbox.tscn")
@@ -50,6 +51,7 @@ func _build_ui() -> void:
 	var options := ["结束", "保存", "主菜单"]
 	if show_objectives:
 		options.append("作战目标")
+	options.append("天气设置")
 	options.append(_battle_mode_text())
 	for text in options:
 		var lbl := Label.new()
@@ -124,6 +126,8 @@ func _on_confirm() -> void:
 			return_to_title_selected.emit()
 		"作战目标":
 			objectives_selected.emit()
+		"天气设置":
+			weather_selected.emit()
 		"战斗：特写", "战斗：地图":
 			Global.map_battle_enabled = not Global.map_battle_enabled
 

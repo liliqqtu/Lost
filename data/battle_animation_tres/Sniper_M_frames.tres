@@ -315,6 +315,9 @@ animations = [
 }, {
 "duration": 3.0,
 "texture": ExtResource("25_bow_Bow_024_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_bow_Bow_025_png")
 }],
 "loop": false,
 "name": &"bow_dodge",
@@ -333,6 +336,9 @@ animations = [
 }, {
 "duration": 3.0,
 "texture": ExtResource("25_bow_Bow_024_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_bow_Bow_025_png")
 }],
 "loop": false,
 "name": &"bow_dodge_ranged",

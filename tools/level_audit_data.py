@@ -284,6 +284,34 @@ def load_chapters() -> dict[int, dict]:
     return chapters
 
 
+def read_scene_spawn_cells(chapter: int) -> dict[str, tuple[int, int]]:
+    """Read the grid-aligned positions of the units placed in the editor."""
+    path = ROOT / f"scene/level/level_{chapter}/level_{chapter}.tscn"
+    text = path.read_text(encoding="utf-8")
+    resource_paths = {rid: path for path, rid in re.findall(
+        r'^\[ext_resource .*?path="([^"]+)" .*?id="([^"]+)"\]', text, re.M)}
+    cells: dict[str, tuple[int, int]] = {}
+    for block in re.split(r"(?m)(?=^\[node )", text)[1:]:
+        header, _, body = block.partition("\n")
+        if not re.search(r'\bparent="Units(?:/Enemy)?"', header) or 'name="Enemy"' in header:
+            continue
+        unit_id = re.search(r'^unit_id\s*=\s*&?"([^"]+)"', body, re.M)
+        if unit_id is None:
+            instance = re.search(r'\binstance=ExtResource\("([^"]+)"\)', header)
+            if instance is not None:
+                template = res_to_path(resource_paths[instance.group(1)]).read_text(encoding="utf-8")
+                unit_id = re.search(r'^unit_id\s*=\s*&?"([^"]+)"', template, re.M)
+        if unit_id is None:
+            raise ValueError(f"Ch{chapter}: scene unit needs a unit_id: {header}")
+        uid = unit_id.group(1)
+        position = re.search(r'^position\s*=\s*Vector2\(([-\d.]+),\s*([-\d.]+)\)', body, re.M)
+        x, y = map(float, position.groups()) if position else (0.0, 0.0)
+        if uid in cells or x % 16 or y % 16:
+            raise ValueError(f"Ch{chapter}: duplicate ID or off-grid position for {uid}: ({x}, {y})")
+        cells[uid] = (int(x / 16), int(y / 16))
+    return cells
+
+
 def parse_map_terrain(ch: int) -> dict[tuple[int, int], str]:
     tscn = ROOT / f"scene/level/level_{ch}/level_{ch}.tscn"
     txt = tscn.read_text(encoding="utf-8")
@@ -380,14 +408,24 @@ def project_player(base: UnitSpec, cls: ClassSpec | None, target_lv: int) -> Uni
 
 def get_layout(chapters: dict[int, dict], ch: int, hard: bool) -> list[list]:
     spec = chapters[ch]
-    res = []
-    overrides = spec.get("hard_override", {}) if hard else {}
-    for entry in spec.get("base", []):
-        copy = [entry[0], entry[1], entry[2], entry[3], dict(entry[4]) if len(entry) > 4 else {}]
-        if copy[0] in overrides:
-            copy[4].update(overrides[copy[0]])
-        res.append(copy)
+    base = spec.get("base", [])
+    entries = list(base)
     if hard:
-        for extra in spec.get("hard_extra", []):
-            res.append([extra[0], extra[1], extra[2], extra[3], dict(extra[4]) if len(extra) > 4 else {}])
-    return res
+        entries.extend(spec.get("hard_extra", []))
+    overrides = spec.get("hard_override", {}) if hard else {}
+    scene_cells = read_scene_spawn_cells(ch) if any(len(entry) < 4 for entry in entries) else {}
+    result = []
+    for index, entry in enumerate(entries):
+        uid = entry[0]
+        if len(entry) < 4:
+            if uid not in scene_cells:
+                raise ValueError(f"Ch{ch}: place {uid} in the scene and set its unit_id")
+            x, y = scene_cells[uid]
+            team, *options = entry[1:]
+        else:
+            x, y, team, *options = entry[1:]
+        opts = dict(options[0]) if options else {}
+        if index < len(base):
+            opts.update(overrides.get(uid, {}))
+        result.append([uid, x, y, team, opts])
+    return result

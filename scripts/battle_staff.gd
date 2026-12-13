@@ -194,7 +194,9 @@ func execute_heal(caster: Unit, target: Unit, staff: Weapon) -> void:
 
 	# 1. 播放战斗特写或治愈特效
 	if full_scene != null and full_scene.has_method("play_staff_heal"):
-		await full_scene.play_staff_heal(caster, target, staff, actual_heal)
+		await full_scene.play_staff_heal(caster, target, staff, actual_heal,
+			Pathfinder.get_terrain_name(bm.tile_map, caster.cell),
+			Pathfinder.get_terrain_name(bm.tile_map, target.cell))
 	else:
 		COMBAT_AUDIO.play_staff(staff)
 		if actual_heal > 0:

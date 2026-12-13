@@ -1,3 +1,5 @@
+# 查看 FEBuilder 商店表单的字段、属性与方法。
+
 $bytes = [System.IO.File]::ReadAllBytes("E:\FFB\FEBuilderGBA.exe")
 $asm = [System.Reflection.Assembly]::Load($bytes)
 

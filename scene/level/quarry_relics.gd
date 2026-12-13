@@ -1,5 +1,7 @@
 extends RefCounted
 
+## 管理剧情武器的借用和回收。优先复用队伍现有的破关枪，并在无法交付时准备临时持有人。
+
 const SPEAR := &"passward_lance"
 const RELIC_IDS := [SPEAR, &"snapped_string_bow", &"mingjie"]
 const SPEAR_PATH := "res://data/items/weapon_passward_lance.tres"
@@ -19,6 +21,7 @@ func grant_spear(haine: Unit) -> void:
 	var loan := _spear_record()
 	_transfer(loan, haine)
 
+## 先找我军可用的现有武器，再检查运输队。必要时恢复破关枪并安排能持用的角色。
 func ensure_available() -> void:
 	for ally in bm.units:
 		if ally.team != 0 or ally.hp <= 0:
@@ -44,6 +47,7 @@ func ensure_available() -> void:
 	if carrier != null:
 		_transfer(loan, carrier)
 
+## 剧情武器会随持有者离场而回收，避免后续章节失去关键道具。
 func recover_from(unit: Unit) -> void:
 	for item in unit.inventory.duplicate():
 		if item.item_id in RELIC_IDS:

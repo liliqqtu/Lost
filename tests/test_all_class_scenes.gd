@@ -17,7 +17,11 @@ const CLASS_KEYS: Array[String] = [
 	"soldier_f", "soldier_m", "summoner_m", "swordmaster_f", "swordmaster_m",
 	"thief_f", "thief_m", "troubadour_f", "valkyrie_f", "warrior_f",
 	"warrior_m", "wyvern_knight_m", "wyvern_lord_f", "wyvern_lord_m", "wyvern_rider_f",
-	"wyvern_rider_m"
+	"wyvern_rider_m",
+	"revenant", "entombed", "bonewalker", "wight", "bael", "elder_bael",
+	"mauthe_doog", "gwyllgi", "tarvos", "maelduin", "gargoyle", "deathgoyle",
+	"mogall", "arch_mogall", "cyclops", "gorgon", "gorgon_egg",
+	"dracozombie", "demon_king", "phantom"
 ]
 
 func _ready() -> void:
@@ -89,5 +93,5 @@ func _ready() -> void:
 		push_error("TEST FAILED with %d errors" % failed_count)
 		quit(1)
 	else:
-		print("--- Test Passed: All 71 class scenes, class data, class cards, and map sprites verified successfully! ---")
+		print("--- Test Passed: All %d class scenes, class data, class cards, and map sprites verified successfully! ---" % verified_count)
 		quit(0)

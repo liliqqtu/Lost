@@ -138,6 +138,7 @@ CLASS_DEFINITIONS = [
     ("Cavalier_M", "Cavs, Paladins, Rangers", r"\[Cavalier-Base\].*\[M\] Vanilla \+Weapons", [("1. Sword", "sword"), ("2. Lance", "lance")]),
     ("Paladin_M", "Cavs, Paladins, Rangers", r"\[Paladin-Base\].*\[M\] Vanilla \+Weapons", [("1. Sword", "sword"), ("2. Lance", "lance"), ("3. Axe", "axe")]),
     ("Great_Knight_M", "Cavs, Paladins, Rangers", r"\[GK-Base\].*\[U\] Vanilla \+Weapons", [("2. Lance", "lance"), ("3. Axe", "axe")]),
+    ("Nomad_Trooper_M", "Cavs, Paladins, Rangers", r"\[Nomad Trooper Reskin\]\[M\]FE6 Style by Levin64", [("1. Sword", "sword"), ("5. Bow", "bow")]),
     
     # 飞行
     ("Pegasus_Knight_F", "Pegs, Wyverns, Griffons", r"\[Peg T1 Base\].*\[F\] Vanilla \+Weapons", [("2. Lance", "lance")]),

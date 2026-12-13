@@ -11,6 +11,7 @@ func _run() -> void:
 		for item_id in ShopCatalog.DEFAULT_STOCK[kind]:
 			assert(ResourceLoader.exists("res://data/items/fe8/%s.tres" % item_id), "默认商品缺失: " + item_id)
 		assert(ShopCatalog.default_stock(kind).size() == ShopCatalog.DEFAULT_STOCK[kind].size())
+	assert(ShopCatalog.prep_stock().size() == 12)
 	var wallet := {"gold": 1000}
 	var convoy = load("res://scripts/convoy_store.gd").new()
 	var unit := Unit.new()
@@ -93,13 +94,42 @@ func _run() -> void:
 	assert(panel._phase == ShopPanel.Phase.CONFIRM_SELL)
 	_press(panel, "yes")
 	assert(wallet.gold == 900 and unit.inventory.is_empty())
+	_check_prep_prices(panel, unit, sword, wallet, convoy)
 	panel.close()
 	panel.queue_free()
 	unit.free()
 	convoy.free()
 	await get_tree().process_frame
-	print("SHOP ALL PASSED: transactions, isolation, capacities, three shop input flows")
+	print("SHOP ALL PASSED: transactions, isolation, capacities, shop input flows and preparation prices")
 	quit(0)
+
+func _check_prep_prices(panel: ShopPanel, unit: Unit, sword: Weapon, wallet: Dictionary, convoy: Object) -> void:
+	sword.buy_price = 201
+	wallet.gold = 301
+	var stock: Array[Item] = [sword]
+	panel.open(unit, stock, ShopPanel.ShopType.ARMORY, wallet, convoy, ShopCatalog.PREP_PRICE_MULTIPLIER)
+	assert(ShopTransactions.buy_price(sword) == 201)
+	assert(panel._transactions.purchase(unit, sword) == &"funds")
+	_press(panel, "start")
+	_press(panel, "yes")
+	assert(panel._prices[0].text == "302")
+	_press(panel, "yes")
+	assert(panel._phase == ShopPanel.Phase.DIALOGUE and wallet.gold == 301)
+	wallet.gold = 302
+	_press(panel, "start")
+	_press(panel, "yes")
+	assert(panel._phase == ShopPanel.Phase.CONFIRM_BUY)
+	assert(panel._talk.text_label.text.begins_with("302"))
+	_press(panel, "yes")
+	assert(wallet.gold == 0 and unit.inventory.size() == 1)
+	_press(panel, "start")
+	_press(panel, "no")
+	_press(panel, "ui_right")
+	_press(panel, "yes")
+	assert(panel._prices[0].text == "100")
+	_press(panel, "yes")
+	_press(panel, "yes")
+	assert(wallet.gold == 100 and unit.inventory.is_empty())
 
 func _press(panel: ShopPanel, action: StringName) -> void:
 	var event := InputEventAction.new()

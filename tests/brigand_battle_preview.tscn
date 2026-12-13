@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dnougqo1cqvn1"]
+
+[ext_resource type="Script" uid="uid://f2j7esgna0oa" path="res://tests/brigand_battle_preview.gd" id="1_preview"]
+[ext_resource type="PackedScene" uid="uid://do580p4g2s6pu" path="res://scene/ui/battle_animation.tscn" id="2_battle"]
+
+[node name="BrigandBattlePreview" type="Node" unique_id=1251814753]
+script = ExtResource("1_preview")
+
+[node name="BattleAnimation" parent="." unique_id=273108250 instance=ExtResource("2_battle")]
+
+[node name="Hint" type="Label" parent="." unique_id=1660967221]
+offset_top = 4.0
+offset_right = 240.0
+offset_bottom = 56.0
+theme_override_colors/font_outline_color = Color(0.04, 0.06, 0.08, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 9
+horizontal_alignment = 1

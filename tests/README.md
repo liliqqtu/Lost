@@ -17,11 +17,18 @@ godot --headless --path . res://tests/test_suite.tscn -- campaign_save regressio
 ```
 
 - 所有用例在项目 autoload 初始化之后作为 Node 运行，不再使用 `-s` 启动 SceneTree 测试。
-- `test_case.gd` 提供完成信号；套件对未完成用例设置 30 秒超时。
+- `test_case.gd` 提供完成信号。套件默认超时为 30 秒，部分章节及资源用例在 `test_suite.gd` 中单独延长。
 - `test_runner.gd` 保留原集成测试；完整入口是 `test_suite.tscn`。
 - `test_campaign_save.gd` 使用真实章节装配、JSON 文件和加载流程，检查章中恢复、跨章成长、装备绑定、事件、救援、仓库、支援、备份和槽位隔离。
 - `test_regressions.gd` 走真实法杖确认、动画/无动画结算、耐久中断、攻击资格、AI 武器选择、再移动和败北界面。
 - 存档测试显式覆盖存储目录到 `res://tests/.runtime_saves/` 下，目录已忽略；不删除或改写玩家 `user://` 槽位。
+
+### 移动、战术技能与 AI
+
+- `movement_rules` 覆盖预览返回原点、再移动和递令遭遇伏兵、AI 遵守章节禁入格。
+- `tactical_save` 通过第 10、12 章真实存档检查递令、稳阵与备份轮换。
+- `item_lifecycle` 包含同包排序、满包互换、拒绝非法转移和装备实例检查。
+- 可选的 `godot --headless --path . res://tests/test_suite.tscn -- ai_benchmark` 使用困难模式第 3、10、16 章固定初始站位，各运行五轮。检查目标、武器与落点稳定性，报告整批决策耗时中位数（微秒）。该用例不含动画，也不纳入默认套件。比较性能时使用相同机器、引擎与阵容，避免同时运行其他测试。
 
 ### 物品与商店
 

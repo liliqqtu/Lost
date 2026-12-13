@@ -64,8 +64,12 @@ func _check_story_unit_scene(unit: Unit) -> void:
 	check(unit.class_data != null and unit.class_data.class_card != null and unit.battle_frames != null,
 		"%s has its class portrait and battle animation" % id)
 	var sprite: AnimatedSprite2D = unit.get_node("MapSprite2D")
-	check(sprite.sprite_frames.resource_path == "res://data/map_sprite_frames/story_%s.tres" % id,
-		"%s uses its own map sprite" % id)
+	# 奥伦使用勇者的职业地图精灵，其余角色保留剧情专用精灵。
+	var expected := "Hero_M_map_sprite" if id == &"oren" else "story_%s" % id
+	check(sprite.sprite_frames.resource_path == "res://data/map_sprite_frames/%s.tres" % expected,
+		"%s uses its configured map sprite" % id)
+	for animation in [&"idle", &"move_up", &"move_down", &"move_left"]:
+		check(sprite.sprite_frames.has_animation(animation), "%s has %s" % [id, animation])
 	check(unit.hp_bar != null and unit.personal_skills.is_empty() and unit.get_all_active_skills().is_empty(),
 		"%s has a health bar and starts with empty skills" % id)
 	if id != &"elaine":
@@ -74,9 +78,8 @@ func _check_story_unit_scene(unit: Unit) -> void:
 
 func _chapter_two() -> void:
 	var reyn: Unit = rules.unit("reyn")
-	var portrait: Texture2D = level.story.portrait("艾莲")
-	check(portrait != null and portrait.get_size() == Vector2(96, 80) and portrait.has_meta("story_mouth_frames"),
-		"the imported Elaine sheet provides the portrait and both mouth frames")
+	_check_mouth_overlay("艾莲", Vector2i(24, 48))
+	_check_mouth_overlay("克洛伊", Vector2i(25, 30))
 	check(reyn != null and reyn.team == 2 and reyn.hp < reyn.max_hp, "Reyn joins the protected ward as a wounded ally")
 	check(rules.unit("elaine").inventory.is_empty() and bm.dance_mgr.can_dance_or_play(rules.unit("elaine")), "Elaine is an unarmed dancer")
 	check(level.get_talk_dialogue(rules.unit("elaine"), rules.unit("chloe")).get("recruit", false), "Elaine can recruit Chloe")
@@ -95,6 +98,43 @@ func _chapter_two() -> void:
 	check(rules.outcome() == 1, "defense completes after round six")
 	bm.remove_unit(reyn)
 	check(rules.outcome() == -1, "ward death takes precedence over the defense timer")
+
+func _check_mouth_overlay(speaker: String, origin: Vector2i) -> void:
+	var portrait := level.story.portrait(speaker) as AtlasTexture
+	var has_mouth := (
+		portrait != null and portrait.get_size() == Vector2(96, 80)
+		and portrait.has_meta("story_mouth_frames")
+	)
+	check(has_mouth, "%s has a 96×80 portrait with mouth frames" % speaker)
+	if not has_mouth:
+		return
+	var frames: Array[Texture2D] = portrait.get_meta("story_mouth_frames")
+	check(frames.size() == 2, "%s has both mouth frames" % speaker)
+	if frames.size() != 2:
+		return
+	var sheet := portrait.atlas.get_image()
+	var face := sheet.get_region(Rect2i(0, 0, 96, 80))
+	var mouth_region := Rect2i(origin, Vector2i(32, 16))
+	var closed_mouth := Rect2i(64, 80, 32, 16)
+	check(_same_visible_pixels(face.get_region(mouth_region), sheet.get_region(closed_mouth)),
+		"%s closed-mouth tile matches the portrait at the runtime origin" % speaker)
+	for i in frames.size():
+		var expected := face.duplicate() as Image
+		expected.blit_rect(sheet, Rect2i(32 - i * 32, 80, 32, 16), origin)
+		check(_same_visible_pixels(frames[i].get_image(), expected),
+			"%s mouth frame %d matches the atlas at the correct origin" % [speaker, i])
+
+func _same_visible_pixels(first: Image, second: Image) -> bool:
+	if first.get_size() != second.get_size():
+		return false
+	# 纹理导入会填充透明边缘的 RGB，只比较实际可见的像素与透明度。
+	for y in first.get_height():
+		for x in first.get_width():
+			var color := first.get_pixel(x, y)
+			var other := second.get_pixel(x, y)
+			if color.a != other.a or (color.a > 0.0 and color != other):
+				return false
+	return true
 
 func _chapter_three() -> void:
 	var te: Unit = rules.unit("te")

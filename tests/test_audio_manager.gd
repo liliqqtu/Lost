@@ -1,5 +1,7 @@
 extends "res://tests/test_case.gd"
 
+## 验证音频资源、循环和播放栈，并检查标题、商店、地图、战斗和升级所触发的音效。
+
 const SHOP_SCENE := preload("res://scene/ui/shop.tscn")
 const TITLE_SCENE := preload("res://scene/ui/title_screen.tscn")
 const TALK_SCENE := preload("res://scene/ui/talk.tscn")
@@ -46,6 +48,7 @@ func _check_resources() -> void:
 	print("Audio catalog: %d paths, %d looping OGGs" % [AudioCatalog.PATHS.size(), count])
 
 
+## 覆盖同曲保持播放进度、临时音乐嵌套和退回原曲的时序。
 func _check_playback() -> void:
 	AudioManager.play_bgm(AudioCatalog.BGM_TITLE, 0.0)
 	var title: AudioStream = AudioManager._bgm.current.stream
@@ -177,6 +180,7 @@ func _check_map_audio() -> void:
 	_check(AudioManager._last_se_sec.has(String(MAP_STEPS.FLIER[1])), "The movement cue plays the selected variant")
 
 
+## 核对武器与战斗结果对应的音效，以及 Boss 战的选曲优先级。
 func _check_combat_audio() -> void:
 	var actor := Unit.new()
 	var opponent := Unit.new()

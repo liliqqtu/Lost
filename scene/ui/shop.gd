@@ -43,7 +43,14 @@ func _ready() -> void:
 	visible = false
 
 ## stock 为只读模板；空钱包使用全军资金。空 unit 可用于准备阶段直接寄存。
-func open(p_unit: Unit, stock: Array[Item], p_shop_type: int = ShopType.ARMORY, wallet: Dictionary = {}, convoy: Object = null) -> void:
+func open(
+	p_unit: Unit,
+	stock: Array[Item],
+	p_shop_type: int = ShopType.ARMORY,
+	wallet: Dictionary = {},
+	convoy: Object = null,
+	p_buy_multiplier: float = 1.0,
+) -> void:
 	unit = p_unit
 	_stock = stock.duplicate()
 	shop_type = clampi(p_shop_type, 0, 2)
@@ -52,7 +59,11 @@ func open(p_unit: Unit, stock: Array[Item], p_shop_type: int = ShopType.ARMORY, 
 		AudioManager.play_bgm(music)
 	else:
 		_music_pushed = AudioManager.push_bgm(music)
-	_transactions = ShopTransactions.new(SaveManager.party_funds if wallet.is_empty() else wallet, ConvoyStore if convoy == null else convoy)
+	_transactions = ShopTransactions.new(
+		SaveManager.party_funds if wallet.is_empty() else wallet,
+		ConvoyStore if convoy == null else convoy,
+		p_buy_multiplier,
+	)
 	_index = 0
 	_top = 0
 	_choice = 0
@@ -63,8 +74,8 @@ func open(p_unit: Unit, stock: Array[Item], p_shop_type: int = ShopType.ARMORY, 
 	_refresh()
 
 ## 地图只提供店种和商品 ID，商店负责解析商品模板及展示信息。
-func open_stock_ids(p_unit: Unit, ids: Array, p_shop_type: int) -> void:
-	open(p_unit, ShopCatalog.stock_for_ids(ids), p_shop_type)
+func open_stock_ids(p_unit: Unit, ids: Array, p_shop_type: int, p_buy_multiplier: float = 1.0) -> void:
+	open(p_unit, ShopCatalog.stock_for_ids(ids), p_shop_type, {}, null, p_buy_multiplier)
 
 func close() -> void:
 	_restore_music()
@@ -181,10 +192,11 @@ func _select_item() -> void:
 			AudioManager.play_se(AudioCatalog.UI_CONFIRM)
 			_enter(Phase.CONFIRM_SELL)
 	else:
-		if ShopTransactions.buy_price(_pending) <= 0:
+		var price := _transactions.get_buy_price(_pending)
+		if price <= 0:
 			AudioManager.play_se(AudioCatalog.UI_INVALID)
 			_say(ShopCatalog.dialogue("unavailable", shop_type), Phase.BUY)
-		elif _transactions.gold() < ShopTransactions.buy_price(_pending):
+		elif _transactions.gold() < price:
 			AudioManager.play_se(AudioCatalog.UI_INVALID)
 			_say(ShopCatalog.dialogue("funds", shop_type), Phase.BUY)
 		else:
@@ -226,7 +238,7 @@ func _enter(phase: Phase) -> void:
 		key = "bag_full"
 	var text := ShopCatalog.dialogue(key, shop_type)
 	if phase == Phase.CONFIRM_BUY:
-		text = "%d 金币，要买下吗？" % ShopTransactions.buy_price(_pending)
+		text = "%d 金币，要买下吗？" % _transactions.get_buy_price(_pending)
 	elif phase == Phase.CONFIRM_SELL:
 		text = "%d 金币，确定卖出吗？" % ShopTransactions.sell_price(_pending)
 	_talk.show_prompt(text)
@@ -284,7 +296,7 @@ func _refresh() -> void:
 		_prices[i].text = ""
 		if item == null:
 			continue
-		var price := ShopTransactions.sell_price(item) if _phase == Phase.SELL or _phase == Phase.CONFIRM_SELL else ShopTransactions.buy_price(item)
+		var price := ShopTransactions.sell_price(item) if _phase == Phase.SELL or _phase == Phase.CONFIRM_SELL else _transactions.get_buy_price(item)
 		_prices[i].text = str(price) if price > 0 else "—"
 		var usable := unit == null or not item is Weapon or unit.can_equip(item as Weapon)
 		_rows[i].modulate = Color.WHITE if usable else Color(0.65, 0.65, 0.65)

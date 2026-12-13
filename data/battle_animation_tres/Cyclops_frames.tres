@@ -1,0 +1,738 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_000.png" id="1_Axe_000"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_001.png" id="2_Axe_001"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_002.png" id="3_Axe_002"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_003.png" id="4_Axe_003"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_004.png" id="5_Axe_004"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_005.png" id="6_Axe_005"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_006.png" id="7_Axe_006"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_007.png" id="8_Axe_007"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_008.png" id="9_Axe_008"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_009.png" id="10_Axe_009"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_010.png" id="11_Axe_010"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_011.png" id="12_Axe_011"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_012.png" id="13_Axe_012"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_013.png" id="14_Axe_013"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_014.png" id="15_Axe_014"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_015.png" id="16_Axe_015"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_016.png" id="17_Axe_016"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_017.png" id="18_Axe_017"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_018.png" id="19_Axe_018"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_019.png" id="20_Axe_019"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_020.png" id="21_Axe_020"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_021.png" id="22_Axe_021"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_022.png" id="23_Axe_022"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_023.png" id="24_Axe_023"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_000.png" id="25_Bow_000"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_001.png" id="26_Bow_001"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_002.png" id="27_Bow_002"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_003.png" id="28_Bow_003"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_004.png" id="29_Bow_004"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_005.png" id="30_Bow_005"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_006.png" id="31_Bow_006"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_007.png" id="32_Bow_007"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_008.png" id="33_Bow_008"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_009.png" id="34_Bow_009"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_010.png" id="35_Bow_010"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_011.png" id="36_Bow_011"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_012.png" id="37_Bow_012"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_013.png" id="38_Bow_013"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_014.png" id="39_Bow_014"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_015.png" id="40_Bow_015"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_016.png" id="41_Bow_016"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_017.png" id="42_Bow_017"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Unarmed/Unarmed_000.png" id="43_Unarmed_000"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Unarmed/Unarmed_001.png" id="44_Unarmed_001"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Unarmed/Unarmed_002.png" id="45_Unarmed_002"]
+
+[resource]
+animations = [
+{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_Axe_000")
+}, {
+"duration": 5.0,
+"texture": ExtResource("2_Axe_001")
+}, {
+"duration": 5.0,
+"texture": ExtResource("3_Axe_002")
+}, {
+"duration": 4.0,
+"texture": ExtResource("4_Axe_003")
+}, {
+"duration": 3.0,
+"texture": ExtResource("5_Axe_004")
+}, {
+"duration": 3.0,
+"texture": ExtResource("6_Axe_005")
+}, {
+"duration": 4.0,
+"texture": ExtResource("7_Axe_006")
+}, {
+"duration": 5.0,
+"texture": ExtResource("8_Axe_007")
+}, {
+"duration": 16.0,
+"texture": ExtResource("9_Axe_008")
+}, {
+"duration": 3.0,
+"texture": ExtResource("8_Axe_007")
+}, {
+"duration": 2.0,
+"texture": ExtResource("10_Axe_009")
+}, {
+"duration": 3.0,
+"texture": ExtResource("11_Axe_010")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_Axe_011")
+}, {
+"duration": 8.0,
+"texture": ExtResource("11_Axe_010")
+}, {
+"duration": 3.0,
+"texture": ExtResource("12_Axe_011")
+}, {
+"duration": 5.0,
+"texture": ExtResource("13_Axe_012")
+}, {
+"duration": 10.0,
+"texture": ExtResource("14_Axe_013")
+}, {
+"duration": 7.0,
+"texture": ExtResource("15_Axe_014")
+}, {
+"duration": 5.0,
+"texture": ExtResource("16_Axe_015")
+}, {
+"duration": 3.0,
+"texture": ExtResource("17_Axe_016")
+}, {
+"duration": 3.0,
+"texture": ExtResource("18_Axe_017")
+}, {
+"duration": 6.0,
+"texture": ExtResource("19_Axe_018")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_Axe_000")
+}],
+"loop": false,
+"name": &"axe",
+"speed": 60.0
+},
+{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_Axe_000")
+}, {
+"duration": 4.0,
+"texture": ExtResource("20_Axe_019")
+}, {
+"duration": 4.0,
+"texture": ExtResource("21_Axe_020")
+}, {
+"duration": 4.0,
+"texture": ExtResource("22_Axe_021")
+}, {
+"duration": 4.0,
+"texture": ExtResource("21_Axe_020")
+}, {
+"duration": 4.0,
+"texture": ExtResource("22_Axe_021")
+}, {
+"duration": 4.0,
+"texture": ExtResource("21_Axe_020")
+}, {
+"duration": 4.0,
+"texture": ExtResource("22_Axe_021")
+}, {
+"duration": 4.0,
+"texture": ExtResource("21_Axe_020")
+}, {
+"duration": 4.0,
+"texture": ExtResource("22_Axe_021")
+}, {
+"duration": 5.0,
+"texture": ExtResource("21_Axe_020")
+}, {
+"duration": 5.0,
+"texture": ExtResource("3_Axe_002")
+}, {
+"duration": 4.0,
+"texture": ExtResource("4_Axe_003")
+}, {
+"duration": 3.0,
+"texture": ExtResource("5_Axe_004")
+}, {
+"duration": 3.0,
+"texture": ExtResource("6_Axe_005")
+}, {
+"duration": 4.0,
+"texture": ExtResource("7_Axe_006")
+}, {
+"duration": 5.0,
+"texture": ExtResource("8_Axe_007")
+}, {
+"duration": 16.0,
+"texture": ExtResource("9_Axe_008")
+}, {
+"duration": 3.0,
+"texture": ExtResource("8_Axe_007")
+}, {
+"duration": 2.0,
+"texture": ExtResource("10_Axe_009")
+}, {
+"duration": 3.0,
+"texture": ExtResource("11_Axe_010")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_Axe_011")
+}, {
+"duration": 8.0,
+"texture": ExtResource("11_Axe_010")
+}, {
+"duration": 3.0,
+"texture": ExtResource("12_Axe_011")
+}, {
+"duration": 5.0,
+"texture": ExtResource("13_Axe_012")
+}, {
+"duration": 10.0,
+"texture": ExtResource("14_Axe_013")
+}, {
+"duration": 7.0,
+"texture": ExtResource("15_Axe_014")
+}, {
+"duration": 5.0,
+"texture": ExtResource("16_Axe_015")
+}, {
+"duration": 3.0,
+"texture": ExtResource("17_Axe_016")
+}, {
+"duration": 3.0,
+"texture": ExtResource("18_Axe_017")
+}, {
+"duration": 6.0,
+"texture": ExtResource("19_Axe_018")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_Axe_000")
+}],
+"loop": false,
+"name": &"axe_crit",
+"speed": 60.0
+},
+{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_Axe_000")
+}],
+"loop": false,
+"name": &"axe_ranged",
+"speed": 60.0
+},
+{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_Axe_000")
+}],
+"loop": false,
+"name": &"axe_ranged_crit",
+"speed": 60.0
+},
+{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_Axe_000")
+}, {
+"duration": 3.0,
+"texture": ExtResource("23_Axe_022")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_Axe_023")
+}, {
+"duration": 3.0,
+"texture": ExtResource("23_Axe_022")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_Axe_000")
+}],
+"loop": false,
+"name": &"axe_dodge",
+"speed": 60.0
+},
+{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_Axe_000")
+}],
+"loop": true,
+"name": &"axe_idle",
+"speed": 60.0
+},
+{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_Axe_000")
+}, {
+"duration": 5.0,
+"texture": ExtResource("2_Axe_001")
+}, {
+"duration": 5.0,
+"texture": ExtResource("3_Axe_002")
+}, {
+"duration": 4.0,
+"texture": ExtResource("4_Axe_003")
+}, {
+"duration": 3.0,
+"texture": ExtResource("5_Axe_004")
+}, {
+"duration": 3.0,
+"texture": ExtResource("6_Axe_005")
+}, {
+"duration": 4.0,
+"texture": ExtResource("7_Axe_006")
+}, {
+"duration": 5.0,
+"texture": ExtResource("8_Axe_007")
+}, {
+"duration": 16.0,
+"texture": ExtResource("9_Axe_008")
+}, {
+"duration": 3.0,
+"texture": ExtResource("8_Axe_007")
+}, {
+"duration": 2.0,
+"texture": ExtResource("10_Axe_009")
+}, {
+"duration": 3.0,
+"texture": ExtResource("11_Axe_010")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_Axe_011")
+}, {
+"duration": 8.0,
+"texture": ExtResource("11_Axe_010")
+}, {
+"duration": 3.0,
+"texture": ExtResource("12_Axe_011")
+}, {
+"duration": 5.0,
+"texture": ExtResource("13_Axe_012")
+}, {
+"duration": 10.0,
+"texture": ExtResource("14_Axe_013")
+}, {
+"duration": 7.0,
+"texture": ExtResource("15_Axe_014")
+}, {
+"duration": 5.0,
+"texture": ExtResource("16_Axe_015")
+}, {
+"duration": 3.0,
+"texture": ExtResource("17_Axe_016")
+}, {
+"duration": 3.0,
+"texture": ExtResource("18_Axe_017")
+}, {
+"duration": 6.0,
+"texture": ExtResource("19_Axe_018")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_Axe_000")
+}],
+"loop": false,
+"name": &"axe_miss",
+"speed": 60.0
+},
+{
+"frames": [{
+"duration": 6.0,
+"texture": ExtResource("25_Bow_000")
+}, {
+"duration": 2.0,
+"texture": ExtResource("26_Bow_001")
+}, {
+"duration": 3.0,
+"texture": ExtResource("27_Bow_002")
+}, {
+"duration": 3.0,
+"texture": ExtResource("28_Bow_003")
+}, {
+"duration": 2.0,
+"texture": ExtResource("29_Bow_004")
+}, {
+"duration": 2.0,
+"texture": ExtResource("30_Bow_005")
+}, {
+"duration": 2.0,
+"texture": ExtResource("31_Bow_006")
+}, {
+"duration": 2.0,
+"texture": ExtResource("32_Bow_007")
+}, {
+"duration": 3.0,
+"texture": ExtResource("33_Bow_008")
+}, {
+"duration": 3.0,
+"texture": ExtResource("34_Bow_009")
+}, {
+"duration": 10.0,
+"texture": ExtResource("35_Bow_010")
+}, {
+"duration": 2.0,
+"texture": ExtResource("36_Bow_011")
+}, {
+"duration": 4.0,
+"texture": ExtResource("37_Bow_012")
+}, {
+"duration": 3.0,
+"texture": ExtResource("38_Bow_013")
+}, {
+"duration": 2.0,
+"texture": ExtResource("39_Bow_014")
+}, {
+"duration": 6.0,
+"texture": ExtResource("25_Bow_000")
+}],
+"loop": false,
+"name": &"bow",
+"speed": 60.0
+},
+{
+"frames": [{
+"duration": 6.0,
+"texture": ExtResource("25_Bow_000")
+}, {
+"duration": 2.0,
+"texture": ExtResource("26_Bow_001")
+}, {
+"duration": 3.0,
+"texture": ExtResource("27_Bow_002")
+}, {
+"duration": 3.0,
+"texture": ExtResource("28_Bow_003")
+}, {
+"duration": 14.0,
+"texture": ExtResource("29_Bow_004")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_Bow_005")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_Bow_006")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_Bow_007")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_Bow_015")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_Bow_005")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_Bow_006")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_Bow_007")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_Bow_015")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_Bow_005")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_Bow_006")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_Bow_007")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_Bow_015")
+}, {
+"duration": 3.0,
+"texture": ExtResource("33_Bow_008")
+}, {
+"duration": 2.0,
+"texture": ExtResource("34_Bow_009")
+}, {
+"duration": 10.0,
+"texture": ExtResource("35_Bow_010")
+}, {
+"duration": 2.0,
+"texture": ExtResource("36_Bow_011")
+}, {
+"duration": 4.0,
+"texture": ExtResource("37_Bow_012")
+}, {
+"duration": 3.0,
+"texture": ExtResource("38_Bow_013")
+}, {
+"duration": 2.0,
+"texture": ExtResource("39_Bow_014")
+}, {
+"duration": 6.0,
+"texture": ExtResource("25_Bow_000")
+}],
+"loop": false,
+"name": &"bow_crit",
+"speed": 60.0
+},
+{
+"frames": [{
+"duration": 6.0,
+"texture": ExtResource("25_Bow_000")
+}, {
+"duration": 2.0,
+"texture": ExtResource("26_Bow_001")
+}, {
+"duration": 3.0,
+"texture": ExtResource("27_Bow_002")
+}, {
+"duration": 3.0,
+"texture": ExtResource("28_Bow_003")
+}, {
+"duration": 2.0,
+"texture": ExtResource("29_Bow_004")
+}, {
+"duration": 2.0,
+"texture": ExtResource("30_Bow_005")
+}, {
+"duration": 2.0,
+"texture": ExtResource("31_Bow_006")
+}, {
+"duration": 2.0,
+"texture": ExtResource("32_Bow_007")
+}, {
+"duration": 3.0,
+"texture": ExtResource("33_Bow_008")
+}, {
+"duration": 3.0,
+"texture": ExtResource("34_Bow_009")
+}, {
+"duration": 10.0,
+"texture": ExtResource("35_Bow_010")
+}, {
+"duration": 2.0,
+"texture": ExtResource("36_Bow_011")
+}, {
+"duration": 4.0,
+"texture": ExtResource("37_Bow_012")
+}, {
+"duration": 3.0,
+"texture": ExtResource("38_Bow_013")
+}, {
+"duration": 2.0,
+"texture": ExtResource("39_Bow_014")
+}, {
+"duration": 6.0,
+"texture": ExtResource("25_Bow_000")
+}],
+"loop": false,
+"name": &"bow_ranged",
+"speed": 60.0
+},
+{
+"frames": [{
+"duration": 6.0,
+"texture": ExtResource("25_Bow_000")
+}, {
+"duration": 2.0,
+"texture": ExtResource("26_Bow_001")
+}, {
+"duration": 3.0,
+"texture": ExtResource("27_Bow_002")
+}, {
+"duration": 3.0,
+"texture": ExtResource("28_Bow_003")
+}, {
+"duration": 14.0,
+"texture": ExtResource("29_Bow_004")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_Bow_005")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_Bow_006")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_Bow_007")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_Bow_015")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_Bow_005")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_Bow_006")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_Bow_007")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_Bow_015")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_Bow_005")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_Bow_006")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_Bow_007")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_Bow_015")
+}, {
+"duration": 3.0,
+"texture": ExtResource("33_Bow_008")
+}, {
+"duration": 2.0,
+"texture": ExtResource("34_Bow_009")
+}, {
+"duration": 14.0,
+"texture": ExtResource("35_Bow_010")
+}, {
+"duration": 2.0,
+"texture": ExtResource("36_Bow_011")
+}, {
+"duration": 4.0,
+"texture": ExtResource("37_Bow_012")
+}, {
+"duration": 3.0,
+"texture": ExtResource("38_Bow_013")
+}, {
+"duration": 2.0,
+"texture": ExtResource("39_Bow_014")
+}, {
+"duration": 6.0,
+"texture": ExtResource("25_Bow_000")
+}],
+"loop": false,
+"name": &"bow_ranged_crit",
+"speed": 60.0
+},
+{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("25_Bow_000")
+}, {
+"duration": 3.0,
+"texture": ExtResource("41_Bow_016")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_Bow_017")
+}, {
+"duration": 3.0,
+"texture": ExtResource("41_Bow_016")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_Bow_000")
+}],
+"loop": false,
+"name": &"bow_dodge",
+"speed": 60.0
+},
+{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("25_Bow_000")
+}],
+"loop": true,
+"name": &"bow_idle",
+"speed": 60.0
+},
+{
+"frames": [{
+"duration": 6.0,
+"texture": ExtResource("25_Bow_000")
+}, {
+"duration": 2.0,
+"texture": ExtResource("26_Bow_001")
+}, {
+"duration": 3.0,
+"texture": ExtResource("27_Bow_002")
+}, {
+"duration": 3.0,
+"texture": ExtResource("28_Bow_003")
+}, {
+"duration": 2.0,
+"texture": ExtResource("29_Bow_004")
+}, {
+"duration": 2.0,
+"texture": ExtResource("30_Bow_005")
+}, {
+"duration": 2.0,
+"texture": ExtResource("31_Bow_006")
+}, {
+"duration": 2.0,
+"texture": ExtResource("32_Bow_007")
+}, {
+"duration": 3.0,
+"texture": ExtResource("33_Bow_008")
+}, {
+"duration": 3.0,
+"texture": ExtResource("34_Bow_009")
+}, {
+"duration": 6.0,
+"texture": ExtResource("35_Bow_010")
+}, {
+"duration": 2.0,
+"texture": ExtResource("36_Bow_011")
+}, {
+"duration": 4.0,
+"texture": ExtResource("37_Bow_012")
+}, {
+"duration": 3.0,
+"texture": ExtResource("38_Bow_013")
+}, {
+"duration": 2.0,
+"texture": ExtResource("39_Bow_014")
+}, {
+"duration": 6.0,
+"texture": ExtResource("25_Bow_000")
+}],
+"loop": false,
+"name": &"bow_miss",
+"speed": 60.0
+},
+{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("43_Unarmed_000")
+}, {
+"duration": 3.0,
+"texture": ExtResource("44_Unarmed_001")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_Unarmed_002")
+}, {
+"duration": 3.0,
+"texture": ExtResource("44_Unarmed_001")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_Unarmed_000")
+}],
+"loop": false,
+"name": &"unarmed_dodge",
+"speed": 60.0
+},
+{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("43_Unarmed_000")
+}],
+"loop": true,
+"name": &"unarmed_idle",
+"speed": 60.0
+}
+]
+metadata/battle_animation_version = 1
+metadata/battle_animation_aliases = {"unarmed_stand": "unarmed_idle", "unarmed_dodge_ranged": "unarmed_dodge", "axe_critical": "axe_crit", "axe_stand": "axe_idle", "axe_dodge_ranged": "axe_dodge", "bow_critical": "bow_crit", "bow_stand": "bow_idle", "bow_dodge_ranged": "bow_dodge"}
+metadata/battle_animation_impacts = {"axe": 0.85, "axe_crit": 1.45, "axe_miss": 0.8166666666666667}

@@ -19,7 +19,7 @@ const CURSOR_HAND_SCENE := preload("res://scene/ui/cursorhand.tscn")
 ##九宫格背景
 const ITEMSBOX_SCENE := preload("res://scene/ui/itemsbox.tscn")
 ##背包槽位数（与 Unit 的 FE 上限 5 一致）
-const BAG_SLOTS := 5
+const BAG_SLOTS := Unit.BAG_LIMIT
 const ROW_HEIGHT := 16.0
 ##列表在各自面板内的起点（左侧留手光标位）
 const LIST_OFFSET := Vector2(16, 13)
@@ -107,9 +107,14 @@ func _build_side() -> Dictionary:
 
 ##打开交换界面：填充两侧列表、布局、光标停在左侧第一行
 func open(unit_a: Unit, unit_b: Unit) -> void:
+	open_at(unit_a, unit_b, 0, 0)
+
+
+func open_at(unit_a: Unit, unit_b: Unit, start_side: int = 0, start_index: int = 0) -> void:
 	_units = [unit_a, unit_b]
-	_side = 0
+	_side = clampi(start_side, 0, 1)
 	_index = [0, 0]
+	_index[_side] = clampi(start_index, 0, BAG_SLOTS - 1)
 	_held_side = -1
 	_held_index = -1
 	##class card：无职业数据的一侧不显示卡片
@@ -198,46 +203,17 @@ func _confirm() -> void:
 
 ##跨侧转移：拾取的物品追加到目标方背包末尾（目标背包满则不动）
 func _transfer_append(from_side: int, from_idx: int, to_side: int) -> void:
-	var from_unit := _units[from_side]
-	var to_unit := _units[to_side]
-	if from_idx >= from_unit.inventory.size() or to_unit.inventory.size() >= BAG_SLOTS:
-		return
-	var item: Item = from_unit.inventory[from_idx]
-	if item == null:
-		return
-	##P0-2：通过 Unit 接口移除与添加，自动同步 current_weapon
-	if not from_unit.remove_item_at(from_idx):
-		return
-	if not to_unit.add_item(item):
-		##理论上容量已检查过，不会到这里；防御性还原
-		from_unit.inventory.insert(from_idx, item)
+	if not _units[from_side].trade_item_at(from_idx, _units[to_side]):
 		return
 	_side = to_side
-	_index[to_side] = maxi(to_unit.inventory.size() - 1, 0)
+	_index[to_side] = _units[to_side].inventory.size() - 1
 	_clear_held_and_refresh()
 
 
 ##跨侧交换：双方各取一件物品互换（装备中的武器被换走则卸下）
 func _transfer_swap(from_side: int, from_idx: int, to_side: int, to_idx: int) -> void:
-	var from_unit := _units[from_side]
-	var to_unit := _units[to_side]
-	var from_inv := from_unit.inventory
-	var to_inv := to_unit.inventory
-	if from_idx >= from_inv.size() or to_idx >= to_inv.size():
+	if not _units[from_side].trade_item_at(from_idx, _units[to_side], to_idx):
 		return
-	var item: Item = from_inv[from_idx]
-	var other: Item = to_inv[to_idx]
-	if item == null:
-		return
-	if other == null:
-		##目标行异常空位：退化为转移
-		_transfer_append(from_side, from_idx, to_side)
-		return
-	##P0-2：remove_item 同步 current_weapon；为保持原索引，移除后再 insert 回原位
-	from_unit.remove_item_at(from_idx)
-	to_unit.remove_item_at(to_idx)
-	from_inv.insert(from_idx, other)
-	to_inv.insert(to_idx, item)
 	_side = to_side
 	_index[to_side] = to_idx
 	_clear_held_and_refresh()
@@ -245,13 +221,8 @@ func _transfer_swap(from_side: int, from_idx: int, to_side: int, to_idx: int) ->
 
 ##同侧调换两件物品位置（整理背包）
 func _swap_within(side: int, a: int, b: int) -> void:
-	var inv := _units[side].inventory
-	if a == b or a >= inv.size() or b >= inv.size():
-		_clear_held_and_refresh()
+	if not _units[side].trade_item_at(a, _units[side], b):
 		return
-	var tmp: Item = inv[a]
-	inv[a] = inv[b]
-	inv[b] = tmp
 	_index[side] = b
 	_clear_held_and_refresh()
 

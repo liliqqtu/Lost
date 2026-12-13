@@ -1,5 +1,7 @@
 extends "res://tests/test_case.gd"
 
+## 验证第 19—21 章的运粮、采石场和外城流程，包括过关条件、借用武器与关卡存档。
+
 const SNAPSHOT := preload("res://scripts/campaign_snapshot.gd")
 const QUIET_CHAPTER := preload("res://tests/test_story_campaign.gd").QuietChapter
 const ROAD := preload("res://scene/level/grain_road_rules.gd")

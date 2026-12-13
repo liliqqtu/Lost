@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/weather/battle_weather_preview.gd" id="1_preview"]
+[ext_resource type="PackedScene" uid="uid://do580p4g2s6pu" path="res://scene/ui/battle_animation.tscn" id="2_battle"]
+
+[node name="BattleWeatherPreview" type="Node"]
+script = ExtResource("1_preview")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="BattleAnimation" parent="CanvasLayer" instance=ExtResource("2_battle")]

@@ -30,6 +30,22 @@ static func encode(value: Variant) -> Variant:
 		return dict
 	return str(value) if value is StringName else value
 
+static func is_encoded_cell(value: Variant) -> bool:
+	if not value is Dictionary or value.size() != 1:
+		return false
+	var coordinates: Variant = value.get("_cell")
+	if not coordinates is Array or coordinates.size() != 2:
+		return false
+	for component in coordinates:
+		if not component is int and not component is float:
+			return false
+		var coordinate := float(component)
+		if not is_finite(coordinate) or coordinate != floorf(coordinate):
+			return false
+		if coordinate < -2147483648.0 or coordinate > 2147483647.0:
+			return false
+	return true
+
 static func decode(value: Variant) -> Variant:
 	if value is Array:
 		var array: Array = []
@@ -41,7 +57,8 @@ static func decode(value: Variant) -> Variant:
 			var path: String = value._resource
 			return load(path) if path.begins_with("res://") and ResourceLoader.exists(path) else null
 		if value.has("_cell"):
-			return Vector2i(int(value._cell[0]), int(value._cell[1]))
+			# 兼容未通过槽位入口的旧存档，避免畸形坐标越界。
+			return Vector2i(int(value._cell[0]), int(value._cell[1])) if is_encoded_cell(value) else Unit.OFF_MAP_CELL
 		if value.has("_item"):
 			var fields: Dictionary = value.get("fields", {})
 			if value._item == "item" and fields.get("item_id") == "vulnerary" and int(fields.get("original_id", 0)) == 108:
@@ -77,8 +94,10 @@ static func unit_state(unit: Unit) -> Dictionary:
 	var fields := {}
 	for key in UNIT_FIELDS:
 		fields[key] = encode(unit.get(key))
+	var map_sprite := unit.get_node_or_null("MapSprite2D") as AnimatedSprite2D
+	var map_frames: Variant = encode(map_sprite.sprite_frames) if map_sprite != null and map_sprite.sprite_frames != null else null
 	return {"fields": fields, "inventory": encode(unit.inventory),
-		"equipped": unit.inventory.find(unit.current_weapon), "scene": unit.scene_file_path}
+		"equipped": unit.inventory.find(unit.current_weapon), "map_frames": map_frames, "scene": unit.scene_file_path}
 
 static func apply_unit(unit: Unit, data: Dictionary) -> void:
 	for key in UNIT_FIELDS:
@@ -97,6 +116,10 @@ static func apply_unit(unit: Unit, data: Dictionary) -> void:
 			value = costs
 		_assign(unit, key, value)
 	unit.restore_inventory(decode(data.get("inventory", [])), int(data.get("equipped", -1)))
+	if data.has("map_frames") and data["map_frames"] != null:
+		var decoded_map := decode(data["map_frames"]) as SpriteFrames
+		if decoded_map != null:
+			unit.set_map_sprite_frames(decoded_map)
 	unit.update_hp_bar()
 	if unit.has_acted:
 		unit.apply_grayscale()

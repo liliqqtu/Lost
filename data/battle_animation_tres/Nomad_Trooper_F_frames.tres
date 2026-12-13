@@ -380,6 +380,9 @@ animations = [
 }, {
 "duration": 3.0,
 "texture": ExtResource("47_sword_Sword_046_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_sword_Sword_047_png")
 }],
 "loop": false,
 "name": &"sword_dodge",
@@ -740,6 +743,9 @@ animations = [
 }, {
 "duration": 4.0,
 "texture": ExtResource("108_bow_Bow_057_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("109_bow_Bow_058_png")
 }],
 "loop": false,
 "name": &"bow_dodge",

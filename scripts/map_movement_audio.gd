@@ -1,5 +1,7 @@
 extends RefCounted
 
+## 按职业的移动类型选用步行、骑马、重甲或飞行音效，并依当前步序轮播。
+
 const FOOT := [
 	&"res://assets/audio/se/map/150_footsteps_1.wav",
 	&"res://assets/audio/se/map/151_footsteps_2.wav",

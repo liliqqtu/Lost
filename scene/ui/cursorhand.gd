@@ -1,5 +1,7 @@
 extends Control
 
+## 手形菜单光标入树后，开始循环播放往返提示动画。
+
 func _ready() -> void:
 	var tween_cursor := create_tween()
 	tween_cursor.set_loops()

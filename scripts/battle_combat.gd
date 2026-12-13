@@ -14,9 +14,18 @@ const SWORD_GUARD := preload("res://scripts/battle_sword_guard.gd")
 var bm: BattleManager
 ##战斗动画场景（阶段五 5A）
 var battle_scene: Node = null
+var battle_scene_factory: Callable
 
 func get_full_scene() -> Node:
-	return null if Global.map_battle_enabled else battle_scene
+	if Global.map_battle_enabled:
+		return null
+	if battle_scene == null and battle_scene_factory.is_valid():
+		var factory := battle_scene_factory
+		battle_scene_factory = Callable()
+		battle_scene = factory.call() as Node
+	if battle_scene != null and bm != null and bm.weather_source != null and battle_scene.has_method("set_weather_source"):
+		battle_scene.set_weather_source(bm.weather_source)
+	return battle_scene
 
 func play_map_strike(attacker: Unit, target_position: Vector2, target: Unit, hit: bool, damage: int, critical := false) -> void:
 	if bm.tile_map == null or not bm.tile_map.is_inside_tree() or not attacker.is_inside_tree():

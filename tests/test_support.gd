@@ -36,7 +36,7 @@ func _run() -> void:
 	assert(SupportStore.can_level_up("忒", "伊萨尔"), "[场景二] 1 点达 C 门槛（=1）")
 	assert(SupportStore.level_up("忒", "伊萨尔"), "[场景二] 升级到 C 成功")
 	assert(SupportStore.get_level("忒", "伊萨尔") == 1, "[场景二] 等级 = C")
-	assert(not SupportStore.can_level_up("忒", "伊萨尔"), "[场景二] 1 点 < B 门槛（=2）不可再升")
+	assert(not SupportStore.can_level_up("忒", "伊萨尔"), "[场景二] 1 点 < B 门槛（=3）不可再升")
 	assert(not SupportStore.level_up("忒", "伊萨尔"), "[场景二] 未达门槛升级返回 false")
 	print("场景二 通过：门槛与升级")
 
@@ -44,7 +44,9 @@ func _run() -> void:
 	##炎 {命中5 回避0 必杀5} + 暗 {命中0 回避10 必杀0}，B 级倍率 2.0
 	SupportStore.add_points("忒", "伊萨尔", 1)
 	assert(SupportStore.get_points("忒", "伊萨尔") == 2, "[场景三] 支援值累计到 2")
-	assert(SupportStore.level_up("忒", "伊萨尔"), "[场景三] 升级到 B")
+	assert(not SupportStore.can_level_up("忒", "伊萨尔"), "[场景三] 2 点不可升 B")
+	SupportStore.add_points("忒", "伊萨尔", 1)
+	assert(SupportStore.level_up("忒", "伊萨尔"), "[场景三] 3 点升级到 B")
 	var te := _make_unit("忒", Vector2i.ZERO)
 	var isar := _make_unit("伊萨尔", Vector2i(2, 0))
 	var bonus := SupportStore.get_support_bonus(te, [te, isar])

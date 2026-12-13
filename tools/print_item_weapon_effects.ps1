@@ -1,3 +1,5 @@
+# 读取本地 FE8 ROM 中的道具与武器效果，打印 FEBuilder 返回的地址与名称。
+
 Set-Location "E:\FFB"
 [System.IO.Directory]::SetCurrentDirectory("E:\FFB")
 $bytes = [System.IO.File]::ReadAllBytes('E:\FFB\FEBuilderGBA.exe')

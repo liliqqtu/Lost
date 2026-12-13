@@ -1,3 +1,5 @@
+# 查找引用指定神殿或要塞图集 ID 的参考 TMX 文件。
+
 from pathlib import Path
 
 MAPS_DIR = Path(r"E:\Dream\资源\FE-Repo-main\FE-Repo-main\Maps")

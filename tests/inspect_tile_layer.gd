@@ -1,5 +1,7 @@
 extends SceneTree
 
+## 独立检查序章的瓦片层，打印使用范围及前十格的图集索引和地形名。
+
 func _init() -> void:
 	var l0_packed = load("res://scene/level/level_0/level_0.tscn")
 	var l0 = l0_packed.instantiate()

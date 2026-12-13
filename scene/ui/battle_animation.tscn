@@ -1,11 +1,11 @@
-[gd_scene format=3 uid="uid://do580p4g2s6pu"]
+[gd_scene format=4 uid="uid://do580p4g2s6pu"]
 
 [ext_resource type="Script" uid="uid://df1cnqndv3y6r" path="res://scene/ui/battle_animation.gd" id="1_y0ncb"]
 [ext_resource type="Texture2D" uid="uid://ded3n37btmpk2" path="res://assets/graphics/Battle bg/草地.png" id="2_08d3c"]
 [ext_resource type="Texture2D" uid="uid://c2sotv3nxakeh" path="res://assets/graphics/Battle bg/草地地形.png" id="3_2bulg"]
 [ext_resource type="Shader" uid="uid://qeoaocgnntu7" path="res://data/shader/battle_animation.gdshader" id="4_jt41f"]
-[ext_resource type="SpriteFrames" uid="uid://b7t5rumikrt7h" path="res://data/battle_animation_tres/Transporter_frames.tres" id="5_08d3c"]
-[ext_resource type="SpriteFrames" uid="uid://cjfucaeqdw32o" path="res://data/battle_animation_tres/Isar.tres" id="6_y0ncb"]
+[ext_resource type="SpriteFrames" uid="uid://ci6ap6nujryj2" path="res://data/battle_animation_tres/Garr_frames.tres" id="5_l1lng"]
+[ext_resource type="SpriteFrames" uid="uid://bxgm4po8omj1k" path="res://data/battle_animation_tres/Mercenary_M_frames.tres" id="6_l1lng"]
 [ext_resource type="Shader" uid="uid://duqbxaw5jaxv1" path="res://data/shader/magic.gdshader" id="7_n85w1"]
 [ext_resource type="SpriteFrames" uid="uid://y0bhqolok4ke" path="res://data/battle_animation_tres/Magic_frames.tres" id="8_y0ncb"]
 [ext_resource type="Texture2D" uid="uid://cg6eqy4ghvh3q" path="res://assets/graphics/UI/battle screen.png" id="9_57uj0"]
@@ -13,20 +13,29 @@
 [ext_resource type="Texture2D" uid="uid://c74xvi8ibaxlg" path="res://assets/graphics/UI/满血条.png" id="11_fbpwc"]
 [ext_resource type="Texture2D" uid="uid://cwm2amesohk4s" path="res://assets/graphics/Item Icons/Swords/铁剑.png" id="12_pdojw"]
 [ext_resource type="Texture2D" uid="uid://uv30ytkravy7" path="res://assets/graphics/Item Icons/Axes/铁斧.png" id="13_tbetr"]
+[ext_resource type="AudioStream" uid="uid://dhbre7mdkg2b6" path="res://assets/audio/se/combat/235_axe_rising.wav" id="14_axe_rise"]
+[ext_resource type="AudioStream" uid="uid://by8s5ctfyfjgq" path="res://assets/audio/se/combat/234_axe_falling.wav" id="15_axe_swing"]
+[ext_resource type="AudioStream" uid="uid://ct8rcel81h5p5" path="res://assets/audio/se/combat/330_play_quick_heavy_step_sfe.wav" id="16_heavy_step"]
+[ext_resource type="AudioStream" uid="uid://bln3fjxxqms80" path="res://assets/audio/se/combat/231_brigand_battle_cry.wav" id="17_brigand_cry"]
+[ext_resource type="AnimationLibrary" uid="uid://dy0je67kv4334" path="res://data/battle_action_audio.tres" id="18_action_audio"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3bg2x"]
+resource_local_to_scene = true
 shader = ExtResource("4_jt41f")
 shader_parameter/team = 0
 shader_parameter/enemy_palette = false
 shader_parameter/ally_palette = false
+shader_parameter/team_colors = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/flash_amount = 0.0
 shader_parameter/remove_background = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_h10f2"]
+resource_local_to_scene = true
 shader = ExtResource("4_jt41f")
 shader_parameter/team = 0
 shader_parameter/enemy_palette = false
 shader_parameter/ally_palette = false
+shader_parameter/team_colors = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/flash_amount = 0.0
 shader_parameter/remove_background = true
 
@@ -36,45 +45,68 @@ shader_parameter/remove_background = true
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_dyyvi"]
 
-[sub_resource type="Animation" id="Animation_7p1hj"]
-step = 0.016666668
-tracks/0/type = "method"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0.5833333),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [],
-"method": &"on_impact"
-}]
-}
-
 [sub_resource type="Animation" id="Animation_a3p6i"]
-length = 2.516668464587815
+length = 2.5333333
 step = 0.016666668
-tracks/0/type = "method"
+tracks/0/type = "audio"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".")
+tracks/0/path = NodePath("ActionSfx")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(1.6833333),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [],
-"method": &"on_impact"
-}]
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("17_brigand_cry")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("14_axe_rise")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("15_axe_swing")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("16_heavy_step")
+}],
+"times": PackedFloat32Array(0.033333335, 1.2, 1.55, 1.6333333)
 }
+tracks/0/use_blend = true
+
+[sub_resource type="Animation" id="Animation_7p1hj"]
+length = 1.4333333
+step = 0.016666668
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ActionSfx")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("14_axe_rise")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("15_axe_swing")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("16_heavy_step")
+}],
+"times": PackedFloat32Array(0.1, 0.45, 0.53333336)
+}
+tracks/0/use_blend = true
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_jnrk0"]
 _data = {
-&"axe": SubResource("Animation_7p1hj"),
-&"axe_crit": SubResource("Animation_a3p6i")
+&"axe_crit_sfx": SubResource("Animation_a3p6i"),
+&"axe_sfx": SubResource("Animation_7p1hj")
 }
 
 [sub_resource type="Animation" id="Animation_a54cs"]
@@ -166,6 +198,33 @@ _data = {
 }
 
 [sub_resource type="FontFile" id="FontFile_text"]
+subpixel_positioning = 0
+msdf_pixel_range = 14
+msdf_size = 128
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/8/0/ascent = 0.0
+cache/0/8/0/descent = 0.0
+cache/0/8/0/underline_position = 0.0
+cache/0/8/0/underline_thickness = 0.0
+cache/0/8/0/scale = 1.0
+cache/0/12/0/ascent = 0.0
+cache/0/12/0/descent = 0.0
+cache/0/12/0/underline_position = 0.0
+cache/0/12/0/underline_thickness = 0.0
+cache/0/12/0/scale = 1.0
 
 [node name="BattleAnimation" type="Node2D" unique_id=421918766]
 script = ExtResource("1_y0ncb")
@@ -174,38 +233,50 @@ script = ExtResource("1_y0ncb")
 texture = ExtResource("2_08d3c")
 metadata/_edit_lock_ = true
 
-[node name="PlayerTerrain" type="Sprite2D" parent="." unique_id=678833559]
+[node name="BattleCamera" type="Node2D" parent="." unique_id=1757697053]
+
+[node name="Battlefield" type="Node2D" parent="BattleCamera" unique_id=123402894]
+
+[node name="PlayerTerrain" type="Sprite2D" parent="BattleCamera/Battlefield" unique_id=678833559]
 position = Vector2(40, 22)
 texture = ExtResource("3_2bulg")
 metadata/_edit_lock_ = true
 
-[node name="EnemyTerrain" type="Sprite2D" parent="." unique_id=1376453942]
+[node name="EnemyTerrain" type="Sprite2D" parent="BattleCamera/Battlefield" unique_id=1376453942]
 position = Vector2(-40, 22)
 texture = ExtResource("3_2bulg")
 flip_h = true
 metadata/_edit_lock_ = true
 
-[node name="PlayTreamAnimation" type="AnimatedSprite2D" parent="." unique_id=815879019]
+[node name="PlayTreamAnimation" type="AnimatedSprite2D" parent="BattleCamera/Battlefield" unique_id=815879019]
 material = SubResource("ShaderMaterial_3bg2x")
-sprite_frames = ExtResource("5_08d3c")
-animation = &"sword_ranged_crit"
-frame = 11
-frame_progress = 1.0
+sprite_frames = ExtResource("5_l1lng")
+animation = &"axe"
 metadata/_edit_lock_ = true
 
-[node name="EnemyTreamAnimation" type="AnimatedSprite2D" parent="." unique_id=133287141]
+[node name="EnemyTreamAnimation" type="AnimatedSprite2D" parent="BattleCamera/Battlefield" unique_id=133287141]
 material = SubResource("ShaderMaterial_h10f2")
-sprite_frames = ExtResource("6_y0ncb")
-animation = &"magic_start"
+sprite_frames = ExtResource("6_l1lng")
+animation = &"sword_dodge"
+frame = 3
+frame_progress = 1.0
 flip_h = true
 metadata/_edit_lock_ = true
 
-[node name="MagicAnimation" type="AnimatedSprite2D" parent="." unique_id=1255692894]
+[node name="MagicAnimation" type="AnimatedSprite2D" parent="BattleCamera/Battlefield" unique_id=1255692894]
 material = SubResource("ShaderMaterial_85uid")
 sprite_frames = ExtResource("8_y0ncb")
 animation = &"fire"
-frame = 23
-frame_progress = 1.0
+
+[node name="PlayerHitAnchor" type="Marker2D" parent="BattleCamera/Battlefield" unique_id=1233825298]
+position = Vector2(30, 4)
+
+[node name="EnemyHitAnchor" type="Marker2D" parent="BattleCamera/Battlefield" unique_id=504046900]
+position = Vector2(-30, 4)
+
+[node name="ActionSfx" type="AudioStreamPlayer" parent="." unique_id=2146658509]
+volume_db = -5.0
+bus = &"SFX"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1272396142]
 libraries/ = SubResource("AnimationLibrary_dyyvi")
@@ -213,6 +284,13 @@ libraries/Brigand_M = SubResource("AnimationLibrary_jnrk0")
 libraries/Magic = SubResource("AnimationLibrary_i74to")
 libraries/Ranger_M = SubResource("AnimationLibrary_a3p6i")
 libraries/Te = SubResource("AnimationLibrary_4b10v")
+
+[node name="WeaponSfx" type="AudioStreamPlayer" parent="." unique_id=1798545064]
+volume_db = -8.0
+bus = &"SFX"
+
+[node name="ActionAudio" type="AnimationPlayer" parent="." unique_id=1704708864]
+libraries/Shared = ExtResource("18_action_audio")
 
 [node name="BattleScreen" type="Sprite2D" parent="." unique_id=158778058]
 texture = ExtResource("9_57uj0")

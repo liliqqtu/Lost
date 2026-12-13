@@ -99,7 +99,7 @@ def bake(source: str) -> dict:
             clips = sections.setdefault(key, [])
             if not clips or clips[-1]["bg"] != bg:
                 clips.append({"bg": bg, "lines": []})
-            clips[-1]["lines"].append({"speaker": speaker, "text": speech.strip()})
+            clips[-1]["lines"].append({"speaker": speaker, "text": speech.strip().replace(r"\n", "\n")})
     return sections
 
 

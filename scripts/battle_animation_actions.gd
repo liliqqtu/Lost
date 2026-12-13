@@ -3,7 +3,7 @@ extends RefCounted
 
 ## Canonical action selection. Legacy names are resolved here, never duplicated
 ## into SpriteFrames. This module does not calculate damage or mutate equipment.
-const PREFIXES := ["sword", "lance", "axe", "bow", "magic", "staff", "refresh", "dragonstone"]
+const PREFIXES := ["sword", "lance", "axe", "bow", "magic", "staff", "refresh", "dragonstone", "monster"]
 const WEAPONS := {Weapon.WeaponType.SWORD: "sword", Weapon.WeaponType.LANCE: "lance",
 	Weapon.WeaponType.AXE: "axe", Weapon.WeaponType.BOW: "bow", Weapon.WeaponType.STAFF: "staff",
 	Weapon.WeaponType.ANIMA: "magic", Weapon.WeaponType.DARK: "magic", Weapon.WeaponType.LIGHT: "magic"}

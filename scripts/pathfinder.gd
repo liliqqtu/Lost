@@ -1,6 +1,50 @@
 extends RefCounted
 class_name Pathfinder
 
+const DIRECTIONS := [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
+
+## 地形消耗为整数。相同优先级按入队顺序处理，保留旧算法在等价路径上的方向偏好。
+class Frontier:
+	var _buckets := {}
+	var _priority := 0
+	var _offsets := {}
+
+	## 只为实际出现的优先级分配队列。
+	func push(cell: Vector2i, priority: int) -> void:
+		if _buckets.is_empty() or priority < _priority:
+			_priority = priority
+		if not _buckets.has(priority):
+			_buckets[priority] = []
+			_offsets[priority] = 0
+		_buckets[priority].append(cell)
+
+	## 取最小优先级的队首。仅在当前队列耗尽后寻找下一个优先级。
+	func pop() -> Vector2i:
+		var group: Array = _buckets[_priority]
+		var index: int = _offsets[_priority]
+		var cell: Vector2i = group[index]
+		if index + 1 == group.size():
+			_buckets.erase(_priority)
+			_offsets.erase(_priority)
+			if not _buckets.is_empty():
+				_priority = _buckets.keys().min()
+		else:
+			_offsets[_priority] = index + 1
+		return cell
+
+	## 搜索完毕时所有分组都已释放。
+	func is_empty() -> bool:
+		return _buckets.is_empty()
+
+
+## 将阻挡数组转成一次搜索内的查询表，保留原有调用接口。
+static func _cell_set(cells: Array) -> Dictionary:
+	var result := {}
+	for cell in cells:
+		result[cell] = true
+	return result
+
+
 ## 通行与落点分开：蓝/绿互为友方，可穿过；敌对单位阻路，任何其他单位都不能重叠落点。
 static func get_unit_blockers(actor: Unit, units: Array) -> Array:
 	var result: Array = []
@@ -34,67 +78,25 @@ static func get_move_range(
 	move_table: Dictionary,
 	blocked_cells: Array
 ) -> Dictionary:
-	## 存储所有可到达格子的信息  剩余移动力, 父格的坐标
-	var result := {}
-	## 待探索的格子队列（优先队列），每个元素包含格子坐标和剩余移动力
-	var frontier: Array[Dictionary] = []
-
-	# 初始化起点 remaining_move为剩余移动力
-	result[start] = {"remain_move": move, "parent": start}
-	frontier.append({"cell": start, "remain_move": move})
-
-	## 四个方向（上下左右）
-	var directions := [
-		Vector2i(0, -1), Vector2i(0, 1),
-		Vector2i(-1, 0), Vector2i(1, 0)
-	]
-
-	# 当还有格子需要探索时继续循环
+	var blocked := _cell_set(blocked_cells)
+	var result := {start: {"remain_move": move, "parent": start}}
+	var frontier := Frontier.new()
+	frontier.push(start, 0)
 	while not frontier.is_empty():
-		# 在优先队列中找出剩余移动力最多的格子（贪心策略，类似Dijkstra）idx：索引
-		var best_idx := 0
-		var best_remain: int = frontier[0].remain_move
-		for i in range(1, frontier.size()):
-			if frontier[i].remain_move > best_remain:
-				best_remain = frontier[i].remain_move
-				best_idx = i
-
-		# 取出当前要探索的格子
-		var current: Dictionary = frontier.pop_at(best_idx)
-		var cur_cell: Vector2i = current.cell
-		var cur_remain: int = current.remain_move
-
-		# 如果剩余移动力为0，无法继续移动
-		if cur_remain <= 0:
+		var cell := frontier.pop()
+		var remaining: int = result[cell].remain_move
+		if remaining <= 0:
 			continue
-
-		# 遍历四个方向的相邻格子
-		for dir in directions:
-			var next_cell: Vector2i = cur_cell + dir
-
-			# 检查是否是障碍物
-			if next_cell in blocked_cells:
+		for direction in DIRECTIONS:
+			var next_cell: Vector2i = cell + direction
+			# 进入同一格的代价固定，先出队的父格必然给出最优剩余力。
+			if blocked.has(next_cell) or result.has(next_cell):
 				continue
-
-			# 获取进入该格子的移动力消耗
 			var cost := get_terrain_cost(tile_map, next_cell, move_table)
-			if cost < 0:  # 无法通行的地形
+			if cost < 0 or cost > remaining:
 				continue
-
-			# 计算剩余移动力
-			var new_remain := cur_remain - cost
-			if new_remain < 0:  # 移动力不足以进入该格子
-				continue
-
-			# 如果该格子已被访问且新的剩余移动力不比之前多，则跳过
-			# 这保证了我们总是保留到达某格子的最优路径（剩余移动力最多）
-			if result.has(next_cell) and result[next_cell].remain_move >= new_remain:
-				continue
-
-			# 记录格子信息并加入待探索队列
-			result[next_cell] = {"remain_move": new_remain, "parent": cur_cell}
-			frontier.append({"cell": next_cell, "remain_move": new_remain})
-
+			result[next_cell] = {"remain_move": remaining - cost, "parent": cell}
+			frontier.push(next_cell, move - remaining + cost)
 	return result
 
 
@@ -111,70 +113,39 @@ static func find_path(
 	start: Vector2i,
 	end: Vector2i,
 	move_table: Dictionary,
-	blocked_cells: Array
+	blocked_cells: Array,
+	terrain_costs: Dictionary = {}
 ) -> Array:
-	# 开放列表，存储待探索的格子及其f值
-	var open_set: Array[Dictionary] = []
-	## 记录每个格子的父节点，用于路径重构
-	var came_from := {}
-	## 记录从起点到每个格子的实际代价（g值）
-	var g_score := {}
-
-	# 初始化起点
-	g_score[start] = 0
-	came_from[start] = start
-	## 计算起点到终点的启发式估计代价（h值）
-	var estimated_cost :int = _heuristic(start, end)
-	open_set.append({"cell": start, "f": estimated_cost})
-
-	# 四个方向
-	var directions := [
-		Vector2i(0, -1), Vector2i(0, 1),
-		Vector2i(-1, 0), Vector2i(1, 0)
-	]
-
-	# 当还有格子需要探索时继续循环
-	while not open_set.is_empty():
-		# 在开放列表中找出f值最小的格子（f = g + h）
-		var best_idx := 0
-		var best_f: int = open_set[0].f
-		for i in range(1, open_set.size()):
-			if open_set[i].f < best_f:
-				best_f = open_set[i].f
-				best_idx = i
-
-		# 取出当前要探索的格子
-		var current: Vector2i = open_set.pop_at(best_idx).cell
-
-		# 如果到达终点，重构路径
-		if current == end:
+	# 缓存仅在同一单位、同一次决策内复用，地形变化后重新取值。
+	var blocked := _cell_set(blocked_cells)
+	var frontier := Frontier.new()
+	var came_from := {start: start}
+	var g_score := {start: 0}
+	var expanded := {}
+	frontier.push(start, _heuristic(start, end))
+	while not frontier.is_empty():
+		var cell := frontier.pop()
+		if cell == end:
 			return _reconstruct_path(came_from, start, end)
-
-		# 遍历四个方向的相邻格子
-		for dir in directions:
-			var next_cell: Vector2i = current + dir
-
-			# 如果不是终点且是障碍物，跳过
-			if next_cell != end and next_cell in blocked_cells:
+		var current_cost: int = g_score[cell]
+		if expanded.has(cell) and expanded[cell] <= current_cost:
+			continue
+		expanded[cell] = current_cost
+		for direction in DIRECTIONS:
+			var next_cell: Vector2i = cell + direction
+			if next_cell != end and blocked.has(next_cell):
 				continue
-
-			# 获取进入该格子的移动力消耗
-			var cost := get_terrain_cost(tile_map, next_cell, move_table)
-			if cost < 0:  # 无法通行的地形
+			if not terrain_costs.has(next_cell):
+				terrain_costs[next_cell] = get_terrain_cost(tile_map, next_cell, move_table)
+			var cost: int = terrain_costs[next_cell]
+			if cost < 0:
 				continue
-
-			# 计算通过当前格子到达下一格子的总代价
-			var tentative_g: int = g_score[current] + cost
-
-			# 如果这个路径更好（代价更小），则更新
-			if not g_score.has(next_cell) or tentative_g < g_score[next_cell]:
-				g_score[next_cell] = tentative_g
-				came_from[next_cell] = current
-				# f = g + h（h为下一格到终点的启发式估计距离）
-				var f: int = tentative_g + _heuristic(next_cell, end)
-				open_set.append({"cell": next_cell, "f": f})
-
-	# 没有找到路径
+			var tentative := current_cost + cost
+			if g_score.has(next_cell) and tentative >= g_score[next_cell]:
+				continue
+			g_score[next_cell] = tentative
+			came_from[next_cell] = cell
+			frontier.push(next_cell, tentative + _heuristic(next_cell, end))
 	return []
 
 

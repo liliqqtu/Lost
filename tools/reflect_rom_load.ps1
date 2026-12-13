@@ -1,3 +1,5 @@
+# 列出 FEBuilder ROM 类型的加载方法、参数和返回类型。
+
 $bytes = [System.IO.File]::ReadAllBytes('E:\FFB\FEBuilderGBA.exe')
 $asm = [System.Reflection.Assembly]::Load($bytes)
 $romType = $asm.GetType('FEBuilderGBA.ROM')

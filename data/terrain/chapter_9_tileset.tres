@@ -1,5 +1,6 @@
-[gd_resource type="TileSet" format=3]
-[ext_resource type="Texture2D" path="res://assets/graphics/Tilesets/FE8 - Abandoned temple.png" id="tex0"]
+[gd_resource type="TileSet" format=3 uid="uid://cpxt666bxt8f3"]
+
+[ext_resource type="Texture2D" uid="uid://c4riyd8armspf" path="res://assets/graphics/Tilesets/FE8 - Abandoned temple.png" id="tex0"]
 
 [sub_resource type="TileSetAtlasSource" id="Atlas0"]
 texture = ExtResource("tex0")
@@ -326,43 +327,36 @@ texture = ExtResource("tex0")
 6:24/0/custom_data_1 = "wall"
 6:24/0/custom_data_2 = "fe8_temple_06_24"
 6:24/0/custom_data_5 = "禁止"
-6:24/0/custom_data_6 = false
 8:24/0 = 0
 8:24/0/custom_data_0 = "墙壁"
 8:24/0/custom_data_1 = "wall"
 8:24/0/custom_data_2 = "fe8_temple_08_24"
 8:24/0/custom_data_5 = "禁止"
-8:24/0/custom_data_6 = false
 9:24/0 = 0
 9:24/0/custom_data_0 = "墙壁"
 9:24/0/custom_data_1 = "wall"
 9:24/0/custom_data_2 = "fe8_temple_09_24"
 9:24/0/custom_data_5 = "禁止"
-9:24/0/custom_data_6 = false
 21:24/0 = 0
 21:24/0/custom_data_0 = "墙壁"
 21:24/0/custom_data_1 = "wall"
 21:24/0/custom_data_2 = "fe8_temple_21_24"
 21:24/0/custom_data_5 = "禁止"
-21:24/0/custom_data_6 = false
 6:25/0 = 0
 6:25/0/custom_data_0 = "墙壁"
 6:25/0/custom_data_1 = "wall"
 6:25/0/custom_data_2 = "fe8_temple_06_25"
 6:25/0/custom_data_5 = "禁止"
-6:25/0/custom_data_6 = false
 21:25/0 = 0
 21:25/0/custom_data_0 = "墙壁"
 21:25/0/custom_data_1 = "wall"
 21:25/0/custom_data_2 = "fe8_temple_21_25"
 21:25/0/custom_data_5 = "禁止"
-21:25/0/custom_data_6 = false
 24:25/0 = 0
 24:25/0/custom_data_0 = "墙壁"
 24:25/0/custom_data_1 = "wall"
 24:25/0/custom_data_2 = "fe8_temple_24_25"
 24:25/0/custom_data_5 = "禁止"
-24:25/0/custom_data_6 = false
 11:29/0 = 0
 11:29/0/custom_data_0 = "柱子"
 11:29/0/custom_data_1 = "pillar"

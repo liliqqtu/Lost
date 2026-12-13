@@ -1,5 +1,7 @@
 extends "res://tests/test_case.gd"
 
+## 验证第 7—9 章的据点控制、长堤撤离、首领条件及旧存档续接。
+
 const SNAPSHOT := preload("res://scripts/campaign_snapshot.gd")
 const QUIET_CHAPTER := preload("res://tests/test_story_campaign.gd").QuietChapter
 const FINALE := preload("res://scene/level/finale_objectives.gd")

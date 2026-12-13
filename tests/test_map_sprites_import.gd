@@ -1,8 +1,11 @@
 extends SceneTree
 
+## 按精灵清单验证 PNG 和 SpriteFrames 的引用、帧数及待机切片尺寸。
+
 const SPRITE_DIR := "res://assets/graphics/map spirt/"
 const FRAMES_DIR := "res://data/map_sprite_frames/"
 const IDLE_REGIONS := [Rect2(0, 0, 16, 32), Rect2(0, 32, 16, 32), Rect2(0, 64, 16, 32)]
+const WIDE_IDLE_REGIONS := [Rect2(0, 0, 32, 32), Rect2(0, 32, 32, 32), Rect2(0, 64, 32, 32)]
 
 const SPRITES_MANIFEST: Array[Dictionary] = [
 	{"job": "Archer-Base[F]", "stand": "Archer (F) {IS}-stand.png", "walk": "Archer (F) {IS}-walk.png"},
@@ -118,6 +121,7 @@ func _init() -> void:
 		quit(0)
 
 
+## 按真实 SpriteFrames 引用核对待机图集、帧顺序和切片坐标。
 func _verify_idle_frames() -> int:
 	var failures := 0
 	var checked := 0
@@ -132,9 +136,14 @@ func _verify_idle_frames() -> int:
 			continue
 		for index in range(sprite_frames.get_frame_count(&"idle")):
 			var texture := sprite_frames.get_frame_texture(&"idle", index) as AtlasTexture
-			if texture == null or texture.atlas == null or texture.atlas.get_size() != Vector2(16, 96) \
-				or texture.region not in IDLE_REGIONS or texture.get_size() != Vector2(16, 32):
-				push_error("Invalid 16×32 idle frame %d in %s" % [index, filename])
+			var valid_standard := texture != null and texture.atlas != null \
+				and texture.atlas.get_size() == Vector2(16, 96) \
+				and texture.region in IDLE_REGIONS and texture.get_size() == Vector2(16, 32)
+			var valid_wide := texture != null and texture.atlas != null \
+				and texture.atlas.get_size() == Vector2(32, 96) \
+				and texture.region in WIDE_IDLE_REGIONS and texture.get_size() == Vector2(32, 32)
+			if not valid_standard and not valid_wide:
+				push_error("Invalid idle frame %d in %s" % [index, filename])
 				failures += 1
 	print("Idle frame dimensions and slices verified for %d SpriteFrames resources." % checked)
 	return failures

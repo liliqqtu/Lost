@@ -582,6 +582,9 @@ animations = [
 }, {
 "duration": 3.0,
 "texture": ExtResource("78_magic_Magic_077_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("79_magic_Magic_078_png")
 }],
 "loop": false,
 "name": &"magic_dodge",
@@ -945,6 +948,9 @@ animations = [
 }, {
 "duration": 1.0,
 "texture": ExtResource("121_sword_Sword_041_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("122_sword_Sword_042_png")
 }],
 "loop": false,
 "name": &"sword_dodge",

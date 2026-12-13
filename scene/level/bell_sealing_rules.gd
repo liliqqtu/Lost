@@ -1,5 +1,7 @@
 extends RefCounted
 
+## 处理封铃关的拾取、携带、放置与合印。以关卡进度记录铃的位置和魔王状态，供目标提示与读档复原使用。
+
 const RELICS := preload("res://scene/level/quarry_relics.gd")
 const MARKER := preload("res://scene/level/story_map_marker.gd")
 const PICKUP_CELLS := [Vector2i(15, 12), Vector2i(17, 12), Vector2i(16, 11), Vector2i(16, 13)]
@@ -35,6 +37,7 @@ func prepare_chapter_start() -> void:
 func prepare_chapter_clear() -> void:
 	relics.dismiss_deputy()
 
+## 读档后用进度恢复破甲标记、掉落提示和面板目标。
 func restore_progress() -> void:
 	var chief: Unit = rules.unit("chief")
 	if chief != null:
@@ -64,6 +67,7 @@ func command_at(actor: Unit) -> String:
 				return "落闸"
 	return ""
 
+## 取铃记录持有人，归位解除携带，落闸完成对应的一路封印。
 func perform_command(actor: Unit, command: String) -> void:
 	var cell := actor.cell
 	match command:
@@ -113,6 +117,7 @@ func bell_status() -> Array[String]:
 		lines.append("%s的铃：%s。" % [BELL_ROUTES[bell].name, status])
 	return lines
 
+## 记录携铃者最后可落脚的位置，供退场时放置掉落的铃。
 func remember_foothold(actor: Unit) -> void:
 	var bell := _carried_bell(actor)
 	if not bell.is_empty() and _is_walkable(actor.cell):
@@ -194,6 +199,7 @@ func _is_walkable(cell: Vector2i) -> bool:
 	var te: Unit = rules.unit("te")
 	return te != null and Pathfinder.get_terrain_cost(bm.tile_map, cell, te.move_table) > 0
 
+## 三枚铃的状态和魔王是否退却共同决定能否开始落闸。
 func _update_objectives() -> void:
 	rules.progress["all_bells_claimed"] = BELL_ROUTES.keys().all(func(bell): return rules.progress.get(bell + "_claimed", false))
 	rules.progress["seals_ready"] = rules.progress.get("demon_repelled", false) \

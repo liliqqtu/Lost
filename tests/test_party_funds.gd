@@ -1,5 +1,7 @@
 extends "res://tests/test_case.gd"
 
+## 验证队伍资金的默认值、战中保存恢复和跨章继承。
+
 const SNAPSHOT = preload("res://scripts/campaign_snapshot.gd")
 
 class QuietPrologue extends "res://scene/level/level_0/level_0.gd":

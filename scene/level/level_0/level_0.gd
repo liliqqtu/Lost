@@ -30,6 +30,9 @@ func get_opening_dialogue() -> Dictionary:
 
 
 func _start_level_flow() -> void:
+	await play_chapter_title()
+	if not is_inside_tree() or is_queued_for_deletion():
+		return
 	await PROLOGUE_OPENING.play(self, story)
 
 

@@ -1,5 +1,7 @@
 extends "res://tests/test_case.gd"
 
+## 遍历音频索引，核对每个记录都能加载为非空的 Godot 音频流。
+
 func _ready() -> void:
 	print("--- Running Test: FE8 Audio Assets Verification ---")
 	var json_text := FileAccess.get_file_as_string("res://assets/audio/audio_index.json")

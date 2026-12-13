@@ -7,6 +7,33 @@
 [ext_resource type="PackedScene" uid="uid://dps62cx3cp4s2" path="res://scene/ui/add_up.tscn" id="3_4irov"]
 
 [sub_resource type="FontFile" id="FontFile_text"]
+subpixel_positioning = 0
+msdf_pixel_range = 14
+msdf_size = 128
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/12/0/ascent = 0.0
+cache/0/12/0/descent = 0.0
+cache/0/12/0/underline_position = 0.0
+cache/0/12/0/underline_thickness = 0.0
+cache/0/12/0/scale = 1.0
+cache/0/11/0/ascent = 0.0
+cache/0/11/0/descent = 0.0
+cache/0/11/0/underline_position = 0.0
+cache/0/11/0/underline_thickness = 0.0
+cache/0/11/0/scale = 1.0
 
 [node name="GradeUp" type="Control" unique_id=1412145395]
 layout_mode = 3
@@ -36,27 +63,35 @@ theme_override_constants/h_separation = 60
 theme_override_constants/v_separation = 16
 
 [node name="add_up" parent="Add" unique_id=1256330008 instance=ExtResource("3_4irov")]
+visible = false
 layout_mode = 2
 
 [node name="add_up1" parent="Add" unique_id=655747674 instance=ExtResource("3_4irov")]
+visible = false
 layout_mode = 2
 
 [node name="add_up2" parent="Add" unique_id=631506555 instance=ExtResource("3_4irov")]
+visible = false
 layout_mode = 2
 
 [node name="add_up3" parent="Add" unique_id=647880514 instance=ExtResource("3_4irov")]
+visible = false
 layout_mode = 2
 
 [node name="add_up4" parent="Add" unique_id=1232936969 instance=ExtResource("3_4irov")]
+visible = false
 layout_mode = 2
 
 [node name="add_up5" parent="Add" unique_id=274741400 instance=ExtResource("3_4irov")]
+visible = false
 layout_mode = 2
 
 [node name="add_up6" parent="Add" unique_id=1049819192 instance=ExtResource("3_4irov")]
+visible = false
 layout_mode = 2
 
 [node name="add_up7" parent="Add" unique_id=95363798 instance=ExtResource("3_4irov")]
+visible = false
 layout_mode = 2
 
 [node name="MG" type="TextureRect" parent="." unique_id=536354255]

@@ -1,5 +1,7 @@
 extends RefCounted
 
+## 配置地图单位的小血条，并按剩余 HP 比例更新颜色与显示状态。
+
 static func setup(bar: ProgressBar) -> void:
 	if bar == null:
 		return

@@ -6,6 +6,7 @@ const CHEST_CELL := Vector2i(14, 17)
 const LOOTED_CHEST_CELL := Vector2i(14, 19)
 const WALL_CELL := Vector2i(12, 17)
 const SHOP_CELL := Vector2i(5, 7)
+const BATTLE_ANIMATION_NODE := ^"CanvasLayer/BattleAnimation"
 var failures := 0
 
 func _ready() -> void:
@@ -111,14 +112,19 @@ func _ready() -> void:
 	check(SaveManager.save_level(level), "save destroyed wall")
 	level.free()
 	SaveManager.load_from_slot(slot)
+	var previous_map_battle := Global.map_battle_enabled
+	Global.map_battle_enabled = true
 	level = _chapter()
 	bm = level.battle_manager
 	check(bm.interaction.wall_at(WALL_CELL) == null and Pathfinder.get_terrain_name(bm.tile_map, WALL_CELL) == "地板", "destroyed wall stays passable after reload")
 	await _test_map_battle(level)
+	Global.map_battle_enabled = previous_map_battle
 	quit(1 if failures else 0)
 
 func _test_map_battle(level: Level) -> void:
 	var bm := level.battle_manager
+	check(bm.combat.get_full_scene() == null and not level.has_node(BATTLE_ANIMATION_NODE),
+		"entering a chapter in map mode skips instantiating the full-screen scene")
 	var actor: Unit = level.get_node("Units/Te")
 	var enemy: Unit = level.get_node("Units/Enemy/Bandit1")
 	_select(bm, actor, Vector2i(4, 7))
@@ -137,14 +143,7 @@ func _test_map_battle(level: Level) -> void:
 	bm.tile_map.child_entered_tree.connect(func(child):
 		if child is Label:
 			captions.append(child.text)
-			check(not bm.combat.battle_scene.visible, "map battle leaves the full-screen scene hidden"))
-	var prior := Global.map_battle_enabled
-	Global.map_battle_enabled = false
-	var menu := level.system_ui.map_menu
-	menu.open()
-	menu.handle_input(_event("ui_up"))
-	menu.handle_input(_event("yes"))
-	check(Global.map_battle_enabled, "map menu toggles map battle mode")
+			check(not level.has_node(BATTLE_ANIMATION_NODE), "map battle captions appear without a full-screen scene"))
 	sword.hit = -1000
 	await bm.combat.execute_attack(actor, enemy)
 	check(enemy.hp == 50 and captions.has("MISS"), "map battle shows MISS without applying damage")
@@ -152,7 +151,28 @@ func _test_map_battle(level: Level) -> void:
 	sword.hit = 1000
 	await bm.combat.execute_attack(actor, enemy)
 	check(enemy.hp < 50 and sword.durability < durability and actor.exp > exp_before, "map battle applies actual damage, durability and experience")
-	Global.map_battle_enabled = prior
+	check(bm.combat.battle_scene == null and not level.has_node(BATTLE_ANIMATION_NODE),
+		"map attacks and experience skip instantiating the full-screen scene")
+
+	var menu := level.system_ui.map_menu
+	menu.open()
+	menu.handle_input(_event("ui_up"))
+	menu.handle_input(_event("yes"))
+	check(not Global.map_battle_enabled and not level.has_node(BATTLE_ANIMATION_NODE),
+		"choosing full-screen mode defers creation until the scene is needed")
+	var full_scene := bm.combat.get_full_scene() as Node2D
+	check(full_scene != null and full_scene == level.get_node_or_null(BATTLE_ANIMATION_NODE) and not full_scene.visible,
+		"the first full-screen request creates one hidden scene")
+	if full_scene == null:
+		return
+	check(level.talk_scene != null and full_scene.get_parent() == level.talk_scene.get_parent()
+		and full_scene.get_index() < level.talk_scene.get_index(),
+		"the conversation layer stays above the full-screen scene")
+	Global.map_battle_enabled = true
+	check(bm.combat.get_full_scene() == null and not full_scene.visible,
+		"map mode leaves the cached scene hidden")
+	Global.map_battle_enabled = false
+	check(bm.combat.get_full_scene() == full_scene, "the next full-screen request reuses the original scene")
 
 func _chapter() -> Level:
 	var level: Level = load(CHAPTER).instantiate()

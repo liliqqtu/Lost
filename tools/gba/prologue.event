@@ -1,0 +1,52 @@
+// 首个构建样片。用底版地图测试序章第 2 回合的中文和友军入场。
+PUSH
+ORG PrologueEventPointer
+POIN LostPrologueEvents
+POP
+
+ALIGN 4
+LostPrologueEvents:
+POIN LostPrologueTurns LostEmptyEvents LostEmptyEvents LostEmptyEvents
+POIN LostEmptyEvents LostEmptyEvents LostEmptyEvents LostNoTutorial
+POIN LostEmptyTraps LostEmptyTraps
+POIN LostOpeningUnits LostOpeningUnits
+WORD 0 0 0 0 0 0
+POIN LostPrologueOpening LostPrologueEnd
+
+LostPrologueTurns:
+TurnEventPlayer(0x09, LostIsarArrives, 2)
+END_MAIN
+
+LostEmptyEvents:
+END_MAIN
+LostNoTutorial:
+ENDA
+LostEmptyTraps:
+WORD 0
+
+LostOpeningUnits:
+// 样片暂用引擎自带的弓手、山贼与地图。山贼守位，便于直接结束首回合。
+UNIT 0x01 Archer 0x0 Level(1, Ally, 0) [8,5] 0b 0x0 0x0 0x0 [IronBow,Vulnerary,0,0] NoAI
+UNIT 0x68 Brigand 0x0 Level(2, Enemy, 0) [12,7] 0b 0x0 0x0 0x0 [IronAxe,0,0,0] NeverMoveAI
+UNIT
+
+LostIsarUnits:
+UNIT 0x02 Druid 0x0 Level(1, Ally, 0) [10,5] 0b 0x0 0x0 0x0 [Flux,Vulnerary,0,0] NoAI
+UNIT
+
+LostPrologueOpening:
+LOAD1 1 LostOpeningUnits
+ENUN
+CAM1 [8,5]
+FADU 16
+ENDA
+
+LostIsarArrives:
+CAM1 [10,5]
+LOAD1 1 LostIsarUnits
+ENUN
+Text(LostArrivalTextId)
+ENDA
+
+LostPrologueEnd:
+ENDA

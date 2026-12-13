@@ -32,6 +32,8 @@ enum State {
 	##交换界面（5F）
 	TRADE,
 	SHOP,
+	PROMOTION,
+	PREPARATIONS,
 }
 
 var state := State.CURSOR
@@ -97,6 +99,10 @@ var dance_mgr: BattleDance
 var fog: RefCounted
 ##专属战术技能控制器（递令 / 稳阵）
 var tactical_skills: RefCounted
+##战中/剧情转职控制器
+var promotion: RefCounted
+##地图天气控制器或状态源引用（供战斗特写只读同步）
+var weather_source: Object = null
 
 func _init() -> void:
 	movement = preload("res://scripts/battle_movement.gd").new()
@@ -111,7 +117,8 @@ func _init() -> void:
 	staff_mgr = BattleStaff.new()
 	dance_mgr = BattleDance.new()
 	tactical_skills = preload("res://scripts/battle_tactical_skills.gd").new()
-	for mgr in [commands, interaction, rescue, range_inspect, canto, combat, phases, staff_mgr, dance_mgr, tactical_skills]:
+	promotion = preload("res://scripts/battle_promotion.gd").new()
+	for mgr in [commands, interaction, rescue, range_inspect, canto, combat, phases, staff_mgr, dance_mgr, tactical_skills, promotion]:
 		mgr.bm = self
 	fog = preload("res://scripts/battle_fog.gd").new()
 	fog.bm = self
@@ -133,7 +140,19 @@ func set_action_menu(menu: Node) -> void:
 
 ##设置战斗动画场景（阶段五 5A）
 func set_battle_scene(scene: Node) -> void:
+	combat.battle_scene_factory = Callable()
 	combat.battle_scene = scene
+	if weather_source != null and scene != null and scene.has_method("set_weather_source"):
+		scene.set_weather_source(weather_source)
+
+## 绑定只读地图天气控制器，使战斗特写与地图保持同一时间源。
+func set_weather_source(source: Object) -> void:
+	weather_source = source
+	if combat != null and combat.battle_scene != null and combat.battle_scene.has_method("set_weather_source"):
+		combat.battle_scene.set_weather_source(source)
+
+func set_battle_scene_factory(factory: Callable) -> void:
+	combat.battle_scene_factory = factory
 
 ##设置人物信息面板（阶段五 5B）
 func set_unit_info_panel(panel: Node) -> void:
@@ -158,6 +177,11 @@ func set_trade_menu(menu: Node) -> void:
 ##设置信息查看器（信息查看系统）：分发给物品菜单/运输队/人物面板
 func set_info_viewer(viewer: Node) -> void:
 	commands.set_info_viewer(viewer)
+
+##设置转职选择界面与转职演出舞台
+func set_promotion_ui(select_panel: Node, ceremony_panel: Node) -> void:
+	if promotion != null:
+		promotion.set_ui(select_panel, ceremony_panel)
 
 ##设置对话场景（阶段五 5E 重构）
 func set_talk_scene(scene: Node) -> void:
@@ -249,12 +273,17 @@ func handle_input(event: InputEvent) -> void:
 				interaction.talk_scene.handle_input(event)
 		State.EVENT:
 			pass
+		State.PREPARATIONS:
+			pass
 		State.RESCUE_SELECT:
 			if not tactical_skills.handle_input(event):
 				rescue.handle_input(event)
 		State.TRADE:
 			if commands.trade_menu != null:
 				commands.trade_menu.handle_input(event)
+		State.PROMOTION:
+			if promotion != null:
+				promotion.handle_input(event)
 
 ## 通行阻挡查询；迷雾模式下对玩家隐藏未照亮敌军占位，防止范围边界泄密。
 func _get_blocked_cells(exclude_unit: Unit = null) -> Array:

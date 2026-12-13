@@ -12,27 +12,20 @@ extends Node2D
 ##  - _setup_map_events()：本关事件定义（默认空）
 ##  - _on_level_ready()：本关收尾处理，如隐藏预摆增援（默认空）
 ##  - get_village_reward(cell)：村庄门奖励物品（默认伤药）
-##通用机制（UI 装配/回合横幅/相机输入/事件执行器/武器工厂/可交互物扫描）全在本类"""
+##负责启动顺序、回合横幅与地图交互，通用面板由 level_ui_builder 装配。"""
 
 ##单位场景与各 UI 剧本/场景（通用装配）
 const UNIT_SCENE := preload("res://scene/character/unit.tscn")
-const FORECAST_SCENE := preload("res://scene/ui/battle_preview.tscn")
-const ACTION_MENU_SCRIPT := preload("res://scripts/action_menu.gd")
-const WEAPON_SELECT_MENU_SCRIPT := preload("res://scripts/weapon_select_menu.gd")
-const ITEM_MENU_SCRIPT := preload("res://scripts/item_menu.gd")
-const TRADE_MENU_SCRIPT := preload("res://scripts/trade_menu.gd")
+const UI_BUILDER := preload("res://scripts/level_ui_builder.gd")
 const TALK_SCENE := preload("res://scene/ui/talk.tscn")
 const MAP_TILE_OBJECTS := preload("res://scripts/map_tile_objects.gd")
-const CONVOY_SCENE := preload("res://scene/ui/convoy.tscn")
-const BATTLE_ANIMATION_SCENE := preload("res://scene/ui/battle_animation.tscn")
-const UNIT_INFO_PANEL_SCENE := preload("res://scene/ui/unit_info_panel.tscn")
-const TERRAIN_INFO_PANEL_SCENE := preload("res://scene/ui/terrain_info_panel.tscn")
-##信息查看控制器（信息查看系统，代码构建）
-const INFO_VIEWER_SCRIPT := preload("res://scripts/info_viewer.gd")
-##九宫格背景（行动菜单/物品栏共用，5F/UI 升级）
-const ITEMSBOX_SCENE := preload("res://scene/ui/itemsbox.tscn")
+const CHAPTER_TITLE_SCENE_PATH := "res://scene/ui/chapter_title.tscn"
+const CHAPTER_SAVE_SCENE_PATH := "res://scene/ui/save_slot_menu.tscn"
+const PREP_SCREEN_SCENE_PATH := "res://scene/ui/preparations/prep_screen.tscn"
+const CHAPTER_LAYOUTS := preload("res://scene/level/chapter_layouts.gd")
 const LEVEL_SYSTEM_UI_SCRIPT := preload("res://scripts/level_system_ui.gd")
 const LEVEL_AUDIO_BRIDGE := preload("res://scripts/level_audio_bridge.gd")
+
 
 ##通用物品模板与武器图标（武器工厂用）
 const POTION_TRES := preload("res://data/items/consumable_potion.tres")
@@ -51,8 +44,18 @@ var label_setting = LABEL_SETTING_TRES.duplicate()
 
 ##战斗管理器：由本类 _ready 创建与装配（setup/add_unit/begin_battle 流程不变）
 var battle_manager: BattleManager
+var _ui_builder := UI_BUILDER.new()
+const WEATHER := preload("res://scripts/weather/map_weather.gd")
+var weather: WEATHER
+@export_enum("原图", "日光", "月夜", "阵雨", "山雾", "落雪", "雨雾", "动态循环") var chapter_weather := 0
 var talk_scene: Control
 var level_audio: LEVEL_AUDIO_BRIDGE
+var _playing_chapter_title := false
+var _in_preparations := false
+
+@export_group("关卡演出")
+@export var play_chapter_title_on_start := true
+@export var skip_preparations := false
 
 @export_group("关卡音频")
 @export var phase_bgm_overrides: Dictionary[int, StringName] = {}
@@ -73,19 +76,13 @@ func _ready() -> void:
 	battle_manager.setup(tile_map, high_light_layer, cursor_node, camera)
 	_setup_camera_and_cursor_bounds()
 	_setup_units()
-	var terrain_info := TERRAIN_INFO_PANEL_SCENE.instantiate()
-	terrain_info.setup(battle_manager)
-	$CanvasLayer.add_child(terrain_info)
-	_setup_battle_forecast()
-	_setup_action_menu()
-	_setup_weapon_select_menu()
-	_setup_item_menu()
-	_setup_trade()
-	_setup_convoy()
-	_setup_system_ui()
-	_setup_battle_animation()
-	_setup_unit_info_panel()
-	_setup_info_viewer()
+	weather = WEATHER.new()
+	weather.name = "MapWeather"
+	add_child(weather)
+	move_child(weather, cursor_node.get_index())
+	weather.setup(tile_map, battle_manager.units, chapter_weather)
+	battle_manager.set_weather_source(weather)
+	_ui_builder.setup($CanvasLayer, battle_manager, label_setting, _seed_convoy, _setup_system_ui)
 	_setup_talk()
 	_setup_interactables()
 	_setup_map_events()
@@ -102,13 +99,94 @@ func _ready() -> void:
 	if resumed:
 		level_audio.play_phase_music(battle_manager.phase)
 	else:
-		_prepare_chapter_start()
+		if SaveManager.last_restore_kind != "prep":
+			_prepare_chapter_start()
 		_start_level_flow()
 
 
+## 剧情或回合事件可请求天气渐变。玩家选择固定模式或关闭时优先保留其偏好。
+func set_weather(preset: int, seconds := 4.0) -> void:
+	weather.change_chapter(preset, seconds)
+
+
 func _start_level_flow() -> void:
-	await play_chapter_dialogue(get_opening_dialogue())
+	var prep_resumed := SaveManager.last_restore_kind == "prep"
+	if not prep_resumed:
+		await play_chapter_title()
+		if not is_inside_tree() or is_queued_for_deletion():
+			return
+		await play_chapter_dialogue(get_opening_dialogue())
+		if not is_inside_tree() or is_queued_for_deletion():
+			return
+	if has_preparations():
+		await run_preparations()
+		if not is_inside_tree() or is_queued_for_deletion():
+			return
 	battle_manager.begin_battle()
+
+
+func has_preparations() -> bool:
+	if skip_preparations or not ("chapter" in self):
+		return false
+	return bool(CHAPTER_LAYOUTS.get_prep_config(int(get("chapter"))).get("enabled", false))
+
+
+func run_preparations() -> void:
+	var scene := load(PREP_SCREEN_SCENE_PATH) as PackedScene
+	if scene == null:
+		return
+	_in_preparations = true
+	battle_manager.state = BattleManager.State.PREPARATIONS
+	if cursor_node != null:
+		cursor_node.set_process(false)
+	var prep_meta: Dictionary = SaveManager.last_prep_meta if SaveManager.last_restore_kind == "prep" else {}
+	var prep := scene.instantiate() as PrepScreen
+	add_child(prep)
+	await prep.run(self, prep_meta)
+	_in_preparations = false
+	if is_instance_valid(prep):
+		prep.queue_free()
+
+
+func get_chapter_title_info() -> Dictionary:
+	if not play_chapter_title_on_start:
+		return {}
+	var ch: Variant = get("chapter")
+	if ch == null:
+		return {}
+	return ChapterTitle.info_for_chapter(int(ch))
+
+
+func play_chapter_title() -> void:
+	var info := get_chapter_title_info()
+	if info.is_empty():
+		return
+	var scene := load(CHAPTER_TITLE_SCENE_PATH) as PackedScene
+	if scene == null:
+		return
+	_playing_chapter_title = true
+	battle_manager.state = BattleManager.State.EVENT
+	if cursor_node != null:
+		cursor_node.set_process(false)
+	if AudioManager != null:
+		AudioManager.stop_bgm(0.1, true)
+	var title := scene.instantiate() as ChapterTitle
+	title.auto_play_on_ready = false
+	add_child(title)
+	title.play(str(info.get("chapter", "")), str(info.get("title", "")))
+	await title.finished
+	if not is_inside_tree() or is_queued_for_deletion():
+		if is_instance_valid(title):
+			title.queue_free()
+		_playing_chapter_title = false
+		return
+	var transition := get_node_or_null("/root/SceneTransition")
+	if transition != null:
+		transition.snap_to_black()
+	title.queue_free()
+	_playing_chapter_title = false
+	if transition != null:
+		transition.fade_from_black(0.35)
 
 
 func _on_battle_victory() -> void:
@@ -117,24 +195,12 @@ func _on_battle_victory() -> void:
 	await _prepare_chapter_clear()
 	await play_chapter_dialogue(get_ending_dialogue())
 	await _after_ending_dialogue()
-	var saved := _auto_save_chapter_clear()
-	if not saved:
-		await battle_manager.open_dialogue("系统", ["存档写入失败，未覆盖原存档。"] as Array[String])
-	var next_path := get_next_chapter_path()
-	if next_path != "" and ResourceLoader.exists(next_path):
-		await get_tree().create_timer(0.5).timeout
-		if Engine.has_singleton("SceneTransition") or get_node_or_null("/root/SceneTransition") != null:
-			SceneTransition.change_scene(next_path, 0.5, 0.5)
-		else:
-			get_tree().change_scene_to_file(next_path)
-	else:
-		if saved and next_path != "":
-			await battle_manager.open_dialogue("系统", ["进度已保存。%s的场景尚未可用。" % get_next_chapter_title()] as Array[String])
-		SceneTransition.change_scene("res://scene/ui/title_screen.tscn", 0.5, 0.5)
+	_open_chapter_save_menu()
 
 
-func _auto_save_chapter_clear() -> bool:
-	return SaveManager.advance_chapter(self)
+func _open_chapter_save_menu() -> void:
+	SaveManager.prepare_chapter_save(self)
+	SceneTransition.change_scene(CHAPTER_SAVE_SCENE_PATH, 0.5, 0.25)
 
 func play_chapter_dialogue(data: Dictionary) -> void:
 	if data.has("clips"):
@@ -175,105 +241,9 @@ func _setup_map_events() -> void:
 
 ##==================== 系统 UI 装配 ====================
 
-##初始化战斗预览面板
-func _setup_battle_forecast() -> void:
-	var forecast := FORECAST_SCENE.instantiate()
-	var ui_layer: CanvasLayer = $CanvasLayer
-	ui_layer.add_child(forecast)
-	forecast.setup()
-	battle_manager.set_forecast_panel(forecast)
-
-
-##初始化行动菜单（面板节点代码创建，之后可移入 tscn 用编辑器布局）
-func _setup_action_menu() -> void:
-	var menu := ACTION_MENU_SCRIPT.new()
-	var ui_layer: CanvasLayer = $CanvasLayer
-	ui_layer.add_child(menu)
-	menu.setup(_build_action_menu_panel())
-	battle_manager.set_action_menu(menu)
-
-
-##初始化武器选择界面（攻击前选择武器与预览属性）
-func _setup_weapon_select_menu() -> void:
-	var menu := WEAPON_SELECT_MENU_SCRIPT.new()
-	$CanvasLayer.add_child(menu)
-	battle_manager.set_weapon_select_menu(menu)
-
-
-##初始化物品菜单（阶段五 5D）：面板代码构建，挂在 CanvasLayer 下
-func _setup_item_menu() -> void:
-	var menu := ITEM_MENU_SCRIPT.new()
-	$CanvasLayer.add_child(menu)
-	battle_manager.set_item_menu(menu)
-
-
-##初始化交换界面（5F）：面板代码构建，挂在 CanvasLayer 下
-func _setup_trade() -> void:
-	var trade := TRADE_MENU_SCRIPT.new()
-	$CanvasLayer.add_child(trade)
-	battle_manager.set_trade_menu(trade)
-
-
-##初始化运输队面板：挂在 CanvasLayer 下，初始物品由关卡 _seed_convoy 提供
-func _setup_convoy() -> void:
-	var convoy := CONVOY_SCENE.instantiate()
-	$CanvasLayer.add_child(convoy)
-	convoy.visible = false
-	battle_manager.set_convoy_panel(convoy)
-	_seed_convoy()
-	convoy.current_items.text = str(ConvoyStore.get_current_items())
-
-
 ##虚钩子：运输队初始物品（默认空；塞物品用 _create_iron_sword 等工厂，注意给独立实例）
 func _seed_convoy() -> void:
 	pass
-
-
-##初始化战斗动画场景（阶段五 5A）：挂在 CanvasLayer 下覆盖地图
-func _setup_battle_animation() -> void:
-	var battle_anim := BATTLE_ANIMATION_SCENE.instantiate()
-	$CanvasLayer.add_child(battle_anim)
-	battle_anim.visible = false
-	battle_manager.set_battle_scene(battle_anim)
-
-
-##初始化人物信息面板（阶段五 5B）：挂在 CanvasLayer 下覆盖地图
-func _setup_unit_info_panel() -> void:
-	var info_panel := UNIT_INFO_PANEL_SCENE.instantiate()
-	$CanvasLayer.add_child(info_panel)
-	info_panel.visible = false
-	battle_manager.set_unit_info_panel(info_panel)
-
-
-##初始化信息查看器（信息查看系统）：挂 CanvasLayer（文字框最上层），
-##经 BattleManager 分发给物品菜单/运输队/人物面板（须在各面板创建之后调用）
-func _setup_info_viewer() -> void:
-	var viewer := INFO_VIEWER_SCRIPT.new()
-	viewer.name = "InfoViewer"
-	$CanvasLayer.add_child(viewer)
-	battle_manager.set_info_viewer(viewer)
-
-
-##构建行动菜单面板（5F/UI 升级）：itemsbox 九宫格背景（宽 48，高度随选项数动态调整）
-##+ VBox（内容区从九宫格上/左边距起）+ 固定项 Label（物品/待机/运输队）
-func _build_action_menu_panel() -> Control:
-	var panel: NinePatchRect = ITEMSBOX_SCENE.instantiate()
-	panel.name = "Action Menu"
-	panel.visible = false
-	var vbox := VBoxContainer.new()
-	vbox.name = "VBox"
-	vbox.position = Vector2(13, 13)
-	vbox.add_theme_constant_override("separation", 0)
-	panel.add_child(vbox)
-	for text in ["物品", "待机", "运输队", "保存", "主菜单"]:
-		var label := Label.new()
-		label.text = text
-		label.custom_minimum_size = Vector2(28, 10)
-		label.label_settings = label_setting
-		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		vbox.add_child(label)
-	$CanvasLayer.add_child(panel)
-	return panel
 
 
 ##==================== 对话系统 ====================
@@ -468,6 +438,8 @@ func _process(_delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _playing_chapter_title or _in_preparations:
+		return
 	if system_ui != null and system_ui.handle_input(event):
 		return
 	battle_manager.handle_input(event)

@@ -19,10 +19,18 @@ const FINISH_STAY := 5.0
 @onready var _stats: VFlowContainer = $AbilityStats
 @onready var _add: VFlowContainer = $Add
 
+#func _ready() -> void:
+	#for i in STAT_KEYS.size():
+		#var anim = _add.get_child(i)
+		#anim.visible = true
+		##anim_done = anim.play()
+		#anim.play()
+		#await get_tree().create_timer(NEXT_DELAY).timeout
 
 ##"""播放升级演出：填充职业/等级/卡片/八项能力（升级后的当前值），
 ##按 gains（BattleCalculator.roll_level_up 结果）依次播放加点动画，await 到播完"""
-func play_for(unit: Unit, gains: Dictionary) -> void:
+func play_for(unit: Unit, gains: Dictionary, time_scale: float = 1.0) -> void:
+	var scale := maxf(time_scale, 0.01)
 	##职业名/职业卡（无职业数据保留场景默认）
 	var cd: ClassData = unit.class_data
 	if cd != null:
@@ -35,24 +43,20 @@ func play_for(unit: Unit, gains: Dictionary) -> void:
 	for key in STAT_KEYS:
 		var value := str(unit.max_hp) if key == "hp" else str(unit.get(key))
 		(_stats.get_node(key) as Label).text = value
-		print(value)
 
 	##加点动画：默认全部隐藏，仅加点的项依次播放
 	for child in _add.get_children():
 		child.visible = false
 	visible = true
 	var music := AudioManager.push_scoped_bgm(self, AudioCatalog.SE_LEVEL_UP)
-	#var anim_done
 	for i in STAT_KEYS.size():
-		if gains.get(STAT_KEYS[i], 0) > 0:
+		var delta: int = int(gains.get(STAT_KEYS[i], 0))
+		if delta > 0:
 			var anim = _add.get_child(i)
 			anim.visible = true
-			#anim_done = anim.play()
-			anim.play()
-			await get_tree().create_timer(NEXT_DELAY).timeout
-			#await anim_done
-			
+			anim.play(delta, scale)
+			await get_tree().create_timer(NEXT_DELAY / scale).timeout
 
-	await get_tree().create_timer(FINISH_STAY).timeout
+	await get_tree().create_timer(FINISH_STAY / scale).timeout
 	visible = false
 	AudioManager.pop_scoped_bgm(music)

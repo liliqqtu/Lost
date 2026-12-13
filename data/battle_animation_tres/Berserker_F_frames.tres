@@ -254,6 +254,9 @@ animations = [
 }, {
 "duration": 3.0,
 "texture": ExtResource("34_axe_Axe_033_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_axe_Axe_034_png")
 }],
 "loop": false,
 "name": &"axe_dodge",

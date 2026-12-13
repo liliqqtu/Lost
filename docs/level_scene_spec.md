@@ -17,23 +17,32 @@ LevelN (Node2D)                   # 挂载继承自 Level 的脚本（如 level_
 │   └── Enemy                     # 敌军容器（Node2D）：困难模式全部非增援初始敌人必须置于此节点下
 ├── Cursor                        # 实例：res://scene/ui/cursor.tscn（编辑器默认对齐主角忒初始格）
 └── CanvasLayer                   # UI 画布层
-    ├── Phase Switch Shadow       # 可选（TextureRect 背后的半透明遮罩 ColorRect，默认隐藏）
-    └── Phase Switch              # 必须存在（TextureRect，回合切换横幅，默认 visible = false）
+	├── Phase Switch Shadow       # 可选（TextureRect 背后的半透明遮罩 ColorRect，默认隐藏）
+	└── Phase Switch              # 必须存在（TextureRect，回合切换横幅，默认 visible = false）
 ```
 
 ### 运行期动态挂载节点（勿在 `.tscn` 重复摆放）
 以下节点均由 `Level._ready()` 与子系统动态实例化并挂入场景，制作 `.tscn` 时无需手工创建：
 - `BattleManager`、`LevelAudio`、`Interactables`（由 `scripts/map_tile_objects.gd` 按 `TileMapLayer` 与 `get_tile_objects()` 自动扫描生成）
-- `CanvasLayer` 下的面板：`TerrainInfoPanel`、`Battle Preview`、`Action Menu`、`WeaponSelectMenu`、`ItemMenu`、`TradeMenu`、`Convoy`、`BattleAnimation`、`UnitInfoPanel`、`InfoViewer`、`Talk` 及 `LevelSystemUI` 菜单
+- `CanvasLayer` 下的面板：`TerrainInfoPanel`、`Battle Preview`、`Action Menu`、`WeaponSelectMenu`、`ItemMenu`、`TradeMenu`、`Convoy`、`UnitInfoPanel`、`InfoViewer`、`Talk` 及 `LevelSystemUI` 菜单
+- `BattleAnimation` 在本关首次播放战斗特写时创建，挂在 `CanvasLayer` 内的人物信息与对话面板下方。
 - 第 2 至第 24 章的地图目标菱形标记 `StoryMapMarker`（由 `story_chapter.gd` 在 `_on_level_ready()` 中添加到 `TileMapLayer`）
 
 ---
 
-## 2. 单位摆放与 `chapter_layouts.gd` 真源约定
+### 地图天气
 
-### 2.1 运行期单一真源与编辑器可视化的分工
-- **运行期真源**：`scene/level/chapter_layouts.gd` 与 `scene/level/enemy_archetypes.gd` 为关卡出场单位、普通/困难难度差分（`hard_override` / `hard_extra`）、跨章继承角色（`optional`）及多波次增援（`wave`）的唯一运行期数据源。`ROSTER.build()` 会在关卡 `_ready()` 时先清理预摆在 `Units` 与 `Units/Enemy` 下的 `Unit` 节点，再依据当前难度与存档生成运行期实例。
-- **场景预览（`Units/Enemy` 与 `Units`）**：为保证在 Godot 2D 编辑器中无需运行游戏即可直观审视敌我布局，**所有 `level_*.tscn` 必须把困难模式的非增援敌人摆入 `Units/Enemy` 节点下**，同时在 `Units` 下摆入非继承的初始我方与绿色友军。
+`Level` 自动将天气层放在 Units 与 Cursor 之间。场景只需在根节点设置 `chapter_weather`，无需手工添加天气节点。0 保留原图，1 至 6 依次表示日光、月夜、阵雨、山雾、落雪、雨雾，7 为动态循环。默认仅第一章配置日光。
+
+剧情或回合回调可调用 `level.set_weather(3, 4.0)`，表示在 4 秒内转为阵雨。固定预设之间支持渐变，进入或离开动态循环时直接切换。玩家设置为「随章节」时服从剧情，其他模式采用玩家选择。天气只影响画面，不改变战斗视野、寻路、移动力与地形加成。详见[天气试验场](../tests/weather/README.md)。
+
+## 2. 单位摆放与阵容配置
+
+### 2.1 场景坐标与阵容筛选
+
+- `level_*.tscn` 保存预摆单位的唯一出场坐标。在 Godot 里拖动节点并保存后，章首开战会用新的格子。`ChapterRoster.build()` 先按 `unit_id` 收集坐标，再清理预摆节点并按难度生成单位。`Units` 和 `Units/Enemy` 使用关卡原点，位置按 16 像素网格对齐。
+- `chapter_layouts.gd` 及 `chapter_layouts_late.gd` 管理阵容、难度、继承资格和增援时机。已预摆的条目写 `[unit_id, team, options]`，未预摆的写 `[unit_id, cell_x, cell_y, team, options]`。`options` 可以省略。
+- 编辑器显示困难难度可能出场的首发单位。游戏根据当前难度筛选 `base` 和 `hard_extra`，困难追加的单位不会进入普通战局。章中读档会恢复存档里的实时格坐标。
 
 ### 2.2 各节点过滤规则
 | 节点路径 | 纳入规则 | 排除内容 |
@@ -64,9 +73,9 @@ LevelN (Node2D)                   # 挂载继承自 Level 的脚本（如 level_
    - 第 22 章用 `tools/map_pipeline/build_chapter_22.py` 导出。接应、撤离、敲轨和无面将破甲由 `scene/level/echo_stair_rules.gd` 调度。
    - 第 23 章和终章用 `tools/map_pipeline/build_chapters_23_24.py` 导出。第 23 章的东栅门、护送与达宁加入由 `scene/level/witness_hall_rules.gd` 调度。终章的携铃、掉铃、压制魔王和落闸由 `scene/level/bell_sealing_rules.gd` 调度。
    - `HighLightMapLayer` 在 `.tscn` 内保持瓦片为空，仅携带高亮图集定义。
-3. **脚本职责与行数红线**：
+3. **脚本职责与拆分**：
    - 通用剧情章节在根节点挂载 `res://scene/level/story_chapter.gd` 并设置 `chapter` 导出变量。复杂跨章规则用独立的 `RefCounted` 子模块实现。
-   - 拥有独立开场导演或特殊逻辑的关卡编写专用脚本并 `extends Level`。**任何 `.gd` 脚本严禁超过 500 行**，复杂开场演出或机制应拆出独立 `RefCounted` 子模块（参见 `scene/level/level_0/prologue_opening.gd`）。
+   - 拥有独立开场导演或特殊逻辑的关卡编写专用脚本并 `extends Level`。`.gd` 脚本建议控制在 500 行以内，超过时检查职责是否集中、读起来是否清楚。复杂开场演出或机制可按职责拆出独立 `RefCounted` 子模块（参见 `scene/level/level_0/prologue_opening.gd`）。
 4. **可交互物**：
    - 在 `TileMapLayer` 上摆好对应地形图块后，在关卡脚本重写 `get_tile_objects()` 按 `Vector2i` 格子键配置宝箱奖励与替换图块 ID、可破坏墙壁耐久与替换地面、以及武器/道具店货单；民居对话/奖励覆盖 `get_village_dialogue(cell, unit)` 与 `get_village_reward(cell)`。
 
@@ -74,16 +83,16 @@ LevelN (Node2D)                   # 挂载继承自 Level 的脚本（如 level_
 
 ## 4. 新建或更新关卡的标准流程与校验
 
-严禁只手工修改 `.tscn` 中的敌军位置或属性而不更新 `chapter_layouts.gd`（否则运行时会被 `ROSTER.build()` 覆盖并触发一致性报错）。推荐流程如下：
+移动已有首发单位时，直接在 `.tscn` 中编辑位置并保存。新增首发单位时，同时在场景摆出节点并在阵容表登记同一个 `unit_id`。
 
 1. **编辑数据与地形**：
    - 在 `TileMapLayer` 绘制地图（或更新 `story_map_layouts.py` 后执行 `build_story_maps.py`）。
    - 在 `scene/level/chapter_layouts.gd` 中编写或调整普通/困难敌军配置、Boss、掉落与增援波次。
-2. **同步关卡场景单位**：
+2. **同步关卡场景单位的预览属性**（调整职业、物品或数值时）：
    ```powershell
    python tools/scripts/sync_level_units.py
    ```
-   （可用 `--chapter N` 指定单章；脚本会自动将困难模式非增援敌人写入 `Units/Enemy`，将首发我方/友军写入 `Units`，并将 `Cursor` 对齐主角起点，同时保留原有地形数据与节点 UID。）
+   可用 `--chapter N` 指定单章。脚本读取场景中的出场坐标来更新预摆节点属性，将 `Cursor` 对齐主角起点，并保留地形数据与节点 UID。
 3. **执行三项强制验证**：
    ```powershell
    python tools/scripts/sync_level_units.py --check

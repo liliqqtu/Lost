@@ -1,5 +1,7 @@
 extends RefCounted
 
+## 根据关卡规则或默认的全灭条件判定战斗结果。战斗特写结束前延后检查，胜负各广播一次。
+
 static func check(bm) -> void:
 	if bm.battle_over or bm.state == BattleManager.State.BATTLE_ANIM:
 		return

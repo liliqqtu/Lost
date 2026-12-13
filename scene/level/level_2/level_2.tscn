@@ -5,31 +5,31 @@
 [ext_resource type="Texture2D" uid="uid://c5n5wawfxq0xr" path="res://assets/graphics/UI/maphighlight.png" id="4_4h1fj"]
 [ext_resource type="PackedScene" uid="uid://bfrx3eeqe2vcs" path="res://scene/ui/camera.tscn" id="cam"]
 [ext_resource type="PackedScene" uid="uid://d2kohdrb8xqeu" path="res://scene/ui/cursor.tscn" id="cursor"]
-[ext_resource type="PackedScene" path="res://scene/character/units/enemy/hero_m.tscn" id="sync_hero_m"]
-[ext_resource type="Resource" path="res://data/class_data/story_boss_2.tres" id="sync_story_boss_2"]
-[ext_resource type="Resource" path="res://data/items/fe8/steel_sword.tres" id="sync_steel_sword"]
-[ext_resource type="Resource" path="res://data/items/fe8/hand_axe.tres" id="sync_hand_axe"]
-[ext_resource type="Resource" path="res://data/items/fe8/red_gem.tres" id="sync_red_gem"]
-[ext_resource type="Script" path="res://scripts/item.gd" id="sync_item"]
-[ext_resource type="PackedScene" path="res://scene/character/units/enemy/fighter_m.tscn" id="sync_fighter_m"]
-[ext_resource type="Resource" path="res://data/items/fe8/iron_axe.tres" id="sync_iron_axe"]
-[ext_resource type="PackedScene" path="res://scene/character/units/enemy/cavalier_m.tscn" id="sync_cavalier_m"]
-[ext_resource type="Resource" path="res://data/items/fe8/iron_lance.tres" id="sync_iron_lance"]
-[ext_resource type="Resource" path="res://data/items/fe8/javelin.tres" id="sync_javelin"]
 [ext_resource type="PackedScene" path="res://scene/character/units/enemy/archer_m.tscn" id="sync_archer_m"]
-[ext_resource type="Resource" path="res://data/items/fe8/iron_bow.tres" id="sync_iron_bow"]
-[ext_resource type="PackedScene" path="res://scene/character/units/enemy/soldier_m.tscn" id="sync_soldier_m"]
-[ext_resource type="PackedScene" path="res://scene/character/units/enemy/priest_m.tscn" id="sync_priest_m"]
+[ext_resource type="PackedScene" path="res://scene/character/units/enemy/cavalier_m.tscn" id="sync_cavalier_m"]
+[ext_resource type="PackedScene" uid="uid://dcjkthiep4o2x" path="res://scene/character/units/player_team/chloe/chloe.tscn" id="sync_chloe"]
+[ext_resource type="PackedScene" uid="uid://crl7115wcw0yi" path="res://scene/character/units/player_team/elaine/elaine.tscn" id="sync_elaine"]
+[ext_resource type="PackedScene" path="res://scene/character/units/enemy/fighter_m.tscn" id="sync_fighter_m"]
+[ext_resource type="Resource" path="res://data/items/fe8/hand_axe.tres" id="sync_hand_axe"]
 [ext_resource type="Resource" path="res://data/items/fe8/heal.tres" id="sync_heal"]
-[ext_resource type="Resource" uid="uid://d1dvhals2hcah" path="res://data/items/fe8/vulnerary.tres" id="sync_vulnerary"]
-[ext_resource type="PackedScene" uid="uid://cxj0kcl55613h" path="res://scene/character/units/player_team/te/te.tscn" id="sync_te"]
+[ext_resource type="PackedScene" path="res://scene/character/units/enemy/hero_m.tscn" id="sync_hero_m"]
+[ext_resource type="Resource" path="res://data/items/fe8/iron_axe.tres" id="sync_iron_axe"]
+[ext_resource type="Resource" path="res://data/items/fe8/iron_bow.tres" id="sync_iron_bow"]
+[ext_resource type="Resource" path="res://data/items/fe8/iron_lance.tres" id="sync_iron_lance"]
 [ext_resource type="PackedScene" uid="uid://bf6qs4f42l1db" path="res://scene/character/units/player_team/isar/isar.tscn" id="sync_isar"]
-[ext_resource type="PackedScene" uid="uid://hs5ycs8p88vu" path="res://scene/character/units/player_team/vera/vera.tscn" id="sync_vera"]
-[ext_resource type="PackedScene" path="res://scene/character/units/player_team/elaine/elaine.tscn" id="sync_elaine"]
-[ext_resource type="PackedScene" path="res://scene/character/units/player_team/chloe/chloe.tscn" id="sync_chloe"]
+[ext_resource type="Script" uid="uid://ki2tfb5awnwe" path="res://scripts/item.gd" id="sync_item"]
+[ext_resource type="Resource" path="res://data/items/fe8/javelin.tres" id="sync_javelin"]
+[ext_resource type="PackedScene" path="res://scene/character/units/enemy/priest_m.tscn" id="sync_priest_m"]
+[ext_resource type="Resource" path="res://data/items/fe8/red_gem.tres" id="sync_red_gem"]
 [ext_resource type="PackedScene" uid="uid://cpppxvkyv26hm" path="res://scene/character/units/player_team/reyn/reyn.tscn" id="sync_reyn"]
+[ext_resource type="PackedScene" path="res://scene/character/units/enemy/soldier_m.tscn" id="sync_soldier_m"]
+[ext_resource type="Resource" path="res://data/items/fe8/steel_sword.tres" id="sync_steel_sword"]
+[ext_resource type="Resource" path="res://data/class_data/story_boss_2.tres" id="sync_story_boss_2"]
+[ext_resource type="PackedScene" uid="uid://cxj0kcl55613h" path="res://scene/character/units/player_team/te/te.tscn" id="sync_te"]
+[ext_resource type="PackedScene" uid="uid://hs5ycs8p88vu" path="res://scene/character/units/player_team/vera/vera.tscn" id="sync_vera"]
 [ext_resource type="PackedScene" path="res://scene/character/units/npc/villager.tscn" id="sync_villager"]
 [ext_resource type="PackedScene" path="res://scene/character/units/npc/villager_f.tscn" id="sync_villager_f"]
+[ext_resource type="Resource" uid="uid://d1dvhals2hcah" path="res://data/items/fe8/vulnerary.tres" id="sync_vulnerary"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_uafsf"]
 texture = ExtResource("4_4h1fj")
@@ -57,148 +57,117 @@ tile_set = SubResource("TileSet_uafsf")
 [node name="Enemy" type="Node2D" parent="Units" unique_id=1322959825]
 
 [node name="Captain" parent="Units/Enemy" unique_id=774494917 instance=ExtResource("sync_hero_m")]
-position = Vector2(128, 64)
+position = Vector2(128, 16)
 unit_name = "袭击队长"
 unit_id = &"captain"
 is_boss = true
 class_data = ExtResource("sync_story_boss_2")
-lv = 5
 max_hp = 30
 hp = 30
 str = 10
-mag = 0
 skl = 9
 spd = 8
 def_h = 7
 res = 4
 luk = 4
-move = 6
 con = 11
 inventory = Array[ExtResource("sync_item")]([ExtResource("sync_steel_sword"), ExtResource("sync_hand_axe"), ExtResource("sync_red_gem")])
 current_weapon = ExtResource("sync_steel_sword")
+drop_last_item = true
 rank_sword = 1
 rank_axe = 0
 weapon_xp = {
-0: 31, 2: 1
+0: 31,
+2: 1
 }
-drop_last_item = true
 ai_mode = 2
-ai_alert_range = 4
 
 [node name="RaiderA" parent="Units/Enemy" unique_id=589002567 instance=ExtResource("sync_fighter_m")]
 position = Vector2(64, 64)
-unit_name = "战士"
 unit_id = &"raider_a"
 lv = 3
 max_hp = 23
 hp = 23
 str = 8
-mag = 0
 skl = 6
 spd = 6
 def_h = 4
 res = 1
 luk = 2
-move = 5
-con = 11
 inventory = Array[ExtResource("sync_item")]([ExtResource("sync_iron_axe")])
 current_weapon = ExtResource("sync_iron_axe")
-rank_axe = 0
 weapon_xp = {
 2: 1
 }
 
 [node name="RaiderB" parent="Units/Enemy" unique_id=252302674 instance=ExtResource("sync_cavalier_m")]
 position = Vector2(208, 48)
-unit_name = "轻骑士"
 unit_id = &"raider_b"
 lv = 3
 max_hp = 22
 hp = 22
 str = 7
-mag = 0
 skl = 6
 spd = 8
 def_h = 6
-res = 2
 luk = 3
-move = 7
 con = 9
 inventory = Array[ExtResource("sync_item")]([ExtResource("sync_iron_lance"), ExtResource("sync_javelin")])
 current_weapon = ExtResource("sync_iron_lance")
-rank_lance = 0
 weapon_xp = {
 1: 1
 }
 
 [node name="BowA" parent="Units/Enemy" unique_id=1066926596 instance=ExtResource("sync_archer_m")]
 position = Vector2(176, 48)
-unit_name = "弓箭手"
 unit_id = &"bow_a"
 lv = 3
-max_hp = 20
-hp = 20
-str = 5
-mag = 0
 skl = 8
 spd = 6
 def_h = 4
 res = 1
 luk = 2
-move = 5
-con = 7
 inventory = Array[ExtResource("sync_item")]([ExtResource("sync_iron_bow")])
 current_weapon = ExtResource("sync_iron_bow")
-rank_bow = 0
 weapon_xp = {
 3: 1
 }
 
 [node name="RaiderC" parent="Units/Enemy" unique_id=1094651635 instance=ExtResource("sync_soldier_m")]
 position = Vector2(144, 48)
-unit_name = "士兵"
 unit_id = &"raider_c"
 lv = 3
 max_hp = 21
 hp = 21
 str = 7
-mag = 0
 skl = 6
 spd = 6
-def_h = 5
 res = 1
 luk = 2
-move = 5
-con = 8
 inventory = Array[ExtResource("sync_item")]([ExtResource("sync_iron_lance")])
 current_weapon = ExtResource("sync_iron_lance")
-rank_lance = 0
 weapon_xp = {
 1: 1
 }
 
 [node name="PriestA" parent="Units/Enemy" unique_id=1834092707 instance=ExtResource("sync_priest_m")]
 position = Vector2(112, 32)
-unit_name = "神官"
 unit_id = &"priest_a"
 lv = 3
 max_hp = 18
 hp = 18
 str = 0
 mag = 6
-skl = 5
 spd = 6
 def_h = 2
 res = 8
 luk = 4
-move = 5
 con = 5
 inventory = Array[ExtResource("sync_item")]([ExtResource("sync_heal"), ExtResource("sync_vulnerary")])
-rank_staff = 0
+drop_last_item = true
 weapon_xp = {
 7: 1
 }
-drop_last_item = true
 
 [node name="Te" parent="Units" unique_id=153510803 instance=ExtResource("sync_te")]
 position = Vector2(112, 144)
@@ -224,23 +193,15 @@ hp = 11
 position = Vector2(112, 208)
 unit_name = "受伤车夫"
 unit_id = &"wounded_a"
-team = 2
-lv = 4
-max_hp = 15
-hp = 7
-def_h = 3
 move = 0
+hp = 7
 
 [node name="WoundedB" parent="Units" unique_id=439155696 instance=ExtResource("sync_villager_f")]
 position = Vector2(160, 208)
 unit_name = "受伤旅客"
 unit_id = &"wounded_b"
-team = 2
-lv = 4
-max_hp = 15
-hp = 7
-def_h = 3
 move = 0
+hp = 7
 
 [node name="Cursor" parent="." unique_id=326352118 instance=ExtResource("cursor")]
 position = Vector2(112, 144)

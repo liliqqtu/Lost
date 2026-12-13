@@ -4,6 +4,7 @@
 
 行动菜单的 `get_selected()` 返回逻辑命令索引：隐藏“运输队”等固定项不会改变后续命令映射。保存及取消返回标题确认后，由 `LevelSystemUI` 恢复原菜单上下文。败北确认由系统 UI 继续接收输入，提供重试/主菜单。再移动选点和动画执行通过忙碌标记区分，移动完成前不接受重复确认或取消。
 
+场景优先于代码拼装 UI
 ---
 
 ## 一、信息查看系统（InfoViewer）
@@ -78,24 +79,24 @@
 界面场景：`res://scene/ui/save_slot_menu.tscn`。
 
 ### 1. 存档数据存储规范（SaveManager）
-- **物理路径**：Godot 用户安全目录 `user://save_slot_{1,2,3}.json`。
+- 存档槽位编号为 1 至 10，文件位于 `user://save_slot_1.json` 至 `user://save_slot_10.json`。
 - **数据结构模型**：
   ```json
   {
-    "version": 1,
-    "slot_id": 1,
-    "is_empty": false,
-    "chapter_id": "level_0",
-    "chapter_name": "序章 一寸之遥的呼吸",
-    "protagonist_name": "忒",
-    "protagonist_level": 1,
-    "protagonist_class": "游牧民",
-    "play_time_seconds": 180,
-    "turn_count": 3,
-    "timestamp": "2026-11-01 12:00",
-    "difficulty": "普通",
-    "party": [],
-    "convoy": []
+	"version": 1,
+	"slot_id": 1,
+	"is_empty": false,
+	"chapter_id": "level_0",
+	"chapter_name": "序章 一寸之遥的呼吸",
+	"protagonist_name": "忒",
+	"protagonist_level": 1,
+	"protagonist_class": "游牧民",
+	"play_time_seconds": 180,
+	"turn_count": 3,
+	"timestamp": "2026-11-01 12:00",
+	"difficulty": "普通",
+	"party": [],
+	"convoy": []
   }
   ```
 - **核心接口约定**：
@@ -107,16 +108,16 @@
 
 ### 2. 界面布局与卡片规范（复刻 GBA 同人/原作精细排版）
 - **视口规格**：240×160，顶部标题栏“记录”（`80, 4, 160, 22`）。
-- **三槽位竖向卡片**：
+- 十个存档槽位共用三张可见卡片，右侧滚动条随当前可见范围移动。
   - **Slot 1**：Y = 27 ~ 58
-  - **Slot 2**：Y = 65 ~ 96
-  - **Slot 3**：Y = 103 ~ 134
-  - **底部操作提示**：`Z 确定    X 返回`（靠左排布，Y = 142）
+  - 第二行位于 Y = 61 ~ 92。
+  - 第三行位于 Y = 95 ~ 126。
+  - 标题存档列表显示 `Z 确定    X 返回`。通关存档列表显示 `Z 保存    X 跳过`。
 - **卡片内容呈现（去拥挤化）**：
   - **无档案状态**：底图为 [save_slot_empty.png](file:///E:/Dream/Lost/assets/graphics/UI/save_slot_empty.png)，中央单行置灰居中显示 `-- 没有档案 --`。
   - **已有档案状态**：底图为 [save_slot_active.png](file:///E:/Dream/Lost/assets/graphics/UI/save_slot_active.png)，中央单行白字居中显示章节名称（如 `序章 一寸之遥的呼吸`）。
 - **右下角游玩时长框（PLAY-TIME）**：
-  - 位于右下角独立 NinePatch 边框（`154, 126, 234, 156`）；
+  - 位于右下角独立 NinePatch 边框（`154, 127, 234, 159`）。
   - 动态响应当前聚焦光标所在的槽位，显示对应存档的 `PLAY-TIME`（如 `02:05` 或 `1:01.05`）；若选中槽位无档案则显示 `--:--`。
 - **光标导航**：
   - FE 经典手指光标悬浮在当前选中槽位卡片左侧（`x = 34` 处），随光标上下滚动实时刷新右下角时长。
@@ -124,26 +125,26 @@
 ### 3. 操作状态机与二级菜单
 ```mermaid
 stateDiagram-v2
-    [*] --> SLOT_SELECT : 进入存档界面
-    SLOT_SELECT --> [*] : 按 X 返回标题界面
-    
-    SLOT_SELECT --> NEW_GAME_CONFIRM : 选中空档案 + 按 Z
-    NEW_GAME_CONFIRM --> LEVEL_0 : 确认新建游戏并选难度
-    NEW_GAME_CONFIRM --> SLOT_SELECT : 取消
-    
-    SLOT_SELECT --> ACTION_MENU : 选中已有档案 + 按 Z
-    ACTION_MENU --> SLOT_SELECT : 按 X / 选返回
-    
-    ACTION_MENU --> LOAD_GAME : 选 [继续游戏]
-    LOAD_GAME --> LEVEL_SCENE : 载入关卡
-    
-    ACTION_MENU --> OVERWRITE_CONFIRM : 选 [新建游戏]
-    OVERWRITE_CONFIRM --> LEVEL_0 : 确认覆盖并选难度
-    OVERWRITE_CONFIRM --> ACTION_MENU : 取消覆盖
-    
-    ACTION_MENU --> DELETE_CONFIRM : 选 [删除存档]
-    DELETE_CONFIRM --> SLOT_SELECT : 确认删除 (刷新槽位)
-    DELETE_CONFIRM --> ACTION_MENU : 取消删除
+	[*] --> SLOT_SELECT : 进入存档界面
+	SLOT_SELECT --> [*] : 按 X 返回标题界面
+	
+	SLOT_SELECT --> NEW_GAME_CONFIRM : 选中空档案 + 按 Z
+	NEW_GAME_CONFIRM --> LEVEL_0 : 确认新建游戏并选难度
+	NEW_GAME_CONFIRM --> SLOT_SELECT : 取消
+	
+	SLOT_SELECT --> ACTION_MENU : 选中已有档案 + 按 Z
+	ACTION_MENU --> SLOT_SELECT : 按 X / 选返回
+	
+	ACTION_MENU --> LOAD_GAME : 选 [继续游戏]
+	LOAD_GAME --> LEVEL_SCENE : 载入关卡
+	
+	ACTION_MENU --> OVERWRITE_CONFIRM : 选 [新建游戏]
+	OVERWRITE_CONFIRM --> LEVEL_0 : 确认覆盖并选难度
+	OVERWRITE_CONFIRM --> ACTION_MENU : 取消覆盖
+	
+	ACTION_MENU --> DELETE_CONFIRM : 选 [删除存档]
+	DELETE_CONFIRM --> SLOT_SELECT : 确认删除 (刷新槽位)
+	DELETE_CONFIRM --> ACTION_MENU : 取消删除
 ```
 
 - **二级操作菜单项**：
@@ -205,27 +206,31 @@ Autoload 单例：`SceneTransition`（`scripts/scene_transition.gd`）。
 
 对应核心基类：`scene/level/level.gd`。
 
+剧情对话框的左右边界和固定底边由 `scene/ui/talk.tscn` 的 `Dialogue` 节点提供。对话框贴齐说话者所在的一侧，右侧的对话框向左加宽。说话者的肖像绘制在其他肖像前方。
+
+一至两行时使用 48 像素高的对话框，三行时向上扩展。正文先折行，再逐字显示。超出三行时，确认键先补齐正在显示的文字，再向上滚动一行，保留原来的后两行并逐字补出新的第三行。剧本可在一条台词中用 `\n` 指定换行。
+
 ### 1. 关卡三段式叙事流
 ```text
 [加载关卡]
-    │
-    ▼
+	│
+	▼
 [开场剧情 get_opening_dialogue()]
-    │ (对话打字机演出 + 肖像切入 + 镜头对焦)
-    ▼
+	│ (对话打字机演出 + 肖像切入 + 镜头对焦)
+	▼
 [战场战斗循环 (Battle Loop)]
-    │ Turn 1..N (回合横幅、战中增援、邻接人物对话说得 recruit)
-    ▼
+	│ Turn 1..N (回合横幅、战中增援、邻接人物对话说得 recruit)
+	▼
 [全灭敌方 / 达成胜利条件 (victory_achieved)]
-    │
-    ▼
+	│
+	▼
 [战后收尾剧情 get_ending_dialogue()]
-    │ (哲思沉淀、同伴加入羁绊、指引下章方向)
-    ▼
-[自动保存存档进度 (_auto_save_chapter_clear)]
-    │ (写入当前 slot_id: 下章 ID、下章标题、游戏时长累加)
-    ▼
-[平滑转场下一关卡 (SceneTransition.change_scene)]
+	│ (哲思沉淀、同伴加入羁绊、指引下章方向)
+	▼
+[存档界面 save_slot_menu.tscn]
+	│ (手动选槽保存下章进度，或确认跳过)
+	▼
+[进入下一关卡，播放章节标题]
 ```
 
 ### 2. 序章与第一章剧本流转
@@ -233,7 +238,7 @@ Autoload 单例：`SceneTransition`（`scripts/scene_transition.gd`）。
   - 开场：荒沙驿站，忒面对末日狂欢山贼，直面虚无与刀锋；
   - 战中：Turn 2 伊萨尔增援，师徒二人对话并肩作战；
   - 战后：伊萨尔递上水壶，“剧烈起伏的一寸呼吸，就是你存在的全部明证”；
-  - 转场：自动存档并无缝黑屏切入第一章。
+  - 战后进入存档界面，玩家完成选槽保存或确认跳过后，切入第一章。
 - **第一章『向崖底纵跃之人』**（`level_1`）：
   - 开场：断风隘口，难民遇袭，雷恩高呼“英雄登场”跳崖（自扣半血触发【热血重燃】），薇拉尖叫赶来；
   - 战中：忒与雷恩、忒与薇拉对话，两者转为蓝色我方并加入战斗；

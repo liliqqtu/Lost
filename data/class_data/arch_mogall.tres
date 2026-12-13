@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ClassData" format=3]
+
+[ext_resource type="Script" path="res://scripts/class_data.gd" id="1_class"]
+[ext_resource type="Texture2D" path="res://assets/graphics/Class Card/Mogall Arch Mogall {IS}.png" id="2_card"]
+
+[resource]
+script = ExtResource("1_class")
+job_name = "大魔眼"
+job_info = "魔力深厚、可施放高阶暗黑光束的上位魔眼"
+class_card = ExtResource("2_card")
+class_power = 3
+is_promoted = true
+mount_type = 0
+cap_hp = 60
+cap_str = 15
+cap_mag = 28
+cap_skl = 26
+cap_spd = 25
+cap_def_h = 22
+cap_res = 28
+cap_luk = 30
+cap_con = 9
+cap_move = 8
+class_traits = Array[StringName]([&"monster", &"flier"])

@@ -3,13 +3,16 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
+import sys
 from pathlib import Path
 from PIL import Image, ImageDraw
 
 from tmx_io import extract_stamps, load_tsx_info, render_tmx_preview, write_tmx
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools"))
+from level_audit_data import get_layout, load_chapters  # noqa: E402
+
 DEFAULT_TSX = ROOT / "tools/tiled/FE8_Fort.tsx"
 DEFAULT_STAMPS = ROOT / "tools/tiled/ch2_stamps.tmx"
 DEFAULT_BLUEPRINT = ROOT / "tools/tiled/ch2_blueprint.json"
@@ -230,16 +233,11 @@ def _render_debug_overlay(
             if x % 2 == 0 and y % 2 == 0:
                 draw.text((x0 + 1, y0 + 1), f"{x},{y}", fill=(255, 255, 255, 160))
 
-    # Overlay Chapter 2 unit spawns from chapter_layouts.gd for spatial validation.
-    layouts_text = (ROOT / "scene/level/chapter_layouts.gd").read_text(encoding="utf-8")
-    sec = re.search(r"\n\s*2:\s*\[(.*?)(?=\n\s*\],)", layouts_text, re.S)
-    if sec:
-        team_colors = {0: (60, 150, 255, 230), 1: (255, 65, 65, 230), 2: (70, 220, 90, 230)}
-        for uid, sx, sy, team in re.findall(r'\["([^"]+)",\s*(\d+),\s*(\d+),\s*([012])', sec.group(1)):
-            cx, cy = int(sx) * 32 + 16, int(sy) * 32 + 16
-            col = team_colors[int(team)]
-            draw.ellipse([cx - 8, cy - 8, cx + 8, cy + 8], fill=col, outline=(255, 255, 255, 255))
-            draw.text((cx - 12, cy + 8), uid[:5], fill=(255, 255, 180, 255))
+    team_colors = {0: (60, 150, 255, 230), 1: (255, 65, 65, 230), 2: (70, 220, 90, 230)}
+    for uid, sx, sy, team, _ in get_layout(load_chapters(), 2, hard=True):
+        cx, cy = sx * 32 + 16, sy * 32 + 16
+        draw.ellipse([cx - 8, cy - 8, cx + 8, cy + 8], fill=team_colors[team], outline=(255, 255, 255, 255))
+        draw.text((cx - 12, cy + 8), uid[:5], fill=(255, 255, 180, 255))
 
     combined = Image.alpha_composite(base, overlay)
     combined.save(out_tmx.with_name(out_tmx.stem + "_debug.png"))

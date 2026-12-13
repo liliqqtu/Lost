@@ -1,3 +1,5 @@
+# 用治疗相关关键词查找 FE-Repo 中的法术素材目录。
+
 import os
 
 spells_dir = r"E:\Dream\资源\FE-Repo-main\FE-Repo-main\Spells n Skills\7. Spells"

@@ -174,6 +174,9 @@ animations = [
 }, {
 "duration": 3.0,
 "texture": ExtResource("38_magic_Magic_037_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_magic_Magic_038_png")
 }],
 "loop": false,
 "name": &"magic_dodge",
@@ -237,6 +240,9 @@ animations = [
 }, {
 "duration": 3.0,
 "texture": ExtResource("46_staff_Staff_003_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_staff_Staff_004_png")
 }],
 "loop": false,
 "name": &"staff_dodge",

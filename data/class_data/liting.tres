@@ -1,10 +1,10 @@
-[gd_resource type="Resource" script_class="ClassData" format=3]
+[gd_resource type="Resource" script_class="ClassData" format=3 uid="uid://c3hcgu25od1hy"]
 
-[ext_resource type="Script" path="res://scripts/class_data.gd" id="1_class"]
-[ext_resource type="Texture2D" path="res://assets/graphics/Character Portrait/liting.png" id="2_portrait"]
-[ext_resource type="Script" path="res://scripts/skill.gd" id="3_skill"]
+[ext_resource type="Script" uid="uid://b7tgj14glu46f" path="res://scripts/class_data.gd" id="1_class"]
+[ext_resource type="Texture2D" uid="uid://m3onil87obyc" path="res://assets/graphics/Character Portrait/liting.png" id="2_portrait"]
+[ext_resource type="Script" uid="uid://ya11tcahbnio" path="res://scripts/skill.gd" id="3_skill"]
 [ext_resource type="Resource" path="res://data/skills/tideward.tres" id="4_tideward"]
-[ext_resource type="Resource" path="res://data/affinity/ice.tres" id="5_affinity"]
+[ext_resource type="Resource" uid="uid://caiceaff0001" path="res://data/affinity/ice.tres" id="5_affinity"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_portrait"]
 atlas = ExtResource("2_portrait")
@@ -18,12 +18,11 @@ job_info = "熟悉闸室和堤渠，善用法杖照料同行者的水工。"
 class_card = SubResource("AtlasTexture_portrait")
 affinity = ExtResource("5_affinity")
 cap_hp = 48
-cap_luk = 30
 growths_hp = 55
 growths_str = 10
 growths_mag = 50
-growths_skl = 40
 growths_spd = 35
+cap_luk = 30
 growths_luk = 50
 growths_def_h = 20
 growths_res = 55

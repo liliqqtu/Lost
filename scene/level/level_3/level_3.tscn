@@ -5,27 +5,27 @@
 [ext_resource type="Texture2D" uid="uid://c5n5wawfxq0xr" path="res://assets/graphics/UI/maphighlight.png" id="4_4h1fj"]
 [ext_resource type="PackedScene" uid="uid://bfrx3eeqe2vcs" path="res://scene/ui/camera.tscn" id="cam"]
 [ext_resource type="PackedScene" uid="uid://d2kohdrb8xqeu" path="res://scene/ui/cursor.tscn" id="cursor"]
-[ext_resource type="PackedScene" path="res://scene/character/units/enemy/story_beast.tscn" id="sync_story_beast"]
-[ext_resource type="Resource" path="res://data/items/fe8/iron_axe.tres" id="sync_iron_axe"]
-[ext_resource type="Script" path="res://scripts/item.gd" id="sync_item"]
-[ext_resource type="Resource" path="res://data/items/fe8/hatchet.tres" id="sync_hatchet"]
-[ext_resource type="PackedScene" path="res://scene/character/units/enemy/shaman_m.tscn" id="sync_shaman_m"]
+[ext_resource type="PackedScene" uid="uid://db8bh81fjlex2" path="res://scene/character/units/player_team/bren/bren.tscn" id="sync_bren"]
+[ext_resource type="PackedScene" uid="uid://crl7115wcw0yi" path="res://scene/character/units/player_team/elaine/elaine.tscn" id="sync_elaine"]
 [ext_resource type="Resource" path="res://data/items/fe8/flux.tres" id="sync_flux"]
-[ext_resource type="Resource" path="res://data/items/fe8/pure_water.tres" id="sync_pure_water"]
-[ext_resource type="Resource" path="res://data/items/fe8/steel_axe.tres" id="sync_steel_axe"]
-[ext_resource type="Resource" uid="uid://d1dvhals2hcah" path="res://data/items/fe8/vulnerary.tres" id="sync_vulnerary"]
-[ext_resource type="PackedScene" path="res://scene/character/units/enemy/priest_m.tscn" id="sync_priest_m"]
+[ext_resource type="Resource" path="res://data/items/fe8/hatchet.tres" id="sync_hatchet"]
 [ext_resource type="Resource" path="res://data/items/fe8/heal.tres" id="sync_heal"]
-[ext_resource type="Resource" path="res://data/items/fe8/torch_item.tres" id="sync_torch_item"]
-[ext_resource type="PackedScene" uid="uid://cxj0kcl55613h" path="res://scene/character/units/player_team/te/te.tscn" id="sync_te"]
+[ext_resource type="Resource" path="res://data/items/fe8/iron_axe.tres" id="sync_iron_axe"]
 [ext_resource type="PackedScene" uid="uid://bf6qs4f42l1db" path="res://scene/character/units/player_team/isar/isar.tscn" id="sync_isar"]
-[ext_resource type="PackedScene" uid="uid://hs5ycs8p88vu" path="res://scene/character/units/player_team/vera/vera.tscn" id="sync_vera"]
-[ext_resource type="PackedScene" uid="uid://cpppxvkyv26hm" path="res://scene/character/units/player_team/reyn/reyn.tscn" id="sync_reyn"]
-[ext_resource type="PackedScene" path="res://scene/character/units/player_team/elaine/elaine.tscn" id="sync_elaine"]
-[ext_resource type="PackedScene" path="res://scene/character/units/player_team/bren/bren.tscn" id="sync_bren"]
+[ext_resource type="Script" uid="uid://ki2tfb5awnwe" path="res://scripts/item.gd" id="sync_item"]
 [ext_resource type="PackedScene" path="res://scene/character/units/player_team/lyra/lyra.tscn" id="sync_lyra"]
-[ext_resource type="PackedScene" path="res://scene/character/units/player_team/oren/oren.tscn" id="sync_oren"]
+[ext_resource type="PackedScene" uid="uid://f2nsu5squtx1" path="res://scene/character/units/player_team/oren/oren.tscn" id="sync_oren"]
+[ext_resource type="PackedScene" path="res://scene/character/units/enemy/priest_m.tscn" id="sync_priest_m"]
+[ext_resource type="Resource" path="res://data/items/fe8/pure_water.tres" id="sync_pure_water"]
+[ext_resource type="PackedScene" uid="uid://cpppxvkyv26hm" path="res://scene/character/units/player_team/reyn/reyn.tscn" id="sync_reyn"]
+[ext_resource type="PackedScene" path="res://scene/character/units/enemy/shaman_m.tscn" id="sync_shaman_m"]
+[ext_resource type="Resource" path="res://data/items/fe8/steel_axe.tres" id="sync_steel_axe"]
+[ext_resource type="PackedScene" path="res://scene/character/units/enemy/story_beast.tscn" id="sync_story_beast"]
+[ext_resource type="PackedScene" uid="uid://cxj0kcl55613h" path="res://scene/character/units/player_team/te/te.tscn" id="sync_te"]
+[ext_resource type="Resource" path="res://data/items/fe8/torch_item.tres" id="sync_torch_item"]
+[ext_resource type="PackedScene" uid="uid://hs5ycs8p88vu" path="res://scene/character/units/player_team/vera/vera.tscn" id="sync_vera"]
 [ext_resource type="PackedScene" path="res://scene/character/units/npc/villager.tscn" id="sync_villager"]
+[ext_resource type="Resource" uid="uid://d1dvhals2hcah" path="res://data/items/fe8/vulnerary.tres" id="sync_vulnerary"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_uafsf"]
 texture = ExtResource("4_4h1fj")
@@ -39,6 +39,7 @@ sources/0 = SubResource("TileSetAtlasSource_uafsf")
 [node name="Level3" type="Node2D" unique_id=1751478144]
 script = ExtResource("1")
 chapter = 3
+chapter_weather = 2
 
 [node name="Camera" parent="." unique_id=1970885427 instance=ExtResource("cam")]
 
@@ -61,17 +62,12 @@ lv = 4
 max_hp = 22
 hp = 22
 str = 7
-mag = 0
 skl = 8
 spd = 10
 def_h = 3
-res = 2
 luk = 2
-move = 5
-con = 10
 inventory = Array[ExtResource("sync_item")]([ExtResource("sync_iron_axe")])
 current_weapon = ExtResource("sync_iron_axe")
-rank_axe = 0
 weapon_xp = {
 2: 1
 }
@@ -84,17 +80,12 @@ lv = 4
 max_hp = 22
 hp = 22
 str = 7
-mag = 0
 skl = 8
 spd = 10
 def_h = 3
-res = 2
 luk = 2
-move = 5
-con = 10
 inventory = Array[ExtResource("sync_item")]([ExtResource("sync_hatchet")])
 current_weapon = ExtResource("sync_hatchet")
-rank_axe = 0
 weapon_xp = {
 2: 1
 }
@@ -115,15 +106,14 @@ spd = 6
 def_h = 3
 res = 8
 luk = 2
-move = 5
 con = 6
 inventory = Array[ExtResource("sync_item")]([ExtResource("sync_flux"), ExtResource("sync_pure_water")])
 current_weapon = ExtResource("sync_flux")
+drop_last_item = true
 rank_dark = 1
 weapon_xp = {
 5: 31
 }
-drop_last_item = true
 ai_mode = 2
 ai_alert_range = 5
 
@@ -131,21 +121,17 @@ ai_alert_range = 5
 position = Vector2(176, 208)
 unit_name = "甲壳魔物"
 unit_id = &"beast_c"
-lv = 5
+move = 4
 max_hp = 28
 hp = 28
 str = 10
-mag = 0
 skl = 6
-spd = 5
 def_h = 11
 res = 3
 luk = 2
-move = 4
 con = 15
 inventory = Array[ExtResource("sync_item")]([ExtResource("sync_steel_axe")])
 current_weapon = ExtResource("sync_steel_axe")
-rank_axe = 0
 weapon_xp = {
 2: 1
 }
@@ -156,21 +142,15 @@ ai_alert_range = 5
 position = Vector2(144, 96)
 unit_name = "灰白魔物"
 unit_id = &"beast_d"
-lv = 5
 max_hp = 23
 hp = 23
 str = 8
-mag = 0
 skl = 8
 spd = 11
 def_h = 3
-res = 2
 luk = 2
-move = 5
-con = 10
 inventory = Array[ExtResource("sync_item")]([ExtResource("sync_iron_axe")])
 current_weapon = ExtResource("sync_iron_axe")
-rank_axe = 0
 weapon_xp = {
 2: 1
 }
@@ -182,24 +162,21 @@ position = Vector2(224, 64)
 unit_name = "守闸魔物"
 unit_id = &"beast_e"
 lv = 6
+move = 4
 max_hp = 29
 hp = 29
 str = 10
-mag = 0
 skl = 6
-spd = 5
 def_h = 11
 res = 3
 luk = 2
-move = 4
 con = 15
 inventory = Array[ExtResource("sync_item")]([ExtResource("sync_steel_axe"), ExtResource("sync_vulnerary")])
 current_weapon = ExtResource("sync_steel_axe")
-rank_axe = 0
+drop_last_item = true
 weapon_xp = {
 2: 1
 }
-drop_last_item = true
 ai_mode = 2
 ai_alert_range = 5
 
@@ -207,7 +184,6 @@ ai_alert_range = 5
 position = Vector2(176, 96)
 unit_name = "暗魔道士"
 unit_id = &"shaman_b"
-lv = 5
 max_hp = 22
 hp = 22
 str = 0
@@ -217,7 +193,6 @@ spd = 6
 def_h = 3
 res = 8
 luk = 2
-move = 5
 con = 6
 inventory = Array[ExtResource("sync_item")]([ExtResource("sync_flux")])
 current_weapon = ExtResource("sync_flux")
@@ -229,7 +204,6 @@ ai_mode = 1
 
 [node name="PriestA" parent="Units/Enemy" unique_id=293782215 instance=ExtResource("sync_priest_m")]
 position = Vector2(240, 80)
-unit_name = "神官"
 unit_id = &"priest_a"
 lv = 4
 max_hp = 19
@@ -241,14 +215,12 @@ spd = 7
 def_h = 2
 res = 8
 luk = 4
-move = 5
 con = 5
 inventory = Array[ExtResource("sync_item")]([ExtResource("sync_heal"), ExtResource("sync_torch_item")])
-rank_staff = 0
+drop_last_item = true
 weapon_xp = {
 7: 1
 }
-drop_last_item = true
 
 [node name="Te" parent="Units" unique_id=1248564427 instance=ExtResource("sync_te")]
 position = Vector2(304, 432)
@@ -281,8 +253,6 @@ hp = 17
 position = Vector2(64, 96)
 unit_name = "先到的瓦匠"
 unit_id = &"mason_a"
-team = 2
-lv = 4
 max_hp = 22
 hp = 22
 def_h = 5
@@ -291,8 +261,6 @@ def_h = 5
 position = Vector2(80, 96)
 unit_name = "后到的瓦匠"
 unit_id = &"mason_b"
-team = 2
-lv = 4
 max_hp = 22
 hp = 22
 def_h = 5

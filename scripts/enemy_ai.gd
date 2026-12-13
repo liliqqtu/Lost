@@ -8,9 +8,10 @@ static func movement_budget(actor: Unit, units: Array[Unit]) -> int:
 
 ## 返回站位、目标和实际使用的武器；候选计算不改动真实单位。
 static func decide(actor: Unit, units: Array[Unit], tile_map: TileMapLayer,
-		map_targets: Array[Interactable] = []) -> Dictionary:
+		map_targets: Array[Interactable] = [], chapter_blockers: Array = []) -> Dictionary:
 	var plan := {"move_to": actor.cell, "target": null, "weapon": null}
 	var blocked := Pathfinder.get_unit_blockers(actor, units)
+	blocked.append_array(chapter_blockers)
 	var foes: Array[Unit] = []
 	for unit in units:
 		if unit.carried_by != null or unit.hp <= 0:
@@ -25,9 +26,10 @@ static func decide(actor: Unit, units: Array[Unit], tile_map: TileMapLayer,
 		plan["alerted"] = true
 	var holding := actor.ai_mode == Unit.AIMode.HOLD
 	var moves := Pathfinder.get_move_range(tile_map, actor.cell, movement_budget(actor, units), actor.move_table, blocked)
-	for cell in moves.keys():
-		if not Pathfinder.can_stop_at(actor, cell, units):
-			moves.erase(cell)
+	# 友军仅可通过，不可落脚。一次遍历占用格即可过滤所有候选。
+	for unit in units:
+		if unit != actor and unit.hp > 0 and unit.carried_by == null:
+			moves.erase(unit.cell)
 	var map_plan := {}
 	if not holding and not map_targets.is_empty():
 		map_plan = MAP_ACTIONS.decide(actor, tile_map, units, blocked, moves, map_targets)
@@ -54,6 +56,10 @@ static func decide(actor: Unit, units: Array[Unit], tile_map: TileMapLayer,
 		for cell in moves:
 			preview.cell = cell
 			for target in foes:
+				# 先以 Unit 给出的有效射程排除明显越界的组合，再走统一攻击资格校验。
+				var distance := _manhattan(cell, target.cell)
+				if distance < ranges.min or distance > ranges.max:
+					continue
 				if not BattleCalculator.can_attack(preview, target):
 					continue
 				var damage := BattleCalculator.calculate_damage(preview, target, tile_map, context)
@@ -74,12 +80,19 @@ static func decide(actor: Unit, units: Array[Unit], tile_map: TileMapLayer,
 	return plan
 
 
+## 按原目标顺序比较最短路径格数，保留同等距离时的选择。
 static func _chase_step(actor: Unit, foes: Array[Unit], moves: Dictionary,
 		tile_map: TileMapLayer, blocked: Array) -> Vector2i:
+	if moves.size() <= 1 and moves.has(actor.cell):
+		return actor.cell
+	var terrain_costs := {}
 	var best_step := actor.cell
 	var best_path_len := 999999
 	for target in foes:
-		var path := Pathfinder.find_path(tile_map, actor.cell, target.cell, actor.move_table, blocked)
+		# 路径包含起点，曼哈顿距离加一已不可能更优时跳过搜索。
+		if _manhattan(actor.cell, target.cell) + 1 >= best_path_len:
+			continue
+		var path := Pathfinder.find_path(tile_map, actor.cell, target.cell, actor.move_table, blocked, terrain_costs)
 		if path.size() >= 2 and path.size() < best_path_len:
 			var step := actor.cell
 			for i in range(1, path.size()):

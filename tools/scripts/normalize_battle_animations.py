@@ -15,11 +15,12 @@ from pathlib import Path
 from battle_animation_format import clone, read_resource, signature, write_resource
 
 DEFAULT_SOURCE = Path("E:/Dream/资源/FE-Repo-main/FE-Repo-main/Battle Animations")
-HAND_AUTHORED = {"Te.tres", "Isar.tres", "Ranger_M_frames.tres", "Brigand_M_frames.tres"}
-PREFIXES = ("sword", "lance", "axe", "bow", "magic", "staff", "refresh", "dragonstone")
+HAND_AUTHORED = {"Te.tres", "Isar.tres", "Ranger_M_frames.tres", "Brigand_M_frames.tres", "StoryBeast_frames.tres"}
+PREFIXES = ("sword", "lance", "axe", "bow", "magic", "staff", "refresh", "dragonstone", "monster")
 
 
 def class_definitions():
+    """Collect source identities so coincidentally identical frame names do not cross-match."""
     definitions = {}
     for name in ("batch_import_vanilla_classes.py", "batch_import_female_classes.py"):
         tree = ast.parse(Path(__file__).with_name(name).read_text(encoding="utf-8"))
@@ -27,6 +28,11 @@ def class_definitions():
             if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "CLASS_DEFINITIONS" for t in node.targets):
                 definitions.update({row[0]: row[1:] for row in ast.literal_eval(node.value)})
     definitions["Mercenary_M"] = ("Mercenaries and Heroes", r"\[Mercenary-Base\] Vanilla FE7-8 \+Weapons \[M\]", [("1. Sword", "sword")])
+    definitions["Garr"] = (
+        "Brigs, Pirates, Zerkers",
+        r"^\[Brigand-Reskin\] Fully-Clothed No Headband Repal \[M\]$",
+        [("3. Axe", "axe"), ("4. Handaxe", "axe"), ("8. Unarmed", "unarmed")],
+    )
     return definitions
 
 

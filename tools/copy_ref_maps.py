@@ -1,3 +1,5 @@
+# 把选中的参考地图图片另存为本地预览，并输出每张图的尺寸。
+
 from pathlib import Path
 from PIL import Image
 

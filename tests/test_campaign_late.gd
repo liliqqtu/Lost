@@ -1,5 +1,7 @@
 extends "res://tests/test_case.gd"
 
+## 验证第 10—12 章的地图指令、剧情首领对话和通关标记。
+
 const SNAPSHOT := preload("res://scripts/campaign_snapshot.gd")
 const QUIET_CHAPTER := preload("res://tests/test_story_campaign.gd").QuietChapter
 

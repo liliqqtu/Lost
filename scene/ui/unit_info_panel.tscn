@@ -17,14 +17,46 @@
 [ext_resource type="StyleBox" uid="uid://cpw8ox3wtnak6" path="res://data/test_style_box_flat.tres" id="13_ccw4s"]
 [ext_resource type="Script" uid="uid://cu163dal4qwan" path="res://scripts/info_provider.gd" id="13_infoprovider"]
 
+[sub_resource type="FontFile" id="FontFile_text"]
+subpixel_positioning = 0
+msdf_pixel_range = 14
+msdf_size = 128
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/10/0/ascent = 0.0
+cache/0/10/0/descent = 0.0
+cache/0/10/0/underline_position = 0.0
+cache/0/10/0/underline_thickness = 0.0
+cache/0/10/0/scale = 1.0
+cache/0/12/0/ascent = 0.0
+cache/0/12/0/descent = 0.0
+cache/0/12/0/underline_position = 0.0
+cache/0/12/0/underline_thickness = 0.0
+cache/0/12/0/scale = 1.0
+cache/0/11/0/ascent = 0.0
+cache/0/11/0/descent = 0.0
+cache/0/11/0/underline_position = 0.0
+cache/0/11/0/underline_thickness = 0.0
+cache/0/11/0/scale = 1.0
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xod08"]
 shader = ExtResource("5_ewa6l")
 shader_parameter/team = 0
 shader_parameter/grayscale = false
 shader_parameter/red_tint = false
 shader_parameter/remove_background = true
-
-[sub_resource type="FontFile" id="FontFile_text"]
 
 [node name="UnitInfoPanel" type="Control" unique_id=1362810591]
 layout_mode = 3

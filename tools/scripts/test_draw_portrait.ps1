@@ -1,3 +1,5 @@
+# 通过 FEBuilder 试绘几个 FE8 肖像，输出 PNG 供导出流程核对。
+
 $bytes = [System.IO.File]::ReadAllBytes("E:\FFB\FEBuilderGBA.exe")
 $asm = [System.Reflection.Assembly]::Load($bytes)
 $program = $asm.GetType("FEBuilderGBA.Program")

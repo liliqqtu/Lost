@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""将 chapter_layouts.gd（困难模式，不含 wave>0 增援）同步到章节场景。
+"""从阵容表同步预摆节点的属性，保留场景中编辑的格坐标。
 
 用法:
   python tools/scripts/sync_level_units.py
@@ -259,10 +259,12 @@ def parse_tscn_units(tscn_path: Path) -> tuple[dict[str, dict], dict[str, dict]]
                 else:
                     kv[k] = v
         pos_m = re.match(r"Vector2\((-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)\)", kv.get("position", ""))
-        cell = (round(float(pos_m.group(1)) / TILE_SIZE), round(float(pos_m.group(2)) / TILE_SIZE)) if pos_m else None
+        cell = (round(float(pos_m.group(1)) / TILE_SIZE), round(float(pos_m.group(2)) / TILE_SIZE)) if pos_m else (0, 0)
         cls_m = re.search(r'ExtResource\("([^"]+)"\)', kv.get("class_data", ""))
         cls_path = id_to_path.get(cls_m.group(1), "") if cls_m else ""
-        info = {"cell": cell, "kv": kv, "class_path": cls_path}
+        instance = re.search(r'\binstance=ExtResource\("([^"]+)"\)', nb["header"])
+        scene_path = id_to_path.get(instance.group(1), "") if instance else ""
+        info = {"cell": cell, "kv": kv, "class_path": cls_path, "scene_path": scene_path}
         if parent == "Units/Enemy":
             enemies[name] = info
         else:
@@ -300,8 +302,10 @@ def check_chapter(
             continue
         if act["cell"] != e["cell"]:
             errors.append(f"Ch{chapter} Enemy/{name} cell mismatch: expected={e['cell']} actual={act['cell']}")
-        if act["kv"].get("hp") != str(e["hp"]):
-            errors.append(f"Ch{chapter} Enemy/{name} hp mismatch: expected={e['hp']} actual={act['kv'].get('hp')}")
+        defaults = parse_tscn_defaults(act["scene_path"]) if act["scene_path"] else {}
+        hp = act["kv"].get("hp", defaults.get("hp", "20"))
+        if hp != str(e["hp"]):
+            errors.append(f"Ch{chapter} Enemy/{name} hp mismatch: expected={e['hp']} actual={hp}")
         if e["is_boss"] and act["kv"].get("is_boss") != "true":
             errors.append(f"Ch{chapter} Enemy/{name} missing is_boss = true")
         if e["is_boss"] and chapter in boss_classes and act["class_path"] != boss_classes[chapter]:
@@ -330,6 +334,13 @@ def main() -> int:
     item_details = load_item_details()
 
     targets = [args.chapter] if args.chapter >= 0 else sorted(chapters)
+    try:
+        for ch in targets:
+            la.get_layout(chapters, ch, hard=True)
+    except (KeyError, ValueError) as err:
+        print("SYNC CHECK ERROR:", err)
+        return 1
+
     if args.check:
         all_errors: list[str] = []
         for ch in targets:
@@ -338,7 +349,7 @@ def main() -> int:
             for err in all_errors:
                 print("SYNC CHECK ERROR:", err)
             return 1
-        print(f"SYNC CHECK OK: chapters {targets} match chapter_layouts.gd (Hard, non-wave).")
+        print(f"SYNC CHECK OK: chapters {targets} have valid scene positions and preview units.")
         return 0
 
     for ch in targets:

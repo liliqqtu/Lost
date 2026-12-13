@@ -1,0 +1,107 @@
+[gd_resource type="Resource" script_class="SupportPair" format=3 uid="uid://btqkbakaxxdc7"]
+
+[ext_resource type="Script" uid="uid://by3xf6krwcmgy" path="res://scripts/support_pair.gd" id="1_sp"]
+[ext_resource type="Resource" uid="uid://caffireaff001" path="res://data/affinity/fire.tres" id="2_fire"]
+[ext_resource type="Resource" uid="uid://cawindaff001" path="res://data/affinity/wind.tres" id="3_wind"]
+[ext_resource type="Texture2D" uid="uid://c4o2gbtitd5ig" path="res://assets/graphics/Character Portrait/忒.png" id="4_te"]
+[ext_resource type="Texture2D" uid="uid://bpwjppa1e2gu5" path="res://assets/graphics/Character Portrait/elaine.png" id="5_elaine"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_te"]
+atlas = ExtResource("4_te")
+region = Rect2(0, 0, 96, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_elaine"]
+atlas = ExtResource("5_elaine")
+region = Rect2(0, 0, 96, 80)
+
+[resource]
+script = ExtResource("1_sp")
+unit_a = "忒"
+unit_b = "艾莲"
+affinity_a = ExtResource("2_fire")
+affinity_b = ExtResource("3_wind")
+card_a = SubResource("AtlasTexture_te")
+card_b = SubResource("AtlasTexture_elaine")
+req_flags_b = Array[String](["isar_left_once"])
+req_flags_a = Array[String](["te_ch12_promoted"])
+c_lines = [{
+"side": "left1",
+"speaker": "艾莲",
+"text": "给，水囊还凉着。刚才我看你明明站定好几次了，最后还是把马踩到敌人长矛面前才松弦。"
+}, {
+"side": "right1",
+"speaker": "忒",
+"text": "……谢谢。靠得近，才能看准不会擦到后面护送的人。"
+}, {
+"side": "left1",
+"speaker": "艾莲",
+"text": "可从前在花亭后面林子里练箭时，三十步外的旱草靶你抬手就能中十支里九支。你什么时候连自己的手都信不过了？"
+}, {
+"side": "right1",
+"speaker": "忒",
+"text": "草靶不会替人挨刀……我怕射得太远，万一算错一阵风，连自己保护了谁都弄不清楚。"
+}, {
+"side": "left1",
+"speaker": "艾莲",
+"text": "忒，你到底是在怕箭射偏了——还是怕箭飞太远了，前头却一个认识的人都不在，没人帮你把它捡回来？"
+}]
+b_lines = [{
+"side": "right1",
+"speaker": "忒",
+"text": "……伊萨尔先生不在了之后，我夜里老是睡不实，每次睁眼都以为门口连灯也灭了。"
+}, {
+"side": "left1",
+"speaker": "艾莲",
+"text": "我也会怕。第二章魔物撞到花亭外栅栏时，我换鞋带的手指都在打颤，连克洛伊递来的茶碗都差点捧不稳。"
+}, {
+"side": "right1",
+"speaker": "忒",
+"text": "那你为什么还是自己把背包背起来跟出城了？留下来守着偏厅总比跟着到处挨砍安稳吧。"
+}, {
+"side": "left1",
+"speaker": "艾莲",
+"text": "因为我见过太多只敢躲在门栓后面等好消息的人——门槛越修越高，明天反倒越早被堵死。忒，哪怕不知道明天走到哪儿，我也想和你踩在同一段路上。"
+}]
+a_lines = [{
+"side": "left1",
+"speaker": "艾莲",
+"text": "等这段山道走过去，我们把花亭前那口旧石槽也好好修一修吧。"
+}, {
+"side": "right1",
+"speaker": "忒",
+"text": "嗯……有你在，至少这趟路没白走。"
+}]
+a_lines_ranger = [{
+"side": "right1",
+"speaker": "忒",
+"text": "艾莲，在花亭一起长大的这十几年里，我老习惯把你当成“只要守住门框就一定安全的人”……连句正经话都不敢讲清楚。"
+}, {
+"side": "left1",
+"speaker": "艾莲",
+"text": "那现在看清前头的路了吗？不再只顾着替我灌好水囊、却从来不敢说以后了？"
+}, {
+"side": "right1",
+"speaker": "忒",
+"text": "以后是什么样，我现在依然没法替谁拍胸脯保证。但等把这三只铃彻底封完——我不只想守着花亭，我想和你一起去看看以前从未走过的地方。"
+}, {
+"side": "left1",
+"speaker": "艾莲",
+"text": "好呀。炉子可以先交给别人看着一阵，这一次不管北边还是南边，我都和你走。"
+}]
+a_lines_nomad = [{
+"side": "right1",
+"speaker": "忒",
+"text": "艾莲，你看我这手——攥剑攥久了，指节发僵得连水囊绳结都解不慢半拍。可握着它的时候，心里至少踏实。"
+}, {
+"side": "left1",
+"speaker": "艾莲",
+"text": "……你还是不敢松开手对不对？甚至连问问外面停雨了没有，都要先看门口安不安全。"
+}, {
+"side": "right1",
+"speaker": "忒",
+"text": "外面的事我管不全……也认不全。我就认这一个理：等撑完这最后几仗回花亭，只要你还待在我伸手够得着的地方，我绝不让任何东西先伤到你。"
+}, {
+"side": "left1",
+"speaker": "艾莲",
+"text": "（伸出双手覆住他冰凉发紧的手背）傻话……我答应你这回不会先掉队。但等到将来外面真正安生下来，哪怕再慢，我也要拖着你推开那扇门看一眼天亮。"
+}]

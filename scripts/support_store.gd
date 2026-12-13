@@ -8,6 +8,8 @@ extends Node
 ##全部支援表（新增支援对：复制 data/support/ 下 .tres 改数据，然后在此追加）
 const PAIRS: Array[SupportPair] = [
 	preload("res://data/support/te_isar.tres"),
+	preload("res://data/support/te_elaine.tres"),
+	preload("res://data/support/te_celine.tres"),
 ]
 
 ##支援等级倍率：总加成 =（双方属性贡献之和）× 倍率（可调）
@@ -23,14 +25,26 @@ var points := {}
 var levels := {}
 ##本关登场过的我方单位名（章节结算"共同出战"用）
 var _deployed := {}
+##当前战役剧情阶段旗标快照（用于阶段锁与双线差分支援对话）
+var story_flags := {}
 
 func export_state() -> Dictionary:
-	return {"points": points.duplicate(), "levels": levels.duplicate(), "deployed": _deployed.duplicate()}
+	return {
+		"points": points.duplicate(),
+		"levels": levels.duplicate(),
+		"deployed": _deployed.duplicate(),
+		"story_flags": story_flags.duplicate(true),
+	}
 
 func reset_state(data: Dictionary = {}) -> void:
 	points = data.get("points", {}).duplicate()
 	levels = data.get("levels", {}).duplicate()
 	_deployed = data.get("deployed", {}).duplicate()
+	story_flags = data.get("story_flags", {}).duplicate(true)
+
+
+func set_story_flags(flags: Dictionary) -> void:
+	story_flags = flags.duplicate(true)
 
 
 ##支援对的字典键（名字排序后拼接，与传参顺序无关）
@@ -63,7 +77,7 @@ func get_level_text(a: String, b: String) -> String:
 	return LEVEL_TEXT.get(get_level(a, b), "——")
 
 
-##能否触发支援升级：已登记 + 未满 A + 支援值达下一级门槛
+##能否触发支援升级：已登记 + 未满 A + 支援值达下一级门槛 + 剧情阶段锁满足
 func can_level_up(a: String, b: String) -> bool:
 	var pair := find_pair(a, b)
 	if pair == null:
@@ -71,7 +85,9 @@ func can_level_up(a: String, b: String) -> bool:
 	var level := get_level(a, b)
 	if level >= 3:
 		return false
-	return get_points(a, b) >= pair.next_threshold(level)
+	if get_points(a, b) < pair.next_threshold(level):
+		return false
+	return pair.can_unlock_level(level + 1, story_flags)
 
 
 ##支援升级 +1 级（支援对话播放后调用），返回是否成功

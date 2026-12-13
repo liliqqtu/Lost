@@ -1,5 +1,7 @@
 extends "res://tests/test_case.gd"
 
+## 回归地图单位的 Boss 与救援标记、高山通行，以及相关存读档兼容性。
+
 const QUIET_CHAPTER = preload("res://tests/test_campaign_save.gd").QuietChapter
 const CODEC = preload("res://scripts/save_codec.gd")
 var failures := 0

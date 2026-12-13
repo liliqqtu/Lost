@@ -197,6 +197,9 @@ animations = [
 }, {
 "duration": 3.0,
 "texture": ExtResource("24_refresh_Refresh_023_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_refresh_Refresh_024_png")
 }],
 "loop": false,
 "name": &"refresh_dodge",

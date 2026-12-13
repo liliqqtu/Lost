@@ -1,3 +1,5 @@
+# 打印指定城镇和神殿 TMX 的文件开头，查看图层和图集定义。
+
 from pathlib import Path
 
 MAPS_DIR = Path(r"E:\Dream\资源\FE-Repo-main\FE-Repo-main\Maps")

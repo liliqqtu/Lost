@@ -261,6 +261,9 @@ animations = [{
 }, {
 "duration": 2.0,
 "texture": ExtResource("56_bow_Bow_017_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_bow_Bow_019_png")
 }],
 "loop": 0,
 "name": &"bow_dodge",
@@ -713,6 +716,9 @@ animations = [{
 }, {
 "duration": 2.0,
 "texture": ExtResource("84_staff_Staff_025_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("86_staff_Staff_027_png")
 }],
 "loop": 0,
 "name": &"staff_dodge",
@@ -1294,6 +1300,9 @@ animations = [{
 }, {
 "duration": 3.0,
 "texture": ExtResource("36_sword_Sword_035_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_sword_Sword_037_png")
 }],
 "loop": 0,
 "name": &"sword_dodge",
@@ -1508,6 +1517,9 @@ animations = [{
 }, {
 "duration": 2.0,
 "texture": ExtResource("56_bow_Bow_017_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_bow_Bow_019_png")
 }],
 "loop": 0,
 "name": &"unarmed_dodge",

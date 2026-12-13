@@ -5,13 +5,13 @@ const SNAPSHOT = preload("res://scripts/campaign_snapshot.gd")
 const CODEC = preload("res://scripts/save_codec.gd")
 
 ##"""存档管理器（SaveManager）
-##负责 3 槽位存档文件的读写、元数据读取、删除与新游戏初始化。
-##物理文件存储于 user://save_slot_{1,2,3}.json。
+##负责存档槽位的读写、元数据读取、删除与新游戏初始化。
+##物理文件存储于 user://save_slot_1.json 至 user://save_slot_10.json。
 ##作为 Autoload 单例运行。"""
 
 signal slot_updated(slot_id: int)
 
-const MAX_SLOTS := 3
+const MAX_SLOTS := 10
 const STARTING_GOLD := 5000
 const SAVE_PATH_TEMPLATE := "user://save_slot_%d.json"
 const DIFFICULTY_NORMAL := "正常"
@@ -24,11 +24,15 @@ var difficulty: String = DIFFICULTY_NORMAL
 ##当前加载的存档数据缓存
 var active_game_data: Dictionary = {}
 var pending_restore: Dictionary = {}
+var last_restore_kind: String = ""
+var last_prep_meta: Dictionary = {}
 var fallen_units: Array = []
 ## 全军共用资金；商店可持有此字典，测试可注入独立钱包。
 var party_funds: Dictionary = {"gold": STARTING_GOLD}
 var _play_base := 0
 var _play_started := Time.get_ticks_msec()
+## 战后从关卡移交到存档界面的待处理进度。
+var _chapter_save: Dictionary = {}
 ## 测试必须显式覆盖存储目录，避免读写玩家槽位。
 static var storage_directory := "user://"
 
@@ -69,21 +73,54 @@ static func get_slot_meta(slot_id: int) -> Dictionary:
 	return {"slot_id": slot_id, "is_empty": true}
 
 
+## 主档读取与备份轮换使用同一份结构校验，保留第一版按章节恢复的存档。
 static func _valid_data(data: Dictionary) -> bool:
-	if int(data.get("version", 0)) not in [1, 2] or not data.get("chapter_id") is String:
+	var version: Variant = data.get("version")
+	if not (version is int or version is float) or (version != 1 and version != 2) or not data.get("chapter_id") is String:
 		return false
 	if int(data.version) == 1:
 		return data.chapter_id == "cleared" or SNAPSHOT.CHAPTERS.has(data.chapter_id)
-	if data.get("save_kind") not in ["new_game", "chapter_start", "battle", "cleared"]:
+	if data.get("save_kind") not in ["new_game", "chapter_start", "battle", "prep", "cleared"]:
 		return false
 	if not data.get("convoy", []) is Array or not data.get("support", {}) is Dictionary:
 		return false
-	if data.save_kind == "battle":
-		if not data.get("units") is Array or not data.get("cursor") is Dictionary:
+	if data.save_kind == "prep":
+		if not data.get("prep_deployed_ids", []) is Array or not data.get("prep_deploy_cells", {}) is Dictionary:
 			return false
-		for record in data.units:
-			if not record is Dictionary or not record.get("id") is String or not record.get("fields") is Dictionary or not record.get("cell") is Dictionary:
+		for cell in data.get("prep_deploy_cells", {}).values():
+			if not CODEC.is_encoded_cell(cell):
 				return false
+	return data.save_kind not in ["battle", "prep"] or _valid_snapshot(data)
+
+
+## 在创建场景前拒绝无法恢复的坐标、回合、重复 ID 和技能关系。
+static func _valid_snapshot(data: Dictionary) -> bool:
+	if not data.get("units") is Array or not CODEC.is_encoded_cell(data.get("cursor")):
+		return false
+	var turn: Variant = data.get("turn_count")
+	if not (turn is int or turn is float) or not is_finite(turn) or turn < 1 or turn != floorf(turn):
+		return false
+	var ids := {}
+	for record in data.units:
+		if not record is Dictionary or not record.get("id") is String or record.id.is_empty() or ids.has(record.id):
+			return false
+		ids[record.id] = true
+		if not record.get("fields") is Dictionary or not CODEC.is_encoded_cell(record.get("cell")):
+			return false
+		if not record.get("visible") is bool or not record.get("registered") is bool:
+			return false
+		for field in ["hold_string_cell", "hold_pass_cell", "prep_start_cell"]:
+			if record.has(field) and not CODEC.is_encoded_cell(record[field]):
+				return false
+	var selection: Variant = data.get("selection", {})
+	if not selection is Dictionary or (selection.get("unit", "") != "" and not CODEC.is_encoded_cell(selection.get("pre_move"))):
+		return false
+	var tactical: Variant = data.get("tactical", {})
+	if not tactical is Dictionary or not tactical.get("guards", []) is Array or not tactical.get("used", []) is Array:
+		return false
+	for entry in tactical.get("guards", []):
+		if not entry is Dictionary or not entry.get("guard") is String or not entry.get("ward") is String or not CODEC.is_encoded_cell(entry.get("anchor")):
+			return false
 	return true
 
 
@@ -163,13 +200,26 @@ func play_time_seconds() -> int:
 	return _play_base + int((Time.get_ticks_msec() - _play_started) / 1000)
 
 func restore_level(level: Node) -> bool:
+	last_restore_kind = ""
+	last_prep_meta = {}
 	if pending_restore.is_empty() or pending_restore.get("chapter_scene") != level.scene_file_path:
 		return false
 	var data := pending_restore
 	pending_restore = {}
+	last_restore_kind = data.get("save_kind", "")
+	if last_restore_kind == "prep":
+		var deploy_cells := {}
+		for id in data.get("prep_deploy_cells", {}):
+			var encoded_cell: Variant = data.prep_deploy_cells[id]
+			if CODEC.is_encoded_cell(encoded_cell):
+				deploy_cells[id] = CODEC.decode(encoded_cell)
+		last_prep_meta = {
+			"deployed_ids": data.get("prep_deployed_ids", []).duplicate(),
+			"deploy_cells": deploy_cells,
+		}
 	var resumed := SNAPSHOT.restore(level, data)
 	# 场景装配可能添加默认仓库/支援；加载的数据必须覆盖它们。
-	if data.get("version", 1) >= 2 and data.get("save_kind") != "new_game":
+	if data.get("version", 1) >= 2 and last_restore_kind not in ["new_game", "prep"]:
 		ConvoyStore.reset_state(CODEC.decode(data.get("convoy", [])))
 		SupportStore.reset_state(data.get("support", {}))
 		if not resumed:
@@ -185,11 +235,36 @@ func save_level(level: Node) -> bool:
 		return false
 	return save_to_slot(current_slot, SNAPSHOT.capture(level))
 
-func advance_chapter(level: Node) -> bool:
-	var data := SNAPSHOT.next_chapter(level)
-	var saved := save_to_slot(current_slot, data)
+func save_prep(level: Node, roster_service: PrepRosterService = null) -> bool:
+	if not level is Level:
+		return false
+	return save_to_slot(current_slot, SNAPSHOT.capture_prep(level, roster_service))
+
+func prepare_chapter_save(level: Node) -> void:
+	_chapter_save = SNAPSHOT.next_chapter(level)
+
+
+func take_chapter_save() -> Dictionary:
+	var data := _chapter_save
+	_chapter_save = {}
+	return data
+
+
+## 选定槽位后才写盘。槽位 0 表示跳过存档，队伍仍继承到下一章。
+func complete_chapter_save(snapshot: Dictionary, slot_id: int) -> bool:
+	if snapshot.is_empty():
+		return false
+	var data := snapshot.duplicate()
+	data["play_time_seconds"] = play_time_seconds()
+	if slot_id != 0 and not save_to_slot(slot_id, data):
+		return false
 	activate_game_data(data)
-	return saved
+	return true
+
+
+## 供直接推进章节的调用使用，传入槽位才保存。
+func advance_chapter(level: Node, slot_id: int = 0) -> bool:
+	return complete_chapter_save(SNAPSHOT.next_chapter(level), slot_id)
 
 
 ##删除指定槽位存档

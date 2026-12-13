@@ -1,0 +1,314 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Dracozombie-Base[U]/Dragonstone/Dragonstone_000.png" id="1_Dragonstone_000"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Dracozombie-Base[U]/Dragonstone/Dragonstone_001.png" id="2_Dragonstone_001"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Dracozombie-Base[U]/Dragonstone/Dragonstone_002.png" id="3_Dragonstone_002"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Dracozombie-Base[U]/Dragonstone/Dragonstone_003.png" id="4_Dragonstone_003"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Dracozombie-Base[U]/Dragonstone/Dragonstone_004.png" id="5_Dragonstone_004"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Dracozombie-Base[U]/Dragonstone/Dragonstone_005.png" id="6_Dragonstone_005"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Dracozombie-Base[U]/Dragonstone/Dragonstone_006.png" id="7_Dragonstone_006"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Dracozombie-Base[U]/Dragonstone/Dragonstone_007.png" id="8_Dragonstone_007"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Dracozombie-Base[U]/Dragonstone/Dragonstone_008.png" id="9_Dragonstone_008"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Dracozombie-Base[U]/Dragonstone/Dragonstone_009.png" id="10_Dragonstone_009"]
+[ext_resource type="Texture2D" path="res://assets/battle_animations/Dracozombie-Base[U]/Dragonstone/Dragonstone_010.png" id="11_Dragonstone_010"]
+
+[resource]
+animations = [
+{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_Dragonstone_000")
+}, {
+"duration": 2.0,
+"texture": ExtResource("2_Dragonstone_001")
+}, {
+"duration": 2.0,
+"texture": ExtResource("3_Dragonstone_002")
+}, {
+"duration": 3.0,
+"texture": ExtResource("4_Dragonstone_003")
+}, {
+"duration": 3.0,
+"texture": ExtResource("5_Dragonstone_004")
+}, {
+"duration": 20.0,
+"texture": ExtResource("6_Dragonstone_005")
+}, {
+"duration": 3.0,
+"texture": ExtResource("7_Dragonstone_006")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_Dragonstone_007")
+}, {
+"duration": 3.0,
+"texture": ExtResource("9_Dragonstone_008")
+}, {
+"duration": 3.0,
+"texture": ExtResource("2_Dragonstone_001")
+}],
+"loop": false,
+"name": &"dragonstone",
+"speed": 60.0
+},
+{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_Dragonstone_000")
+}, {
+"duration": 2.0,
+"texture": ExtResource("2_Dragonstone_001")
+}, {
+"duration": 2.0,
+"texture": ExtResource("3_Dragonstone_002")
+}, {
+"duration": 3.0,
+"texture": ExtResource("4_Dragonstone_003")
+}, {
+"duration": 3.0,
+"texture": ExtResource("5_Dragonstone_004")
+}, {
+"duration": 3.0,
+"texture": ExtResource("4_Dragonstone_003")
+}, {
+"duration": 3.0,
+"texture": ExtResource("6_Dragonstone_005")
+}, {
+"duration": 2.0,
+"texture": ExtResource("5_Dragonstone_004")
+}, {
+"duration": 2.0,
+"texture": ExtResource("6_Dragonstone_005")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_Dragonstone_004")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_Dragonstone_005")
+}, {
+"duration": 2.0,
+"texture": ExtResource("5_Dragonstone_004")
+}, {
+"duration": 2.0,
+"texture": ExtResource("6_Dragonstone_005")
+}, {
+"duration": 3.0,
+"texture": ExtResource("5_Dragonstone_004")
+}, {
+"duration": 60.0,
+"texture": ExtResource("6_Dragonstone_005")
+}, {
+"duration": 3.0,
+"texture": ExtResource("7_Dragonstone_006")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_Dragonstone_007")
+}, {
+"duration": 3.0,
+"texture": ExtResource("9_Dragonstone_008")
+}, {
+"duration": 3.0,
+"texture": ExtResource("2_Dragonstone_001")
+}],
+"loop": false,
+"name": &"dragonstone_crit",
+"speed": 60.0
+},
+{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_Dragonstone_000")
+}, {
+"duration": 2.0,
+"texture": ExtResource("2_Dragonstone_001")
+}, {
+"duration": 2.0,
+"texture": ExtResource("3_Dragonstone_002")
+}, {
+"duration": 3.0,
+"texture": ExtResource("4_Dragonstone_003")
+}, {
+"duration": 3.0,
+"texture": ExtResource("5_Dragonstone_004")
+}, {
+"duration": 20.0,
+"texture": ExtResource("6_Dragonstone_005")
+}, {
+"duration": 3.0,
+"texture": ExtResource("7_Dragonstone_006")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_Dragonstone_007")
+}, {
+"duration": 3.0,
+"texture": ExtResource("9_Dragonstone_008")
+}, {
+"duration": 3.0,
+"texture": ExtResource("2_Dragonstone_001")
+}],
+"loop": false,
+"name": &"dragonstone_ranged",
+"speed": 60.0
+},
+{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_Dragonstone_000")
+}, {
+"duration": 2.0,
+"texture": ExtResource("2_Dragonstone_001")
+}, {
+"duration": 2.0,
+"texture": ExtResource("3_Dragonstone_002")
+}, {
+"duration": 3.0,
+"texture": ExtResource("4_Dragonstone_003")
+}, {
+"duration": 3.0,
+"texture": ExtResource("5_Dragonstone_004")
+}, {
+"duration": 3.0,
+"texture": ExtResource("4_Dragonstone_003")
+}, {
+"duration": 3.0,
+"texture": ExtResource("6_Dragonstone_005")
+}, {
+"duration": 2.0,
+"texture": ExtResource("5_Dragonstone_004")
+}, {
+"duration": 2.0,
+"texture": ExtResource("6_Dragonstone_005")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_Dragonstone_004")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_Dragonstone_005")
+}, {
+"duration": 2.0,
+"texture": ExtResource("5_Dragonstone_004")
+}, {
+"duration": 2.0,
+"texture": ExtResource("6_Dragonstone_005")
+}, {
+"duration": 3.0,
+"texture": ExtResource("5_Dragonstone_004")
+}, {
+"duration": 60.0,
+"texture": ExtResource("6_Dragonstone_005")
+}, {
+"duration": 3.0,
+"texture": ExtResource("7_Dragonstone_006")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_Dragonstone_007")
+}, {
+"duration": 3.0,
+"texture": ExtResource("9_Dragonstone_008")
+}, {
+"duration": 3.0,
+"texture": ExtResource("2_Dragonstone_001")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_Dragonstone_000")
+}, {
+"duration": 2.0,
+"texture": ExtResource("2_Dragonstone_001")
+}, {
+"duration": 2.0,
+"texture": ExtResource("3_Dragonstone_002")
+}, {
+"duration": 3.0,
+"texture": ExtResource("4_Dragonstone_003")
+}, {
+"duration": 3.0,
+"texture": ExtResource("5_Dragonstone_004")
+}, {
+"duration": 20.0,
+"texture": ExtResource("6_Dragonstone_005")
+}, {
+"duration": 3.0,
+"texture": ExtResource("7_Dragonstone_006")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_Dragonstone_007")
+}, {
+"duration": 3.0,
+"texture": ExtResource("9_Dragonstone_008")
+}, {
+"duration": 3.0,
+"texture": ExtResource("2_Dragonstone_001")
+}],
+"loop": false,
+"name": &"dragonstone_ranged_crit",
+"speed": 60.0
+},
+{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_Dragonstone_000")
+}, {
+"duration": 3.0,
+"texture": ExtResource("10_Dragonstone_009")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_Dragonstone_010")
+}, {
+"duration": 3.0,
+"texture": ExtResource("10_Dragonstone_009")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_Dragonstone_010")
+}],
+"loop": false,
+"name": &"dragonstone_dodge",
+"speed": 60.0
+},
+{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_Dragonstone_000")
+}],
+"loop": true,
+"name": &"dragonstone_idle",
+"speed": 60.0
+},
+{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_Dragonstone_000")
+}, {
+"duration": 2.0,
+"texture": ExtResource("2_Dragonstone_001")
+}, {
+"duration": 2.0,
+"texture": ExtResource("3_Dragonstone_002")
+}, {
+"duration": 3.0,
+"texture": ExtResource("4_Dragonstone_003")
+}, {
+"duration": 3.0,
+"texture": ExtResource("5_Dragonstone_004")
+}, {
+"duration": 20.0,
+"texture": ExtResource("6_Dragonstone_005")
+}, {
+"duration": 3.0,
+"texture": ExtResource("7_Dragonstone_006")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_Dragonstone_007")
+}, {
+"duration": 3.0,
+"texture": ExtResource("9_Dragonstone_008")
+}, {
+"duration": 3.0,
+"texture": ExtResource("2_Dragonstone_001")
+}],
+"loop": false,
+"name": &"dragonstone_miss",
+"speed": 60.0
+}
+]
+metadata/battle_animation_version = 1
+metadata/battle_animation_aliases = {"dragonstone_critical": "dragonstone_crit", "dragonstone_stand": "dragonstone_idle", "dragonstone_dodge_ranged": "dragonstone_dodge"}
+metadata/battle_animation_impacts = {}

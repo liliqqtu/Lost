@@ -1,3 +1,5 @@
+# 按场景关键词扫描 FE-Repo 的 PNG 和 TMX，列出候选参考地图。
+
 from pathlib import Path
 
 ROOT = Path(r"E:\Dream\资源\FE-Repo-main\FE-Repo-main\Maps")

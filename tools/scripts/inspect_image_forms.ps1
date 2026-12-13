@@ -1,3 +1,5 @@
+# 列出 FEBuilder 肖像与背景表单自行定义的方法及其返回类型。
+
 $bytes = [System.IO.File]::ReadAllBytes("E:\FFB\FEBuilderGBA.exe")
 $asm = [System.Reflection.Assembly]::Load($bytes)
 

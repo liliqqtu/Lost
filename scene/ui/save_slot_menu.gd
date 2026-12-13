@@ -2,7 +2,7 @@ class_name SaveSlotMenu
 extends Control
 
 ##"""存档选择界面（SaveSlotMenu）
-##复刻 GBA《圣魔之光石》FE8 风格的三槽位存档卡片界面。
+##存档列表每次显示三张卡片，上下移动时滚动查看全部槽位。
 ##每卡片宽阔居中显示章节名称，右下角展示当前光标选中槽位的游戏时长 (PLAY-TIME)。
 ##通过 SceneTransition 实现平滑黑屏淡入淡出。"""
 
@@ -12,11 +12,14 @@ enum State {
 	CONFIRM_NEW,
 	CONFIRM_OVERWRITE,
 	CONFIRM_DELETE,
-	SELECT_DIFFICULTY
+	SELECT_DIFFICULTY,
+	CONFIRM_CHAPTER_OVERWRITE,
+	CONFIRM_CHAPTER_SKIP
 }
 
 const TITLE_SCREEN_PATH := "res://scene/ui/title_screen.tscn"
 const PROLOGUE_SCENE_PATH := "res://scene/level/level_0/level_0.tscn"
+const CHAPTER_SAVE_HINT := "Z 保存  X 跳过"
 
 const TEX_SLOT_EMPTY := preload("res://assets/graphics/UI/save_slot_empty.png")
 const TEX_SLOT_ACTIVE := preload("res://assets/graphics/UI/save_slot_active.png")
@@ -25,8 +28,8 @@ const ITEMSBOX_SCENE := preload("res://scene/ui/itemsbox.tscn")
 const CURSOR_HAND_SCENE := preload("res://scene/ui/cursorhand.tscn")
 const LABEL_SETTING_TRES := preload("res://assets/graphics/UI/label_settings.tres")
 
-##光标在各槽位的 Y 坐标 (卡片 Y: 27, 65, 103；卡片高 31, 光标居中)
-const CURSOR_SLOT_Y: Array[float] = [34.0, 72.0, 110.0]
+##光标在三个可见行的 Y 坐标，与场景中的卡片位置对应。
+const CURSOR_SLOT_Y: Array[float] = [34.0, 68.0, 102.0]
 const CURSOR_SLOT_X: float = 34.0
 
 ##二次确认框光标固定坐标（0: 确定, 1: 取消），防止首帧容器未排版导致漂移
@@ -40,6 +43,8 @@ const CONFIRM_CURSOR_Y: float = 32.0
 	$Cards/Slot2,
 	$Cards/Slot3
 ]
+@onready var slot_scroll_bar: VScrollBar = $SlotScrollBar
+@onready var slot_position: Label = $SlotPosition
 
 @onready var play_time_value: Label = $PlayTimePanel/LblPlayTimeValue
 
@@ -61,7 +66,8 @@ const CONFIRM_CURSOR_Y: float = 32.0
 @onready var confirm_cursor: Control = $ConfirmDialog/ConfirmCursor
 
 var current_state: State = State.SELECT_SLOT
-var selected_slot_index: int = 0  ## 0, 1, 2 (对应 slot 1, 2, 3)
+var selected_slot_index: int = 0
+var _first_visible_slot_index: int = 0
 var action_menu_index: int = 0    ## 0: 继续, 1: 新建, 2: 删除, 3: 返回
 var confirm_dialog_index: int = 0 ## 0: 确定, 1: 取消
 var difficulty_index: int = 0     ## 0: 正常, 1: 困难
@@ -71,11 +77,18 @@ var _difficulty_cursor: Control = null
 var _difficulty_labels: Array[Label] = []
 var _is_transitioning: bool = false
 var _fog_time: float = 0.0
+var _chapter_save: Dictionary = {}
 
 
 func _ready() -> void:
 	action_panel.visible = false
 	confirm_dialog.visible = false
+	_chapter_save = SaveManager.take_chapter_save()
+	if not _chapter_save.is_empty():
+		selected_slot_index = clampi(SaveManager.current_slot - 1, 0, SaveManagerClass.MAX_SLOTS - 1)
+		$HeaderBar/HeaderLabel.text = "保存进度"
+		$BottomHint.text = CHAPTER_SAVE_HINT
+		AudioManager.play_bgm(AudioCatalog.BGM_TITLE)
 	_build_difficulty_panel()
 	_refresh_all_slots()
 	_update_slot_cursor()
@@ -88,7 +101,7 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _is_transitioning:
+	if _is_transitioning or SceneTransition.is_transitioning():
 		return
 
 	if not event.is_pressed() or event.is_echo():
@@ -99,7 +112,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_handle_input_slot_select(event)
 		State.ACTION_MENU:
 			_handle_input_action_menu(event)
-		State.CONFIRM_NEW, State.CONFIRM_OVERWRITE, State.CONFIRM_DELETE:
+		State.CONFIRM_NEW, State.CONFIRM_OVERWRITE, State.CONFIRM_DELETE, State.CONFIRM_CHAPTER_OVERWRITE, State.CONFIRM_CHAPTER_SKIP:
 			_handle_input_confirm_dialog(event)
 		State.SELECT_DIFFICULTY:
 			_handle_input_difficulty(event)
@@ -110,19 +123,22 @@ func _unhandled_input(event: InputEvent) -> void:
 func _handle_input_slot_select(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_up"):
 		AudioManager.play_se(AudioCatalog.UI_SAVE_MOVE)
-		selected_slot_index = (selected_slot_index - 1 + 3) % 3
+		selected_slot_index = posmod(selected_slot_index - 1, SaveManagerClass.MAX_SLOTS)
 		_update_slot_cursor()
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("ui_down"):
 		AudioManager.play_se(AudioCatalog.UI_SAVE_MOVE)
-		selected_slot_index = (selected_slot_index + 1) % 3
+		selected_slot_index = (selected_slot_index + 1) % SaveManagerClass.MAX_SLOTS
 		_update_slot_cursor()
 		get_viewport().set_input_as_handled()
 	elif _is_cancel_action(event):
 		AudioManager.play_se(AudioCatalog.UI_CANCEL)
-		_is_transitioning = true
 		get_viewport().set_input_as_handled()
-		SceneTransition.change_scene(TITLE_SCREEN_PATH, 0.25, 0.25)
+		if _chapter_save.is_empty():
+			_is_transitioning = true
+			SceneTransition.change_scene(TITLE_SCREEN_PATH, 0.25, 0.25)
+		else:
+			_show_confirm_dialog(State.CONFIRM_CHAPTER_SKIP, "跳过本次存档？")
 	elif _is_confirm_action(event):
 		AudioManager.play_se(AudioCatalog.UI_CONFIRM)
 		get_viewport().set_input_as_handled()
@@ -130,7 +146,16 @@ func _handle_input_slot_select(event: InputEvent) -> void:
 
 
 func _update_slot_cursor() -> void:
-	cursor_hand.position = Vector2(CURSOR_SLOT_X, CURSOR_SLOT_Y[selected_slot_index])
+	# 选中项越过可见区时才移动列表窗口，保证光标始终落在可见卡片上。
+	var first_index := clampi(_first_visible_slot_index, selected_slot_index - slot_cards.size() + 1, selected_slot_index)
+	if first_index != _first_visible_slot_index:
+		_first_visible_slot_index = first_index
+		_refresh_all_slots()
+	slot_scroll_bar.max_value = SaveManagerClass.MAX_SLOTS
+	slot_scroll_bar.page = slot_cards.size()
+	slot_scroll_bar.value = _first_visible_slot_index
+	slot_position.text = "%d／%d" % [selected_slot_index + 1, SaveManagerClass.MAX_SLOTS]
+	cursor_hand.position = Vector2(CURSOR_SLOT_X, CURSOR_SLOT_Y[selected_slot_index - _first_visible_slot_index])
 	_update_play_time_display()
 
 
@@ -148,7 +173,12 @@ func _on_slot_confirmed() -> void:
 	var slot_id := selected_slot_index + 1
 	var meta := SaveManager.get_slot_meta(slot_id)
 
-	if meta.get("is_empty", true):
+	if not _chapter_save.is_empty():
+		if meta.get("is_empty", true):
+			_complete_chapter_save(slot_id)
+		else:
+			_show_confirm_dialog(State.CONFIRM_CHAPTER_OVERWRITE, "覆盖此档案？")
+	elif meta.get("is_empty", true):
 		_show_confirm_dialog(State.CONFIRM_NEW, "在此档案开始新游戏？")
 	else:
 		_open_action_menu()
@@ -162,7 +192,7 @@ func _open_action_menu() -> void:
 	var meta := SaveManager.get_slot_meta(selected_slot_index + 1)
 	action_items[0].text = "已通关" if meta.get("chapter_id") == "cleared" else "继续"
 	action_panel.visible = true
-	var base_y: float = CURSOR_SLOT_Y[selected_slot_index] - 12.0
+	var base_y: float = cursor_hand.position.y - 12.0
 	action_panel.position = Vector2(170.0, clampf(base_y, 16.0, 85.0))
 	_update_action_menu_cursor()
 
@@ -216,7 +246,7 @@ func _execute_action_menu_choice() -> void:
 
 func _show_confirm_dialog(new_state: State, prompt_text: String) -> void:
 	current_state = new_state
-	confirm_dialog_index = 0
+	confirm_dialog_index = 1 if new_state in [State.CONFIRM_CHAPTER_OVERWRITE, State.CONFIRM_CHAPTER_SKIP] else 0
 	confirm_prompt.text = prompt_text
 	confirm_dialog.visible = true
 	_update_confirm_cursor()
@@ -224,7 +254,7 @@ func _show_confirm_dialog(new_state: State, prompt_text: String) -> void:
 
 func _close_confirm_dialog() -> void:
 	confirm_dialog.visible = false
-	if current_state == State.CONFIRM_NEW:
+	if current_state in [State.CONFIRM_NEW, State.CONFIRM_CHAPTER_OVERWRITE, State.CONFIRM_CHAPTER_SKIP]:
 		current_state = State.SELECT_SLOT
 	else:
 		current_state = State.ACTION_MENU
@@ -262,6 +292,10 @@ func _execute_confirm_choice() -> void:
 		return
 
 	match current_state:
+		State.CONFIRM_CHAPTER_OVERWRITE:
+			_complete_chapter_save(slot_id)
+		State.CONFIRM_CHAPTER_SKIP:
+			_complete_chapter_save(0)
 		State.CONFIRM_NEW, State.CONFIRM_OVERWRITE:
 			AudioManager.play_se(AudioCatalog.UI_CONFIRM)
 			_return_from_difficulty = State.SELECT_SLOT if current_state == State.CONFIRM_NEW else State.ACTION_MENU
@@ -357,6 +391,22 @@ func _update_difficulty_cursor() -> void:
 
 ##==================== 业务跳转与状态刷新 ====================
 
+func _complete_chapter_save(slot_id: int) -> void:
+	confirm_dialog.hide()
+	current_state = State.SELECT_SLOT
+	if not SaveManager.complete_chapter_save(_chapter_save, slot_id):
+		AudioManager.play_se(AudioCatalog.UI_SAVE_INVALID)
+		$BottomHint.text = "写入失败，请重试"
+		return
+	_is_transitioning = true
+	var next_path: String = _chapter_save.get("chapter_scene", "")
+	if next_path.is_empty() or not ResourceLoader.exists(next_path):
+		next_path = TITLE_SCREEN_PATH
+	AudioManager.play_se(AudioCatalog.UI_SAVE_WRITE if slot_id > 0 else AudioCatalog.UI_CONFIRM)
+	AudioManager.stop_bgm(0.35)
+	SceneTransition.change_scene(next_path, 0.35, 0.35)
+
+
 func _start_new_game_flow(slot_id: int, p_difficulty: String = SaveManagerClass.DIFFICULTY_NORMAL) -> void:
 	_is_transitioning = true
 	if SaveManager.start_new_game(slot_id, p_difficulty).is_empty():
@@ -386,8 +436,8 @@ func _load_and_start_game(slot_id: int) -> void:
 
 
 func _refresh_all_slots() -> void:
-	for i in range(3):
-		var slot_id := i + 1
+	for i in slot_cards.size():
+		var slot_id := _first_visible_slot_index + i + 1
 		var card := slot_cards[i]
 		var meta := SaveManager.get_slot_meta(slot_id)
 		var lbl_chapter: Label = card.get_node("LblChapter")

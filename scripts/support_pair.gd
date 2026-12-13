@@ -30,12 +30,20 @@ class_name SupportPair
 ## B 方对话肖像（Class Card 纹理）。
 @export var card_b: Texture2D
 
+## C/B/A 阶段解锁所需的永久历史旗标（全空 = 只看支援值，向后兼容旧支援表）
+@export var req_flags_c: Array[String] = []
+@export var req_flags_b: Array[String] = []
+@export var req_flags_a: Array[String] = []
+
 ## C 级对话：[{"speaker": "名字", "text": "台词", "side": "left1"}]；side 可用 left1/left2/right1/right2，空数组直接升级。
 @export var c_lines: Array = []
 ## B 级对话：格式同 C Lines；空数组跳过对话并直接升级。
 @export var b_lines: Array = []
 ## A 级对话：格式同 C Lines；空数组跳过对话并直接升级。
 @export var a_lines: Array = []
+## A 级双线分化文案（按 story_flags["te_promotion_route"] 选择，空时回落到 a_lines）
+@export var a_lines_ranger: Array = []
+@export var a_lines_nomad: Array = []
 
 
 ##是否涉及该角色
@@ -70,14 +78,35 @@ func card_of(name: String) -> Texture2D:
 	return null
 
 
-##指定等级的支援对话：1=C 2=B 3=A
-func lines_for_level(level: int) -> Array:
+##指定目标等级（1=C 2=B 3=A）是否满足剧情阶段旗标门槛
+func can_unlock_level(next_level: int, flags: Dictionary = {}) -> bool:
+	var required: Array[String] = []
+	match next_level:
+		1:
+			required = req_flags_c
+		2:
+			required = req_flags_b
+		3:
+			required = req_flags_a
+	for flag_name in required:
+		if not bool(flags.get(flag_name, false)):
+			return false
+	return true
+
+
+##指定等级的支援对话：1=C 2=B 3=A（支持按路线返回差分 A 级对白）
+func lines_for_level(level: int, flags: Dictionary = {}) -> Array:
 	match level:
 		1:
 			return c_lines
 		2:
 			return b_lines
 		3:
+			var route := str(flags.get("te_promotion_route", ""))
+			if route == "ranger" and not a_lines_ranger.is_empty():
+				return a_lines_ranger
+			if route == "nomad_trooper" and not a_lines_nomad.is_empty():
+				return a_lines_nomad
 			return a_lines
 	return []
 

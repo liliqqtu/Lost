@@ -1,5 +1,7 @@
 extends Node2D
 
+## 在剧情目标格绘制闪动的地图标记。标记的显示与位置由关卡规则管理。
+
 var rules: RefCounted
 var marker := ""
 var flag := ""

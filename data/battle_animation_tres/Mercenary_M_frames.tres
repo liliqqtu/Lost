@@ -428,6 +428,9 @@ animations = [{
 }, {
 "duration": 3.0,
 "texture": ExtResource("82_Sword_081_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("83_Sword_082_png")
 }],
 "loop": 0,
 "name": &"sword_dodge",

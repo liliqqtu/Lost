@@ -271,6 +271,12 @@
 [ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_042.png" id="269_heal_Spell_b_042_png"]
 [ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_043.png" id="270_heal_Spell_b_043_png"]
 [ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_044.png" id="271_heal_Spell_b_044_png"]
+[ext_resource type="Texture2D" path="res://assets/graphics/projectiles/javelin.png" id="272_proj_javelin_png"]
+[ext_resource type="Texture2D" path="res://assets/graphics/projectiles/arrow.png" id="273_proj_arrow_png"]
+[ext_resource type="Texture2D" path="res://assets/graphics/projectiles/hand_axe_0.png" id="274_proj_hand_axe_0_png"]
+[ext_resource type="Texture2D" path="res://assets/graphics/projectiles/hand_axe_1.png" id="275_proj_hand_axe_1_png"]
+[ext_resource type="Texture2D" path="res://assets/graphics/projectiles/hand_axe_2.png" id="276_proj_hand_axe_2_png"]
+[ext_resource type="Texture2D" path="res://assets/graphics/projectiles/hand_axe_3.png" id="277_proj_hand_axe_3_png"]
 
 [resource]
 animations = [
@@ -693,6 +699,33 @@ animations = [
 "loop": false,
 "name": &"heal",
 "speed": 60.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("272_proj_javelin_png")}
+],
+"loop": false,
+"name": &"javelin",
+"speed": 60.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("273_proj_arrow_png")}
+],
+"loop": false,
+"name": &"arrow",
+"speed": 60.0
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("274_proj_hand_axe_0_png")},
+{"duration": 1.0, "texture": ExtResource("275_proj_hand_axe_1_png")},
+{"duration": 1.0, "texture": ExtResource("276_proj_hand_axe_2_png")},
+{"duration": 1.0, "texture": ExtResource("277_proj_hand_axe_3_png")}
+],
+"loop": true,
+"name": &"hand_axe",
+"speed": 28.0
 }
 
 ]

@@ -1,4 +1,6 @@
-﻿Set-Location "E:\FFB"
+﻿# 用本地 FEBuilder 加载 FE8 ROM，并读取道具效果指针表中的法术信息。
+
+Set-Location "E:\FFB"
 [System.IO.Directory]::SetCurrentDirectory("E:\FFB")
 $bytes = [System.IO.File]::ReadAllBytes('E:\FFB\FEBuilderGBA.exe')
 $asm = [System.Reflection.Assembly]::Load($bytes)

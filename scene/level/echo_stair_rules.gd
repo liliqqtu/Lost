@@ -1,5 +1,7 @@
 extends RefCounted
 
+## 处理第二十二章的两处接应、撤离与敲轨诱敌。根据单位和接应状态判定胜负。
+
 const RELICS := preload("res://scene/level/quarry_relics.gd")
 const CONTACTS := {
 	"west_contact": {"cell": Vector2i(7, 12), "exit": Vector2i(6, 20), "unit": "keeper", "section": "西平台接应"},
@@ -52,6 +54,7 @@ func outcome() -> int:
 		all_safe = false
 	return 1 if all_safe and _both_contacts() and rules.unit("chief") == null else 0
 
+## 先开放两处接应。两处完成且首领还在场时，敲轨才可用。
 func command_at(actor: Unit) -> String:
 	var cell := actor.cell
 	for flag in CONTACTS:
@@ -85,6 +88,7 @@ func handle_ai(actor: Unit) -> bool:
 			return true
 	return id in ["keeper", "rack_team"]
 
+## 轮末推进已接应的友军。被救援携带的单位由放下事件处理到达。
 func end_round(_turn: int) -> void:
 	if not rules.progress.get("armor_broken", false) and rules.unit("chief") != null:
 		relics.ensure_available()

@@ -396,6 +396,9 @@ animations = [
 }, {
 "duration": 3.0,
 "texture": ExtResource("31_bow_Bow_030_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_bow_Bow_031_png")
 }],
 "loop": false,
 "name": &"bow_dodge",

@@ -1,5 +1,7 @@
 extends "res://tests/test_case.gd"
 
+## 验证终章后段的证人撤离和封铃流程，并覆盖持刃保护与临时护送者的退场规则。
+
 const SNAPSHOT := preload("res://scripts/campaign_snapshot.gd")
 const QUIET_CHAPTER := preload("res://tests/test_story_campaign.gd").QuietChapter
 const WITNESSES := preload("res://scene/level/witness_hall_rules.gd")
@@ -167,7 +169,7 @@ func _seal_the_chamber() -> void:
 	SNAPSHOT.resume_legacy_campaign(completed)
 	check(completed.save_kind == "cleared" and completed.chapter_id == "cleared" and completed.chapter_scene == ""
 		and completed.story_flags.get("demon_king_resealed", false), "a cleared campaign remains cleared when loaded")
-	check(SaveManager.advance_chapter(level) and SaveManager.get_slot_meta(SaveManager.current_slot).get("save_kind") == "cleared",
+	check(SaveManager.advance_chapter(level, SaveManager.current_slot) and SaveManager.get_slot_meta(SaveManager.current_slot).get("save_kind") == "cleared",
 		"the final checkpoint is written and reopens as a completed campaign")
 	check(level.get_ending_dialogue().lines.any(func(line): return str(line).contains("战役完成")),
 		"the ending includes a visible completion cue")

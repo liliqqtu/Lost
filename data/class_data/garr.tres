@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="ClassData" format=3 uid="uid://ba3jtsow724t5"]
+
+[ext_resource type="Script" uid="uid://b7tgj14glu46f" path="res://scripts/class_data.gd" id="1_class"]
+[ext_resource type="Texture2D" uid="uid://b2dm3kb4jj4o0" path="res://assets/graphics/Character Portrait/garr.png" id="2_portrait"]
+[ext_resource type="Resource" uid="uid://cathndaff001" path="res://data/affinity/thunder.tres" id="3_affinity"]
+[ext_resource type="Script" uid="uid://ya11tcahbnio" path="res://scripts/skill.gd" id="4_skill"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_garr_card"]
+atlas = ExtResource("2_portrait")
+region = Rect2(0, 0, 96, 80)
+filter_clip = true
+
+[resource]
+script = ExtResource("1_class")
+job_name = "山贼"
+job_info = "洗心革面改替商队护镖的前山贼队长，曾被奥伦一剑打服，力足耐打且善越高山"
+class_card = SubResource("AtlasTexture_garr_card")
+affinity = ExtResource("3_affinity")
+cap_hp = 60
+growths_hp = 85
+growths_str = 55
+growths_mag = 0
+growths_spd = 45
+cap_luk = 30
+growths_luk = 30
+growths_def_h = 25
+growths_res = 15

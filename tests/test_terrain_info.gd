@@ -1,5 +1,7 @@
 extends "res://tests/test_case.gd"
 
+## 移动地图光标并切换菜单，验证地形面板的数值、背景、空格隐藏和界面切换。
+
 const QUIET_CHAPTER_ONE = preload("res://tests/test_campaign_save.gd").QuietChapter
 const QUIET_STORY_CHAPTER = preload("res://tests/test_story_campaign.gd").QuietChapter
 const PANEL_PATH := "CanvasLayer/TerrainInfoPanel"

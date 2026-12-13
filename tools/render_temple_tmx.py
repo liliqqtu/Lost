@@ -1,3 +1,5 @@
+# 使用神殿瓦片图集渲染两份参考 TMX，预览室内地形布局。
+
 from PIL import Image
 from pathlib import Path
 import xml.etree.ElementTree as ET

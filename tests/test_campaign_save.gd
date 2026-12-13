@@ -1,5 +1,7 @@
 extends "res://tests/test_case.gd"
 
+## 从真实战中存档入口验证单位状态、物品、装备和剧情数据的往返恢复。
+
 const SNAPSHOT = preload("res://scripts/campaign_snapshot.gd")
 
 class QuietPrologue extends "res://scene/level/level_0/level_0.gd":
@@ -75,7 +77,7 @@ func _ready() -> void:
 	check(level.units_node.get_node_or_null(dead_path) == null, "defeated enemy stays absent")
 	check(bm.phases.map_events[0].done and ConvoyStore.items.is_empty(), "event completion and deliberately empty convoy restored")
 	check(SupportStore.levels.get("test") == 2 and bm.selected_unit == te and bm.is_action_spent(), "support and action menu context restored")
-	check(SaveManager.advance_chapter(level), "chapter clear writes next chapter snapshot")
+	check(SaveManager.advance_chapter(level, 1), "saving the cleared chapter to slot 1 writes the next chapter snapshot")
 	var next_data := SaveManager.get_slot_meta(1)
 	check(next_data.chapter_scene == SNAPSHOT.CHAPTERS.level_1.scene, "chapter clear persists loadable scene")
 	level.free()

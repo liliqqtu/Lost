@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ClassData" format=3]
+
+[ext_resource type="Script" path="res://scripts/class_data.gd" id="1_class"]
+[ext_resource type="Texture2D" path="res://assets/graphics/Class Card/Revenant Entombed {IS}.png" id="2_card"]
+
+[resource]
+script = ExtResource("1_class")
+job_name = "腐尸王"
+job_info = "历经岁月侵蚀却更具攻击性的上位僵尸魔物"
+class_card = ExtResource("2_card")
+class_power = 3
+is_promoted = true
+mount_type = 0
+cap_hp = 60
+cap_str = 25
+cap_mag = 15
+cap_skl = 25
+cap_spd = 22
+cap_def_h = 23
+cap_res = 22
+cap_luk = 30
+cap_con = 12
+cap_move = 8
+class_traits = Array[StringName]([&"monster"])

@@ -1,7 +1,11 @@
 class_name AudioCatalog
 extends RefCounted
 
+## 集中管理音乐、环境声和音效的键名与资源路径。调用方通过键名播放，同一入口也接受资源路径。
+
 const BGM_TITLE := &"bgm_title"
+const BGM_CHAPTER_OPENING := &"bgm_chapter_opening"
+const BGM_PREPARATIONS := &"bgm_preparations"
 const BGM_ARMORY := &"bgm_armory"
 const BGM_SHOP := &"bgm_shop"
 const BGM_PLAYER_PHASE := &"bgm_player_phase"
@@ -9,6 +13,7 @@ const BGM_ENEMY_PHASE := &"bgm_enemy_phase"
 const BGM_ALLY_PHASE := &"bgm_ally_phase"
 const BGM_VICTORY := &"bgm_victory"
 const BGM_DEFEAT := &"bgm_defeat"
+const BGM_PROMOTION := &"bgm_promotion"
 const BGM_ATTACK := &"bgm_attack"
 const ENV_WIND := &"env_wind"
 const ENV_RIVER := &"env_river"
@@ -85,6 +90,8 @@ const PATHS := {
 	SE_DANCE: "res://assets/audio/se/combat/239_dance_play_effect.wav",
 	SE_SKILL: "res://assets/audio/se/combat/977_activate_skill_animation.wav",
 	BGM_TITLE: "res://assets/audio/bgm/067_title_theme.ogg",
+	BGM_CHAPTER_OPENING: "res://assets/audio/bgm/790_chapter_opening.ogg",
+	BGM_PREPARATIONS: "res://assets/audio/bgm/049_combat_preparation.ogg",
 	BGM_ARMORY: "res://assets/audio/bgm/051_armories.ogg",
 	BGM_SHOP: "res://assets/audio/bgm/050_shops.ogg",
 	BGM_PLAYER_PHASE: "res://assets/audio/bgm/009_determination.ogg",
@@ -92,6 +99,7 @@ const PATHS := {
 	BGM_ALLY_PHASE: "res://assets/audio/bgm/008_follow_me.ogg",
 	BGM_VICTORY: "res://assets/audio/bgm/046_victory.ogg",
 	BGM_DEFEAT: "res://assets/audio/bgm/059_game_over.ogg",
+	BGM_PROMOTION: "res://assets/audio/bgm/032_to_a_higher_place.ogg",
 	BGM_ATTACK: "res://assets/audio/bgm/022_attack.ogg",
 	ENV_WIND: "res://assets/audio/env/071_windy_day.ogg",
 	ENV_RIVER: "res://assets/audio/env/083_river.ogg",

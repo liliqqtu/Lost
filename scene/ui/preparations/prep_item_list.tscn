@@ -1,0 +1,430 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scene/ui/preparations/prep_item_list.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://pnhe6gwc8isv" path="res://scene/ui/itemsbox.tscn" id="2_box"]
+[ext_resource type="PackedScene" uid="uid://cxeysdmy7sp7k" path="res://scene/ui/itemrow.tscn" id="3_itemrow"]
+[ext_resource type="PackedScene" uid="uid://hkvgn16en2gw" path="res://scene/ui/cursorhand.tscn" id="4_cursor"]
+[ext_resource type="Texture2D" uid="uid://c5la0gnsrvw7r" path="res://assets/graphics/UI/ItemIconClass/sword.png" id="5_sword"]
+[ext_resource type="Texture2D" uid="uid://bm5pod6q6y8us" path="res://assets/graphics/UI/ItemIconClass/lance.png" id="6_lance"]
+[ext_resource type="Texture2D" uid="uid://bmc57yqnfe7vt" path="res://assets/graphics/UI/ItemIconClass/axe.png" id="7_axe"]
+[ext_resource type="Texture2D" uid="uid://b2iwavra8jfwp" path="res://assets/graphics/UI/ItemIconClass/bow.png" id="8_bow"]
+[ext_resource type="Texture2D" uid="uid://0betwvsnhtk6" path="res://assets/graphics/UI/ItemIconClass/staff.png" id="9_staff"]
+[ext_resource type="Texture2D" uid="uid://qrde1ggfs0wn" path="res://assets/graphics/UI/ItemIconClass/anima.png" id="10_anima"]
+[ext_resource type="Texture2D" uid="uid://dncr8km3jxsfm" path="res://assets/graphics/UI/ItemIconClass/light.png" id="11_light"]
+[ext_resource type="Texture2D" uid="uid://c4ugw2wvuj08o" path="res://assets/graphics/UI/ItemIconClass/dark.png" id="12_dark"]
+[ext_resource type="Texture2D" uid="uid://77fnlsku68q0" path="res://assets/graphics/UI/ItemIconClass/item.png" id="13_item"]
+
+[sub_resource type="LabelSettings" id="LS_Gold9"]
+line_spacing = 0.0
+font_size = 9
+font_color = Color(1, 0.94, 0.45, 1)
+outline_size = 3
+outline_color = Color(0.08, 0.08, 0.14, 1)
+
+[sub_resource type="LabelSettings" id="LS_Gold8"]
+line_spacing = 0.0
+font_size = 8
+font_color = Color(1, 0.94, 0.45, 1)
+outline_size = 3
+outline_color = Color(0.08, 0.08, 0.14, 1)
+
+[sub_resource type="LabelSettings" id="LS_White8"]
+line_spacing = 0.0
+font_size = 8
+font_color = Color(0.98, 0.98, 0.96, 1)
+outline_size = 3
+outline_color = Color(0.08, 0.08, 0.14, 1)
+
+[sub_resource type="LabelSettings" id="LS_Msg"]
+line_spacing = 0.0
+font_size = 8
+font_color = Color(1, 0.94, 0.45, 1)
+outline_size = 4
+outline_color = Color(0.08, 0.08, 0.14, 1)
+
+[node name="PrepItemList" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 240.0
+offset_bottom = 160.0
+script = ExtResource("1_script")
+
+[node name="Header" parent="." instance=ExtResource("2_box")]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 236.0
+offset_bottom = 44.0
+
+[node name="TitleLabel" type="Label" parent="Header"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 6.0
+offset_right = 136.0
+offset_bottom = 19.0
+text = "所持物列表"
+label_settings = SubResource("LS_Gold9")
+vertical_alignment = 1
+
+[node name="HelpLabel" type="Label" parent="Header"]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 6.0
+offset_right = 224.0
+offset_bottom = 19.0
+text = "左右:分类  R:说明"
+label_settings = SubResource("LS_White8")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="CatBox" type="Control" parent="Header"]
+anchors_preset = 0
+offset_left = 10.0
+offset_top = 20.0
+offset_right = 224.0
+offset_bottom = 36.0
+
+[node name="CatAll" type="Label" parent="Header/CatBox"]
+layout_mode = 0
+offset_right = 18.0
+offset_bottom = 15.0
+text = "全"
+label_settings = SubResource("LS_Gold9")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CatSword" type="TextureRect" parent="Header/CatBox"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 20.0
+offset_right = 36.0
+offset_bottom = 15.0
+texture = ExtResource("5_sword")
+stretch_mode = 3
+
+[node name="CatLance" type="TextureRect" parent="Header/CatBox"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 41.0
+offset_right = 57.0
+offset_bottom = 15.0
+texture = ExtResource("6_lance")
+stretch_mode = 3
+
+[node name="CatAxe" type="TextureRect" parent="Header/CatBox"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 62.0
+offset_right = 78.0
+offset_bottom = 15.0
+texture = ExtResource("7_axe")
+stretch_mode = 3
+
+[node name="CatBow" type="TextureRect" parent="Header/CatBox"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 83.0
+offset_right = 99.0
+offset_bottom = 15.0
+texture = ExtResource("8_bow")
+stretch_mode = 3
+
+[node name="CatStaff" type="TextureRect" parent="Header/CatBox"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 104.0
+offset_right = 120.0
+offset_bottom = 15.0
+texture = ExtResource("9_staff")
+stretch_mode = 3
+
+[node name="CatAnima" type="TextureRect" parent="Header/CatBox"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 125.0
+offset_right = 141.0
+offset_bottom = 15.0
+texture = ExtResource("10_anima")
+stretch_mode = 3
+
+[node name="CatLight" type="TextureRect" parent="Header/CatBox"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 146.0
+offset_right = 162.0
+offset_bottom = 15.0
+texture = ExtResource("11_light")
+stretch_mode = 3
+
+[node name="CatDark" type="TextureRect" parent="Header/CatBox"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 167.0
+offset_right = 183.0
+offset_bottom = 15.0
+texture = ExtResource("12_dark")
+stretch_mode = 3
+
+[node name="CatItem" type="TextureRect" parent="Header/CatBox"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 188.0
+offset_right = 204.0
+offset_bottom = 15.0
+texture = ExtResource("13_item")
+stretch_mode = 3
+
+[node name="Body" parent="." instance=ExtResource("2_box")]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 41.0
+offset_right = 236.0
+offset_bottom = 159.0
+
+[node name="Rows" type="Control" parent="Body"]
+anchors_preset = 0
+offset_right = 232.0
+offset_bottom = 116.0
+
+[node name="Row0" type="Control" parent="Body/Rows"]
+anchors_preset = 0
+offset_top = 8.0
+offset_right = 232.0
+offset_bottom = 23.0
+
+[node name="ItemRow" parent="Body/Rows/Row0" instance=ExtResource("3_itemrow")]
+layout_mode = 0
+offset_left = 20.0
+offset_right = 146.0
+offset_bottom = 15.0
+
+[node name="OwnerLabel" type="Label" parent="Body/Rows/Row0"]
+layout_mode = 0
+offset_left = 150.0
+offset_top = -1.0
+offset_right = 222.0
+offset_bottom = 13.0
+label_settings = SubResource("LS_White8")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Row1" type="Control" parent="Body/Rows"]
+anchors_preset = 0
+offset_top = 22.0
+offset_right = 232.0
+offset_bottom = 37.0
+
+[node name="ItemRow" parent="Body/Rows/Row1" instance=ExtResource("3_itemrow")]
+layout_mode = 0
+offset_left = 20.0
+offset_right = 146.0
+offset_bottom = 15.0
+
+[node name="OwnerLabel" type="Label" parent="Body/Rows/Row1"]
+layout_mode = 0
+offset_left = 150.0
+offset_top = -1.0
+offset_right = 222.0
+offset_bottom = 13.0
+label_settings = SubResource("LS_White8")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Row2" type="Control" parent="Body/Rows"]
+anchors_preset = 0
+offset_top = 36.0
+offset_right = 232.0
+offset_bottom = 51.0
+
+[node name="ItemRow" parent="Body/Rows/Row2" instance=ExtResource("3_itemrow")]
+layout_mode = 0
+offset_left = 20.0
+offset_right = 146.0
+offset_bottom = 15.0
+
+[node name="OwnerLabel" type="Label" parent="Body/Rows/Row2"]
+layout_mode = 0
+offset_left = 150.0
+offset_top = -1.0
+offset_right = 222.0
+offset_bottom = 13.0
+label_settings = SubResource("LS_White8")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Row3" type="Control" parent="Body/Rows"]
+anchors_preset = 0
+offset_top = 50.0
+offset_right = 232.0
+offset_bottom = 65.0
+
+[node name="ItemRow" parent="Body/Rows/Row3" instance=ExtResource("3_itemrow")]
+layout_mode = 0
+offset_left = 20.0
+offset_right = 146.0
+offset_bottom = 15.0
+
+[node name="OwnerLabel" type="Label" parent="Body/Rows/Row3"]
+layout_mode = 0
+offset_left = 150.0
+offset_top = -1.0
+offset_right = 222.0
+offset_bottom = 13.0
+label_settings = SubResource("LS_White8")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Row4" type="Control" parent="Body/Rows"]
+anchors_preset = 0
+offset_top = 64.0
+offset_right = 232.0
+offset_bottom = 79.0
+
+[node name="ItemRow" parent="Body/Rows/Row4" instance=ExtResource("3_itemrow")]
+layout_mode = 0
+offset_left = 20.0
+offset_right = 146.0
+offset_bottom = 15.0
+
+[node name="OwnerLabel" type="Label" parent="Body/Rows/Row4"]
+layout_mode = 0
+offset_left = 150.0
+offset_top = -1.0
+offset_right = 222.0
+offset_bottom = 13.0
+label_settings = SubResource("LS_White8")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Row5" type="Control" parent="Body/Rows"]
+anchors_preset = 0
+offset_top = 78.0
+offset_right = 232.0
+offset_bottom = 93.0
+
+[node name="ItemRow" parent="Body/Rows/Row5" instance=ExtResource("3_itemrow")]
+layout_mode = 0
+offset_left = 20.0
+offset_right = 146.0
+offset_bottom = 15.0
+
+[node name="OwnerLabel" type="Label" parent="Body/Rows/Row5"]
+layout_mode = 0
+offset_left = 150.0
+offset_top = -1.0
+offset_right = 222.0
+offset_bottom = 13.0
+label_settings = SubResource("LS_White8")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Row6" type="Control" parent="Body/Rows"]
+anchors_preset = 0
+offset_top = 92.0
+offset_right = 232.0
+offset_bottom = 107.0
+
+[node name="ItemRow" parent="Body/Rows/Row6" instance=ExtResource("3_itemrow")]
+layout_mode = 0
+offset_left = 20.0
+offset_right = 146.0
+offset_bottom = 15.0
+
+[node name="OwnerLabel" type="Label" parent="Body/Rows/Row6"]
+layout_mode = 0
+offset_left = 150.0
+offset_top = -1.0
+offset_right = 222.0
+offset_bottom = 13.0
+label_settings = SubResource("LS_White8")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Cursor" parent="Body" instance=ExtResource("4_cursor")]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 8.0
+offset_right = 20.0
+offset_bottom = 24.0
+mouse_filter = 2
+
+[node name="MsgLabel" type="Label" parent="Body"]
+visible = false
+layout_mode = 0
+offset_left = 14.0
+offset_top = 97.0
+offset_right = 218.0
+offset_bottom = 111.0
+label_settings = SubResource("LS_Msg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SwapPanel" parent="." instance=ExtResource("2_box")]
+visible = false
+layout_mode = 0
+offset_left = 52.0
+offset_top = 42.0
+offset_right = 188.0
+offset_bottom = 144.0
+
+[node name="SwapTitle" type="Label" parent="SwapPanel"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 6.0
+offset_right = 128.0
+offset_bottom = 20.0
+text = "背包已满：选一格换入运输队"
+label_settings = SubResource("LS_Gold8")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SwapRows" type="Control" parent="SwapPanel"]
+anchors_preset = 0
+offset_right = 136.0
+offset_bottom = 102.0
+
+[node name="SwapRow0" parent="SwapPanel/SwapRows" instance=ExtResource("3_itemrow")]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 22.0
+offset_right = 124.0
+offset_bottom = 37.0
+
+[node name="SwapRow1" parent="SwapPanel/SwapRows" instance=ExtResource("3_itemrow")]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 36.0
+offset_right = 124.0
+offset_bottom = 51.0
+
+[node name="SwapRow2" parent="SwapPanel/SwapRows" instance=ExtResource("3_itemrow")]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 50.0
+offset_right = 124.0
+offset_bottom = 65.0
+
+[node name="SwapRow3" parent="SwapPanel/SwapRows" instance=ExtResource("3_itemrow")]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 64.0
+offset_right = 124.0
+offset_bottom = 79.0
+
+[node name="SwapRow4" parent="SwapPanel/SwapRows" instance=ExtResource("3_itemrow")]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 78.0
+offset_right = 124.0
+offset_bottom = 93.0
+
+[node name="SwapCursor" parent="SwapPanel" instance=ExtResource("4_cursor")]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 22.0
+offset_right = 20.0
+offset_bottom = 38.0
+mouse_filter = 2
+
+[node name="MsgTimer" type="Timer" parent="."]
+one_shot = true

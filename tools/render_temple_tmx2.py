@@ -1,3 +1,5 @@
+# 使用神殿瓦片图集渲染贵族地图包和塔地图样例，便于对照瓦片搭配。
+
 from PIL import Image
 from pathlib import Path
 import xml.etree.ElementTree as ET

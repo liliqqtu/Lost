@@ -48,7 +48,7 @@ func _can_show() -> bool:
 	if not is_instance_valid(_battle_manager.tile_map):
 		return false
 	match _battle_manager.state:
-		BattleManager.State.CURSOR, BattleManager.State.UNIT_SELECTED, BattleManager.State.CANTO_MOVING:
+		BattleManager.State.CURSOR, BattleManager.State.UNIT_SELECTED, BattleManager.State.CANTO_MOVING, BattleManager.State.PREPARATIONS:
 			# 地图菜单、系统确认框和再移动演出会暂停光标操作。
 			return cursor.is_processing()
 		BattleManager.State.TARGET_SELECT, BattleManager.State.RESCUE_SELECT:

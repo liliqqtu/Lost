@@ -1,5 +1,7 @@
 shader_type canvas_item;
 
+// 按状态开关对画布贴图做灰度或闪白，再叠加 tint 调色。
+
 uniform bool grayscale = false;
 uniform bool flash = false;
 uniform vec4 tint : source_color = vec4(1.0);

@@ -170,6 +170,9 @@ func _test_level0_village_and_dialogue() -> void:
 func _test_prologue_opening_choreography() -> void:
 	SaveManager.start_new_game(1, SaveManagerClass.DIFFICULTY_NORMAL)
 	var level := PROLOGUE_SCENE.instantiate()
+	level.play_chapter_title_on_start = false
+	var bandit_position: Vector2 = level.get_node("Units/Enemy/Bandit2").position
+	var bandit_cell := Vector2i(bandit_position / Global.TILE_SIZE)
 	add_child(level)
 	var bm: BattleManager = level.battle_manager
 	var talk: Node = bm.interaction.talk_scene
@@ -207,8 +210,8 @@ func _test_prologue_opening_choreography() -> void:
 		"Zaka uses 1 charge of his vulnerary (2/3 left to drop)")
 	check(b3 != null and b3.visible and b3 in bm.units and b3.cell == Vector2i(1, 2),
 		"hidden Bandit3 appears on south surround cell (1, 2)")
-	check(b2 != null and b2.visible and b2 in bm.units and b2.cell == Vector2i(3, -2),
-		"hidden Bandit2 appears on east surround cell (3, -2)")
+	check(b2 != null and b2.visible and b2 in bm.units and b2.cell == bandit_cell,
+		"hidden Bandit2 finishes the opening at the scene spawn cell")
 	check(te.current_weapon.durability == bow_uses_before and te.exp == 0,
 		"opening scripted clash preserves bow durability and 0 EXP")
 	check(not bm._boss_quotes_played.has(zaka.unit_name),
@@ -223,6 +226,7 @@ func _test_prologue_opening_hard() -> void:
 	Global.map_battle_enabled = true
 	SaveManager.start_new_game(1, SaveManagerClass.DIFFICULTY_HARD)
 	var level := PROLOGUE_SCENE.instantiate()
+	level.play_chapter_title_on_start = false
 	add_child(level)
 	var bm: BattleManager = level.battle_manager
 	var talk: Node = bm.interaction.talk_scene
@@ -248,8 +252,8 @@ func _test_prologue_opening_hard() -> void:
 	var bc := level.get_node_or_null("Units/Enemy/BanditC") as Unit
 	check(bc != null and bc.visible and bc in bm.units and bc.cell == Vector2i(-2, 3),
 		"hard mode hidden BanditC appears on south-west flank (-2, 3)")
-	check(zaka.hp == 24 and zaka.max_hp == 24,
-		"hard mode Zaka heals from 16 back to full 24 HP")
+	check(zaka.max_hp == 25, "hard mode Zaka has 25 max HP")
+	check(zaka.hp == zaka.max_hp, "hard mode Zaka heals to full HP")
 	Global.map_battle_enabled = prev_map_battle
 	level.free()
 	await get_tree().process_frame

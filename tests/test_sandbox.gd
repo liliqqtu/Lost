@@ -93,5 +93,5 @@ func _start_level_flow() -> void:
 	battle_manager.begin_battle()
 
 
-func _auto_save_chapter_clear() -> bool:
-	return true
+func _open_chapter_save_menu() -> void:
+	SceneTransition.change_scene("res://scene/ui/title_screen.tscn", 0.5, 0.5)

@@ -10,3 +10,7 @@ tests/.runtime_saves/
 !docs/**
 !问题.md
 !心得.md
+__pycache__/
+*.pyc
+tools/raw_assets/
+tools/*Trim.mp4

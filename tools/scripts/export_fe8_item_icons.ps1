@@ -1,3 +1,5 @@
+# 根据道具表中的图标编号，用 FEBuilder 把 FE8 图标导出到原始素材目录。
+
 $ErrorActionPreference='Stop'
 $asm=[System.Reflection.Assembly]::Load([System.IO.File]::ReadAllBytes('E:/FFB/FEBuilderGBA.exe'))
 $romType=$asm.GetType('FEBuilderGBA.ROM');$rom=[System.Activator]::CreateInstance($romType)

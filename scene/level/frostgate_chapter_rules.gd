@@ -19,14 +19,17 @@ const CH15_SIDE_DOOR := Vector2i(3, 13)
 const CH15_OUTER_EXIT := Vector2i(1, 17)
 const CH15_EAST_GATE := Vector2i(22, 10)
 
-var rules
+var _owner: WeakRef
+var rules: RefCounted:
+	get:
+		return _owner.get_ref()
 var bm: BattleManager
 var level
 var chapter: int
 
 
 func _init(owner_rules) -> void:
-	rules = owner_rules
+	_owner = weakref(owner_rules)
 	bm = owner_rules.bm
 	level = owner_rules.level
 	chapter = owner_rules.chapter

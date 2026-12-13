@@ -1,3 +1,5 @@
+# 列出工程瓦片图集的像素尺寸和按 16 像素计算的格数。
+
 from PIL import Image
 from pathlib import Path
 

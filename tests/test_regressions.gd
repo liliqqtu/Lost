@@ -11,6 +11,7 @@ func check(condition: bool, message: String) -> void:
 		push_error(message)
 
 func _ready() -> void:
+	await _test_dialogue_wrap()
 	await _test_chapter_one_recruit_and_heal()
 	var level: Level = load("res://scene/level/level_1/level_1.tscn").instantiate()
 	level.set_script(FIXTURES.QuietChapter)
@@ -162,9 +163,88 @@ func _ready() -> void:
 	quit(1 if failures else 0)
 
 
+func _test_dialogue_wrap() -> void:
+	var talk := preload("res://scene/ui/talk.tscn").instantiate()
+	add_child(talk)
+	var label: Label = talk.text_label
+	talk.open([{"text": "LongWord".repeat(7)}])
+	await get_tree().process_frame
+	check(label.get_line_count() > 1, "dialogue wraps a long unbroken word before revealing it")
+	talk._complete_line()
+	check(label.get_visible_line_count() == label.get_line_count(), "all wrapped rows on the dialogue page fit")
+
+	talk.open([{"text": "第一行。\n第二行。"}])
+	talk._complete_line()
+	await get_tree().process_frame
+	check(label.get_line_count() == 2 and label.get_visible_line_count() == 2, "explicit line break displays both rows")
+
+	var text := "车队等着接应，伤员已经移到后车。".repeat(6) + "我们出发。"
+	var confirm := InputEventAction.new()
+	confirm.action = "yes"
+	confirm.pressed = true
+	talk.open([{"text": "第一句。"}, {"text": text}, {"text": "下一句。"}])
+	talk._complete_line()
+	await get_tree().process_frame
+	var text_top := label.global_position.y
+	check(is_equal_approx(text_top, 40.0), "dialogue starts at its original short-speech height")
+	talk.handle_input(confirm)
+	var rows: PackedStringArray = talk._rows
+	check(rows.size() > 3 and "".join(rows) == text, "wrapping preserves the entire overlong speech")
+	var scroll_top := text_top - label.get_line_height(0)
+	for first_row in rows.size() - 2:
+		var window := rows.slice(first_row, first_row + 3)
+		if first_row > 0:
+			check(label.visible_characters == window[0].length() + window[1].length() + 2, "scrolling preserves two revealed rows")
+		await get_tree().process_frame
+		check(is_equal_approx(label.global_position.y, scroll_top), "the third row expands the box upward by one line")
+		talk._complete_line()
+		await get_tree().process_frame
+		check(label.text == "\n".join(window) and label.get_visible_line_count() == 3, "scrolling advances by exactly one line")
+		check(is_equal_approx(label.global_position.y, scroll_top), "revealing a scrolling row keeps the expanded height")
+		talk.handle_input(confirm)
+	await get_tree().process_frame
+	check(label.text == "下一句。", "the next speech starts after the last row")
+	check(is_equal_approx(label.global_position.y, text_top), "the following short speech returns to the two-row height")
+	await _test_story_dialogue_layout(talk)
+	talk.free()
+
+
+func _test_story_dialogue_layout(talk: Node) -> void:
+	const Story = preload("res://scripts/chapter_dialogue.gd")
+	var right_short := false
+	var three_rows := false
+	var foreground := false
+	var opening: Dictionary = Story.new(0).collect(["驿站没点灯/进门"])
+	var chapter_one: Dictionary = Story.new(1).collect(["车折在坡底"])
+	for clip in opening.clips + chapter_one.clips:
+		talk.open(clip.lines, clip.portraits, clip.bg)
+		for idx in clip.lines.size():
+			talk._show_line(idx)
+			talk._complete_line()
+			await get_tree().process_frame
+			var line: Dictionary = clip.lines[idx]
+			var box: Rect2 = talk.dialogue.get_rect()
+			check(is_equal_approx(box.end.y, 81.0), "story dialogue keeps its bottom edge when speakers change")
+			check(talk.text_label.get_visible_line_count() == talk.text_label.get_line_count(), "each story dialogue window fits")
+			if line.text == "那还用说？":
+				right_short = box.position.x > 120.0 and is_equal_approx(box.end.x, 232.0)
+			if line.text.begins_with("少打听。"):
+				three_rows = talk.text_label.get_visible_line_count() == 3 and box.size.y > 48.0
+			if line.text.begins_with("从上头掉下来的？"):
+				var reyn: TextureRect = talk.slots["left1"]
+				var brett: TextureRect = talk.slots["left2"]
+				foreground = reyn.visible and brett.visible and brett.get_index() > reyn.get_index()
+	check(right_short, "Zaka's short speech appears on the right")
+	check(three_rows, "Zaka's long speech occupies three lines in a single window")
+	check(foreground, "Brett's speaking portrait is drawn above Reyn")
+
+
 func _test_chapter_one_recruit_and_heal() -> void:
 	var level: Level = load("res://scene/level/level_1/level_1.tscn").instantiate()
 	level.set_script(FIXTURES.QuietChapter)
+	# 给招募测试留出北侧站位。真实关卡可以在这一格配置马车。
+	var wagon := level.get_node("Units/ConvoyC") as Unit
+	wagon.position = Vector2(9, 7) * Global.TILE_SIZE
 	add_child(level)
 	var bm := level.battle_manager
 	bm.interaction.talk_scene = null
@@ -174,9 +254,10 @@ func _test_chapter_one_recruit_and_heal() -> void:
 	check(reyn.hp == reyn.max_hp / 2 and reyn.get_effective_skl() == reyn.skl + 5
 		and reyn.get_effective_spd() == reyn.spd + 3, "Reyn activates Blood Boil when he lands at half HP")
 
-	var talk_cell := Vector2i(8, 6)
+	var talk_cell := reyn.cell + Vector2i.UP
 	bm._select_unit(te)
-	check(bm.move_range.has(talk_cell), "Te can reach Reyn's north side on turn one")
+	check(bm.move_range.has(talk_cell) and Pathfinder.can_stop_at(te, talk_cell, bm.units),
+		"Te can stop beside Reyn on turn one in the recruitment fixture")
 	await bm.move_unit(te, talk_cell)
 	var dialogue: Dictionary = level.get_talk_dialogue(te, reyn)
 	check(dialogue.lines.any(func(line): return line.speaker == "薇拉"), "Reyn's recruitment plays Vera's dialogue")
@@ -186,7 +267,7 @@ func _test_chapter_one_recruit_and_heal() -> void:
 		"one Talk command recruits both units and leaves Vera ready to act on turn one")
 	bm.end_action(false)
 
-	var heal_cell := Vector2i(7, 7)
+	var heal_cell := reyn.cell + Vector2i.LEFT
 	bm._select_unit(vera)
 	check(bm.move_range.has(heal_cell), "Vera can reach Reyn's west side on turn one")
 	await bm.move_unit(vera, heal_cell)

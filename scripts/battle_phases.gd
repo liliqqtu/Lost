@@ -203,7 +203,9 @@ func _execute_enemy_action(enemy: Unit) -> void:
 		bm.current_ai_unit = null
 		bm.check_battle_end()
 		return
-	var plan := EnemyAI.decide(enemy, bm.units, bm.tile_map, bm.interaction.enemy_targets(enemy))
+	# 单位阻挡由 AI 按敌我关系计算，关卡另提供剧情占格。
+	var chapter_blockers: Array = bm.chapter_rules.blocked_cells() if bm.chapter_rules != null else []
+	var plan := EnemyAI.decide(enemy, bm.units, bm.tile_map, bm.interaction.enemy_targets(enemy), chapter_blockers)
 	if plan.get("alerted", false):
 		enemy.ai_alerted = true
 	var destination: Vector2i = plan["move_to"]

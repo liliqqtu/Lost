@@ -1,3 +1,5 @@
+# 解码 Godot 场景里的 TileMapLayer 序列，输出地图格与图集索引以便排查布局。
+
 import base64
 import struct
 import re

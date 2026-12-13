@@ -27,8 +27,9 @@ battle_frames = ExtResource("2_1rlg1")
 material = SubResource("ShaderMaterial_71hhi")
 position = Vector2(8, 0)
 sprite_frames = ExtResource("3_5brye")
-animation = &"idle"
+animation = &"move_up"
 autoplay = "idle"
+frame_progress = 0.5505659
 
 [node name="hp" type="ProgressBar" parent="." unique_id=7071179]
 custom_maximum_size = Vector2(-1, 2)

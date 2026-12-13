@@ -19,15 +19,16 @@
 [ext_resource type="PackedScene" path="res://scene/character/units/enemy/archer_m.tscn" id="sync_archer_m"]
 [ext_resource type="Resource" path="res://data/items/fe8/iron_bow.tres" id="sync_iron_bow"]
 [ext_resource type="PackedScene" path="res://scene/character/units/enemy/fighter_m.tscn" id="sync_fighter_m"]
-[ext_resource type="Resource" path="res://data/items/fe8/steel_axe.tres" id="sync_steel_axe"]
 [ext_resource type="PackedScene" path="res://scene/character/units/enemy/mercenary_m.tscn" id="sync_mercenary_m"]
 [ext_resource type="Resource" path="res://data/items/fe8/iron_sword.tres" id="sync_iron_sword"]
 [ext_resource type="PackedScene" path="res://scene/character/units/enemy/mage_m.tscn" id="sync_mage_m"]
 [ext_resource type="Resource" path="res://data/items/fe8/fire.tres" id="sync_fire"]
+[ext_resource type="Resource" path="res://data/items/fe8/steel_axe.tres" id="sync_steel_axe"]
 [ext_resource type="PackedScene" uid="uid://cxj0kcl55613h" path="res://scene/character/units/player_team/te/te.tscn" id="5_7ogla"]
 [ext_resource type="PackedScene" uid="uid://bf6qs4f42l1db" path="res://scene/character/units/player_team/isar/isar.tscn" id="7_7vhj7"]
 [ext_resource type="PackedScene" uid="uid://cpppxvkyv26hm" path="res://scene/character/units/player_team/reyn/reyn.tscn" id="12_reyn"]
 [ext_resource type="PackedScene" uid="uid://hs5ycs8p88vu" path="res://scene/character/units/player_team/vera/vera.tscn" id="13_vera"]
+[ext_resource type="PackedScene" path="res://scene/character/units/player_team/garr/garr.tscn" id="15_garr"]
 [ext_resource type="PackedScene" path="res://scene/character/units/enemy/transporter.tscn" id="sync_transporter"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_uafsf"]
@@ -41,6 +42,7 @@ sources/0 = SubResource("TileSetAtlasSource_uafsf")
 
 [node name="level1" type="Node2D" unique_id=385838683]
 script = ExtResource("1_ajyet")
+chapter_weather = 1
 
 [node name="Camera" parent="." unique_id=1973205089 instance=ExtResource("2_fxowc")]
 
@@ -56,21 +58,21 @@ tile_set = SubResource("TileSet_uafsf")
 [node name="Enemy" type="Node2D" parent="Units" unique_id=1452482982]
 
 [node name="Boss" parent="Units/Enemy" unique_id=1036533642 instance=ExtResource("sync_general_m")]
-position = Vector2(144, 224)
+position = Vector2(144, 288)
 unit_name = "布雷特"
 unit_id = &"boss"
 info = "断风寨主 · 布雷特"
 is_boss = true
 class_data = ExtResource("14_brett")
 lv = 5
-max_hp = 30
-hp = 30
-str = 9
+max_hp = 33
+hp = 33
+str = 10
 mag = 0
-skl = 7
-spd = 5
-def_h = 8
-res = 4
+skl = 8
+spd = 7
+def_h = 9
+res = 5
 luk = 3
 move = 0
 con = 14
@@ -87,14 +89,14 @@ ai_mode = 1
 position = Vector2(224, 80)
 unit_name = "山贼"
 unit_id = &"bandit1"
-lv = 2
-max_hp = 20
-hp = 20
-str = 6
+lv = 3
+max_hp = 22
+hp = 22
+str = 7
 mag = 0
 skl = 5
-spd = 6
-def_h = 4
+spd = 7
+def_h = 5
 res = 0
 luk = 1
 move = 5
@@ -110,14 +112,14 @@ weapon_xp = {
 position = Vector2(112, 176)
 unit_name = "山贼"
 unit_id = &"bandit2"
-lv = 2
-max_hp = 20
-hp = 20
-str = 6
+lv = 3
+max_hp = 22
+hp = 22
+str = 7
 mag = 0
 skl = 5
-spd = 6
-def_h = 4
+spd = 7
+def_h = 5
 res = 0
 luk = 1
 move = 5
@@ -129,18 +131,41 @@ weapon_xp = {
 2: 1
 }
 
+[node name="Bandit3" parent="Units/Enemy" unique_id=191100001 instance=ExtResource("6_fxowc")]
+position = Vector2(208, 96)
+unit_name = "山贼"
+unit_id = &"bandit3"
+lv = 3
+max_hp = 21
+hp = 21
+str = 7
+mag = 0
+skl = 5
+spd = 8
+def_h = 4
+res = 0
+luk = 1
+move = 5
+con = 11
+inventory = Array[ExtResource("sync_item")]([ExtResource("sync_hand_axe")])
+current_weapon = ExtResource("sync_hand_axe")
+rank_axe = 0
+weapon_xp = {
+2: 1
+}
+
 [node name="SoldierA" parent="Units/Enemy" unique_id=1049549570 instance=ExtResource("sync_soldier_m")]
 position = Vector2(144, 160)
 unit_name = "士兵"
 unit_id = &"soldier_a"
-lv = 2
-max_hp = 20
-hp = 20
-str = 6
+lv = 3
+max_hp = 21
+hp = 21
+str = 7
 mag = 0
 skl = 6
-spd = 6
-def_h = 5
+spd = 7
+def_h = 6
 res = 1
 luk = 2
 move = 5
@@ -153,17 +178,42 @@ weapon_xp = {
 }
 drop_last_item = true
 
+[node name="SoldierE" parent="Units/Enemy" unique_id=191100002 instance=ExtResource("sync_soldier_m")]
+position = Vector2(80, 176)
+unit_name = "士兵"
+unit_id = &"soldier_e"
+lv = 3
+max_hp = 21
+hp = 21
+str = 7
+mag = 0
+skl = 6
+spd = 7
+def_h = 6
+res = 1
+luk = 2
+move = 5
+con = 8
+inventory = Array[ExtResource("sync_item")]([ExtResource("sync_iron_lance")])
+current_weapon = ExtResource("sync_iron_lance")
+rank_lance = 0
+weapon_xp = {
+1: 1
+}
+ai_mode = 2
+ai_alert_range = 4
+
 [node name="ArcherA" parent="Units/Enemy" unique_id=634524600 instance=ExtResource("sync_archer_m")]
 position = Vector2(160, 176)
 unit_name = "弓箭手"
 unit_id = &"archer_a"
-lv = 2
-max_hp = 19
-hp = 19
-str = 5
+lv = 3
+max_hp = 20
+hp = 20
+str = 6
 mag = 0
-skl = 7
-spd = 6
+skl = 8
+spd = 7
 def_h = 4
 res = 1
 luk = 2
@@ -181,38 +231,38 @@ position = Vector2(128, 192)
 unit_name = "战士"
 unit_id = &"fighter_a"
 lv = 3
-max_hp = 23
-hp = 23
+max_hp = 24
+hp = 24
 str = 8
 mag = 0
 skl = 6
-spd = 6
-def_h = 4
+spd = 7
+def_h = 5
 res = 1
 luk = 2
 move = 5
 con = 11
-inventory = Array[ExtResource("sync_item")]([ExtResource("sync_steel_axe")])
-current_weapon = ExtResource("sync_steel_axe")
+inventory = Array[ExtResource("sync_item")]([ExtResource("sync_iron_axe")])
+current_weapon = ExtResource("sync_iron_axe")
 rank_axe = 0
 weapon_xp = {
 2: 1
 }
 ai_mode = 2
-ai_alert_range = 4
+ai_alert_range = 5
 
 [node name="MercenaryA" parent="Units/Enemy" unique_id=47807478 instance=ExtResource("sync_mercenary_m")]
 position = Vector2(160, 192)
 unit_name = "佣兵"
 unit_id = &"mercenary_a"
 lv = 2
-max_hp = 20
-hp = 20
-str = 5
+max_hp = 21
+hp = 21
+str = 7
 mag = 0
-skl = 8
-spd = 9
-def_h = 5
+skl = 9
+spd = 11
+def_h = 6
 res = 1
 luk = 3
 move = 5
@@ -236,7 +286,7 @@ hp = 20
 str = 5
 mag = 0
 skl = 8
-spd = 6
+spd = 7
 def_h = 4
 res = 1
 luk = 2
@@ -261,7 +311,7 @@ hp = 18
 str = 0
 mag = 7
 skl = 6
-spd = 7
+spd = 8
 def_h = 2
 res = 6
 luk = 2
@@ -277,21 +327,118 @@ drop_last_item = true
 ai_mode = 2
 ai_alert_range = 5
 
+[node name="FighterB" parent="Units/Enemy" unique_id=191100003 instance=ExtResource("sync_fighter_m")]
+position = Vector2(96, 160)
+unit_name = "战士"
+unit_id = &"fighter_b"
+lv = 3
+max_hp = 25
+hp = 25
+str = 9
+mag = 0
+skl = 6
+spd = 7
+def_h = 5
+res = 1
+luk = 2
+move = 5
+con = 11
+inventory = Array[ExtResource("sync_item")]([ExtResource("sync_steel_axe")])
+current_weapon = ExtResource("sync_steel_axe")
+rank_axe = 0
+weapon_xp = {
+2: 1
+}
+ai_mode = 2
+ai_alert_range = 4
+
 [node name="Te" parent="Units" unique_id=341156043 instance=ExtResource("5_7ogla")]
-position = Vector2(96, 16)
+position = Vector2(96, 32)
 
 [node name="Isar" parent="Units" unique_id=1343722215 instance=ExtResource("7_7vhj7")]
-position = Vector2(112, 16)
+position = Vector2(112, 32)
 
 [node name="Reyn" parent="Units" unique_id=1601767866 instance=ExtResource("12_reyn")]
-position = Vector2(128, 112)
+position = Vector2(128, 96)
 hp = 11
 
 [node name="Vera" parent="Units" unique_id=26187372 instance=ExtResource("13_vera")]
 position = Vector2(80, 80)
 
+[node name="Garr" parent="Units" unique_id=191100004 instance=ExtResource("15_garr")]
+position = Vector2(144, 112)
+
+[node name="SoldierB" parent="Units" unique_id=844437591 instance=ExtResource("sync_soldier_m")]
+position = Vector2(160, 96)
+unit_name = "商队护卫"
+unit_id = &"soldier_b"
+info = "商队雇来的年轻护卫兵，握紧长枪守在货车旁"
+team = 2
+lv = 2
+max_hp = 17
+hp = 17
+str = 4
+skl = 3
+spd = 3
+def_h = 5
+res = 1
+luk = 1
+inventory = Array[ExtResource("sync_item")]([ExtResource("sync_iron_lance"), ExtResource("sync_vulnerary")])
+current_weapon = ExtResource("sync_iron_lance")
+rank_lance = 0
+weapon_xp = {
+1: 1
+}
+ai_mode = 2
+
+[node name="SoldierC" parent="Units" unique_id=191100005 instance=ExtResource("sync_soldier_m")]
+position = Vector2(176, 80)
+unit_name = "商队护卫"
+unit_id = &"soldier_c"
+info = "守在东侧山道口挡住流寇的商队护卫"
+team = 2
+lv = 2
+max_hp = 16
+hp = 16
+str = 4
+skl = 3
+spd = 3
+def_h = 5
+res = 1
+luk = 1
+inventory = Array[ExtResource("sync_item")]([ExtResource("sync_iron_lance")])
+current_weapon = ExtResource("sync_iron_lance")
+rank_lance = 0
+weapon_xp = {
+1: 1
+}
+ai_mode = 2
+
+[node name="SoldierD" parent="Units" unique_id=191100006 instance=ExtResource("sync_soldier_m")]
+position = Vector2(112, 112)
+unit_name = "商队护卫"
+unit_id = &"soldier_d"
+info = "替车夫与药车垫后护翼的商队护卫"
+team = 2
+lv = 2
+max_hp = 16
+hp = 16
+str = 4
+skl = 3
+spd = 3
+def_h = 4
+res = 1
+luk = 1
+inventory = Array[ExtResource("sync_item")]([ExtResource("sync_iron_lance")])
+current_weapon = ExtResource("sync_iron_lance")
+rank_lance = 0
+weapon_xp = {
+1: 1
+}
+ai_mode = 2
+
 [node name="ConvoyA" parent="Units" unique_id=378458196 instance=ExtResource("sync_transporter")]
-position = Vector2(144, 80)
+position = Vector2(144, 64)
 unit_name = "商队粮车"
 unit_id = &"convoy_a"
 info = "载满粮食的商队马车，挤在官道上无法掉头"
@@ -310,7 +457,7 @@ move = 0
 ai_mode = 1
 
 [node name="ConvoyB" parent="Units" unique_id=294967775 instance=ExtResource("sync_transporter")]
-position = Vector2(144, 96)
+position = Vector2(144, 80)
 unit_name = "商队粮车"
 unit_id = &"convoy_b"
 info = "载满粮食的商队马车，挤在官道上无法掉头"
@@ -329,7 +476,7 @@ move = 0
 ai_mode = 1
 
 [node name="ConvoyC" parent="Units" unique_id=250211130 instance=ExtResource("sync_transporter")]
-position = Vector2(144, 112)
+position = Vector2(128, 80)
 unit_name = "商队药车"
 unit_id = &"convoy_c"
 info = "车队商人随行的药材马车，挤在崖下路心"
@@ -348,7 +495,7 @@ move = 0
 ai_mode = 1
 
 [node name="Cursor" parent="." unique_id=1560125616 instance=ExtResource("6_h10f2")]
-position = Vector2(96, 16)
+position = Vector2(96, 32)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1117540413]
 

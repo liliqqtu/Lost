@@ -4,10 +4,12 @@ extends RefCounted
 
 var wallet: Dictionary
 var convoy: Object
+var buy_multiplier: float = 1.0
 
-func _init(p_wallet: Dictionary, p_convoy: Object = null) -> void:
+func _init(p_wallet: Dictionary, p_convoy: Object = null, p_buy_multiplier: float = 1.0) -> void:
 	wallet = p_wallet
 	convoy = p_convoy
+	buy_multiplier = p_buy_multiplier
 
 static func buy_price(item: Item) -> int:
 	return maxi(item.buy_price, 0) if item != null else 0
@@ -27,11 +29,14 @@ static func sell_price(item: Item) -> int:
 static func _used_price(price: int, remaining: int, maximum: int) -> int:
 	return floori(float(price) * clampi(remaining, 0, maximum) / maximum) if maximum > 0 else 0
 
+func get_buy_price(item: Item) -> int:
+	return roundi(float(buy_price(item)) * buy_multiplier)
+
 func gold() -> int:
 	return maxi(int(wallet.get("gold", 0)), 0)
 
 func purchase(unit: Unit, template: Item, send_to_convoy := false) -> StringName:
-	var price := buy_price(template)
+	var price := get_buy_price(template)
 	if template == null or price <= 0:
 		return &"unavailable"
 	if gold() < price:

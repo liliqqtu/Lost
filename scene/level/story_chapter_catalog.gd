@@ -1,5 +1,7 @@
 extends RefCounted
 
+## 按章节集中维护地图标记、胜利目标与对话段落。各入口根据关卡进度挑选实际播放的剧情。
+
 const MARKER := preload("res://scene/level/story_map_marker.gd")
 const FINALE := preload("res://scene/level/finale_objectives.gd")
 const DIKE := preload("res://scene/level/long_dike.gd")
@@ -105,12 +107,15 @@ static func attach_markers(level, rules, chapter: int, tile_map: TileMapLayer) -
 		tile_map.add_child(marker)
 
 
+## 根据本章条件、难度和在队角色选择开场对白。
 static func opening_dialogue(level, rules, story, chapter: int) -> Dictionary:
 	match chapter:
 		2:
 			return story.collect(["借一张床", "偏厅的警钟"])
 		3:
 			var keys := ["殿前的白影"]
+			if rules.unit("garr") != null:
+				keys.append("殿前的白影/加尔认出旧人")
 			if level._chloe_follows():
 				keys.append("跟来的人")
 			return story.collect(keys, ["雷恩"] if rules.unit("reyn") == null else [])
@@ -178,16 +183,23 @@ static func opening_dialogue(level, rules, story, chapter: int) -> Dictionary:
 	return {}
 
 
+## 用实战进度与在队角色选择战后对白分支。
 static func ending_dialogue(level, rules, story, chapter: int) -> Dictionary:
 	match chapter:
 		2:
 			var branch := "克洛伊仍可行动" if level._chloe_follows() else "克洛伊已倒下，无法跟随"
-			return story.collect(["城内守备抵达", "旧书里的铃", "带上水壶", "带上水壶/" + branch])
+			var keys := ["城内守备抵达", "旧书里的铃"]
+			if rules.unit("garr") != null:
+				keys.append("旧书里的铃/加尔问起奥伦")
+			keys.append_array(["带上水壶", "带上水壶/" + branch])
+			return story.collect(keys)
 		3:
 			var reyn_present: bool = rules.unit("reyn") != null
 			var keys := ["奥伦最后的话"]
 			if reyn_present:
 				keys.append("奥伦最后的话/雷恩收剑")
+			if rules.unit("garr") != null:
+				keys.append("奥伦最后的话/加尔送行")
 			keys.append("去白石关")
 			if level.story_flags.get("chloe_following", false) and rules.unit("chloe") == null:
 				keys.append("去白石关/克洛伊告别")
@@ -284,6 +296,7 @@ static func ending_dialogue(level, rules, story, chapter: int) -> Dictionary:
 	return {}
 
 
+## 在切章前把本章剧情结果写入跨章标记。
 static func prepare_chapter_clear(level, rules, chapter: int) -> void:
 	if chapter in [2, 4]:
 		for actor in level.battle_manager.units.duplicate():

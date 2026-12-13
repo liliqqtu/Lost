@@ -1,6 +1,8 @@
 extends RefCounted
 class_name RangeDrawer
 
+## 把已经计算好的移动范围、攻击范围和路径画到高亮瓦片层。
+
 const SOURCE_ID := 0
 const MOVE_TILE := Vector2i(0, 1)
 const ATTACK_TILE := Vector2i(1, 0)

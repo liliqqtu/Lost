@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://ceyijmhtkb581"]
+
+[ext_resource type="PackedScene" uid="uid://dcyliabiq3i5n" path="res://scene/level/level_1/level_1.tscn" id="1_map"]
+[ext_resource type="Script" path="res://tests/weather/weather_preview.gd" id="2_preview"]
+
+[node name="WeatherPreview" instance=ExtResource("1_map")]
+script = ExtResource("2_preview")

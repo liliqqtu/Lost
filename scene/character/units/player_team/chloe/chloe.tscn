@@ -1,28 +1,26 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dcjkthiep4o2x"]
 
-[ext_resource type="PackedScene" path="res://scene/character/unit.tscn" id="1_unit"]
-[ext_resource type="Resource" path="res://data/class_data/chloe.tres" id="3_class"]
-[ext_resource type="SpriteFrames" path="res://data/map_sprite_frames/story_chloe.tres" id="4_map"]
+[ext_resource type="PackedScene" uid="uid://cx0lkcbo2loqh" path="res://scene/character/unit.tscn" id="1_unit"]
+[ext_resource type="Resource" uid="uid://dhpbc8nplkubn" path="res://data/class_data/chloe.tres" id="3_class"]
+[ext_resource type="SpriteFrames" uid="uid://2xhgxofch3x6" path="res://data/map_sprite_frames/story_chloe.tres" id="4_map"]
 [ext_resource type="SpriteFrames" path="res://data/battle_animation_tres/Soldier_F_frames.tres" id="5_battle"]
-[ext_resource type="Script" path="res://scripts/item.gd" id="6_item"]
+[ext_resource type="Script" uid="uid://ki2tfb5awnwe" path="res://scripts/item.gd" id="6_item"]
 [ext_resource type="Resource" path="res://data/items/fe8/iron_lance.tres" id="7_weapon"]
-[ext_resource type="Resource" path="res://data/items/fe8/vulnerary.tres" id="8_heal"]
+[ext_resource type="Resource" uid="uid://d1dvhals2hcah" path="res://data/items/fe8/vulnerary.tres" id="8_heal"]
 
-[node name="Chloe" instance=ExtResource("1_unit")]
+[node name="Chloe" unique_id=975013555 instance=ExtResource("1_unit")]
 unit_name = "克洛伊"
 unit_id = &"chloe"
 info = "幼时曾为领主看门，如今在花亭守备队担任见习枪兵。"
 team = 2
 class_data = ExtResource("3_class")
 lv = 2
-move = 5
 max_hp = 23
 hp = 23
 str = 8
 skl = 8
 spd = 8
 def_h = 7
-res = 2
 luk = 6
 con = 7
 inventory = Array[ExtResource("6_item")]([ExtResource("7_weapon"), ExtResource("8_heal")])
@@ -32,10 +30,12 @@ weapon_xp = {
 }
 battle_frames = ExtResource("5_battle")
 
-[node name="MapSprite2D" parent="." index="0"]
+[node name="MapSprite2D" parent="." index="0" unique_id=1848687586]
 sprite_frames = ExtResource("4_map")
+animation = &"idle_selected"
+frame_progress = 0.96936435
 
-[node name="hp" type="ProgressBar" parent="." index="1"]
+[node name="hp" type="ProgressBar" parent="." index="1" unique_id=2103798769]
 custom_maximum_size = Vector2(-1, 2)
 offset_top = 14.0
 offset_right = 16.0

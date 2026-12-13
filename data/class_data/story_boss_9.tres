@@ -1,9 +1,9 @@
-[gd_resource type="Resource" script_class="ClassData" format=3]
+[gd_resource type="Resource" script_class="ClassData" format=3 uid="uid://bpdgr7qavh0b6"]
 
-[ext_resource type="Script" path="res://scripts/class_data.gd" id="1_class"]
-[ext_resource type="Texture2D" path="res://assets/graphics/Character Portrait/herpo.png" id="2_portrait"]
-[ext_resource type="Script" path="res://scripts/skill.gd" id="3_skill"]
-[ext_resource type="Resource" path="res://data/skills/vigilance.tres" id="4_vigilance"]
+[ext_resource type="Script" uid="uid://b7tgj14glu46f" path="res://scripts/class_data.gd" id="1_class"]
+[ext_resource type="Texture2D" uid="uid://3ikhfqhigb35" path="res://assets/graphics/Character Portrait/herpo.png" id="2_portrait"]
+[ext_resource type="Script" uid="uid://ya11tcahbnio" path="res://scripts/skill.gd" id="3_skill"]
+[ext_resource type="Resource" uid="uid://comdjilwdtm76" path="res://data/skills/vigilance.tres" id="4_vigilance"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_portrait"]
 atlas = ExtResource("2_portrait")

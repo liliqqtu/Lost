@@ -31,13 +31,16 @@ const CH18_ISLET_MIN := Vector2i(4, 8)
 const CH18_ISLET_MAX := Vector2i(6, 9)
 const CH18_BATCHES := ["batch_1", "batch_2", "batch_3"]
 
-var rules
+var _owner: WeakRef
+var rules: RefCounted:
+	get:
+		return _owner.get_ref()
 var bm: BattleManager
 var level
 var chapter: int
 
 func _init(owner_rules) -> void:
-	rules = owner_rules
+	_owner = weakref(owner_rules)
 	bm = owner_rules.bm
 	level = owner_rules.level
 	chapter = owner_rules.chapter
@@ -190,6 +193,12 @@ func on_player_turn(turn: int) -> void:
 	if chapter == 16 and turn == 1 and not p.get("pine_road_cue", false):
 		p["pine_road_cue"] = true
 		await level.play_sections(["松林里有路"])
+	elif chapter == 16 and turn == 3 and not level.story_flags.get("te_ch12_promoted", false) \
+			and not p.get("te_promotion_prompted", false) and bm.interaction.talk_scene != null:
+		var te: Unit = rules.unit("te")
+		if te != null and te.carried_by == null and bm.promotion != null:
+			p["te_promotion_prompted"] = true
+			await level.trigger_te_promotion()
 	elif chapter == 17 and turn == 1 and not p.get("dike_foot_cue", false):
 		p["dike_foot_cue"] = true
 		await level.play_sections(["堤脚回话"])

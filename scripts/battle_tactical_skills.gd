@@ -8,6 +8,8 @@ extends RefCounted
 ## 4. 「留弦」（伊芙）：原地待机后待发，下次主动用弓首次射击命中 +15（触发或离格/被携带即清除）。
 ## 5. 「固槛」（海涅）：在狭口结束行动后，为首次射程 1 的物理命中减伤。
 
+const CODEC := preload("res://scripts/save_codec.gd")
+
 enum Mode { NONE, RELAY_MOVE, BULWARK_SELECT, CLEAR_INSIGHT_SELECT }
 
 var bm: BattleManager
@@ -25,6 +27,70 @@ var _candidate_idx := 0
 var _moving := false
 
 
+## 保留旧存档的单位字段布局，新技能由本模块负责写入。
+func capture_unit(unit: Unit) -> Dictionary:
+	return {
+		"clear_insight_halved": bool(unit.get_meta("clear_insight_halved", false)),
+		"hold_string_ready": bool(unit.get_meta("hold_string_ready", false)),
+		"hold_string_cell": CODEC.encode(unit.get_meta("hold_string_cell", Unit.OFF_MAP_CELL)),
+		"hold_pass_cell": CODEC.encode(unit.get_meta("hold_pass_cell", Unit.OFF_MAP_CELL)),
+	}
+
+
+## 还原单位技能效果，并重新登记回合开始时需要清理的目标。
+func restore_unit(unit: Unit, record: Dictionary) -> void:
+	if record.get("clear_insight_halved", false):
+		unit.set_meta("clear_insight_halved", true)
+		if not _clear_insight_targets.has(unit):
+			_clear_insight_targets.append(unit)
+	else:
+		unit.remove_meta("clear_insight_halved")
+		_clear_insight_targets.erase(unit)
+	if record.get("hold_string_ready", false):
+		unit.set_meta("hold_string_ready", true)
+		unit.set_meta("hold_string_cell", CODEC.decode(record.get("hold_string_cell", CODEC.encode(unit.cell))))
+	else:
+		clear_hold_string(unit)
+	var cell: Vector2i = CODEC.decode(record.get("hold_pass_cell", CODEC.encode(Unit.OFF_MAP_CELL)))
+	if cell != Unit.OFF_MAP_CELL:
+		unit.set_meta("hold_pass_cell", cell)
+	else:
+		unit.remove_meta("hold_pass_cell")
+
+
+## 只序列化仍在场的引用。护卫按施放顺序保存，避免读档后改变触发优先级。
+func export_state(key_for: Callable) -> Dictionary:
+	var used := []
+	var guards := []
+	for unit in _relay_used_by:
+		if unit in bm.units:
+			used.append(key_for.call(unit))
+	for guard in _bulwark_guards:
+		var entry: Dictionary = _bulwark_guards[guard]
+		if guard in bm.units and entry.ward in bm.units:
+			guards.append({"guard": key_for.call(guard), "ward": key_for.call(entry.ward),
+				"anchor": CODEC.encode(entry.anchor)})
+	return {"last": key_for.call(last_non_attack_ally) if last_non_attack_ally in bm.units else "",
+		"used": used, "guards": guards}
+
+
+## 等所有单位和救援关系到位后解析 ID。旧档缺失此段时按空状态处理。
+func import_state(data: Dictionary, restored: Dictionary) -> void:
+	last_non_attack_ally = restored.get(data.get("last", ""))
+	_relay_used_by.clear()
+	_bulwark_guards.clear()
+	for id in data.get("used", []):
+		var unit: Unit = restored.get(id)
+		if unit in bm.units:
+			_relay_used_by[unit] = true
+	for entry in data.get("guards", []):
+		var guard: Unit = restored.get(entry.guard)
+		var ward: Unit = restored.get(entry.ward)
+		if guard in bm.units and ward in bm.units:
+			_bulwark_guards[guard] = {"ward": ward, "anchor": CODEC.decode(entry.anchor)}
+
+
+## 新的我方阶段清空单回合效果。
 func on_player_turn_started() -> void:
 	last_non_attack_ally = null
 	_relay_used_by.clear()
@@ -216,6 +282,7 @@ func perform_extra(unit: Unit, command: String) -> bool:
 	return false
 
 
+## 递令只能作用于最近完成非攻击行动的相邻友方。
 func start_relay(unit: Unit) -> void:
 	if not can_relay(unit):
 		bm.commands.show_action_menu()
@@ -228,17 +295,7 @@ func start_relay(unit: Unit) -> void:
 		await bm.chapter_rules.on_relay_used(unit, _relay_target)
 	_mode = Mode.RELAY_MOVE
 	_moving = false
-	bm.state = BattleManager.State.CANTO_MOVING
-	var blocked := bm.get_blocked_cells(_relay_target)
-	bm.move_range = Pathfinder.get_move_range(bm.tile_map, _relay_target.cell, 2, _relay_target.move_table, blocked)
-	bm.attack_range = []
-	bm.cursor.set_cell(_relay_target.cell)
-	bm.cursor.restrict_to = bm.move_range
-	bm.cursor.set_process(true)
-	bm.last_path_cursor = _relay_target.cell
-	bm.current_path = [_relay_target.cell]
-	bm.range_drawer.clear_all(bm.high_light_layer)
-	bm.range_drawer.draw_move_range(bm.move_range, bm.high_light_layer)
+	bm.movement.begin_range(_relay_target, 2, true)
 
 
 func _start_candidate_select(unit: Unit, candidates: Array[Unit], next_mode: int) -> void:
@@ -274,34 +331,25 @@ func handle_input(event: InputEvent) -> bool:
 	return false
 
 
+## 递令只借用位移规则，自行处理两名单位的行动状态。
 func _handle_relay_input(event: InputEvent) -> void:
 	if _moving:
 		return
 	if event.is_action_pressed("yes"):
-		var dest: Vector2i = bm.cursor.cell
-		if not bm.move_range.has(dest) or not Pathfinder.can_stop_at(_relay_target, dest, bm.units):
+		var plan: Dictionary = bm.movement.plan_move(_relay_target, bm.cursor.cell)
+		if plan.is_empty():
 			return
-		if dest == _relay_target.cell:
-			_finish_relay(dest)
-		else:
-			_moving = true
-			bm.cursor.restrict_to = {}
-			bm.cursor.set_process(false)
-			bm.range_drawer.clear_all(bm.high_light_layer)
-			var path := Pathfinder.find_path(bm.tile_map, _relay_target.cell, dest, _relay_target.move_table, bm.get_blocked_cells(_relay_target))
-			bm.current_path = path
-			_relay_target._end_move.connect(_on_relay_move_done, CONNECT_ONE_SHOT)
-			_relay_target._animate_step(path, 0)
+		_moving = true
+		if plan.path.size() > 1:
+			clear_hold_string(_relay_target)
+		await bm.movement.travel(_relay_target, plan, true)
+		_moving = false
+		_finish_relay(_relay_target.cell)
 	elif event.is_action_pressed("no"):
 		_finish_relay(_relay_target.cell)
 
 
-func _on_relay_move_done() -> void:
-	_moving = false
-	var dest: Vector2i = bm.current_path[-1] if not bm.current_path.is_empty() else _relay_target.cell
-	_finish_relay(dest)
-
-
+## 记录施令者和受令者的已行动状态。
 func _finish_relay(dest: Vector2i) -> void:
 	_mode = Mode.NONE
 	if is_instance_valid(_relay_target) and not _relay_target.is_queued_for_deletion():

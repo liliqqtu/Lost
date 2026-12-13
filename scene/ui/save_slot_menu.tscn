@@ -42,6 +42,12 @@ shader_parameter/main_color = Color(1, 1, 1, 1)
 shader_parameter/shadow_color = Color(0.3, 0.3, 0.3, 1)
 shader_parameter/bg_color = Color(0, 0, 0, 0)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u4i3y"]
+shader = ExtResource("4_0s60f")
+shader_parameter/main_color = Color(1, 1, 1, 1)
+shader_parameter/shadow_color = Color(0.3, 0.3, 0.3, 1)
+shader_parameter/bg_color = Color(0, 0, 0, 0)
+
 [sub_resource type="FontFile" id="FontFile_text"]
 subpixel_positioning = 0
 msdf_pixel_range = 14
@@ -65,6 +71,28 @@ cache/0/9/0/descent = 0.0
 cache/0/9/0/underline_position = 0.0
 cache/0/9/0/underline_thickness = 0.0
 cache/0/9/0/scale = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yvrxu"]
+shader = ExtResource("4_0s60f")
+shader_parameter/main_color = Color(0.43651667, 0.5013739, 0.27105743, 1)
+shader_parameter/shadow_color = Color(0, 0, 0, 1)
+shader_parameter/bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slot_track"]
+bg_color = Color(0.115, 0.177, 0.175, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.42, 0.46, 0.32, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slot_grabber"]
+bg_color = Color(0.51, 0.69, 0.52, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.76, 0.79, 0.59, 1)
 
 [node name="SaveSlotMenu" type="Control" unique_id=1260256105]
 layout_mode = 3
@@ -144,9 +172,9 @@ vertical_alignment = 1
 [node name="Slot2" type="TextureRect" parent="Cards" unique_id=1543979206]
 layout_mode = 0
 offset_left = 56.0
-offset_top = 65.0
+offset_top = 61.0
 offset_right = 184.0
-offset_bottom = 96.0
+offset_bottom = 92.0
 texture = ExtResource("2_empty")
 
 [node name="LblChapter" type="Label" parent="Cards/Slot2" unique_id=961962228]
@@ -170,9 +198,9 @@ vertical_alignment = 1
 [node name="Slot3" type="TextureRect" parent="Cards" unique_id=1123128774]
 layout_mode = 0
 offset_left = 56.0
-offset_top = 103.0
+offset_top = 95.0
 offset_right = 184.0
-offset_bottom = 134.0
+offset_bottom = 126.0
 texture = ExtResource("2_empty")
 
 [node name="LblChapter" type="Label" parent="Cards/Slot3" unique_id=1286221174]
@@ -193,12 +221,38 @@ label_settings = ExtResource("5_font")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="SlotScrollBar" type="VScrollBar" parent="."]
+layout_mode = 0
+offset_left = 193.0
+offset_top = 27.0
+offset_right = 200.0
+offset_bottom = 126.0
+mouse_filter = 2
+theme_override_styles/scroll = SubResource("StyleBoxFlat_slot_track")
+theme_override_styles/scroll_focus = SubResource("StyleBoxFlat_slot_track")
+theme_override_styles/grabber = SubResource("StyleBoxFlat_slot_grabber")
+theme_override_styles/grabber_highlight = SubResource("StyleBoxFlat_slot_grabber")
+theme_override_styles/grabber_pressed = SubResource("StyleBoxFlat_slot_grabber")
+
+[node name="SlotPosition" type="Label" parent="."]
+material = SubResource("ShaderMaterial_1o6b3")
+layout_mode = 0
+offset_left = 171.0
+offset_top = 4.0
+offset_right = 222.0
+offset_bottom = 22.0
+theme_override_fonts/font = ExtResource("5_pixel_font")
+text = "1／10"
+label_settings = ExtResource("5_font")
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="PlayTimePanel" type="NinePatchRect" parent="." unique_id=591936067]
 layout_mode = 0
 offset_left = 154.0
-offset_top = 126.0
+offset_top = 127.0
 offset_right = 234.0
-offset_bottom = 156.0
+offset_bottom = 159.0
 texture = ExtResource("4_itemsbox")
 patch_margin_left = 13
 patch_margin_top = 10
@@ -206,35 +260,38 @@ patch_margin_right = 13
 patch_margin_bottom = 10
 
 [node name="LblPlayTimeTitle" type="Label" parent="PlayTimePanel" unique_id=1993062009]
+material = SubResource("ShaderMaterial_u4i3y")
 layout_mode = 0
-offset_left = 4.0
-offset_top = 3.0
-offset_right = 76.0
-offset_bottom = 15.0
-theme_override_fonts/font = SubResource("FontFile_text")
-text = "PLAY-TIME"
+offset_left = 5.0
+offset_top = 4.0
+offset_right = 77.0
+offset_bottom = 17.0
+theme_override_fonts/font = ExtResource("5_pixel_font")
+text = "游玩时长"
 label_settings = ExtResource("5_font")
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="LblPlayTimeValue" type="Label" parent="PlayTimePanel" unique_id=1630634825]
 layout_mode = 0
 offset_left = 4.0
-offset_top = 14.0
+offset_top = 17.0
 offset_right = 76.0
-offset_bottom = 26.0
+offset_bottom = 30.0
 theme_override_fonts/font = SubResource("FontFile_text")
 text = "--:--"
 label_settings = ExtResource("5_font")
 horizontal_alignment = 1
 
 [node name="BottomHint" type="Label" parent="." unique_id=1976142696]
+material = SubResource("ShaderMaterial_yvrxu")
 layout_mode = 0
 offset_left = 12.0
 offset_top = 142.0
 offset_right = 140.0
 offset_bottom = 156.0
-theme_override_fonts/font = SubResource("FontFile_text")
-text = "Z 确定    X 返回"
+theme_override_fonts/font = ExtResource("5_pixel_font")
+text = "Z 确定  X 返回"
 label_settings = ExtResource("5_font")
 
 [node name="CursorHand" parent="." unique_id=1645528718 instance=ExtResource("3_cursor")]

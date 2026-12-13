@@ -3,6 +3,9 @@ extends Node2D
 const Actions = preload("res://scripts/battle_animation_actions.gd")
 const Playback = preload("res://scene/ui/battle_animation_playback.gd")
 const COMBAT_AUDIO := preload("res://scripts/combat_audio.gd")
+const TeamPalettes := preload("res://scripts/battle_team_palettes.gd")
+const PROJECTILE_FX := preload("res://scene/ui/battle_projectile_fx.gd")
+const WEATHER_CONTROLLER := preload("res://scripts/weather/battle_weather_controller.gd")
 
 ##"""战斗动画场景脚本（阶段五 5A）：地图 -> 战斗画面切换的演出"""
 ##"""读取 BattleManager 传入的战斗序列数据渲染（与预览同源，禁止重新计算数值）"""
@@ -66,6 +69,11 @@ const BATTLE_SHADER := preload("res://data/shader/battle_animation.gdshader")
 
 ##战斗特效与升级过场辅助（自 battle_animation_fx.gd 分包）
 var fx := BattleAnimationFX.new()
+var projectile_fx := PROJECTILE_FX.new()
+var weather_controller: WEATHER_CONTROLLER = null
+var _pending_weather_source: Object = null
+
+@export_range(0.0, 70.0, 1.0, "suffix:px") var ranged_target_offset := PROJECTILE_FX.SIDE_SPREAD
 
 ##交战双方（右侧恒为我方/友军视角，与场景节点布局一致）
 var player_unit: Unit = null
@@ -75,11 +83,15 @@ var player_display_hp := 0
 var enemy_display_hp := 0
 
 @onready var back_ground: Sprite2D = $BackGround
-@onready var player_terrain: Sprite2D = $PlayerTerrain
-@onready var enemy_terrain: Sprite2D = $EnemyTerrain
-@onready var player_anim: AnimatedSprite2D = $PlayTreamAnimation
-@onready var enemy_anim: AnimatedSprite2D = $EnemyTreamAnimation
-@onready var magic_anim: AnimatedSprite2D = $MagicAnimation
+@onready var battle_camera: Node2D = $BattleCamera
+@onready var battlefield: Node2D = $BattleCamera/Battlefield
+@onready var player_terrain: Sprite2D = $BattleCamera/Battlefield/PlayerTerrain
+@onready var enemy_terrain: Sprite2D = $BattleCamera/Battlefield/EnemyTerrain
+@onready var player_anim: AnimatedSprite2D = $BattleCamera/Battlefield/PlayTreamAnimation
+@onready var enemy_anim: AnimatedSprite2D = $BattleCamera/Battlefield/EnemyTreamAnimation
+@onready var magic_anim: AnimatedSprite2D = $BattleCamera/Battlefield/MagicAnimation
+@onready var player_hit_anchor: Marker2D = $BattleCamera/Battlefield/PlayerHitAnchor
+@onready var enemy_hit_anchor: Marker2D = $BattleCamera/Battlefield/EnemyHitAnchor
 @onready var battle_screen: Sprite2D = $BattleScreen
 @onready var player_name_label: Label = $BattleScreen/PlayerName
 @onready var player_hit_label: Label = $BattleScreen/PlayerHIT
@@ -100,8 +112,9 @@ var enemy_display_hp := 0
 @onready var player_miss_label: Label = $BattleScreen/PlayerMISS
 @onready var enemy_miss_label: Label = $BattleScreen/EnemyMISS
 
-##AnimationPlayer：函数轨道在武器挥击命中帧调用 on_impact（时机在 tscn 的动画库里标注）
+## AnimationPlayer 播放动作音效与旧资源的命中时间轨道。
 @onready var anim_player: AnimationPlayer = $AnimationPlayer
+@onready var action_audio_player: AnimationPlayer = $ActionAudio
 
 ##当前这一击的演出上下文：AnimationPlayer 命中回调与动画结束兜底结算共用
 var _strike_attacker: Unit = null
@@ -116,6 +129,11 @@ var _strike_serial := 0
 var _reaction_tween: Tween
 
 func _ready() -> void:
+	projectile_fx.setup(self)
+	weather_controller = WEATHER_CONTROLLER.new()
+	weather_controller.setup(self)
+	if _pending_weather_source != null:
+		weather_controller.set_weather_source(_pending_weather_source)
 	##tscn 里 PlayTreamAnimation 开了 autoplay，进场先停住等 play() 安排
 	player_anim.stop()
 	enemy_anim.stop()
@@ -136,11 +154,17 @@ func play(attacker: Unit, defender: Unit, sequence: Array, attacker_terrain: Str
 
 	##挂在 CanvasLayer 下即屏幕坐标，居中铺满 GBA 视口
 	position = get_viewport().get_visible_rect().size / 2.0
+	fx.reset_hit_shake(battlefield)
+	fx.clear_hit_sparks()
+	projectile_fx.reset(self)
 	modulate = Color.WHITE
 	visible = true
 
 	_fill_side(player_unit, sequence, true)
 	_fill_side(enemy_unit, sequence, false)
+	var opening_sprite := player_anim if attacker == player_unit else enemy_anim
+	if _projectile_kind(attacker, opening_sprite) != &"":
+		projectile_fx.open(self, attacker == player_unit)
 
 	##阵营调色按单位队伍决定（team 0蓝 / 1红 / 2绿），而非固定节点；两侧都挂同一着色器以支持受击闪白
 	_setup_palette(player_anim, player_unit.team)
@@ -149,11 +173,24 @@ func play(attacker: Unit, defender: Unit, sequence: Array, attacker_terrain: Str
 	##背景按防御方所在地形选取，脚下小图按各自地形
 	var player_terrain_name := attacker_terrain if player_unit == attacker else defender_terrain
 	var enemy_terrain_name := attacker_terrain if enemy_unit == attacker else defender_terrain
-	back_ground.texture = TERRAIN_BG.get(defender_terrain, DEFAULT_BG)
-	player_terrain.texture = TERRAIN_SPRITE.get(player_terrain_name, DEFAULT_TERRAIN)
-	enemy_terrain.texture = TERRAIN_SPRITE.get(enemy_terrain_name, DEFAULT_TERRAIN)
+	prepare_weather_stage(defender_terrain, player_terrain_name, enemy_terrain_name)
 
 	await get_tree().create_timer(INTRO_DELAY).timeout
+
+## 绑定地图天气控制器或预览状态源，供战斗视角同步天气时间与环境状态。
+func set_weather_source(source: Object) -> void:
+	_pending_weather_source = source
+	if weather_controller != null:
+		weather_controller.set_weather_source(source)
+
+## 统一应用背景、平台纹理及对应地形的环境天气参数。
+func prepare_weather_stage(bg_terrain := "", player_terrain_name := "", enemy_terrain_name := "") -> void:
+	if weather_controller == null:
+		weather_controller = WEATHER_CONTROLLER.new()
+		weather_controller.setup(self)
+		if _pending_weather_source != null:
+			weather_controller.set_weather_source(_pending_weather_source)
+	weather_controller.apply_stage(bg_terrain, player_terrain_name, enemy_terrain_name)
 
 ##"""战斗调色：按队伍阵营（0我方蓝 / 1敌方红 / 2友军绿）驱动着色器，兼容布尔入参"""
 func _setup_palette(sprite: AnimatedSprite2D, team_arg: Variant) -> void:
@@ -166,6 +203,7 @@ func _setup_palette(sprite: AnimatedSprite2D, team_arg: Variant) -> void:
 	mat.set_shader_parameter("team", t)
 	mat.set_shader_parameter("enemy_palette", t == 1)
 	mat.set_shader_parameter("ally_palette", t == 2)
+	mat.set_shader_parameter("team_colors", TeamPalettes.shader_colors(sprite.sprite_frames))
 	mat.set_shader_parameter("flash_amount", 0.0)
 
 ##"""填充一侧的标签/血条/图标/动画资源（is_player=true 右侧我方视角）"""
@@ -231,13 +269,11 @@ func _find_strike(sequence: Array, unit: Unit) -> Dictionary:
 func _pick_anim_name(frames: SpriteFrames, unit: Unit) -> StringName:
 	return Actions.attack(frames, unit)
 
-##"""单次打击演出：物理武器播放攻击动画 + AnimationPlayer 同名函数轨道；"""
-##"""魔法武器走三段流程（起手 -> 循环施法 + 特效/命中轨道 -> 收手），见 _play_magic_strike"""
-##"""命中/未命中的结算由 AnimationPlayer 在命中帧回调 on_impact() 触发（闪白+扣血 / MISS）；"""
-##"""没配对应函数轨道（或命中帧晚于动画播完）时，播完动画后兜底结算一次"""
+## 播放一次打击，并在接触事件上显示预先算好的战斗结果。
 func play_strike(attacker: Unit, is_hit: bool, is_crit: bool, damage: int) -> void:
 	_strike_serial += 1
 	anim_player.stop()
+	action_audio_player.stop()
 	_reaction_tween = null
 	##先记录本击上下文，供 on_impact() 命中回调读取
 	_strike_attacker = attacker
@@ -248,23 +284,15 @@ func play_strike(attacker: Unit, is_hit: bool, is_crit: bool, damage: int) -> vo
 	_strike_damage = damage
 	_impact_done = false
 	var atk_sprite := player_anim if attacker == player_unit else enemy_anim
-	var segmented_cast := _is_magic_strike(attacker, atk_sprite)
-	if not segmented_cast:
-		COMBAT_AUDIO.play_cast(attacker.current_weapon, Actions.distance_is_ranged(player_unit, enemy_unit))
-	if segmented_cast:
-		await _play_magic_strike(atk_sprite, is_crit)
-	elif atk_sprite.sprite_frames != null:
-		var action := Actions.attack(atk_sprite.sprite_frames, attacker,
-			is_crit, is_hit, Actions.distance_is_ranged(player_unit, enemy_unit))
-		if action != &"":
-			atk_sprite.stop()
-			atk_sprite.play(action)
-			_play_impact_timeline(atk_sprite)
-			await atk_sprite.animation_finished
-
+	var projectile := _projectile_kind(attacker, atk_sprite)
+	var is_melee := projectile == &"" and not _is_magic_strike(attacker, atk_sprite)
+	if weather_controller != null:
+		weather_controller.on_strike_started(attacker == player_unit, is_melee, projectile != &"")
+	if projectile != &"":
+		await Playback.projectile_strike(self, atk_sprite, projectile, is_crit)
 	else:
-		##无动画资源占位：固定等待
-		await get_tree().create_timer(NO_ANIM_STRIKE_DELAY).timeout
+		projectile_fx.reset(self)
+		await _play_actor_strike(attacker, atk_sprite, is_hit, is_crit)
 
 	##动画播完还没被命中回调结算（无函数轨道/命中帧晚于播完）则兜底一次
 	if not _impact_done:
@@ -276,6 +304,8 @@ func play_strike(attacker: Unit, is_hit: bool, is_crit: bool, damage: int) -> vo
 		await _reaction_tween.finished
 	Actions.restore_idle(atk_sprite, attacker,
 		Actions.distance_is_ranged(player_unit, enemy_unit))
+	if weather_controller != null:
+		weather_controller.on_attack_recover(attacker == player_unit, is_melee)
 	_strike_serial += 1
 
 	##被打方血量归零：整击动画结束后淡出（非 Boss 立即淡出，Boss 留给临终台词与专属击破动画）
@@ -290,6 +320,27 @@ func play_strike(attacker: Unit, is_hit: bool, is_crit: bool, damage: int) -> vo
 	_strike_def_sprite = null
 	_strike_def_unit = null
 	await get_tree().create_timer(STRIKE_GAP).timeout
+
+func _projectile_kind(attacker: Unit, sprite: AnimatedSprite2D) -> StringName:
+	if sprite.sprite_frames == null or not Actions.distance_is_ranged(player_unit, enemy_unit):
+		return &""
+	var kind := PROJECTILE_FX.kind_for(attacker.current_weapon)
+	if magic_anim.sprite_frames == null or not magic_anim.sprite_frames.has_animation(kind):
+		return &""
+	return kind
+
+func _play_actor_strike(attacker: Unit, sprite: AnimatedSprite2D, hit: bool, critical: bool) -> void:
+	if _is_magic_strike(attacker, sprite):
+		await _play_magic_strike(sprite, critical)
+		return
+	var ranged := Actions.distance_is_ranged(player_unit, enemy_unit)
+	COMBAT_AUDIO.play_cast(attacker.current_weapon, ranged)
+	if sprite.sprite_frames == null:
+		await get_tree().create_timer(NO_ANIM_STRIKE_DELAY).timeout
+		return
+	var action := Actions.attack(sprite.sprite_frames, attacker, critical, hit, ranged)
+	if action != &"":
+		await Playback.physical_strike(self, sprite, action)
 
 ## 魔法三段演出必须具备完整 start/loop/end，旧的完整动作可走单段流程。
 func _is_magic_strike(attacker: Unit, atk_sprite: AnimatedSprite2D) -> bool:
@@ -322,31 +373,36 @@ func _magic_effect_name() -> StringName:
 			##特效动画直接用武器名命名时也能命中（新魔法免加表）
 			if frames.has_animation(StringName(weapon.display_name)):
 				return StringName(weapon.display_name)
-	return frames.get_animation_names()[0]
+	if frames.has_animation(&"fire"):
+		return &"fire"
+	for name in frames.get_animation_names():
+		if not PROJECTILE_FX.PROFILES.has(StringName(name)):
+			return StringName(name)
+	return &""
 
 ##"""启动魔法命中的 AnimationPlayer 函数轨道：Magic 库下与特效同名的动画"""
 func _play_magic_timeline(effect_name: StringName) -> void:
 	Playback.magic_timeline(self, effect_name)
 
-##"""启动与攻击帧动画同步的 AnimationPlayer 函数轨道（命中帧回调 on_impact）"""
-##"""动画库名取帧资源文件名去 _frames 后缀：Ranger_M_frames -> Ranger_M"""
-func _play_impact_timeline(atk_sprite: AnimatedSprite2D) -> void:
-	Playback.impact_timeline(self, atk_sprite)
-
 ##"""由帧资源路径推导 AnimationPlayer 动画库名"""
 func _frames_library_name(frames: SpriteFrames) -> String:
 	return frames.resource_path.get_file().trim_suffix(".tres").trim_suffix("_frames")
 
-##"""打击命中帧回调（由 AnimationPlayer 函数轨道调用，命中与未命中都走这里）"""
-##"""命中：受击闪白 + 画面血条开始扣减；未命中：显示攻击方 MISS 标签并晃动"""
+## 在接触动作帧或旧时间轨道触发时，显示一次命中或挥空结果。
 func on_impact() -> void:
 	if _impact_done or _strike_def_sprite == null:
 		return
 	_impact_done = true
+	if weather_controller != null:
+		weather_controller.on_strike_impact(_strike_def_unit == player_unit, _strike_is_hit, _strike_is_crit)
 	COMBAT_AUDIO.play_impact(_strike_attacker.current_weapon, _strike_is_hit, _strike_is_crit, _strike_damage,
 		Actions.distance_is_ranged(player_unit, enemy_unit))
 	if _strike_is_hit:
 		var new_hp := maxi(_get_display_hp(_strike_def_unit) - _strike_damage, 0)
+		fx.play_hit_shake(battlefield)
+		if _strike_def_sprite.visible:
+			var hit_anchor := player_hit_anchor if _strike_def_sprite == player_anim else enemy_hit_anchor
+			fx.play_hit_sparks(hit_anchor, _strike_is_crit)
 		_set_display_hp(_strike_def_unit, new_hp)
 		##受击闪白：必杀闪更多次
 		_reaction_tween = _flash_white(_strike_def_sprite, 2)
@@ -394,10 +450,17 @@ func _show_miss(attacker: Unit) -> Tween:
 func close() -> void:
 	_strike_serial += 1
 	anim_player.stop()
+	action_audio_player.stop()
+	fx.reset_hit_shake(battlefield)
+	fx.clear_hit_sparks()
+	await projectile_fx.return_to_opening(self)
 	var tween := create_tween()
 	tween.tween_property(self, "modulate:a", 0.0, CLOSE_FADE)
 	await tween.finished
 	visible = false
+	if weather_controller != null:
+		weather_controller.on_battle_closed()
+	projectile_fx.reset(self)
 	modulate = Color.WHITE
 	player_anim.modulate = Color.WHITE
 	enemy_anim.modulate = Color.WHITE
@@ -457,9 +520,9 @@ func play_boss_defeat_fx(boss_unit: Unit) -> void:
 ##==================== 辅助特写：法杖治愈与跳舞再动（委托 fx） ====================
 
 ##"""播放法杖治愈特写（神职人员举杖施法 -> 治愈光环升腾 -> 同伴生命回复）"""
-func play_staff_heal(caster: Unit, target: Unit, staff: Weapon, heal_amount: int) -> void:
-	await fx.play_staff_heal(self, caster, target, staff, heal_amount)
+func play_staff_heal(caster: Unit, target: Unit, staff: Weapon, heal_amount: int, caster_terrain := "", target_terrain := "") -> void:
+	await fx.play_staff_heal(self, caster, target, staff, heal_amount, caster_terrain, target_terrain)
 
 ##"""播放舞者/诗人跳舞再动特写（舞姿翩跹 -> 灵光微闪 -> 唤醒同伴再次行动）"""
-func play_dance_refresh(dancer: Unit, target: Unit, action_label: String) -> void:
-	await fx.play_dance_refresh(self, dancer, target, action_label)
+func play_dance_refresh(dancer: Unit, target: Unit, action_label: String, dancer_terrain := "", target_terrain := "") -> void:
+	await fx.play_dance_refresh(self, dancer, target, action_label, dancer_terrain, target_terrain)

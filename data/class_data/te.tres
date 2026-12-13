@@ -1,12 +1,12 @@
 [gd_resource type="Resource" script_class="ClassData" format=3 uid="uid://b8f1nomad0001"]
 
 [ext_resource type="Script" uid="uid://b7tgj14glu46f" path="res://scripts/class_data.gd" id="1_class"]
-[ext_resource type="Texture2D" uid="uid://6wf8q3imqpjl" path="res://assets/graphics/Class Card/Rath.png" id="2_cd66g"]
+[ext_resource type="Texture2D" uid="uid://c4o2gbtitd5ig" path="res://assets/graphics/Character Portrait/忒.png" id="2_cd66g"]
 [ext_resource type="Script" uid="uid://ya11tcahbnio" path="res://scripts/skill.gd" id="3_nkukt"]
 [ext_resource type="Resource" uid="uid://bp3mkp8hwdl41" path="res://data/skills/flourish.tres" id="4_wki4m"]
 [ext_resource type="Resource" uid="uid://caffireaff001" path="res://data/affinity/fire.tres" id="6_aff"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_n2y3h"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ilfi6"]
 atlas = ExtResource("2_cd66g")
 region = Rect2(0, 0, 96, 80)
 
@@ -14,7 +14,7 @@ region = Rect2(0, 0, 96, 80)
 script = ExtResource("1_class")
 job_name = "游牧民"
 job_info = "在草原上驰骋弓的牧民，移动力优秀"
-class_card = SubResource("AtlasTexture_n2y3h")
+class_card = SubResource("AtlasTexture_ilfi6")
 affinity = ExtResource("6_aff")
 growths_hp = 75
 growths_str = 45

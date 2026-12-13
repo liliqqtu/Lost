@@ -1,5 +1,7 @@
 extends RefCounted
 
+## 驱动长堤关的登船和追兵推进。登船位置、淹没格和追兵进度共同决定当前可用路线。
+
 const LANDMARKS := preload("res://scene/level/finale_objectives.gd")
 const BOARD_CELLS := [Vector2i(11, 20), Vector2i(13, 20)]
 const PURSUIT_CELLS := [Vector2i(12, 3), Vector2i(12, 6), Vector2i(12, 9), Vector2i(12, 12), Vector2i(12, 15)]
@@ -23,6 +25,7 @@ func _init(chapter_rules: RefCounted, manager: BattleManager) -> void:
 	_rules = weakref(chapter_rules)
 	bm = manager
 
+## 登船格要在闸门与接应目标完成后才开放，忒必须最后离开。
 func command_at(actor: Unit) -> String:
 	if actor.cell not in BOARD_CELLS or actor.carried_by != null or not LANDMARKS.controls_complete(8, rules.progress):
 		return ""
@@ -30,6 +33,7 @@ func command_at(actor: Unit) -> String:
 		return ""
 	return "登船"
 
+## 救援携带的乘客随救援者一并离场，重要携带者登船时记入铃的状态。
 func embark(actor: Unit) -> void:
 	if not rules.progress.get("rear_guard_spoke", false) and actor.unit_id in [&"te", &"reyn"]:
 		rules.progress["rear_guard_spoke"] = true
@@ -67,6 +71,7 @@ func show_warning() -> void:
 	if warning.visible:
 		warning.position = Vector2(PURSUIT_CELLS[index]) * Global.TILE_SIZE
 
+## 灰侯按步推进。逐格尝试让占路单位让行，阻塞时保留原有推进进度。
 func advance(turn: int) -> void:
 	var chief := _chief()
 	var index := int(rules.progress.get("pressure_step", 0))

@@ -79,19 +79,36 @@ func _run() -> void:
 ##--- 命中：命中帧 on_impact 即时扣血（画面血条同步） ---
 	var hit_path := AudioCatalog.path_for(AudioCatalog.SE_HIT)
 	AudioManager._last_se_sec.erase(hit_path)
+	var sparks_on_enemy := [0]
+	var sample_enemy_hit := func(_hp: float):
+		var sparks: Node2D = scene.battlefield.get_node_or_null("HitSparks")
+		if sparks != null and sparks.position == scene.enemy_hit_anchor.position:
+			sparks_on_enemy[0] = sparks.get_child_count()
+	scene.enemy_health_bar.value_changed.connect(sample_enemy_hit)
 	await scene.play_strike(player, true, false, p_strike["damage"])
+	scene.enemy_health_bar.value_changed.disconnect(sample_enemy_hit)
 	assert(AudioManager._last_se_sec.has(hit_path))
 	assert(scene.enemy_display_hp == 18 - p_strike["damage"])
 	assert(scene.enemy_hp_label.text == str(18 - p_strike["damage"]))
+	assert(sparks_on_enemy[0] == 6, "白色短芒应出现在受击的左侧角色周围")
 	print("命中扣血 OK（18 -> %d）" % scene.enemy_display_hp)
 
 	##--- 未命中：不动血量 ---
 	var miss_path := AudioCatalog.path_for(AudioCatalog.SE_MISS)
 	AudioManager._last_se_sec.erase(miss_path)
+	var miss_fx_seen := [false]
+	var sample_miss := func():
+		if scene.battlefield.position != Vector2.ZERO or scene.battlefield.has_node("HitSparks"):
+			miss_fx_seen[0] = true
+	get_tree().process_frame.connect(sample_miss)
 	await scene.play_strike(enemy, false, false, 0)
+	get_tree().process_frame.disconnect(sample_miss)
 	assert(AudioManager._last_se_sec.has(miss_path))
 	assert(scene.player_display_hp == player.hp)
-	print("未命中不掉血 OK")
+	assert(not miss_fx_seen[0], "未命中时不应震动或产生白色短芒")
+	print("未命中不掉血、不震动、不产生白色短芒 OK")
+
+	await _check_brigand_strikes(scene, enemy)
 
 	# 战斗特写中的日耀恢复要同步血条和数字，两侧共用同一接口。
 	player.hp -= 3
@@ -138,8 +155,95 @@ func _run() -> void:
 	transporter.free()
 	print("运输马车空手待机、受击、回避与装备切换 OK")
 
+	await _check_general_armor_palette(scene, player, enemy, axe)
+
 	print("=== test_battle_animation 全部通过 ===")
 	player.free()
 	enemy.free()
 	scene.free()
 	quit()
+
+func _check_general_armor_palette(scene: Node2D, player: Unit, brigand: Unit, axe: Weapon) -> void:
+	var general: Unit = preload("res://scene/character/units/enemy/general_m.tscn").instantiate()
+	general.cell = brigand.cell
+	general.rank_axe = Weapon.WeaponRank.E
+	add_child(general)
+	var weapon := axe.duplicate() as Weapon
+	assert(general.add_item(weapon) and general.equip_item(weapon))
+	await scene.play(player, general, [], "平原", "平原")
+	var material := scene.enemy_anim.material as ShaderMaterial
+	assert(scene.enemy_anim.animation == &"axe_idle")
+	assert(material.get_shader_parameter("team") == 1)
+	var general_colors: PackedVector4Array = material.get_shader_parameter("team_colors")
+	assert(Vector3(general_colors[0].x, general_colors[0].y, general_colors[0].z).is_equal_approx(Vector3(64, 88, 160) / 255.0))
+	await scene.play(player, brigand, [], "平原", "平原")
+	assert(material.get_shader_parameter("team_colors") != general_colors, "重甲配色不能保留到下一位敌人")
+	await scene.close()
+	general.free()
+
+
+func _check_brigand_strikes(scene: Node2D, brigand: Unit) -> void:
+	var contacts: Array[int] = []
+	var contact_offsets: Array[Vector2] = []
+	var spark_counts: Array[int] = []
+	var spark_sizes: Array[Vector2] = []
+	var sparks_from_anchor := [false]
+	var battlefield: Node2D = scene.battlefield
+	var hit_anchor: Marker2D = scene.player_hit_anchor
+	var previous_scale := hit_anchor.scale
+	hit_anchor.scale = Vector2(3, 3)
+	var record_contact := func(_hp: float):
+		contacts.append(scene.enemy_anim.frame)
+		contact_offsets.append(battlefield.position)
+		var sparks := battlefield.get_node_or_null("HitSparks") as Node2D
+		if sparks != null and sparks.get_child_count() > 0:
+			spark_counts.append(sparks.get_child_count())
+			var spark := sparks.get_child(0) as Polygon2D
+			sparks_from_anchor[0] = sparks.position == hit_anchor.position and spark.position == Vector2.ZERO \
+				and spark.scale.is_equal_approx(hit_anchor.scale) and sparks.scale == Vector2.ONE
+			var bounds := Rect2(spark.polygon[0], Vector2.ZERO)
+			for vertex in spark.polygon:
+				bounds = bounds.expand(vertex)
+			spark_sizes.append(bounds.size)
+	scene.player_health_bar.value_changed.connect(record_contact)
+	var audio := scene.get_node("ActionSfx") as AudioStreamPlayer
+	var previous_speed: float = scene.enemy_anim.speed_scale
+	scene.enemy_anim.speed_scale = 1.0
+
+	for critical: bool in [false, true, false]:
+		contacts.clear()
+		contact_offsets.clear()
+		spark_counts.clear()
+		sparks_from_anchor[0] = false
+		var previous_hp: int = scene.player_display_hp
+		var sound_track := &"Brigand_M/axe_crit_sfx" if critical else &"Brigand_M/axe_sfx"
+		var sound_started := [false]
+		var sparks_scattering := [false]
+		var check_reaction := func():
+			if scene.anim_player.current_animation == sound_track and audio.playing:
+				sound_started[0] = true
+			var sparks := battlefield.get_node_or_null("HitSparks") as Node2D
+			if sparks != null and sparks.modulate.a < 1.0:
+				var spark := sparks.get_child(0) as Node2D
+				sparks_scattering[0] = sparks_scattering[0] or spark.position.length() > 20.0
+		get_tree().process_frame.connect(check_reaction)
+		await scene.play_strike(brigand, true, critical, 1)
+		get_tree().process_frame.disconnect(check_reaction)
+		assert(contacts == [22 if critical else 12], "山贼每击应在接触帧显示一次扣血")
+		assert(contact_offsets.size() == 1 and contact_offsets[0] != Vector2.ZERO, "屏震应在命中帧开始")
+		assert(spark_counts == [6], "命中帧应在防守方周围产生六道白色短芒")
+		assert(sparks_from_anchor[0], "锚点放大时白芒应从受击点射出，轨迹保持原始比例")
+		assert(sparks_scattering[0], "白色短芒应向外散开并淡出")
+		assert(not battlefield.has_node("HitSparks"), "淡出后应清理白色短芒")
+		assert(battlefield.position == Vector2.ZERO, "打击结束后战斗画面应复位")
+		assert(scene.player_display_hp == previous_hp - 1)
+		assert(sound_started[0], "山贼动作的音频轨道没有开始播放")
+		assert(scene.enemy_anim.animation == &"axe_idle")
+		assert(not audio.playing, "动作音效在回到待机后仍在播放")
+
+	assert(spark_sizes.size() == 3 and spark_sizes[0] == spark_sizes[2])
+	assert(spark_sizes[1].x > spark_sizes[0].x and spark_sizes[1].y > spark_sizes[0].y, "必杀白芒应比普攻更长、更宽")
+	hit_anchor.scale = previous_scale
+	scene.enemy_anim.speed_scale = previous_speed
+	scene.player_health_bar.value_changed.disconnect(record_contact)
+	print("山贼普攻、必杀、再普攻的接触帧、音轨、屏震和白色短芒 OK")

@@ -21,14 +21,17 @@ const CH12_BRIDGE_FLAG := Vector2i(16, 14)
 const CH12_SHOAL_FLAG := Vector2i(8, 13)
 const CH12_SAFE_CELL := Vector2i(5, 2)
 
-var rules
+var _owner: WeakRef
+var rules: RefCounted:
+	get:
+		return _owner.get_ref()
 var bm: BattleManager
 var level
 var chapter: int
 
 
 func _init(owner_rules) -> void:
-	rules = owner_rules
+	_owner = weakref(owner_rules)
 	bm = owner_rules.bm
 	level = owner_rules.level
 	chapter = owner_rules.chapter

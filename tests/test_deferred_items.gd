@@ -1,5 +1,7 @@
 extends "res://tests/test_case.gd"
 
+## 检查待实现道具仍可入包，同时保证未接入效果的法杖不会进入治疗流程。
+
 var failures := 0
 
 func check(condition: bool, message: String) -> void:

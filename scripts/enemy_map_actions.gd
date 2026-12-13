@@ -1,5 +1,7 @@
 extends RefCounted
 
+## 为有特殊目标的敌军选择村庄或宝箱。按可达路径的移动消耗挑选目标，在本回合能到达时才提交交互。
+
 static func can_target(actor: Unit, object: Interactable) -> bool:
 	if actor.team != 1 or actor.class_data == null or object.used or not object.enemy_target:
 		return false

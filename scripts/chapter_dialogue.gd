@@ -16,9 +16,12 @@ const PORTRAITS := {
 	"海涅": "haine", "监交官": "exchange_officer",
 	"无面将": "faceless_general",
 	"达宁": "daning", "塞勒": "seller", "王卫统领": "royal_guard_commander", "魔王": "demon_king",
+	"赛琳": "blue_hair_kanzashi_v3",
+	"加尔": "garr",
 }
+## 嘴型块的左上角坐标以当前入库的 96×80 闭嘴肖像为准。更换肖像时可用闭嘴块校对位置。
 const MOUTH_ORIGINS := {
-	"elaine": Vector2i(19, 30), "chloe": Vector2i(25, 30), "oren": Vector2i(21, 29),
+	"elaine": Vector2i(24, 48), "chloe": Vector2i(25, 30), "oren": Vector2i(21, 29),
 	"rohan": Vector2i(22, 30), "adaella": Vector2i(22, 30), "cade": Vector2i(20, 29),
 	"priest": Vector2i(20, 29), "ferryman": Vector2i(21, 26), "gate_officer": Vector2i(20, 27),
 	"merchant": Vector2i(24, 32), "chapel_captain": Vector2i(19, 28), "gate_chief": Vector2i(27, 27),
@@ -32,6 +35,7 @@ const MOUTH_ORIGINS := {
 	"haine": Vector2i(18, 31), "exchange_officer": Vector2i(13, 30),
 	"daning": Vector2i(21, 28), "seller": Vector2i(18, 29),
 	"royal_guard_commander": Vector2i(19, 29), "demon_king": Vector2i(17, 27),
+	"garr": Vector2i(20, 29),
 }
 var _sections: Dictionary
 var _textures := {}
@@ -40,34 +44,40 @@ func _init(chapter: int) -> void:
 	var data := load("res://data/story/level_%d.tres" % chapter)
 	_sections = data.sections
 
-func portrait(speaker: String) -> Texture2D:
-	if not _textures.has(speaker):
-		var path: String = PORTRAIT_DIR + PORTRAITS.get(speaker, "") + ".png"
-		var texture: Texture2D
-		if ResourceLoader.exists(path):
-			var source := load(path) as Texture2D
-			if source.get_size() == Vector2(128, 112):
-				var cropped := AtlasTexture.new()
-				cropped.atlas = source
-				cropped.region = Rect2(0, 0, 96, 80)
-				cropped.filter_clip = true
-				var id: String = PORTRAITS.get(speaker, "")
-				if MOUTH_ORIGINS.has(id):
-					cropped.set_meta("story_mouth_frames", _mouth_frames(source, MOUTH_ORIGINS[id]))
-				texture = cropped
-			else:
-				texture = source
-		_textures[speaker] = texture
-	return _textures[speaker]
+static func load_portrait_texture(speaker: String, fallback: Texture2D = null) -> Texture2D:
+	var id: String = PORTRAITS.get(speaker, "")
+	var path: String = PORTRAIT_DIR + id + ".png" if not id.is_empty() else ""
+	if path.is_empty() or not ResourceLoader.exists(path):
+		return fallback
+	var source := load(path) as Texture2D
+	if source == null:
+		return fallback
+	if source.get_size() == Vector2(128, 112):
+		var cropped := AtlasTexture.new()
+		cropped.atlas = source
+		cropped.region = Rect2(0, 0, 96, 80)
+		cropped.filter_clip = true
+		if MOUTH_ORIGINS.has(id):
+			cropped.set_meta("story_mouth_frames", _build_mouth_frames(source, MOUTH_ORIGINS[id]))
+		return cropped
+	return source
 
-func _mouth_frames(source: Texture2D, origin: Vector2i) -> Array[Texture2D]:
+
+static func _build_mouth_frames(source: Texture2D, origin: Vector2i) -> Array[Texture2D]:
 	var frames: Array[Texture2D] = []
 	var sheet := source.get_image()
+	# 按半张、张嘴的顺序合成完整肖像，Talk 翻转整张图时嘴型会一起翻转。
 	for x in [32, 0]:
 		var face := sheet.get_region(Rect2i(0, 0, 96, 80))
 		face.blit_rect(sheet, Rect2i(x, 80, 32, 16), origin)
 		frames.append(ImageTexture.create_from_image(face))
 	return frames
+
+
+func portrait(speaker: String) -> Texture2D:
+	if not _textures.has(speaker):
+		_textures[speaker] = load_portrait_texture(speaker)
+	return _textures[speaker]
 
 ## keys can reference a whole section or one explicitly selected branch.
 func collect(keys: Array, omitted_speakers: Array = [], substitutions: Dictionary = {}) -> Dictionary:

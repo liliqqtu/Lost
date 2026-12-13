@@ -1,10 +1,18 @@
-[gd_resource type="Resource" script_class="SupportPair" format=3 uid="uid://csuppairteis01"]
+[gd_resource type="Resource" script_class="SupportPair" format=3 uid="uid://btqkbakax2kc7"]
 
-[ext_resource type="Script" path="res://scripts/support_pair.gd" id="1_sp"]
+[ext_resource type="Script" uid="uid://by3xf6krwcmgy" path="res://scripts/support_pair.gd" id="1_sp"]
 [ext_resource type="Resource" uid="uid://caffireaff001" path="res://data/affinity/fire.tres" id="2_fire"]
 [ext_resource type="Resource" uid="uid://cadarkaff001" path="res://data/affinity/dark.tres" id="3_dark"]
-[ext_resource type="Texture2D" uid="uid://b0vgjgg3adqhj" path="res://assets/graphics/Class Card/忒.png" id="4_tecard"]
-[ext_resource type="Texture2D" uid="uid://cttwyvdeayn44" path="res://assets/graphics/Class Card/Isar.png" id="5_isacard"]
+[ext_resource type="Texture2D" uid="uid://c4o2gbtitd5ig" path="res://assets/graphics/Character Portrait/忒.png" id="4_te"]
+[ext_resource type="Texture2D" uid="uid://cg2ppvebsfu7f" path="res://assets/graphics/Character Portrait/Isar.png" id="5_isar"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_te"]
+atlas = ExtResource("4_te")
+region = Rect2(0, 0, 96, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_isar"]
+atlas = ExtResource("5_isar")
+region = Rect2(0, 0, 96, 80)
 
 [resource]
 script = ExtResource("1_sp")
@@ -12,17 +20,84 @@ unit_a = "忒"
 unit_b = "伊萨尔"
 affinity_a = ExtResource("2_fire")
 affinity_b = ExtResource("3_dark")
-threshold_c = 1
-threshold_b = 2
-threshold_a = 3
-card_a = ExtResource("4_tecard")
-card_b = ExtResource("5_isacard")
+threshold_b = 3
+card_a = SubResource("AtlasTexture_te")
+card_b = SubResource("AtlasTexture_isar")
+req_flags_a = Array[String](["isar_left_once", "te_ch12_promoted"])
 c_lines = [{
 "side": "right1",
 "speaker": "忒",
-"text": "1"
+"text": "老师，刚才那片坡地明明隔着三步就能点掉，我又不知不觉策马压到一格贴脸了。"
 }, {
 "side": "left1",
 "speaker": "伊萨尔",
-"text": "1"
+"text": "你弓弦拉力没错，错在视线落点。每次瞄两步之外，你左手就先想着万一射歪谁来替你收场。"
+}, {
+"side": "right1",
+"speaker": "忒",
+"text": "……看远一点就得自己赌那支箭落不落得空。可近在眼前，至少挥手还能摸到剑格和同伴。"
+}, {
+"side": "left1",
+"speaker": "伊萨尔",
+"text": "没人叫你一步登天。先看着眼前走稳，我会替你看着背面——但迟早有一天，你得自己抬头量一量整片阵地有多宽。"
+}]
+b_lines = [{
+"side": "right1",
+"speaker": "忒",
+"text": "老师，你总在队尾撑开那股护阵气息……可自己虎口裂了也不声张，连奥伦当年也是这样吗？"
+}, {
+"side": "left1",
+"speaker": "伊萨尔",
+"text": "奥伦？他呀，年轻时最怕背后的人散掉，所以每次换防都挑最窄那扇门自己顶着。那不是什么大无畏，只是他觉得只有自己扛着才放心。"
+}, {
+"side": "right1",
+"speaker": "忒",
+"text": "……那样的守法，到头来还是一个人咽下去。"
+}, {
+"side": "left1",
+"speaker": "伊萨尔",
+"text": "所以我不盼你学奥伦死扛。真正的共在不是拿命把同伴圈在背后，而是彼此明知明天谁都不保证安稳，仍各自站稳那一格。"
+}]
+a_lines = [{
+"side": "left1",
+"speaker": "伊萨尔",
+"text": "经历过霜门和渡口这一程，我们终于又能并肩站在同一块阵地里了。"
+}, {
+"side": "right1",
+"speaker": "忒",
+"text": "老师，这一次不管前头怎么走，我都陪你把这几枚铃真正归位。"
+}]
+a_lines_ranger = [{
+"side": "left1",
+"speaker": "伊萨尔",
+"text": "刚才那一轮拉弓，你退在侧翼两步之外，反而一口气看清了整道坡脚的增援缺口。"
+}, {
+"side": "right1",
+"speaker": "忒",
+"text": "老师在瑟兰断讯那夜我才想明白——等别人画好下一格怎么踩，等来的往往只是封关的红印。与其躲在安全距离里怕出错，不如亲自把弦拉满。"
+}, {
+"side": "left1",
+"speaker": "伊萨尔",
+"text": "（轻呼一口气，退回并肩半步位置）……好。那这后半程，我不再替你兜底了。右翼留给你看，我的后背也交给你。"
+}, {
+"side": "right1",
+"speaker": "忒",
+"text": "嗯。这一仗打完，再一起走下去看看。"
+}]
+a_lines_nomad = [{
+"side": "left1",
+"speaker": "伊萨尔",
+"text": "我看着你鞍侧那把几乎没再摘下来过的长弓，又看了看你手心抵在剑柄上的印子。"
+}, {
+"side": "right1",
+"speaker": "忒",
+"text": "老师，风雪压过来时我什么都看不清……拔剑砍倒扑到马前的人，至少能把艾莲和眼前这几个人保下来。错了吗？"
+}, {
+"side": "left1",
+"speaker": "伊萨尔",
+"text": "你保住眼前人没有错。我只担心一件事——剑只能挡住身前一尺，可风是从整片山口四面灌进来的。如果哪天连屋檐一起塌了，退是退不出去的。"
+}, {
+"side": "right1",
+"speaker": "忒",
+"text": "……那我也会握死这把剑，撑到退无可退为止。"
 }]

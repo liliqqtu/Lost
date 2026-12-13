@@ -8,12 +8,11 @@ func _ready() -> void:
 	text_label.custom_maximum_size = Vector2(144, 28)
 	text_label.add_theme_font_size_override("font_size", 10)
 
-func _resize_dialogue(text: String) -> void:
-	super._resize_dialogue(text)
+func _position_dialogue(_side: String) -> void:
 	dialogue.position = Vector2(72, 8)
 
 func show_prompt(text: String) -> void:
-	open([{"text": text}])
+	open([{"text": text, "paginate": false}])
 	_complete_line()
 	_active = false
 	arrow.hide()

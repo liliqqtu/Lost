@@ -1,3 +1,5 @@
+# 用本地 FEBuilder 从 FE8 ROM 读取肖像 ID 对应的名称。
+
 $bytes = [System.IO.File]::ReadAllBytes("E:\FFB\FEBuilderGBA.exe")
 $asm = [System.Reflection.Assembly]::Load($bytes)
 $program = $asm.GetType("FEBuilderGBA.Program")

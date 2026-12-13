@@ -1,5 +1,7 @@
 extends RefCounted
 
+## 从攻击方、武器和战斗结果选择音乐与音效。地图演出和战斗特写共用这些选曲与音效规则。
+
 const HEAVY_DAMAGE := 20
 const RANGED_SPELLS := {
 	"light_brand": "lightning", "runesword": "nosferatu", "wind_sword": "wind",
@@ -54,12 +56,14 @@ const STATUS_STAVES := ["restore", "barrier", "berserk", "silence", "sleep", "la
 
 
 
+## Boss 曲优先，否则根据发起交战的阵营选主动或防守曲。
 static func battle_theme(attacker: Unit, defender: Unit) -> StringName:
 	if attacker.is_boss or defender.is_boss:
 		return AudioCatalog.BGM_BOSS
 	return AudioCatalog.BGM_DEFENSE if attacker.team == 1 else AudioCatalog.BGM_ATTACK
 
 
+## 优先按物品 ID 识别法术，兼容旧资源的名称，最后按武器系取默认效果。
 static func spell_cues(weapon: Weapon, ranged := false) -> Array:
 	if weapon == null:
 		return []

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://b6mgmh5lxkx7c"]
+
+[ext_resource type="PackedScene" uid="uid://dcyliabiq3i5n" path="res://scene/level/level_1/level_1.tscn" id="1_map"]
+[ext_resource type="Script" path="res://tests/transition/battle_entry.gd" id="2_preview"]
+
+[node name="BattleEntry" instance=ExtResource("1_map")]
+script = ExtResource("2_preview")

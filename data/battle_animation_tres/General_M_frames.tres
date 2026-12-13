@@ -703,6 +703,9 @@ animations = [
 }, {
 "duration": 3.0,
 "texture": ExtResource("58_lance_Lance_057_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_lance_Lance_058_png")
 }],
 "loop": false,
 "name": &"lance_dodge",
@@ -1450,6 +1453,9 @@ animations = [
 }, {
 "duration": 3.0,
 "texture": ExtResource("114_axe_Axe_048_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("115_axe_Axe_049_png")
 }],
 "loop": false,
 "name": &"axe_dodge",
@@ -1879,6 +1885,9 @@ animations = [
 }, {
 "duration": 3.0,
 "texture": ExtResource("171_sword_Sword_052_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("171_sword_Sword_052_png")
 }],
 "loop": false,
 "name": &"sword_dodge",
@@ -1991,5 +2000,6 @@ animations = [
 }
 ]
 metadata/battle_animation_version = 1
+metadata/general_armor_palette = true
 metadata/battle_animation_aliases = {"sword_critical": "sword_crit", "sword_stand": "sword_idle", "sword_mode_11": "sword_idle", "sword_idle_ranged": "sword_idle", "lance_critical": "lance_crit", "lance_stand": "lance_idle", "lance_mode_11": "lance_idle", "lance_idle_ranged": "lance_idle", "axe_critical": "axe_crit", "axe_stand": "axe_idle", "axe_mode_11": "axe_idle", "axe_idle_ranged": "axe_idle", "sword_dodge_ranged": "sword_dodge", "lance_dodge_ranged": "lance_dodge", "axe_dodge_ranged": "axe_dodge"}
 metadata/battle_animation_impacts = {"lance": 1.2666666666666666, "lance_crit": 1.6333333333333333, "axe": 1.25, "axe_crit": 1.6166666666666667, "axe_idle": 0.016666666666666666, "sword": 1.0166666666666666, "sword_crit": 1.35, "sword_miss": 1.0166666666666666, "lance_miss": 0.8833333333333333, "axe_miss": 0.9833333333333333}

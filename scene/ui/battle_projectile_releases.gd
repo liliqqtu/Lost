@@ -1,0 +1,41 @@
+extends RefCounted
+
+## 出手帧索引从 0 开始。按现有帧序列与源动作的投射物事件核对。
+const FRAMES := {
+	"Archer_F": {"bow_ranged": 15, "bow_ranged_crit": 21},
+	"Archer_M": {"bow_ranged": 15, "bow_ranged_crit": 21},
+	"Brigand_M": {"axe_ranged": 2, "axe_ranged_crit": 6}, # Axe_028：挥斧残影消失，手中已经松开。
+	"Cavalier_F": {"lance_ranged": 5, "lance_ranged_crit": 16},
+	"Cavalier_M": {"lance_ranged": 5, "lance_ranged_crit": 16},
+	"Falcon_Knight_F": {"lance_ranged": 7, "lance_ranged_crit": 11},
+	"Fighter_M": {"axe_ranged": 3, "axe_ranged_crit": 11},
+	"Garr": {"axe_ranged": 2, "axe_ranged_crit": 7}, # Handaxe_002：源脚本 C05 后的松手帧。
+	"General_F": {"lance_ranged": 4, "lance_ranged_crit": 23},
+	"General_M": {"axe_ranged": 11, "axe_ranged_crit": 60, "lance_ranged": 4, "lance_ranged_crit": 23},
+	"Great_Knight_F": {"lance_ranged": 8, "lance_ranged_crit": 12},
+	"Great_Knight_M": {"lance_ranged": 8, "lance_ranged_crit": 12},
+	"Hero_F": {"lance_ranged": 6, "lance_ranged_crit": 11},
+	"Knight_F": {"lance_ranged": 7, "lance_ranged_crit": 25},
+	"Knight_M": {"lance_ranged": 6, "lance_ranged_crit": 24},
+	"Nomad_F": {"bow_ranged": 14, "bow_ranged_crit": 22},
+	"Nomad_Trooper_F": {"bow_ranged": 17, "bow_ranged_crit": 29},
+	"Nomad_Trooper_M": {"bow_ranged": 17, "bow_ranged_crit": 29},
+	"Paladin_F": {"axe_ranged": 13, "axe_ranged_crit": 13, "lance_ranged": 10, "lance_ranged_crit": 16},
+	"Paladin_M": {"axe_ranged": 13, "axe_ranged_crit": 13, "lance_ranged": 10, "lance_ranged_crit": 16},
+	"Pegasus_Knight_F": {"lance_ranged": 4, "lance_ranged_crit": 14},
+	"Ranger_F": {"bow_ranged": 17, "bow_ranged_crit": 29},
+	"Ranger_M": {"bow_ranged": 17, "bow_ranged_crit": 29},
+	"Sniper_F": {"bow_ranged": 15, "bow_ranged_crit": 26},
+	"Sniper_M": {"bow_ranged": 15, "bow_ranged_crit": 26},
+	"Soldier_F": {"lance_ranged": 5, "lance_ranged_crit": 10},
+	"Soldier_M": {"lance_ranged": 5, "lance_ranged_crit": 10},
+	"Te": {"bow": 14, "bow_crit": 22},
+	"Transporter": {"bow_ranged": 9, "bow_ranged_crit": 13},
+	"Warrior_F": {"axe_ranged": 6, "axe_ranged_crit": 12, "bow_ranged": 10, "bow_ranged_crit": 20},
+	"Warrior_M": {"axe_ranged": 6, "axe_ranged_crit": 14, "bow_ranged": 10, "bow_ranged_crit": 20},
+	"Wyvern_Knight_M": {"lance_ranged": 8, "lance_ranged_crit": 12},
+	"Wyvern_Lord_F": {"lance_ranged": 7, "lance_ranged_crit": 10},
+	"Wyvern_Lord_M": {"lance_ranged": 7, "lance_ranged_crit": 10},
+	"Wyvern_Rider_F": {"lance_ranged": 5, "lance_ranged_crit": 14},
+	"Wyvern_Rider_M": {"lance_ranged": 5, "lance_ranged_crit": 14},
+}

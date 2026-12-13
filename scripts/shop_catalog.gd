@@ -1,6 +1,11 @@
 class_name ShopCatalog
 extends RefCounted
 ## 默认货单仅提供场景预览；章节可向 open 注入自己的货单。
+const PREP_PRICE_MULTIPLIER := 1.5
+const PREP_STOCK := [
+	"iron_sword", "iron_lance", "iron_axe", "iron_bow", "fire", "lightning",
+	"flux", "heal", "vulnerary", "chest_key", "door_key", "torch_item",
+]
 const DEFAULT_STOCK := [
 	["iron_sword", "iron_lance", "iron_axe", "iron_bow", "steel_sword", "javelin", "hand_axe"],
 	["vulnerary", "antitoxin", "pure_water", "fire", "lightning", "flux", "heal", "mend"],
@@ -30,6 +35,9 @@ static func dialogue(key: String, shop_type: int) -> String:
 
 static func default_stock(shop_type: int) -> Array[Item]:
 	return stock_for_ids(DEFAULT_STOCK[clampi(shop_type, 0, 2)])
+
+static func prep_stock() -> Array[Item]:
+	return stock_for_ids(PREP_STOCK)
 
 static func stock_for_ids(ids: Array) -> Array[Item]:
 	var result: Array[Item] = []

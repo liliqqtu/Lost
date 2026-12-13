@@ -1,0 +1,788 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://dy0je67kv4334"]
+
+[ext_resource type="AudioStream" uid="uid://dei01ah4vqpmm" path="res://assets/audio/se/combat/201_light_plunk.wav" id="201_sfx"]
+[ext_resource type="AudioStream" uid="uid://cec8i48h32xlx" path="res://assets/audio/se/combat/202_large_plunk.wav" id="202_sfx"]
+[ext_resource type="AudioStream" uid="uid://csbm6owvtns0m" path="res://assets/audio/se/combat/203_eliwood_critical_sword_swing.wav" id="203_sfx"]
+[ext_resource type="AudioStream" uid="uid://w5htydu37lj5" path="res://assets/audio/se/combat/205_low_plunk.wav" id="205_sfx"]
+[ext_resource type="AudioStream" uid="uid://bj8aftdxl1ako" path="res://assets/audio/se/combat/206_sword_unsheathing.wav" id="206_sfx"]
+[ext_resource type="AudioStream" uid="uid://j2wpldeqb3ms" path="res://assets/audio/se/combat/209_creaking.wav" id="209_sfx"]
+[ext_resource type="AudioStream" uid="uid://be12qqwo4ogfy" path="res://assets/audio/se/combat/220_mamkute_transform.wav" id="220_sfx"]
+[ext_resource type="AudioStream" uid="uid://by8s5ctfyfjgq" path="res://assets/audio/se/combat/234_axe_falling.wav" id="234_sfx"]
+[ext_resource type="AudioStream" uid="uid://dhbre7mdkg2b6" path="res://assets/audio/se/combat/235_axe_rising.wav" id="235_sfx"]
+[ext_resource type="AudioStream" uid="uid://81e3qvmqomuj" path="res://assets/audio/se/combat/239_dance_play_effect.wav" id="239_sfx"]
+[ext_resource type="AudioStream" uid="uid://cp3lv0axuogk4" path="res://assets/audio/se/combat/240_divine_weapon_shine.wav" id="240_sfx"]
+[ext_resource type="AudioStream" uid="uid://diwyfrbl2i1a5" path="res://assets/audio/se/combat/287_weird_charging_sound.wav" id="287_sfx"]
+[ext_resource type="AudioStream" uid="uid://c468g1yqvtrdt" path="res://assets/audio/se/combat/310_ballista_arrow.wav" id="310_sfx"]
+[ext_resource type="AudioStream" uid="uid://ct8rcel81h5p5" path="res://assets/audio/se/combat/330_play_quick_heavy_step_sfe.wav" id="330_sfx"]
+[ext_resource type="AudioStream" uid="uid://fxlecacfuk5f" path="res://assets/audio/se/combat/334_soft_step.wav" id="334_sfx"]
+[ext_resource type="AudioStream" uid="uid://bn3svkq5twsjr" path="res://assets/audio/se/combat/610_play_sword_whooshing_sfe_done_by_nomads_sounds_l.wav" id="610_sfx"]
+[ext_resource type="AudioStream" uid="uid://d3ln0n3xcwrpd" path="res://assets/audio/se/combat/611_play_wing_flap_sfe.wav" id="611_sfx"]
+[ext_resource type="AudioStream" uid="uid://6rg1dn2mq0h1" path="res://assets/audio/se/combat/728_weird_charging_sound.wav" id="728_sfx"]
+
+[sub_resource type="Animation" id="Animation_axe"]
+step = 0.01
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponSfx")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("235_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("234_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("330_sfx")
+}],
+"times": PackedFloat32Array(0.09, 0.36, 0.57)
+}
+tracks/0/use_blend = true
+
+[sub_resource type="Animation" id="Animation_axe_air"]
+step = 0.01
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponSfx")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("611_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("235_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("234_sfx")
+}],
+"times": PackedFloat32Array(0.08, 0.18, 0.4)
+}
+tracks/0/use_blend = true
+
+[sub_resource type="Animation" id="Animation_axe_crit"]
+step = 0.01
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponSfx")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("235_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("234_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("330_sfx")
+}],
+"times": PackedFloat32Array(0.16, 0.5, 0.69)
+}
+tracks/0/use_blend = true
+
+[sub_resource type="Animation" id="Animation_axe_crit_air"]
+step = 0.01
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponSfx")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("611_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("235_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("234_sfx")
+}],
+"times": PackedFloat32Array(0.14, 0.25, 0.53)
+}
+tracks/0/use_blend = true
+
+[sub_resource type="Animation" id="Animation_axe_ranged"]
+step = 0.01
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponSfx")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("235_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("234_sfx")
+}],
+"times": PackedFloat32Array(0.09, 0.35)
+}
+tracks/0/use_blend = true
+
+[sub_resource type="Animation" id="Animation_axe_ranged_air"]
+step = 0.01
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponSfx")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("611_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("235_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("234_sfx")
+}],
+"times": PackedFloat32Array(0.1, 0.22, 0.43)
+}
+tracks/0/use_blend = true
+
+[sub_resource type="Animation" id="Animation_axe_ranged_crit"]
+step = 0.01
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponSfx")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("235_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("234_sfx")
+}],
+"times": PackedFloat32Array(0.15, 0.53)
+}
+tracks/0/use_blend = true
+
+[sub_resource type="Animation" id="Animation_axe_ranged_crit_air"]
+step = 0.01
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponSfx")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("611_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("235_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("234_sfx")
+}],
+"times": PackedFloat32Array(0.17, 0.28, 0.53)
+}
+tracks/0/use_blend = true
+
+[sub_resource type="Animation" id="Animation_bow"]
+step = 0.01
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponSfx")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("209_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("310_sfx")
+}],
+"times": PackedFloat32Array(0.09, 0.44)
+}
+tracks/0/use_blend = true
+
+[sub_resource type="Animation" id="Animation_bow_crit"]
+step = 0.01
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponSfx")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("209_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("310_sfx")
+}],
+"times": PackedFloat32Array(0.15, 0.55)
+}
+tracks/0/use_blend = true
+
+[sub_resource type="Animation" id="Animation_dragonstone"]
+step = 0.01
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponSfx")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("220_sfx")
+}],
+"times": PackedFloat32Array(0.18)
+}
+tracks/0/use_blend = true
+
+[sub_resource type="Animation" id="Animation_dragonstone_crit"]
+step = 0.01
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponSfx")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("220_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("287_sfx")
+}],
+"times": PackedFloat32Array(0.14, 0.58)
+}
+tracks/0/use_blend = true
+
+[sub_resource type="Animation" id="Animation_lance"]
+step = 0.01
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponSfx")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("334_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("610_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("330_sfx")
+}],
+"times": PackedFloat32Array(0.08, 0.35, 0.59)
+}
+tracks/0/use_blend = true
+
+[sub_resource type="Animation" id="Animation_lance_air"]
+step = 0.01
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponSfx")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("611_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("202_sfx")
+}],
+"times": PackedFloat32Array(0.09, 0.35)
+}
+tracks/0/use_blend = true
+
+[sub_resource type="Animation" id="Animation_lance_crit"]
+step = 0.01
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponSfx")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("240_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("610_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("330_sfx")
+}],
+"times": PackedFloat32Array(0.1, 0.49, 0.68)
+}
+tracks/0/use_blend = true
+
+[sub_resource type="Animation" id="Animation_lance_crit_air"]
+step = 0.01
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponSfx")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("611_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("202_sfx")
+}],
+"times": PackedFloat32Array(0.13, 0.51)
+}
+tracks/0/use_blend = true
+
+[sub_resource type="Animation" id="Animation_lance_ranged"]
+step = 0.01
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponSfx")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("334_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("610_sfx")
+}],
+"times": PackedFloat32Array(0.1, 0.38)
+}
+tracks/0/use_blend = true
+
+[sub_resource type="Animation" id="Animation_lance_ranged_air"]
+step = 0.01
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponSfx")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("611_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("201_sfx")
+}],
+"times": PackedFloat32Array(0.09, 0.4)
+}
+tracks/0/use_blend = true
+
+[sub_resource type="Animation" id="Animation_lance_ranged_crit"]
+step = 0.01
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponSfx")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("240_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("610_sfx")
+}],
+"times": PackedFloat32Array(0.08, 0.51)
+}
+tracks/0/use_blend = true
+
+[sub_resource type="Animation" id="Animation_lance_ranged_crit_air"]
+step = 0.01
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponSfx")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("611_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("201_sfx")
+}],
+"times": PackedFloat32Array(0.13, 0.51)
+}
+tracks/0/use_blend = true
+
+[sub_resource type="Animation" id="Animation_magic"]
+step = 0.01
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponSfx")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("240_sfx")
+}],
+"times": PackedFloat32Array(0.24)
+}
+tracks/0/use_blend = true
+
+[sub_resource type="Animation" id="Animation_magic_crit"]
+step = 0.01
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponSfx")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("728_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("240_sfx")
+}],
+"times": PackedFloat32Array(0.11, 0.56)
+}
+tracks/0/use_blend = true
+
+[sub_resource type="Animation" id="Animation_refresh"]
+step = 0.01
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponSfx")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("239_sfx")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/0/use_blend = true
+
+[sub_resource type="Animation" id="Animation_staff"]
+step = 0.01
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponSfx")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("205_sfx")
+}],
+"times": PackedFloat32Array(0.08)
+}
+tracks/0/use_blend = true
+
+[sub_resource type="Animation" id="Animation_sword"]
+step = 0.01
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponSfx")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("206_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("202_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("334_sfx")
+}],
+"times": PackedFloat32Array(0.1, 0.36, 0.66)
+}
+tracks/0/use_blend = true
+
+[sub_resource type="Animation" id="Animation_sword_air"]
+step = 0.01
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponSfx")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("611_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("202_sfx")
+}],
+"times": PackedFloat32Array(0.08, 0.37)
+}
+tracks/0/use_blend = true
+
+[sub_resource type="Animation" id="Animation_sword_crit"]
+step = 0.01
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponSfx")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("206_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("203_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("334_sfx")
+}],
+"times": PackedFloat32Array(0.11, 0.52, 0.77)
+}
+tracks/0/use_blend = true
+
+[sub_resource type="Animation" id="Animation_sword_crit_air"]
+step = 0.01
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponSfx")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("611_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("203_sfx")
+}],
+"times": PackedFloat32Array(0.13, 0.52)
+}
+tracks/0/use_blend = true
+
+[sub_resource type="Animation" id="Animation_sword_ranged"]
+step = 0.01
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponSfx")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("206_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("201_sfx")
+}],
+"times": PackedFloat32Array(0.16, 0.43)
+}
+tracks/0/use_blend = true
+
+[sub_resource type="Animation" id="Animation_sword_ranged_air"]
+step = 0.01
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponSfx")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("611_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("201_sfx")
+}],
+"times": PackedFloat32Array(0.11, 0.43)
+}
+tracks/0/use_blend = true
+
+[sub_resource type="Animation" id="Animation_sword_ranged_crit"]
+step = 0.01
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponSfx")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("240_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("201_sfx")
+}],
+"times": PackedFloat32Array(0.08, 0.54)
+}
+tracks/0/use_blend = true
+
+[sub_resource type="Animation" id="Animation_sword_ranged_crit_air"]
+step = 0.01
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponSfx")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("240_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("611_sfx")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("201_sfx")
+}],
+"times": PackedFloat32Array(0.08, 0.24, 0.54)
+}
+tracks/0/use_blend = true
+
+[resource]
+_data = {
+&"axe": SubResource("Animation_axe"),
+&"axe_air": SubResource("Animation_axe_air"),
+&"axe_crit": SubResource("Animation_axe_crit"),
+&"axe_crit_air": SubResource("Animation_axe_crit_air"),
+&"axe_ranged": SubResource("Animation_axe_ranged"),
+&"axe_ranged_air": SubResource("Animation_axe_ranged_air"),
+&"axe_ranged_crit": SubResource("Animation_axe_ranged_crit"),
+&"axe_ranged_crit_air": SubResource("Animation_axe_ranged_crit_air"),
+&"bow": SubResource("Animation_bow"),
+&"bow_crit": SubResource("Animation_bow_crit"),
+&"dragonstone": SubResource("Animation_dragonstone"),
+&"dragonstone_crit": SubResource("Animation_dragonstone_crit"),
+&"lance": SubResource("Animation_lance"),
+&"lance_air": SubResource("Animation_lance_air"),
+&"lance_crit": SubResource("Animation_lance_crit"),
+&"lance_crit_air": SubResource("Animation_lance_crit_air"),
+&"lance_ranged": SubResource("Animation_lance_ranged"),
+&"lance_ranged_air": SubResource("Animation_lance_ranged_air"),
+&"lance_ranged_crit": SubResource("Animation_lance_ranged_crit"),
+&"lance_ranged_crit_air": SubResource("Animation_lance_ranged_crit_air"),
+&"magic": SubResource("Animation_magic"),
+&"magic_crit": SubResource("Animation_magic_crit"),
+&"refresh": SubResource("Animation_refresh"),
+&"staff": SubResource("Animation_staff"),
+&"sword": SubResource("Animation_sword"),
+&"sword_air": SubResource("Animation_sword_air"),
+&"sword_crit": SubResource("Animation_sword_crit"),
+&"sword_crit_air": SubResource("Animation_sword_crit_air"),
+&"sword_ranged": SubResource("Animation_sword_ranged"),
+&"sword_ranged_air": SubResource("Animation_sword_ranged_air"),
+&"sword_ranged_crit": SubResource("Animation_sword_ranged_crit"),
+&"sword_ranged_crit_air": SubResource("Animation_sword_ranged_crit_air")
+}

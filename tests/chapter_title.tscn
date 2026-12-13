@@ -1,0 +1,183 @@
+[gd_scene format=3 uid="uid://ruxhim3n4tvg"]
+
+[ext_resource type="Texture2D" uid="uid://yn2w1admerxx" path="res://assets/graphics/UI/chapter_title/chapter_title_mural.png" id="2_mural"]
+[ext_resource type="Texture2D" uid="uid://4dmdautirt2h" path="res://assets/graphics/UI/chapter_title/chapter_title_runes.png" id="3_runes"]
+[ext_resource type="Shader" uid="uid://b3s33vblq0ieu" path="res://data/shader/chapter_title_cloud.gdshader" id="4_cloud_shader"]
+[ext_resource type="Texture2D" uid="uid://smhdfcmp8ynm" path="res://data/shader/fe8_fog_noise.tres" id="5_noise"]
+[ext_resource type="Texture2D" uid="uid://b31ruk8iq7h8s" path="res://assets/graphics/UI/chapter_title/chapter_title_banner.png" id="6_banner"]
+[ext_resource type="Shader" uid="uid://c0ar22ek0cxok" path="res://data/shader/MyPixel13_transparent.gdshader" id="7_e4o82"]
+[ext_resource type="Shader" uid="uid://xpeu2snhrndv" path="res://data/shader/chapter_title_shockwave.gdshader" id="7_shock_shader"]
+[ext_resource type="Texture2D" uid="uid://cswja68u2v53s" path="res://assets/graphics/UI/chapter_title/chapter_title_orb_cyan.png" id="8_cyan"]
+[ext_resource type="FontFile" uid="uid://dnlcxmlvjasil" path="res://assets/fonts/MyPixel13_transparent.fnt" id="8_qmtfs"]
+[ext_resource type="Texture2D" uid="uid://ccj4jdovuv25r" path="res://assets/graphics/UI/chapter_title/chapter_title_orb_magenta.png" id="9_magenta"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cloud"]
+shader = ExtResource("4_cloud_shader")
+shader_parameter/noise_texture = ExtResource("5_noise")
+shader_parameter/pink_tint = Color(1, 0.48, 0.82, 1)
+shader_parameter/cyan_tint = Color(0.45, 0.95, 0.95, 1)
+shader_parameter/drift_speed = 0.09
+shader_parameter/breathe_speed = 2.8
+shader_parameter/intensity = 0.88
+shader_parameter/custom_time = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_acmmt"]
+shader = ExtResource("7_e4o82")
+shader_parameter/main_color = Color(1, 0.99, 0.96, 1)
+shader_parameter/shadow_color = Color(0.12, 0.08, 0.16, 1)
+shader_parameter/bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_shockwave"]
+shader = ExtResource("7_shock_shader")
+shader_parameter/progress = 0.0
+shader_parameter/center_flash = 0.0
+shader_parameter/ring_width = 0.14
+shader_parameter/pixel_resolution = Vector2(240, 160)
+shader_parameter/ring_color = Color(1, 0.84, 0.94, 1)
+shader_parameter/core_color = Color(1, 0.97, 0.93, 1)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_add"]
+blend_mode = 1
+
+[node name="ChapterTitle" type="CanvasLayer" unique_id=2086758959]
+layer = 100
+
+[node name="Root" type="Control" parent="." unique_id=275671534]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 240.0
+offset_bottom = 160.0
+
+[node name="BlackBackdrop" type="ColorRect" parent="Root" unique_id=1483657694]
+layout_mode = 0
+offset_right = 240.0
+offset_bottom = 160.0
+color = Color(0, 0, 0, 1)
+
+[node name="Content" type="Control" parent="Root" unique_id=1093161524]
+anchors_preset = 0
+offset_right = 240.0
+offset_bottom = 160.0
+
+[node name="MuralA" type="TextureRect" parent="Root/Content" unique_id=2085148831]
+layout_mode = 0
+offset_right = 240.0
+offset_bottom = 160.0
+texture = ExtResource("2_mural")
+
+[node name="MuralB" type="TextureRect" parent="Root/Content" unique_id=1594370765]
+layout_mode = 0
+offset_left = 240.0
+offset_right = 480.0
+offset_bottom = 160.0
+texture = ExtResource("2_mural")
+
+[node name="TopRuneA" type="TextureRect" parent="Root/Content" unique_id=984153245]
+modulate = Color(1, 0.98, 0.94, 0.88)
+layout_mode = 0
+offset_top = 2.0
+offset_right = 240.0
+offset_bottom = 30.0
+texture = ExtResource("3_runes")
+
+[node name="TopRuneB" type="TextureRect" parent="Root/Content" unique_id=1286364500]
+modulate = Color(1, 0.98, 0.94, 0.88)
+layout_mode = 0
+offset_left = 240.0
+offset_top = 2.0
+offset_right = 480.0
+offset_bottom = 30.0
+texture = ExtResource("3_runes")
+
+[node name="BottomRuneA" type="TextureRect" parent="Root/Content" unique_id=410305900]
+modulate = Color(1, 0.98, 0.94, 0.85)
+layout_mode = 0
+offset_top = 130.0
+offset_right = 240.0
+offset_bottom = 158.0
+texture = ExtResource("3_runes")
+
+[node name="BottomRuneB" type="TextureRect" parent="Root/Content" unique_id=220095853]
+modulate = Color(1, 0.98, 0.94, 0.85)
+layout_mode = 0
+offset_left = 240.0
+offset_top = 130.0
+offset_right = 480.0
+offset_bottom = 158.0
+texture = ExtResource("3_runes")
+
+[node name="CloudOverlay" type="ColorRect" parent="Root/Content" unique_id=620721059]
+material = SubResource("ShaderMaterial_cloud")
+layout_mode = 0
+offset_right = 240.0
+offset_bottom = 160.0
+
+[node name="Sparkles" type="Node2D" parent="Root/Content" unique_id=677487540]
+
+[node name="BannerGroup" type="Control" parent="Root/Content" unique_id=1932927000]
+anchors_preset = 0
+offset_top = 54.0
+offset_right = 240.0
+offset_bottom = 106.0
+
+[node name="BannerShade" type="ColorRect" parent="Root/Content/BannerGroup" unique_id=1334999576]
+layout_mode = 0
+offset_top = 8.0
+offset_right = 240.0
+offset_bottom = 44.0
+color = Color(0.11, 0.09, 0.14, 0.68)
+
+[node name="BannerOrnament" type="TextureRect" parent="Root/Content/BannerGroup" unique_id=796319872]
+layout_mode = 0
+offset_right = 240.0
+offset_bottom = 52.0
+texture = ExtResource("6_banner")
+
+[node name="ChapterLabel" type="Label" parent="Root/Content/BannerGroup" unique_id=1953625051]
+texture_filter = 1
+material = SubResource("ShaderMaterial_acmmt")
+layout_mode = 0
+offset_top = 10.0
+offset_right = 240.0
+offset_bottom = 25.0
+theme_override_fonts/font = ExtResource("8_qmtfs")
+theme_override_font_sizes/font_size = 13
+text = "序章"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Root/Content/BannerGroup" unique_id=69384240]
+texture_filter = 1
+material = SubResource("ShaderMaterial_acmmt")
+layout_mode = 0
+offset_top = 26.0
+offset_right = 240.0
+offset_bottom = 41.0
+theme_override_fonts/font = ExtResource("8_qmtfs")
+theme_override_font_sizes/font_size = 13
+text = "一寸之遥的呼吸"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ShockwaveMask" type="ColorRect" parent="Root" unique_id=1408303041]
+material = SubResource("ShaderMaterial_shockwave")
+layout_mode = 0
+offset_right = 240.0
+offset_bottom = 160.0
+
+[node name="OrbLayer" type="Node2D" parent="Root" unique_id=1618993050]
+
+[node name="CyanOrb" type="Sprite2D" parent="Root/OrbLayer" unique_id=374089075]
+material = SubResource("CanvasItemMaterial_add")
+texture = ExtResource("8_cyan")
+
+[node name="MagentaOrb" type="Sprite2D" parent="Root/OrbLayer" unique_id=165053684]
+material = SubResource("CanvasItemMaterial_add")
+texture = ExtResource("9_magenta")
+
+[node name="FadeOut" type="ColorRect" parent="Root" unique_id=1495909697]
+layout_mode = 0
+offset_right = 240.0
+offset_bottom = 160.0
+color = Color(0, 0, 0, 0)

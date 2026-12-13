@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Skill" format=3]
+
+[ext_resource type="Script" path="res://scripts/skill.gd" id="1_skill"]
+[ext_resource type="Texture2D" path="res://assets/graphics/skill/求索.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_skill")
+skill_id = &"seek"
+display_name = "求索"
+icon = ExtResource("2_icon")
+description = "所有武器的最大攻击射程 +1 格。"
+max_range_delta = 1

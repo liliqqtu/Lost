@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="ClassData" format=3]
+[gd_resource type="Resource" script_class="ClassData" format=3 uid="uid://bxy50s25clg6q"]
 
-[ext_resource type="Script" path="res://scripts/class_data.gd" id="1_class"]
-[ext_resource type="Texture2D" path="res://assets/graphics/Character Portrait/miko.png" id="2_portrait"]
-[ext_resource type="Script" path="res://scripts/skill.gd" id="3_skill"]
+[ext_resource type="Script" uid="uid://b7tgj14glu46f" path="res://scripts/class_data.gd" id="1_class"]
+[ext_resource type="Texture2D" uid="uid://bpf3o4jdvr8oj" path="res://assets/graphics/Character Portrait/miko.png" id="2_portrait"]
+[ext_resource type="Script" uid="uid://ya11tcahbnio" path="res://scripts/skill.gd" id="3_skill"]
 [ext_resource type="Resource" path="res://data/skills/relay_order.tres" id="4_relay"]
 [ext_resource type="Resource" uid="uid://cawindaff001" path="res://data/affinity/wind.tres" id="5_affinity"]
 
@@ -16,22 +16,20 @@ script = ExtResource("1_class")
 job_name = "斥候骑士"
 job_info = "熟记花亭内外路线，能对先行动的同伴递令调度的弓剑骑兵。"
 class_card = SubResource("AtlasTexture_portrait")
-mount_type = 2
 affinity = ExtResource("5_affinity")
 cap_hp = 52
-cap_str = 22
-cap_skl = 24
-cap_spd = 25
-cap_luk = 30
-cap_def_h = 20
-cap_res = 20
 growths_hp = 70
+cap_str = 22
 growths_str = 45
 growths_mag = 10
+cap_skl = 24
 growths_skl = 55
+cap_spd = 25
 growths_spd = 60
+cap_luk = 30
 growths_luk = 45
 growths_def_h = 30
 growths_res = 30
-class_traits = Array[StringName]([&"cavalry"])
 skills = Array[ExtResource("3_skill")]([ExtResource("4_relay")])
+mount_type = 2
+class_traits = Array[StringName]([&"cavalry"])

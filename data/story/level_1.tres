@@ -1,6 +1,6 @@
-[gd_resource type="Resource" format=3 uid="uid://b1cldqjm2ttc"]
+[gd_resource type="Resource" format=3]
 
-[ext_resource type="Script" uid="uid://dtmow4opdt0br" path="res://scripts/chapter_dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/chapter_dialogue_data.gd" id="1"]
 
 [resource]
 script = ExtResource("1")
@@ -70,6 +70,56 @@ sections = {
         {
           "speaker": "薇拉",
           "text": "车下的交给我。雷恩，把手从车轮上拿开。"
+        },
+        {
+          "speaker": "加尔",
+          "text": "几个小子，缩回马车边上，别被前面压扁了！山贼压上来了！"
+        },
+        {
+          "speaker": "忒",
+          "text": "前面那几个拿长枪的撑不住几下……老师，我去跟那位拎斧子的护卫队长汇合！"
+        }
+      ]
+    }
+  ],
+  "忒说得加尔": [
+    {
+      "bg": "",
+      "lines": [
+        {
+          "speaker": "忒",
+          "text": "队长，后面是我老师在清路。前面这些人我们一起吃下来！"
+        },
+        {
+          "speaker": "加尔",
+          "text": "你眼力倒快。我叫加尔，领的只是几个凑数护镖的后生，真打硬仗可撑不住多久。"
+        },
+        {
+          "speaker": "忒",
+          "text": "车队背后我们接住了。你只要帮我们守住前面这段道口！"
+        },
+        {
+          "speaker": "加尔",
+          "text": "……行。既接了人家的镖钱，这趟就不往后缩。跟着你打了！"
+        }
+      ]
+    }
+  ],
+  "雷恩说得加尔": [
+    {
+      "bg": "",
+      "lines": [
+        {
+          "speaker": "加尔",
+          "text": "喂，从崖上跳下来那小子——腿都抖成那样了还想挡马车？"
+        },
+        {
+          "speaker": "雷恩",
+          "text": "废话少说，车轮子底下压着人！我看你拿斧头的架势稳得很，一起上？"
+        },
+        {
+          "speaker": "加尔",
+          "text": "……你倒有点像当年在南山见过的一个傻子。行，护着那几个新手，别让他们白白送命，咱俩往前顶！"
         }
       ]
     }
@@ -223,6 +273,21 @@ sections = {
       ]
     }
   ],
+  "与布雷特首次交战/对加尔": [
+    {
+      "bg": "",
+      "lines": [
+        {
+          "speaker": "布雷特",
+          "text": "加尔？你个砍山斧的改行替商号看门，连那几个半大毛孩都带着？"
+        },
+        {
+          "speaker": "加尔",
+          "text": "总比躲在隘口后面拦药车强。滚回坡上！"
+        }
+      ]
+    }
+  ],
   "与布雷特首次交战/通用": [
     {
       "bg": "",
@@ -325,6 +390,21 @@ sections = {
         {
           "speaker": "雷恩",
           "text": "……这回我等你数。"
+        }
+      ]
+    }
+  ],
+  "车队出谷/加尔随队": [
+    {
+      "bg": "canyon_road",
+      "lines": [
+        {
+          "speaker": "加尔",
+          "text": "护卫队那几个后生能跑的都退回坡后头了，剩下的也对得起这趟工钱。商主，花亭路近，后续这几位少侠我跟着搭把手。"
+        },
+        {
+          "speaker": "伊萨尔",
+          "text": "路上有把稳斧头总是好事。同去花亭罢。"
         }
       ]
     }

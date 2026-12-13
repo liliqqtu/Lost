@@ -1,5 +1,7 @@
 extends RefCounted
 
+## 结合关卡场景的出场格、阵容表和存档，创建并配置首发单位与增援。单位 ID 用于关联这三份数据。
+
 const UNIT := preload("res://scene/character/unit.tscn")
 const ARCHETYPES := preload("res://scene/level/enemy_archetypes.gd")
 const PLAYER_SCENE_PATH := "res://scene/character/units/player_team/%s/%s.tscn"
@@ -37,23 +39,48 @@ const RANK_FIELDS := [
 ]
 
 
+## 先收集场景里的预摆格再清理节点，运行时按当前难度真正创建单位。
 static func build(level: Level, definitions: Array) -> void:
+	var scene_cells := read_scene_cells(level.units_node)
 	_clear_preauthored_units(level)
 	var saved_party := _collect_saved_party(level)
 	var restoring: bool = SaveManager.pending_restore.get("chapter_scene", "") == level.scene_file_path
 	for entry in definitions:
 		var id: String = entry[0]
-		var cell := Vector2i(entry[1], entry[2])
 		var team: int = entry[3]
 		var options: Dictionary = entry[4] if entry.size() > 4 else {}
 		var include_standalone: bool = not restoring and options.get("standalone", false)
 		if options.get("optional", false) and not saved_party.has(id) and not include_standalone:
 			continue
+		if entry[1] == null and not scene_cells.has(id):
+			push_error("关卡 %s 缺少单位 %s 的预摆格" % [level.scene_file_path, id])
+			continue
+		var cell: Vector2i = scene_cells[id] if entry[1] == null else Vector2i(entry[1], entry[2])
 		var actor := spawn(level, id, cell, team, options)
 		if options.get("hidden_start", false) or options.has("wave"):
 			actor.hide()
 		elif not options.get("map_only", false):
 			level.battle_manager.add_unit(actor)
+
+
+## 读场景坐标时用单位 ID 建索引，要求唯一 ID 并对齐格子边界。
+static func read_scene_cells(units_node: Node) -> Dictionary:
+	var cells := {}
+	var nodes := units_node.get_children()
+	var enemy_root := units_node.get_node_or_null("Enemy")
+	if enemy_root != null:
+		nodes.append_array(enemy_root.get_children())
+	for actor in nodes:
+		if not actor is Unit:
+			continue
+		var id := str(actor.unit_id)
+		var position: Vector2 = actor.position
+		var cell := Vector2i((position / Global.TILE_SIZE).round())
+		if id.is_empty() or cells.has(id) or not position.is_equal_approx(Vector2(cell) * Global.TILE_SIZE):
+			push_error("预摆单位需要唯一 unit_id 和对齐网格的位置：%s" % actor.get_path())
+			continue
+		cells[id] = cell
+	return cells
 
 
 static func entry_node_name(entry: Array) -> String:
@@ -73,6 +100,7 @@ static func find_unit_node(units_node: Node, entry: Array) -> Unit:
 	return null
 
 
+## 有专属人物场景时直接实例化，通用敌军和 NPC 则使用模板与阵容参数。
 static func spawn(level: Level, id: String, cell: Vector2i, team: int, options: Dictionary) -> Unit:
 	var path := PLAYER_SCENE_PATH % [id, id]
 	var actor: Unit
@@ -116,6 +144,7 @@ static func _clear_preauthored_units(level: Level) -> void:
 				child.free()
 
 
+## 恢复同一章时，队伍名单和战中单位记录都可用于判断可选成员是否在场。
 static func _collect_saved_party(level: Level) -> Dictionary:
 	var saved_party := {}
 	var data: Dictionary = SaveManager.pending_restore
@@ -220,6 +249,7 @@ static func _configure_enemy_or_npc(level: Level, actor: Unit, team: int, option
 		_set_inventory(actor, options.get("items", [default_item]))
 
 
+## 合并专属 Boss 职业与基础兵种特征。复制资源后再写入肖像和数值上限。
 static func _build_boss_class_data(base_cd: ClassData, raw_boss_cd: ClassData, level: Level, boss_name: String) -> ClassData:
 	var cd := raw_boss_cd.duplicate() as ClassData
 	var story_obj: Variant = level.get("story")
@@ -253,6 +283,7 @@ static func _set_sprites(actor: Unit, map_name: String, battle_name: String) -> 
 		actor.battle_frames = load(battle_path)
 
 
+## 从模板复制物品，再通过 Unit 接口入包和装备，确保装备引用指向包内实例。
 static func _set_inventory(actor: Unit, ids: Array) -> void:
 	for item in actor.inventory.duplicate():
 		actor.remove_item(item)

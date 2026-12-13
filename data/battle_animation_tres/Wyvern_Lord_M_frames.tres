@@ -478,6 +478,9 @@ animations = [
 }, {
 "duration": 3.0,
 "texture": ExtResource("40_lance_Lance_039_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_lance_Lance_040_png")
 }],
 "loop": false,
 "name": &"lance_dodge",

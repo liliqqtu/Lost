@@ -36,7 +36,7 @@ func _setup_units() -> void:
 
 func _setup_map_events() -> void:
 	var events: Array[MapEvent] = []
-	for turn in [3]:
+	for turn in [2, 3]:
 		var event := MAP_EVENT_SCRIPT.new()
 		event.trigger_turn = turn
 		events.append(event)
@@ -70,6 +70,15 @@ func _prepare_chapter_start() -> void:
 
 func get_talk_dialogue(unit: Unit, target: Unit) -> Dictionary:
 	var pair := [unit.unit_id, target.unit_id]
+	if (&"te" in pair or &"reyn" in pair) and &"garr" in pair and target.unit_id == &"garr" and target.team == 2:
+		var garr_key := "雷恩说得加尔" if &"reyn" in pair else "忒说得加尔"
+		var data := story.collect([garr_key])
+		if &"reyn" in pair:
+			data["unlisted"] = true
+		data["recruit"] = true
+		data["callback"] = func():
+			target.talk = ""
+		return data
 	if &"te" in pair and target.team == 2:
 		var key: String = {&"reyn": "忒说得雷恩", &"vera": "忒说得薇拉"}.get(target.unit_id, "")
 		if not key.is_empty():
@@ -99,6 +108,9 @@ func get_opening_dialogue() -> Dictionary:
 	return story.collect(["车折在坡底"])
 
 func _start_level_flow() -> void:
+	await play_chapter_title()
+	if not is_inside_tree() or is_queued_for_deletion():
+		return
 	var landed := false
 	for clip in get_opening_dialogue().clips:
 		if clip.bg == null and not landed:
@@ -132,6 +144,8 @@ func get_ending_dialogue() -> Dictionary:
 	if not progress.get("joined_vera", false):
 		keys.append("车队出谷/薇拉尚未说得")
 	keys.append("车队出谷/共同对白")
+	if progress.get("joined_garr", false):
+		keys.append("车队出谷/加尔随队")
 	keys.append("车队出谷/车队完好" if progress.get("convoy_intact", false) else "车队出谷/车队受损")
 	return story.collect(keys)
 
@@ -165,6 +179,8 @@ func _prepare_chapter_clear() -> void:
 			battle_manager.add_unit(actor)
 		if id == "reyn":
 			reyn = actor
+	var garr: Unit = battle_manager.chapter_rules.unit("garr")
+	progress["joined_garr"] = garr != null and garr.team == 0 and garr.hp > 0
 	if progress.get("convoy_intact", false) and not progress.get("hero_crest_rewarded", false) and reyn != null:
 		progress["hero_crest_rewarded"] = true
 		var crest := HERO_CREST_TRES.duplicate(true) as Item
@@ -185,7 +201,7 @@ func get_boss_battle_dialogue(attacker: Unit, defender: Unit) -> Dictionary:
 	if boss.unit_name != "布雷特":
 		return {}
 	var other := defender if boss == attacker else attacker
-	var branch: String = {"雷恩": "对雷恩", "忒": "对忒", "伊萨尔": "对伊萨尔"}.get(other.unit_name, "通用")
+	var branch: String = {"雷恩": "对雷恩", "忒": "对忒", "伊萨尔": "对伊萨尔", "加尔": "对加尔"}.get(other.unit_name, "通用")
 	return story.collect(["与布雷特首次交战/" + branch])
 
 func get_boss_defeat_dialogue(boss: Unit, _killer: Unit) -> Dictionary:

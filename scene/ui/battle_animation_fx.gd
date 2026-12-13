@@ -4,10 +4,11 @@ extends RefCounted
 const Actions = preload("res://scripts/battle_animation_actions.gd")
 const MAP_FX := preload("res://scripts/map_combat_fx.gd")
 const COMBAT_AUDIO := preload("res://scripts/combat_audio.gd")
+const ACTION_AUDIO := preload("res://scene/ui/battle_action_audio.gd")
 
 
 ## 战斗画面附加特效与辅助特写（自 battle_animation.gd 分包，严格保持单文件 500 行以内）：
-## 负责 Boss 击破消灭震颤/光芒消散、战后经验条缓动填充、升级面板加点、法杖治愈与跳舞再动特写。
+## 负责受击特效、Boss 击破、战后经验与升级、法杖治愈与跳舞再动特写。
 
 const EXP_BOX_SCENE := preload("res://scene/ui/exp_box.tscn")
 const GRADE_UP_SCENE := preload("res://scene/ui/grade_up.tscn")
@@ -16,9 +17,81 @@ const EXP_FILL_PER_POINT := 0.04
 const EXP_FILL_MIN := 0.3
 const EXP_FILL_MAX := 1.2
 const EXP_STAY := 0.3
+const HIT_SHAKE_STEP := 0.025
+const HIT_SHAKE_OFFSETS := [Vector2(2, 0), Vector2(-2, 1), Vector2(1, 0), Vector2(-1, 0), Vector2.ZERO]
+const HIT_SPARK_DURATION := 0.18
+const CRITICAL_SPARK_DURATION := 0.26
+const HIT_SPARK_HOLD := 0.025
+const HIT_SPARK_FLIGHTS := [
+	Vector2(-37, -28), Vector2(34, -31),
+	Vector2(-52, -3), Vector2(49, 2),
+	Vector2(-39, 25), Vector2(40, 27),
+]
+const HIT_SPARK_SHAPE := [
+	Vector2(-5, 0), Vector2(-3, -1), Vector2(2, -1),
+	Vector2(4, 0), Vector2(2, 1), Vector2(-3, 1),
+]
+const CRITICAL_SPARK_SHAPE := [
+	Vector2(-9, 0), Vector2(-5, -3), Vector2(3, -3), Vector2(8, -1),
+	Vector2(8, 1), Vector2(3, 3), Vector2(-5, 3),
+]
 
 var _exp_box: Control = null
 var _grade_up: Control = null
+var _hit_shake_tween: Tween
+var _hit_sparks: Node2D
+
+
+## 使用整数像素移动交战区域，末帧回到场景原点。
+func play_hit_shake(battlefield: Node2D) -> void:
+	reset_hit_shake(battlefield)
+	battlefield.position = HIT_SHAKE_OFFSETS[0]
+	_hit_shake_tween = battlefield.create_tween()
+	for i in range(1, HIT_SHAKE_OFFSETS.size()):
+		_hit_shake_tween.tween_interval(HIT_SHAKE_STEP)
+		_hit_shake_tween.tween_callback(battlefield.set_position.bind(HIT_SHAKE_OFFSETS[i]))
+
+
+func reset_hit_shake(battlefield: Node2D) -> void:
+	if _hit_shake_tween != null and _hit_shake_tween.is_valid():
+		_hit_shake_tween.kill()
+	_hit_shake_tween = null
+	battlefield.position = Vector2.ZERO
+
+
+## 白芒从受击点飞出。锚点缩放应用到每道白芒的形状，轨迹以战斗画面像素计算。
+func play_hit_sparks(anchor: Marker2D, critical := false) -> void:
+	clear_hit_sparks()
+	_hit_sparks = Node2D.new()
+	_hit_sparks.name = "HitSparks"
+	_hit_sparks.position = anchor.position
+	_hit_sparks.rotation = anchor.rotation
+	anchor.get_parent().add_child(_hit_sparks)
+
+	var duration := CRITICAL_SPARK_DURATION if critical else HIT_SPARK_DURATION
+	var shape := PackedVector2Array(CRITICAL_SPARK_SHAPE if critical else HIT_SPARK_SHAPE)
+	var tween := _hit_sparks.create_tween().set_parallel()
+	for end_position: Vector2 in HIT_SPARK_FLIGHTS:
+		var spark := Polygon2D.new()
+		spark.polygon = shape
+		spark.color = Color.WHITE
+		spark.scale = anchor.scale.abs()
+		spark.rotation = end_position.angle()
+		_hit_sparks.add_child(spark)
+		tween.tween_property(spark, "position", end_position, duration) \
+			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+	tween.tween_property(_hit_sparks, "modulate:a", 0.0, duration - HIT_SPARK_HOLD) \
+		.set_delay(HIT_SPARK_HOLD)
+	tween.chain().tween_callback(_hit_sparks.queue_free)
+
+
+func clear_hit_sparks() -> void:
+	if is_instance_valid(_hit_sparks):
+		_hit_sparks.hide()
+		_hit_sparks.queue_free()
+	_hit_sparks = null
+
 
 func show_skill_caption(parent: Node2D, sprite: Node2D, caption: String, color: Color) -> void:
 	var position := sprite.global_position - Vector2(0, 24)
@@ -98,7 +171,8 @@ func play_boss_defeat_fx(parent: Node2D, sprite: AnimatedSprite2D) -> void:
 
 
 ## 播放法杖治愈特写（神职人员举杖施法 -> 治愈光环升腾 -> 同伴生命回复）
-func play_staff_heal(ba: Node2D, caster: Unit, target: Unit, staff: Weapon, heal_amount: int) -> void:
+func play_staff_heal(ba: Node2D, caster: Unit, target: Unit, staff: Weapon, heal_amount: int,
+		caster_terrain := "", target_terrain := "") -> void:
 	ba.player_unit = caster
 	ba.enemy_unit = target
 	ba.player_display_hp = caster.hp
@@ -112,20 +186,23 @@ func play_staff_heal(ba: Node2D, caster: Unit, target: Unit, staff: Weapon, heal
 	ba._setup_palette(ba.player_anim, caster.team)
 	ba._setup_palette(ba.enemy_anim, target.team)
 
-	ba.back_ground.texture = ba.DEFAULT_BG
-	ba.player_terrain.texture = ba.DEFAULT_TERRAIN
-	ba.enemy_terrain.texture = ba.DEFAULT_TERRAIN
+	if ba.has_method("prepare_weather_stage"):
+		var bg_t := target_terrain if not target_terrain.is_empty() else caster_terrain
+		ba.prepare_weather_stage(bg_t, caster_terrain, target_terrain)
+	else:
+		ba.back_ground.texture = ba.DEFAULT_BG
+		ba.player_terrain.texture = ba.DEFAULT_TERRAIN
+		ba.enemy_terrain.texture = ba.DEFAULT_TERRAIN
 	await ba.get_tree().create_timer(ba.INTRO_DELAY).timeout
 
-	# 1. 施法者播放 staff 动作
-	if ba.player_anim.sprite_frames != null and ba.player_anim.sprite_frames.has_animation(&"staff"):
-		ba.player_anim.animation = &"staff"
-		ba.player_anim.frame = 0
-		ba.player_anim.play()
-	elif ba.player_anim.sprite_frames != null and ba.player_anim.sprite_frames.has_animation(&"magic_start"):
-		ba.player_anim.animation = &"magic_start"
-		ba.player_anim.frame = 0
-		ba.player_anim.play()
+	# 1. 播放举杖动作及对应的准备音效。
+	var action := Actions.resolve(ba.player_anim.sprite_frames, "staff")
+	if action == &"":
+		action = Actions.resolve(ba.player_anim.sprite_frames, "magic_start")
+	if action != &"":
+		ba.player_anim.play(action)
+		ba.player_anim.set_frame_and_progress(0, 0.0)
+		ACTION_AUDIO.play(ba.action_audio_player, ba.player_anim)
 
 	COMBAT_AUDIO.play_staff(staff)
 	# 2. 目标处播放治愈光效（目标在右侧，需水平翻转对齐目标同伴脚下）
@@ -156,7 +233,8 @@ func play_staff_heal(ba: Node2D, caster: Unit, target: Unit, staff: Weapon, heal
 
 
 ## 播放舞者/诗人跳舞再动特写（舞姿翩跹 -> 灵光微闪 -> 唤醒同伴再次行动）
-func play_dance_refresh(ba: Node2D, dancer: Unit, target: Unit, _action_label: String) -> void:
+func play_dance_refresh(ba: Node2D, dancer: Unit, target: Unit, _action_label: String,
+		dancer_terrain := "", target_terrain := "") -> void:
 	ba.player_unit = dancer
 	ba.enemy_unit = target
 	ba.player_display_hp = dancer.hp
@@ -170,21 +248,27 @@ func play_dance_refresh(ba: Node2D, dancer: Unit, target: Unit, _action_label: S
 	ba._setup_palette(ba.player_anim, dancer.team)
 	ba._setup_palette(ba.enemy_anim, target.team)
 
-	ba.back_ground.texture = ba.DEFAULT_BG
-	ba.player_terrain.texture = ba.DEFAULT_TERRAIN
-	ba.enemy_terrain.texture = ba.DEFAULT_TERRAIN
+	if ba.has_method("prepare_weather_stage"):
+		var bg_t := target_terrain if not target_terrain.is_empty() else dancer_terrain
+		ba.prepare_weather_stage(bg_t, dancer_terrain, target_terrain)
+	else:
+		ba.back_ground.texture = ba.DEFAULT_BG
+		ba.player_terrain.texture = ba.DEFAULT_TERRAIN
+		ba.enemy_terrain.texture = ba.DEFAULT_TERRAIN
 	await ba.get_tree().create_timer(ba.INTRO_DELAY).timeout
 
-	AudioManager.play_se(AudioCatalog.SE_DANCE)
-	var anim := &"refresh"
-	if ba.player_anim.sprite_frames != null:
-		if ba.player_anim.sprite_frames.has_animation(&"dance"):
-			anim = &"dance"
-		elif ba.player_anim.sprite_frames.has_animation(&"play"):
-			anim = &"play"
-		ba.player_anim.animation = anim
-		ba.player_anim.frame = 0
-		ba.player_anim.play()
+	var frames: SpriteFrames = ba.player_anim.sprite_frames
+	var action := Actions.resolve(frames, "refresh")
+	if action == &"":
+		for legacy_name in ["dance", "play"]:
+			action = Actions.resolve(frames, legacy_name)
+			if action != &"":
+				break
+	if action != &"":
+		ba.player_anim.play(action)
+		ba.player_anim.set_frame_and_progress(0, 0.0)
+	if action == &"" or not ACTION_AUDIO.play(ba.action_audio_player, ba.player_anim):
+		AudioManager.play_se(AudioCatalog.SE_DANCE)
 
 	ba._flash_white(ba.enemy_anim, 2)
 

@@ -1,5 +1,7 @@
 extends RefCounted
 
+## 集中声明终章前段的地图控制点、行动名称和目标检查所需的进度标记。
+
 const ACTIONS := {
 	7: [{ "cell": Vector2i(19, 3), "command": "调查", "flag": "ledger", "section": "水册夹页" }],
 	8: [

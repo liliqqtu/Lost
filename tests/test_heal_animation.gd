@@ -1,5 +1,7 @@
 extends SceneTree
 
+## 独立核对治疗法杖特效的帧数、纹理和循环设置。
+
 func _init() -> void:
 	print("--- Running Test: Heal Magic Frames ---")
 	var frames: SpriteFrames = load("res://data/battle_animation_tres/Magic_frames.tres")

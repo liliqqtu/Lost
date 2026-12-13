@@ -1,5 +1,7 @@
 extends RefCounted
 
+## 管理证人会合、开门与撤离。记录每位证人的进度，并在通关时把结果带入后续剧情。
+
 const ROSTER := preload("res://scene/level/chapter_roster.gd")
 const RELICS := preload("res://scene/level/quarry_relics.gd")
 const MINGJIE := "res://data/items/weapon_mingjie.tres"
@@ -44,6 +46,7 @@ func command_at(actor: Unit) -> String:
 			return ROUTES[flag].command
 	return ""
 
+## 记录接应或开门进度，后续回合使用开通的路线推进友军。
 func perform_command(actor: Unit, _command: String) -> void:
 	for flag in ROUTES:
 		var route: Dictionary = ROUTES[flag]
@@ -61,6 +64,7 @@ func restore_progress() -> void:
 	if rules.progress.get("east_open", false):
 		_open_gate()
 
+## 达宁首次加入时补齐单位和鸣戒，并记录跨章加入标记。
 func prepare_chapter_clear() -> void:
 	if level.story_flags.get("daning_joined", false):
 		return
@@ -84,6 +88,7 @@ func prepare_chapter_clear() -> void:
 func handle_ai(actor: Unit) -> bool:
 	return actor.unit_id in [&"witness_group", &"guard_group"]
 
+## 推进已开通路线上的护送对象，抵达出口后登记撤离。
 func end_round(_turn: int) -> void:
 	for flag in ROUTES:
 		if not rules.progress.get(flag, false):

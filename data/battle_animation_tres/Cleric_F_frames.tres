@@ -76,6 +76,9 @@ animations = [{
 }, {
 "duration": 3.0,
 "texture": ExtResource("8_staff_Staff_007_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_staff_Staff_008_png")
 }],
 "loop": 0,
 "name": &"staff_dodge",

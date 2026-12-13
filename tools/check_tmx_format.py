@@ -1,3 +1,5 @@
+# 读取几张参考 TMX 的首个瓦片层，打印数据编码和压缩属性。
+
 import xml.etree.ElementTree as ET
 from pathlib import Path
 MAPS_DIR = Path(r"E:\Dream\资源\FE-Repo-main\FE-Repo-main\Maps")

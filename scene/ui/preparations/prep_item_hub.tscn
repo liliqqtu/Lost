@@ -1,0 +1,524 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scene/ui/preparations/prep_item_hub.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://pnhe6gwc8isv" path="res://scene/ui/itemsbox.tscn" id="2_box"]
+[ext_resource type="PackedScene" uid="uid://cxeysdmy7sp7k" path="res://scene/ui/itemrow.tscn" id="3_itemrow"]
+[ext_resource type="PackedScene" uid="uid://hkvgn16en2gw" path="res://scene/ui/cursorhand.tscn" id="4_cursor"]
+[ext_resource type="PackedScene" path="res://scene/ui/preparations/prep_item_list.tscn" id="5_list"]
+[ext_resource type="Texture2D" path="res://assets/graphics/UI/preparations/prep_highlight_pill.png" id="6_pill"]
+[ext_resource type="Texture2D" path="res://assets/graphics/UI/preparations/prep_scroll_track.png" id="7_scroll"]
+[ext_resource type="Shader" uid="uid://ki7745dtojgg" path="res://data/shader/UnitShader.gdshader" id="8_unit_shader"]
+
+[sub_resource type="LabelSettings" id="LS_White9"]
+line_spacing = 0.0
+font_size = 9
+font_color = Color(0.98, 0.98, 0.96, 1)
+outline_size = 3
+outline_color = Color(0.08, 0.08, 0.14, 1)
+
+[sub_resource type="LabelSettings" id="LS_Gold8"]
+line_spacing = 0.0
+font_size = 8
+font_color = Color(1, 0.94, 0.45, 1)
+outline_size = 3
+outline_color = Color(0.08, 0.08, 0.14, 1)
+
+[sub_resource type="LabelSettings" id="LS_Gold7"]
+line_spacing = 0.0
+font_size = 7
+font_color = Color(1, 0.94, 0.45, 1)
+outline_size = 3
+outline_color = Color(0.08, 0.08, 0.14, 1)
+
+[sub_resource type="LabelSettings" id="LS_Toast"]
+line_spacing = 0.0
+font_size = 8
+font_color = Color(1, 0.94, 0.45, 1)
+outline_size = 4
+outline_color = Color(0.08, 0.08, 0.14, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_unit"]
+shader = ExtResource("8_unit_shader")
+shader_parameter/team = 0
+shader_parameter/grayscale = false
+shader_parameter/red_tint = false
+shader_parameter/remove_background = true
+
+[node name="PrepItemHub" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 240.0
+offset_bottom = 160.0
+script = ExtResource("1_script")
+
+[node name="TopBox" parent="." instance=ExtResource("2_box")]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 236.0
+offset_bottom = 76.0
+
+[node name="Highlight" type="TextureRect" parent="TopBox"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 26.0
+offset_top = 16.0
+offset_right = 84.0
+offset_bottom = 27.0
+mouse_filter = 2
+texture = ExtResource("6_pill")
+expand_mode = 1
+
+[node name="Slots" type="Control" parent="TopBox"]
+anchors_preset = 0
+offset_right = 232.0
+offset_bottom = 74.0
+mouse_filter = 2
+
+[node name="Slot0" type="Control" parent="TopBox/Slots"]
+anchors_preset = 0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 80.0
+offset_bottom = 30.0
+
+[node name="Sprite" type="AnimatedSprite2D" parent="TopBox/Slots/Slot0"]
+texture_filter = 1
+material = SubResource("ShaderMaterial_unit")
+position = Vector2(8, 9)
+
+[node name="NameLabel" type="Label" parent="TopBox/Slots/Slot0"]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 1.0
+offset_right = 67.0
+offset_bottom = 15.0
+label_settings = SubResource("LS_White9")
+vertical_alignment = 1
+
+[node name="Slot1" type="Control" parent="TopBox/Slots"]
+anchors_preset = 0
+offset_left = 82.0
+offset_top = 12.0
+offset_right = 150.0
+offset_bottom = 30.0
+
+[node name="Sprite" type="AnimatedSprite2D" parent="TopBox/Slots/Slot1"]
+texture_filter = 1
+material = SubResource("ShaderMaterial_unit")
+position = Vector2(8, 9)
+
+[node name="NameLabel" type="Label" parent="TopBox/Slots/Slot1"]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 1.0
+offset_right = 67.0
+offset_bottom = 15.0
+label_settings = SubResource("LS_White9")
+vertical_alignment = 1
+
+[node name="Slot2" type="Control" parent="TopBox/Slots"]
+anchors_preset = 0
+offset_left = 152.0
+offset_top = 12.0
+offset_right = 220.0
+offset_bottom = 30.0
+
+[node name="Sprite" type="AnimatedSprite2D" parent="TopBox/Slots/Slot2"]
+texture_filter = 1
+material = SubResource("ShaderMaterial_unit")
+position = Vector2(8, 9)
+
+[node name="NameLabel" type="Label" parent="TopBox/Slots/Slot2"]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 1.0
+offset_right = 67.0
+offset_bottom = 15.0
+label_settings = SubResource("LS_White9")
+vertical_alignment = 1
+
+[node name="Slot3" type="Control" parent="TopBox/Slots"]
+anchors_preset = 0
+offset_left = 12.0
+offset_top = 31.0
+offset_right = 80.0
+offset_bottom = 49.0
+
+[node name="Sprite" type="AnimatedSprite2D" parent="TopBox/Slots/Slot3"]
+texture_filter = 1
+material = SubResource("ShaderMaterial_unit")
+position = Vector2(8, 9)
+
+[node name="NameLabel" type="Label" parent="TopBox/Slots/Slot3"]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 1.0
+offset_right = 67.0
+offset_bottom = 15.0
+label_settings = SubResource("LS_White9")
+vertical_alignment = 1
+
+[node name="Slot4" type="Control" parent="TopBox/Slots"]
+anchors_preset = 0
+offset_left = 82.0
+offset_top = 31.0
+offset_right = 150.0
+offset_bottom = 49.0
+
+[node name="Sprite" type="AnimatedSprite2D" parent="TopBox/Slots/Slot4"]
+texture_filter = 1
+material = SubResource("ShaderMaterial_unit")
+position = Vector2(8, 9)
+
+[node name="NameLabel" type="Label" parent="TopBox/Slots/Slot4"]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 1.0
+offset_right = 67.0
+offset_bottom = 15.0
+label_settings = SubResource("LS_White9")
+vertical_alignment = 1
+
+[node name="Slot5" type="Control" parent="TopBox/Slots"]
+anchors_preset = 0
+offset_left = 152.0
+offset_top = 31.0
+offset_right = 220.0
+offset_bottom = 49.0
+
+[node name="Sprite" type="AnimatedSprite2D" parent="TopBox/Slots/Slot5"]
+texture_filter = 1
+material = SubResource("ShaderMaterial_unit")
+position = Vector2(8, 9)
+
+[node name="NameLabel" type="Label" parent="TopBox/Slots/Slot5"]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 1.0
+offset_right = 67.0
+offset_bottom = 15.0
+label_settings = SubResource("LS_White9")
+vertical_alignment = 1
+
+[node name="Slot6" type="Control" parent="TopBox/Slots"]
+anchors_preset = 0
+offset_left = 12.0
+offset_top = 50.0
+offset_right = 80.0
+offset_bottom = 68.0
+
+[node name="Sprite" type="AnimatedSprite2D" parent="TopBox/Slots/Slot6"]
+texture_filter = 1
+material = SubResource("ShaderMaterial_unit")
+position = Vector2(8, 9)
+
+[node name="NameLabel" type="Label" parent="TopBox/Slots/Slot6"]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 1.0
+offset_right = 67.0
+offset_bottom = 15.0
+label_settings = SubResource("LS_White9")
+vertical_alignment = 1
+
+[node name="Slot7" type="Control" parent="TopBox/Slots"]
+anchors_preset = 0
+offset_left = 82.0
+offset_top = 50.0
+offset_right = 150.0
+offset_bottom = 68.0
+
+[node name="Sprite" type="AnimatedSprite2D" parent="TopBox/Slots/Slot7"]
+texture_filter = 1
+material = SubResource("ShaderMaterial_unit")
+position = Vector2(8, 9)
+
+[node name="NameLabel" type="Label" parent="TopBox/Slots/Slot7"]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 1.0
+offset_right = 67.0
+offset_bottom = 15.0
+label_settings = SubResource("LS_White9")
+vertical_alignment = 1
+
+[node name="Slot8" type="Control" parent="TopBox/Slots"]
+anchors_preset = 0
+offset_left = 152.0
+offset_top = 50.0
+offset_right = 220.0
+offset_bottom = 68.0
+
+[node name="Sprite" type="AnimatedSprite2D" parent="TopBox/Slots/Slot8"]
+texture_filter = 1
+material = SubResource("ShaderMaterial_unit")
+position = Vector2(8, 9)
+
+[node name="NameLabel" type="Label" parent="TopBox/Slots/Slot8"]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 1.0
+offset_right = 67.0
+offset_bottom = 15.0
+label_settings = SubResource("LS_White9")
+vertical_alignment = 1
+
+[node name="ScrollTrack" type="NinePatchRect" parent="TopBox"]
+layout_mode = 0
+offset_left = 223.0
+offset_top = 10.0
+offset_right = 228.0
+offset_bottom = 66.0
+texture = ExtResource("7_scroll")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
+
+[node name="ScrollThumb" type="NinePatchRect" parent="TopBox"]
+modulate = Color(1, 0.94, 0.45, 1)
+layout_mode = 0
+offset_left = 223.0
+offset_top = 11.0
+offset_right = 228.0
+offset_bottom = 33.0
+texture = ExtResource("7_scroll")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
+
+[node name="BagBox" parent="." instance=ExtResource("2_box")]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 76.0
+offset_right = 118.0
+offset_bottom = 158.0
+
+[node name="Portrait" type="TextureRect" parent="BagBox"]
+modulate = Color(1, 1, 1, 0.25)
+texture_filter = 1
+layout_mode = 0
+offset_left = 66.0
+offset_top = 24.0
+offset_right = 108.0
+offset_bottom = 66.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BagNameLabel" type="Label" parent="BagBox"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 6.0
+offset_right = 108.0
+offset_bottom = 18.0
+label_settings = SubResource("LS_Gold8")
+vertical_alignment = 1
+
+[node name="BagRows" type="Control" parent="BagBox"]
+anchors_preset = 0
+offset_right = 114.0
+offset_bottom = 82.0
+
+[node name="BagRow0" parent="BagBox/BagRows" instance=ExtResource("3_itemrow")]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 18.0
+offset_right = 106.0
+offset_bottom = 30.0
+
+[node name="BagRow1" parent="BagBox/BagRows" instance=ExtResource("3_itemrow")]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 30.0
+offset_right = 106.0
+offset_bottom = 42.0
+
+[node name="BagRow2" parent="BagBox/BagRows" instance=ExtResource("3_itemrow")]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 42.0
+offset_right = 106.0
+offset_bottom = 54.0
+
+[node name="BagRow3" parent="BagBox/BagRows" instance=ExtResource("3_itemrow")]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 54.0
+offset_right = 106.0
+offset_bottom = 66.0
+
+[node name="BagRow4" parent="BagBox/BagRows" instance=ExtResource("3_itemrow")]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 66.0
+offset_right = 106.0
+offset_bottom = 78.0
+
+[node name="PromptPanel" parent="." instance=ExtResource("2_box")]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 77.0
+offset_right = 236.0
+offset_bottom = 126.0
+
+[node name="PromptLabel" type="Label" parent="PromptPanel"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 106.0
+offset_bottom = 40.0
+text = "请选择人物"
+label_settings = SubResource("LS_White9")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ActionPanel" parent="." instance=ExtResource("2_box")]
+visible = false
+layout_mode = 0
+offset_left = 120.0
+offset_top = 76.0
+offset_right = 236.0
+offset_bottom = 128.0
+
+[node name="ActionHighlight" type="TextureRect" parent="ActionPanel"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 14.0
+offset_top = 11.0
+offset_right = 54.0
+offset_bottom = 22.0
+mouse_filter = 2
+texture = ExtResource("6_pill")
+expand_mode = 1
+
+[node name="Actions" type="Control" parent="ActionPanel"]
+anchors_preset = 0
+offset_right = 116.0
+offset_bottom = 52.0
+
+[node name="Action0" type="Label" parent="ActionPanel/Actions"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 8.0
+offset_right = 58.0
+offset_bottom = 21.0
+text = "交换"
+label_settings = SubResource("LS_White9")
+vertical_alignment = 1
+
+[node name="Action1" type="Label" parent="ActionPanel/Actions"]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 8.0
+offset_right = 104.0
+offset_bottom = 21.0
+text = "列表"
+label_settings = SubResource("LS_White9")
+vertical_alignment = 1
+
+[node name="Action2" type="Label" parent="ActionPanel/Actions"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 21.0
+offset_right = 58.0
+offset_bottom = 34.0
+text = "使用"
+label_settings = SubResource("LS_White9")
+vertical_alignment = 1
+
+[node name="Action3" type="Label" parent="ActionPanel/Actions"]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 21.0
+offset_right = 104.0
+offset_bottom = 34.0
+text = "全寄存"
+label_settings = SubResource("LS_White9")
+vertical_alignment = 1
+
+[node name="Action4" type="Label" parent="ActionPanel/Actions"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 34.0
+offset_right = 58.0
+offset_bottom = 47.0
+text = "运输队"
+label_settings = SubResource("LS_White9")
+vertical_alignment = 1
+
+[node name="Action5" type="Label" parent="ActionPanel/Actions"]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 34.0
+offset_right = 104.0
+offset_bottom = 47.0
+text = "武器店"
+label_settings = SubResource("LS_White9")
+vertical_alignment = 1
+
+[node name="RHintLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 118.0
+offset_top = 137.0
+offset_right = 156.0
+offset_bottom = 153.0
+text = "R:说明"
+label_settings = SubResource("LS_Gold8")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FundsBox" parent="." instance=ExtResource("2_box")]
+layout_mode = 0
+offset_left = 156.0
+offset_top = 129.0
+offset_right = 236.0
+offset_bottom = 158.0
+
+[node name="FundsTitle" type="Label" parent="FundsBox"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 4.0
+offset_right = 54.0
+offset_bottom = 14.0
+text = "FUNDS"
+label_settings = SubResource("LS_Gold7")
+vertical_alignment = 1
+
+[node name="FundsLabel" type="Label" parent="FundsBox"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 11.0
+offset_right = 74.0
+offset_bottom = 24.0
+text = "0 G"
+label_settings = SubResource("LS_White9")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Cursor" parent="." instance=ExtResource("4_cursor")]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 16.0
+offset_right = 23.0
+offset_bottom = 32.0
+mouse_filter = 2
+
+[node name="ToastLabel" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 118.0
+offset_top = 63.0
+offset_right = 236.0
+offset_bottom = 76.0
+label_settings = SubResource("LS_Toast")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ToastTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="ItemList" parent="." instance=ExtResource("5_list")]
+layout_mode = 0

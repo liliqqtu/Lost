@@ -1,3 +1,5 @@
+# 查看 FEBuilder ROM 类型的公开实例构造器和方法签名。
+
 $bytes = [System.IO.File]::ReadAllBytes("E:\FFB\FEBuilderGBA.exe")
 $asm = [System.Reflection.Assembly]::Load($bytes)
 

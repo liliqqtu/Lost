@@ -1,5 +1,7 @@
 extends RefCounted
 
+## 保存「存锋」在一场交战内的触发状态。主动剑击命中后，承受下一次满足条件的反击时消耗保护。
+
 const DAMAGE_REDUCTION := 3
 const SKILL_ID := &"keep_edge"
 

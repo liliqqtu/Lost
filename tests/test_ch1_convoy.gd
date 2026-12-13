@@ -1,6 +1,7 @@
 extends "res://tests/test_case.gd"
 
 const SNAPSHOT := preload("res://scripts/campaign_snapshot.gd")
+const ROSTER := preload("res://scene/level/chapter_roster.gd")
 const LEVEL_1 := preload("res://scene/level/level_1/level_1.tscn")
 
 class QuietCh1 extends "res://scene/level/level_1/level_1.gd":
@@ -44,8 +45,10 @@ func _test_convoy_spawn_ai_and_turn1_safety() -> void:
 	for key in ["车折在坡底", "车队出谷/共同对白", "车队出谷/车队完好", "车队出谷/车队受损", "车队出谷/车队离去"]:
 		check(not level.story.collect([key]).get("lines", []).is_empty(), "story key %s has lines" % key)
 
-	var expected_cells := {"convoy_a": Vector2i(9, 5), "convoy_b": Vector2i(9, 6), "convoy_c": Vector2i(9, 7)}
-	for id: String in expected_cells.keys():
+	var preview := LEVEL_1.instantiate()
+	var expected_cells := ROSTER.read_scene_cells(preview.get_node("Units"))
+	preview.free()
+	for id: String in ["convoy_a", "convoy_b", "convoy_c"]:
 		var wagon: Unit = rules.unit(id)
 		check(wagon != null and wagon.team == 2 and wagon.cell == expected_cells[id] and wagon.move == 0,
 			"%s spawns at %s as stationary green ally" % [id, expected_cells[id]])
@@ -81,14 +84,25 @@ func _test_convoy_spawn_ai_and_turn1_safety() -> void:
 	var reyn: Unit = rules.unit("reyn")
 	reyn.cell = Vector2i(6, 2)
 	reyn.position = Vector2(reyn.cell) * Global.TILE_SIZE
+	# Clear escort guards for this isolated fixture so enemies test direct wagon targeting cleanly.
+	for guard_id in ["garr", "soldier_b", "soldier_c", "soldier_d"]:
+		var guard: Unit = rules.unit(guard_id)
+		if guard != null:
+			bm.remove_unit(guard)
 	var soldier := level.units_node.get_node("Enemy/SoldierA") as Unit
 	soldier.skl = 50
 	var b1 := level.units_node.get_node("Enemy/Bandit1") as Unit
 	b1.cell = Vector2i(10, 6)
 	b1.position = Vector2(b1.cell) * Global.TILE_SIZE
+	b1.ai_mode = Unit.AIMode.HOLD
 	b1.skl = 50
 	var c_b: Unit = rules.unit("convoy_b")
 	var c_c: Unit = rules.unit("convoy_c")
+	# 用固定的接战阵形检查 AI，出场格已在上面从场景单独验证。
+	c_b.cell = Vector2i(9, 6)
+	c_b.position = Vector2(c_b.cell) * Global.TILE_SIZE
+	c_c.cell = Vector2i(9, 7)
+	c_c.position = Vector2(c_c.cell) * Global.TILE_SIZE
 	await bm.phases._execute_enemy_action(soldier)
 	await bm.phases._execute_enemy_action(b1)
 	check(c_c.hp < c_c.max_hp and c_b.hp < c_b.max_hp,

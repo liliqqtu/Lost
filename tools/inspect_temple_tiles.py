@@ -1,3 +1,5 @@
+# 按红色像素数量筛出神殿图集中的候选地毯瓦片，供人工定位。
+
 from PIL import Image
 from pathlib import Path
 

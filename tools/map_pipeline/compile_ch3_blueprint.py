@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
+import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from PIL import Image, ImageDraw
@@ -11,6 +11,9 @@ from PIL import Image, ImageDraw
 from tmx_io import extract_stamps, load_tsx_info, render_tmx_preview, write_tmx
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools"))
+from level_audit_data import get_layout, load_chapters  # noqa: E402
+
 MOUNTAIN_DIR = Path(r"E:\Dream\资源\FE-Repo-main\FE-Repo-main\Maps\Partials & Unformatted\Mountain Partials {NICKT}")
 BLANK_TIDS = {15 * 32 + 0, 12 * 32 + 1, 15 * 32 + 1, 12 * 32 + 2, 11 * 32 + 3}
 DEFAULT_TSX = ROOT / "tools/tiled/FE8_Abandoned_temple.tsx"
@@ -205,14 +208,11 @@ def _render_debug(out_tmx: Path, preview: Path, tsx: dict, out_gids: list[int], 
             if x % 2 == 0 and y % 2 == 0:
                 draw.text((x0 + 1, y0 + 1), f"{x},{y}", fill=(255, 255, 255, 160))
 
-    layouts_text = (ROOT / "scene/level/chapter_layouts.gd").read_text(encoding="utf-8")
-    sec = re.search(r"\n\s*3:\s*\[(.*?)(?=\n\s*\],)", layouts_text, re.S)
-    if sec:
-        colors = {0: (60, 150, 255, 230), 1: (255, 65, 65, 230), 2: (70, 220, 90, 230)}
-        for uid, sx, sy, team in re.findall(r'\["([^"]+)",\s*(\d+),\s*(\d+),\s*([012])', sec.group(1)):
-            cx, cy = int(sx) * 32 + 16, int(sy) * 32 + 16
-            draw.ellipse([cx - 8, cy - 8, cx + 8, cy + 8], fill=colors[int(team)], outline=(255, 255, 255, 255))
-            draw.text((cx - 12, cy + 8), uid[:6], fill=(255, 255, 180, 255))
+    colors = {0: (60, 150, 255, 230), 1: (255, 65, 65, 230), 2: (70, 220, 90, 230)}
+    for uid, sx, sy, team, _ in get_layout(load_chapters(), 3, hard=True):
+        cx, cy = sx * 32 + 16, sy * 32 + 16
+        draw.ellipse([cx - 8, cy - 8, cx + 8, cy + 8], fill=colors[team], outline=(255, 255, 255, 255))
+        draw.text((cx - 12, cy + 8), uid[:6], fill=(255, 255, 180, 255))
 
     for ex, ey, lbl in [(5, 7, "annex"), (4, 9, "ladder"), (4, 10, "LEDGE"), (13, 3, "gate"), (13, 2, "GATE"), (2, 13, "EXIT")]:
         x0, y0 = ex * 32 + 2, ey * 32 + 2

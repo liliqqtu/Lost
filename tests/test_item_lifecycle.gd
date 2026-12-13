@@ -143,8 +143,38 @@ func _ready() -> void:
 	assert(u8.current_weapon == bow8, "[场景八] current_weapon = 弓")
 	print("场景八 通过：换装 → 攻击扣耐久 → 损坏 → 自动切换其他武器")
 
+	_check_trade()
 	print("===== P0-2 物品生命周期全部测试通过 =====")
 	quit()
+
+
+## 满包拒绝、同包排序、满包互换及空槽转移均保持原物品实例。
+func _check_trade() -> void:
+	var source := _make_unit("甲")
+	var target := _make_unit("乙")
+	for index in Unit.BAG_LIMIT:
+		source.add_item(_make_weapon("甲%d" % index))
+		target.add_item(_make_weapon("乙%d" % index))
+	var first := source.inventory[0]
+	var second := target.inventory[0]
+	source.equip_item(first)
+	target.equip_item(second)
+	var before := source.inventory.duplicate()
+	var other_before := target.inventory.duplicate()
+	assert(not source.trade_item_at(0, target))
+	assert(not source.trade_item_at(0, target, Unit.BAG_LIMIT))
+	assert(source.inventory == before and target.inventory == other_before)
+	assert(source.current_weapon == first and target.current_weapon == second)
+	assert(source.trade_item_at(0, source, 2))
+	assert(source.inventory[2] == first and source.current_weapon == first)
+	assert(source.trade_item_at(2, target, 0))
+	assert(source.inventory[2] == second and target.inventory[0] == first)
+	assert(source.current_weapon == null and target.current_weapon == null)
+	target.remove_item_at(1)
+	source.equip_item(second)
+	assert(source.trade_item_at(0, target))
+	assert(source.current_weapon == null and target.inventory.back() == second)
+	assert(source.inventory.size() == Unit.BAG_LIMIT - 1 and target.inventory.size() == Unit.BAG_LIMIT)
 
 
 ##"""构造测试 Unit（不入场景树，绕过 _ready/_own_inventory）"""

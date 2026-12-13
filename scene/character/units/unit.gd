@@ -152,17 +152,13 @@ var move_table := {
 func get_min_attack_range() -> int: return get_effective_min_range()
 func get_max_attack_range() -> int: return get_effective_max_range()
 
+## 与背包候选武器共用技能射程计算，保留空手的面板默认值。
 func get_effective_min_range() -> int:
-	var base: int = current_weapon.min_range if current_weapon else 1
-	for s in _all_skills():
-		base += s.min_range_delta
-	return maxi(base, 1)
+	return get_range_for_weapon(current_weapon).min
 
+## 取得当前装备的最大射程。
 func get_effective_max_range() -> int:
-	var base: int = current_weapon.max_range if current_weapon else 1
-	for s in _all_skills():
-		base += s.max_range_delta
-	return maxi(base, 1)
+	return get_range_for_weapon(current_weapon).max
 
 func get_weapon_ranges() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
@@ -176,9 +172,10 @@ func get_weapon_ranges() -> Array[Dictionary]:
 			result.append(ranges)
 	return result
 
+## 候选武器与当前武器都只按自身生效的技能修正。
 func get_range_for_weapon(weapon: Weapon) -> Dictionary:
-	var min_r := weapon.min_range
-	var max_r := weapon.max_range
+	var min_r := weapon.min_range if weapon != null else 1
+	var max_r := weapon.max_range if weapon != null else 1
 	for skill in get_skills_with_weapon(weapon):
 		min_r += skill.min_range_delta
 		max_r += skill.max_range_delta
@@ -220,7 +217,7 @@ func has_act_again_skill() -> bool:
 
 func get_effective_stat(stat_name: String, all_units: Array = []) -> int:
 	var val: int = get(stat_name) if stat_name in self else 0
-	if current_weapon != null and current_weapon.has_method("get_stat_bonus"):
+	if current_weapon != null:
 		val += current_weapon.get_stat_bonus(stat_name)
 	for s in get_all_active_skills():
 		if s != null and s.aura_range == 0:
@@ -256,14 +253,15 @@ func reset_turn_state() -> void:
 	relentless_advance_triggered_this_turn = false
 	remove_grayscale()
 
+## 两种再移动同时生效时，全行动触发优先。
 func get_canto_trigger() -> Skill.SkillTrigger:
-	for s in _all_skills():
-		if s.trigger == Skill.SkillTrigger.POST_ACTION_ALL:
-			return Skill.SkillTrigger.POST_ACTION_ALL
-	for s in _all_skills():
-		if s.trigger == Skill.SkillTrigger.POST_ACTION_NO_ATTACK:
-			return Skill.SkillTrigger.POST_ACTION_NO_ATTACK
-	return Skill.SkillTrigger.PASSIVE
+	var trigger := Skill.SkillTrigger.PASSIVE
+	for skill in get_all_active_skills():
+		if skill.trigger == Skill.SkillTrigger.POST_ACTION_ALL:
+			return skill.trigger
+		if skill.trigger == Skill.SkillTrigger.POST_ACTION_NO_ATTACK:
+			trigger = skill.trigger
+	return trigger
 
 func can_canto_after_attack() -> bool: return get_canto_trigger() == Skill.SkillTrigger.POST_ACTION_ALL
 func can_canto_after_non_attack() -> bool:
@@ -365,19 +363,43 @@ func use_item(item: Item) -> bool:
 		inventory.erase(item)
 	return true
 
-func add_item(item: Item) -> bool:
+func add_item(item: Item, slot_index: int = -1) -> bool:
 	if item == null or inventory.size() >= BAG_LIMIT:
 		return false
-	inventory.append(item)
+	if slot_index < -1 or slot_index > inventory.size():
+		return false
+	inventory.insert(inventory.size() if slot_index == -1 else slot_index, item)
 	return true
 
-func remove_item(item: Item) -> bool:
-	if item == null or not inventory.has(item):
+## 整理背包不改变装备引用。跨包交换先检查双方，再一次性替换原槽位。
+## 目标槽为 -1 时转移到对方背包末尾，失败时保持两侧原顺序及装备。
+func trade_item_at(index: int, other: Unit, other_index: int = -1) -> bool:
+	if not is_instance_valid(other) or index < 0 or index >= inventory.size():
 		return false
-	inventory.erase(item)
-	if current_weapon == item:
-		current_weapon = null
+	var item := inventory[index]
+	if item == null or (other != self and other.inventory.has(item)):
+		return false
+	if other_index == -1:
+		if other == self or not other.add_item(item):
+			return false
+		return remove_item_at(index)
+	if other_index < 0 or other_index >= other.inventory.size():
+		return false
+	var received := other.inventory[other_index]
+	if received == null or (other != self and inventory.has(received)):
+		return false
+	inventory[index] = received
+	other.inventory[other_index] = item
+	if other != self:
+		if current_weapon == item:
+			current_weapon = null
+		if other.current_weapon == received:
+			other.current_weapon = null
 	return true
+
+## 移除指定物品并解除其装备绑定。
+func remove_item(item: Item) -> bool:
+	return item != null and remove_item_at(inventory.find(item))
 
 func remove_item_at(index: int) -> bool:
 	if index < 0 or index >= inventory.size():
@@ -412,17 +434,12 @@ func consume_weapon_durability() -> bool:
 	var broken := w.consume_durability()
 	if broken:
 		print("%s 的%s耐久耗尽，武器损坏！" % [unit_name, w.display_name])
-		inventory.erase(w)
-		current_weapon = null
+		break_current_weapon()
 	return broken
 
+## 折断时与寄存、交易共用卸装逻辑。
 func break_current_weapon() -> bool:
-	if current_weapon == null:
-		return false
-	var w := current_weapon
-	inventory.erase(w)
-	current_weapon = null
-	return true
+	return remove_item(current_weapon)
 
 func get_weapon_xp(type: int) -> int:
 	if not can_use_weapon(type):
@@ -480,3 +497,16 @@ func level_up(gains: Dictionary) -> void:
 
 func update_hp_bar() -> void:
 	MAP_HP_BAR.update(hp_bar, hp, max_hp)
+
+func set_map_sprite_frames(frames: SpriteFrames) -> void:
+	if frames == null or not has_node("MapSprite2D"): return
+	$MapSprite2D.sprite_frames = frames
+	play_idle_animation()
+	update_team_palette()
+
+func replace_personal_skill(old_id: StringName, new_skill: Skill) -> void:
+	for i in range(personal_skills.size() - 1, -1, -1):
+		if personal_skills[i] != null and personal_skills[i].skill_id == old_id:
+			personal_skills.remove_at(i)
+	if new_skill != null and not personal_skills.has(new_skill):
+		personal_skills.append(new_skill)

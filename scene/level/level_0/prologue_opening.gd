@@ -10,26 +10,26 @@ const TE_ENTER_PATH: Array[Vector2i] = [
 ]
 const ZAKA_RETREAT_PATH: Array[Vector2i] = [
 	Vector2i(-1, -2), Vector2i(0, -2), Vector2i(0, -1), Vector2i(0, 0),
-	Vector2i(0, 1), Vector2i(0, 2), Vector2i(0, 3), Vector2i(0, 4),
+	Vector2i(0, 1), Vector2i(0, 2), Vector2i(0, 3),
 ]
 const TE_FOREST_PATH: Array[Vector2i] = [
-	Vector2i(-2, -2), Vector2i(-2, -3), Vector2i(-2, -4), Vector2i(-2, -5), Vector2i(-2, -6),
+	Vector2i(-2, -2), Vector2i(-2, -3), Vector2i(-2, -4), Vector2i(-2, -5),
 ]
 const AMBUSH_SPAWNS := [
 	{
 		"name": "Bandit3",
 		"path": [
 			Vector2i(0, 6), Vector2i(0, 5), Vector2i(0, 4),
-			Vector2i(0, 3), Vector2i(1, 3), Vector2i(1, 2),
+			Vector2i(0, 3), Vector2i(1, 3),
 		],
 	},
 	{
 		"name": "Bandit2",
-		"path": [Vector2i(5, -2), Vector2i(4, -2), Vector2i(3, -2)],
+		"path": [Vector2i(5, -2), Vector2i(4, -2)],
 	},
 	{
 		"name": "BanditC",
-		"path": [Vector2i(-5, 3), Vector2i(-4, 3), Vector2i(-3, 3), Vector2i(-2, 3)],
+		"path": [Vector2i(-5, 3), Vector2i(-4, 3), Vector2i(-3, 3)],
 	},
 ]
 
@@ -48,6 +48,8 @@ static func play(level: Level, story: RefCounted) -> void:
 	if bm.cursor != null:
 		bm.cursor.set_process(false)
 
+	var te_cell := te.cell
+	var zaka_cell := zaka.cell
 	_place_unit(te, TE_ENTER_PATH[0])
 	_place_unit(zaka, Vector2i(-1, -2))
 	zaka.hide()
@@ -65,12 +67,12 @@ static func play(level: Level, story: RefCounted) -> void:
 	await _reveal_ambushers(level, bm)
 
 	bm.cutscene_focus = zaka
-	await _walk_path(zaka, ZAKA_RETREAT_PATH)
+	await _walk_to_spawn(level, zaka, ZAKA_RETREAT_PATH, zaka_cell)
 	await level.play_chapter_dialogue(story.collect(["驿站没点灯/饮药"]))
 	await _drink_vulnerary(bm, zaka)
 
 	bm.cutscene_focus = te
-	await _walk_path(te, TE_FOREST_PATH)
+	await _walk_to_spawn(level, te, TE_FOREST_PATH, te_cell)
 	await level.play_chapter_dialogue(story.collect(["驿站没点灯/北林"]))
 
 	bm.cutscene_focus = null
@@ -94,6 +96,21 @@ static func _walk_path(unit: Unit, path: Array) -> void:
 		_place_unit(unit, path.back())
 
 
+## 保留演出途经点，最后一段走向关卡场景配置的出场格。
+static func _walk_to_spawn(level: Level, unit: Unit, path: Array, cell: Vector2i) -> void:
+	var waypoint_index := path.find(cell)
+	if waypoint_index >= 0:
+		await _walk_path(unit, path.slice(0, waypoint_index + 1))
+		return
+	var route := path.duplicate()
+	var finish := Pathfinder.find_path(level.tile_map, route.back(), cell, unit.move_table, [])
+	route.append_array(finish.slice(1))
+	await _walk_path(unit, route)
+	if unit.cell != cell:
+		# 出场格也可能在演出路径无法步行到达的地形上。
+		_place_unit(unit, cell)
+
+
 static func _play_scripted_clash(level: Level, zaka: Unit, te: Unit) -> void:
 	var action := CUTSCENE_BATTLE.new()
 	action.attacker_unit = zaka
@@ -112,6 +129,7 @@ static func _reveal_ambushers(level: Level, bm: BattleManager) -> void:
 		if band == null:
 			continue
 		var path: Array = entry.path
+		var cell := band.cell
 		_place_unit(band, path[0])
 		band.modulate.a = 0.0
 		band.show()
@@ -119,7 +137,7 @@ static func _reveal_ambushers(level: Level, bm: BattleManager) -> void:
 		var tween := level.create_tween()
 		tween.tween_property(band, "modulate:a", 1.0, 0.22)
 		await tween.finished
-		await _walk_path(band, path)
+		await _walk_to_spawn(level, band, path, cell)
 		if not band in bm.units:
 			bm.add_unit(band)
 

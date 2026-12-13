@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="ClassData" format=3]
+[gd_resource type="Resource" script_class="ClassData" format=3 uid="uid://dlfofb1disq87"]
 
-[ext_resource type="Script" path="res://scripts/class_data.gd" id="1_class"]
-[ext_resource type="Texture2D" path="res://assets/graphics/Character Portrait/shuoen.png" id="2_portrait"]
-[ext_resource type="Script" path="res://scripts/skill.gd" id="3_skill"]
+[ext_resource type="Script" uid="uid://b7tgj14glu46f" path="res://scripts/class_data.gd" id="1_class"]
+[ext_resource type="Texture2D" uid="uid://bmelkoglaoyar" path="res://assets/graphics/Character Portrait/shuoen.png" id="2_portrait"]
+[ext_resource type="Script" uid="uid://ya11tcahbnio" path="res://scripts/skill.gd" id="3_skill"]
 [ext_resource type="Resource" path="res://data/skills/steady_bulwark.tres" id="4_bulwark"]
 [ext_resource type="Resource" uid="uid://caiceaff0001" path="res://data/affinity/ice.tres" id="5_affinity"]
 
@@ -18,18 +18,18 @@ job_info = "扼守白桥北岸与河滩木楔的重装枪兵。"
 class_card = SubResource("AtlasTexture_portrait")
 affinity = ExtResource("5_affinity")
 cap_hp = 56
-cap_str = 24
-cap_skl = 23
-cap_spd = 21
-cap_luk = 30
-cap_def_h = 25
-cap_res = 22
 growths_hp = 85
+cap_str = 24
 growths_str = 50
 growths_mag = 5
+cap_skl = 23
 growths_skl = 45
+cap_spd = 21
 growths_spd = 35
+cap_luk = 30
 growths_luk = 35
+cap_def_h = 25
 growths_def_h = 50
+cap_res = 22
 growths_res = 35
 skills = Array[ExtResource("3_skill")]([ExtResource("4_bulwark")])

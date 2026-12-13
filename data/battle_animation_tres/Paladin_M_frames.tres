@@ -609,6 +609,9 @@ animations = [
 }, {
 "duration": 3.0,
 "texture": ExtResource("49_sword_Sword_048_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_sword_Sword_049_png")
 }],
 "loop": false,
 "name": &"sword_dodge",
@@ -1182,6 +1185,9 @@ animations = [
 }, {
 "duration": 3.0,
 "texture": ExtResource("110_lance_Lance_058_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("111_lance_Lance_059_png")
 }],
 "loop": false,
 "name": &"lance_dodge",
@@ -1761,6 +1767,9 @@ animations = [
 }, {
 "duration": 3.0,
 "texture": ExtResource("168_axe_Axe_055_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("169_axe_Axe_056_png")
 }],
 "loop": false,
 "name": &"axe_dodge",

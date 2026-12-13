@@ -7,12 +7,16 @@ import base64
 import json
 import re
 import struct
+import sys
 from pathlib import Path
 from PIL import Image, ImageDraw
 from story_map_layouts import BUILDERS
 from story_map_tiles import Palette, NAMES
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools"))
+from level_audit_data import get_layout, load_chapters  # noqa: E402
+
 OUT = ROOT / "tests/.runtime_saves/map_redesign"
 ANCHORS = {2:[(8,11),(8,12),(7,13),(10,13)],
            3:[(5,7),(4,9),(5,6),(13,3),(2,13)],
@@ -20,20 +24,16 @@ ANCHORS = {2:[(8,11),(8,12),(7,13),(10,13)],
            6:[(19,14),(20,14)]}
 
 
-def spawn_cells(chapter):
-    text=(ROOT/"scene/level/chapter_layouts.gd").read_text(encoding="utf-8")
-    section=re.search(r"\n\s*"+str(chapter)+r": \[(.*?)(?=\n\s*\],)",text,re.S)[1]
-    return [(int(x),int(y)) for x,y in re.findall(r'\["[^"\n]+", (\d+), (\d+), [012]',section)]
-
-
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
     previews=[]
     report={}
+    chapters = load_chapters()
     for chapter,build in BUILDERS.items():
         board=build()
         palette=Palette(chapter)
-        for cell in spawn_cells(chapter)+ANCHORS[chapter]:
+        spawns = [(x, y) for _, x, y, _, _ in get_layout(chapters, chapter, hard=True)]
+        for cell in spawns + ANCHORS[chapter]:
             kind=board.cells[cell]
             if kind in ("wall","side","peak","mountain","trees","column") or isinstance(kind,tuple):
                 raise ValueError(f"Blocked authored spawn/event in chapter {chapter}: {cell} {kind}")
@@ -67,7 +67,7 @@ def main():
         image.resize((board.width*64,board.height*64),Image.Resampling.NEAREST).save(OUT/f"level_{chapter}_4x.png")
         previews.append((chapter,image))
         report[str(chapter)]={"size":[board.width,board.height],"textures":palette.textures,
-                              "spawns":spawn_cells(chapter),"events":ANCHORS[chapter]}
+                              "spawns":spawns,"events":ANCHORS[chapter]}
     overview=Image.new("RGB",(1400,1800),"#202630")
     d=ImageDraw.Draw(overview)
     labels={2:"Flower chapel / courtyard + ward",3:"Ruined shrine / annex + mountain gate",

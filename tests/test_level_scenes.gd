@@ -6,6 +6,10 @@ const LAYOUTS := preload("res://scene/level/chapter_layouts.gd")
 const ROSTER := preload("res://scene/level/chapter_roster.gd")
 const ARCHETYPES := preload("res://scene/level/enemy_archetypes.gd")
 
+class QuietChapter extends "res://scene/level/level_1/level_1.gd":
+	func _start_level_flow() -> void:
+		pass
+
 var failures := 0
 
 
@@ -18,6 +22,7 @@ func check(condition: bool, message: String) -> void:
 func _ready() -> void:
 	for ch in LAYOUTS.CHAPTERS:
 		_verify_chapter_scene(ch)
+	_verify_runtime_positions()
 	print("LEVEL_SCENES: %d failures" % failures)
 	quit(1 if failures else 0)
 
@@ -37,6 +42,7 @@ func _verify_chapter_scene(ch: int) -> void:
 	if units_node == null or enemy_root == null:
 		level.free()
 		return
+	var scene_cells := ROSTER.read_scene_cells(units_node)
 
 	var expected_enemies: Dictionary = {}
 	var expected_allies: Dictionary = {}
@@ -74,9 +80,8 @@ func _verify_chapter_scene(ch: int) -> void:
 		check(node != null, "Ch%d missing Units/Enemy/%s" % [ch, node_name])
 		if node == null:
 			continue
-		var expected_pos := Vector2(int(entry[1]) * Global.TILE_SIZE, int(entry[2]) * Global.TILE_SIZE)
-		check(node.position == expected_pos,
-			"Ch%d Enemy/%s pos mismatch: expected %s got %s" % [ch, node_name, expected_pos, node.position])
+		check(node.unit_id == StringName(entry[0]) and scene_cells.has(entry[0]) and entry[1] == null,
+			"Ch%d Enemy/%s must provide the scene position for %s" % [ch, node_name, entry[0]])
 		check(node.team == 1, "Ch%d Enemy/%s team must be 1" % [ch, node_name])
 		var is_boss := bool(opts.get("boss", false))
 		check(node.is_boss == is_boss, "Ch%d Enemy/%s is_boss mismatch" % [ch, node_name])
@@ -101,9 +106,8 @@ func _verify_chapter_scene(ch: int) -> void:
 		check(node != null, "Ch%d missing Units/%s" % [ch, node_name])
 		if node == null:
 			continue
-		var expected_pos := Vector2(int(entry[1]) * Global.TILE_SIZE, int(entry[2]) * Global.TILE_SIZE)
-		check(node.position == expected_pos,
-			"Ch%d Units/%s pos mismatch: expected %s got %s" % [ch, node_name, expected_pos, node.position])
+		check(node.unit_id == StringName(entry[0]) and scene_cells.has(entry[0]) and entry[1] == null,
+			"Ch%d Units/%s must provide the scene position for %s" % [ch, node_name, entry[0]])
 		check(node.team == int(entry[3]), "Ch%d Units/%s team mismatch" % [ch, node_name])
 		var opts: Dictionary = entry[4] if entry.size() > 4 else {}
 		if opts.has("scene_path"):
@@ -112,3 +116,30 @@ func _verify_chapter_scene(ch: int) -> void:
 			check(not node.visible, "Ch0 pre-placed turn-2 reinforcement Isar starts hidden")
 
 	level.free()
+
+
+func _verify_runtime_positions() -> void:
+	var packed := preload("res://scene/level/level_1/level_1.tscn")
+	var previous_difficulty := SaveManager.difficulty
+	var previous_restore := SaveManager.pending_restore
+	SaveManager.pending_restore = {}
+	for difficulty in [SaveManagerClass.DIFFICULTY_NORMAL, SaveManagerClass.DIFFICULTY_HARD]:
+		SaveManager.difficulty = difficulty
+		var level := packed.instantiate()
+		level.set_script(QuietChapter)
+		var reyn := level.get_node("Units/Reyn") as Unit
+		var archer := level.get_node("Units/Enemy/ArcherB") as Unit
+		reyn.position += Vector2.DOWN * Global.TILE_SIZE
+		archer.position += Vector2.DOWN * Global.TILE_SIZE
+		var cells := ROSTER.read_scene_cells(level.get_node("Units"))
+		add_child(level)
+		var rules: Variant = level.battle_manager.chapter_rules
+		check(rules.unit("reyn").cell == cells["reyn"], "%s uses the moved Reyn scene position" % difficulty)
+		var hard_archer: Unit = rules.unit("archer_b")
+		if difficulty == SaveManagerClass.DIFFICULTY_HARD:
+			check(hard_archer != null and hard_archer.cell == cells["archer_b"], "Hard uses the moved scene position for its extra archer")
+		else:
+			check(hard_archer == null, "Normal does not spawn the hard-only archer")
+		level.free()
+	SaveManager.pending_restore = previous_restore
+	SaveManager.difficulty = previous_difficulty

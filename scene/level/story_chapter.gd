@@ -1,5 +1,7 @@
 extends Level
 
+## 把通用 Level 接到各章的阵容、回合事件、地图交互和剧情段落。具体规则由分章模块执行。
+
 const DIALOGUE := preload("res://scripts/chapter_dialogue.gd")
 const LAYOUTS := preload("res://scene/level/chapter_layouts.gd")
 const ROSTER := preload("res://scene/level/chapter_roster.gd")
@@ -25,6 +27,7 @@ func _on_level_ready() -> void:
 		battle_manager.fog.configure(true, 4 if SaveManager.is_hard_difficulty() else 5, 4)
 
 
+## 从当前章节和难度取出阵容，交给 ChapterRoster 读取预摆格并生成单位。
 func _setup_units() -> void:
 	rules = RULES.new(self, chapter)
 	battle_manager.chapter_rules = rules
@@ -103,6 +106,7 @@ func chapter_objectives() -> Array[String]:
 
 
 func _prepare_chapter_start() -> void:
+	SupportStore.set_story_flags(story_flags)
 	for actor in battle_manager.units:
 		actor.talk = ""
 	if chapter == 2:
@@ -144,6 +148,7 @@ func _setup_map_events() -> void:
 	battle_manager.set_map_events(events, _run_chapter_turn)
 
 
+## 让当前波次的预摆增援现身并加入战斗，再按章节触发玩家回合事件。
 func _run_chapter_turn(event: MapEvent) -> void:
 	var turn := event.trigger_turn
 	if turn == 1 and chapter == 6:
@@ -173,11 +178,26 @@ func _run_chapter_turn(event: MapEvent) -> void:
 		await rules.on_player_turn(turn)
 
 
+## 按段落名收集对白、肖像和背景，再交给关卡的通用对话流程。
 func play_sections(keys: Array, omit: Array = [], substitutions: Dictionary = {}, audio: Dictionary = {}) -> void:
 	var data := story.collect(keys, omit, substitutions)
 	if not audio.is_empty():
 		data["audio"] = audio
 	await play_chapter_dialogue(data)
+
+
+func trigger_te_promotion(options: Dictionary = {}) -> Dictionary:
+	if story_flags.get("te_ch12_promoted", false):
+		return {}
+	var te: Unit = rules.unit("te") if rules != null else null
+	if te == null or te.carried_by != null or battle_manager.promotion == null:
+		return {}
+	return await battle_manager.promotion.run_branch_promotion(
+		te,
+		UnitPromotion.get_te_branches(),
+		story_flags,
+		options
+	)
 
 
 func get_opening_dialogue() -> Dictionary:
@@ -192,6 +212,7 @@ func _prepare_chapter_clear() -> void:
 	CATALOG.prepare_chapter_clear(self, rules, chapter)
 	if rules.late != null and rules.late.has_method("prepare_chapter_clear"):
 		rules.late.prepare_chapter_clear()
+	SupportStore.set_story_flags(story_flags)
 
 
 func get_ending_dialogue() -> Dictionary:
@@ -203,6 +224,7 @@ func _absent_party(names: Array) -> Array:
 	return names.filter(func(speaker): return speaker not in present)
 
 
+## 组织地图上的剧情交谈和说得选项，返回本次对话需要的段落及回调。
 func get_talk_dialogue(actor: Unit, target: Unit) -> Dictionary:
 	var pair := [actor.unit_id, target.unit_id]
 	if chapter == 2 and &"elaine" in pair:

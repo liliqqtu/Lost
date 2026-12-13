@@ -129,7 +129,7 @@ func _test_casual_vs_hard_permadeath() -> void:
 	bm2.remove_unit(elaine)
 	check(elaine.get_meta("casual_withdrawn", false) == true and not SaveManager.fallen_units.has("elaine"),
 		"normal mode withdraws defeated ally without adding to fallen_units")
-	SaveManager.advance_chapter(ch2)
+	SaveManager.advance_chapter(ch2, 1)
 	await _cleanup_level(ch2)
 	SaveManager.load_from_slot(1)
 	var ch3 := _spawn_level(3)
@@ -145,7 +145,7 @@ func _test_casual_vs_hard_permadeath() -> void:
 	var elaine_h: Unit = ch2_h.rules.unit("elaine")
 	ch2_h.battle_manager.remove_unit(elaine_h)
 	check(SaveManager.fallen_units.has("elaine"), "hard mode records defeated unit into fallen_units")
-	SaveManager.advance_chapter(ch2_h)
+	SaveManager.advance_chapter(ch2_h, 2)
 	await _cleanup_level(ch2_h)
 	SaveManager.load_from_slot(2)
 	var ch3_h := _spawn_level(3)

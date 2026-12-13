@@ -1,5 +1,7 @@
 extends "res://tests/test_case.gd"
 
+## 验证日耀、瞬杀、流星雨在命中、耐久耗尽和地图或特写演出中的结算。
+
 const SOL := preload("res://data/skills/sol.tres")
 const LETHALITY := preload("res://data/skills/lethality.tres")
 const ASTRA := preload("res://data/skills/astra.tres")

@@ -1,5 +1,7 @@
 extends RefCounted
 
+## 管理第 19—21 章的运粮、采石场和外城目标，包括护送路线、警报增援与破甲进度。
+
 const RELICS := preload("res://scene/level/quarry_relics.gd")
 const GRAIN_ROUTES := {
 	"north": {"action": Vector2i(9, 5), "gate": Vector2i(10, 5), "meet": Vector2i(14, 6), "command": "移桩", "section": "练兵场开路"},
@@ -36,6 +38,7 @@ func _init(owner_rules) -> void:
 	chapter = owner_rules.chapter
 	relics = RELICS.new(bm, level)
 
+## 三章分别核对粮车、工队与城内护送目标，依据保护对象和交付进度判定结果。
 func outcome() -> int:
 	var progress: Dictionary = rules.progress
 	if rules.unit("te") == null:
@@ -73,6 +76,7 @@ func prepare_chapter_clear() -> void:
 	if chapter == 20:
 		relics.dismiss_deputy()
 
+## 读档后用进度复原地图开口和首领破甲状态。
 func restore_progress() -> void:
 	var progress: Dictionary = rules.progress
 	match chapter:
@@ -151,6 +155,7 @@ func perform_command(actor: Unit, command: String) -> void:
 				await _play("两张名册")
 	bm.end_action(outcome() <= 0)
 
+## 按章在敌军回合检查警报、通路或回合数，再激活预摆的首领。
 func on_enemy_turn(turn: int) -> void:
 	if chapter == 21 and _all_open(CITY_ROUTES) and not rules.progress.get("inspector_arrived", false):
 		rules.progress["inspector_arrived"] = _activate("Enemy/Chief") != null
@@ -165,6 +170,7 @@ func on_enemy_turn(turn: int) -> void:
 	await rules._approach(chief, QUARRY_APPROACH, chief.move)
 	chief.has_acted = true
 
+## 装粮需要院内安全。装完后推进粮车，其余章节按各自开放的路线推进护送对象。
 func end_round(_turn: int) -> void:
 	match chapter:
 		19:

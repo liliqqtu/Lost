@@ -1,0 +1,565 @@
+[gd_scene format=3 uid="uid://c4m01irk1j6x0"]
+
+[ext_resource type="Script" uid="uid://bf68xa12e8c41" path="res://scene/ui/preparations/prep_unit_select.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://pnhe6gwc8isv" path="res://scene/ui/itemsbox.tscn" id="2_box"]
+[ext_resource type="PackedScene" uid="uid://cxeysdmy7sp7k" path="res://scene/ui/itemrow.tscn" id="3_itemrow"]
+[ext_resource type="Shader" uid="uid://c0ar22ek0cxok" path="res://data/shader/MyPixel13_transparent.gdshader" id="3_wgoaj"]
+[ext_resource type="PackedScene" uid="uid://hkvgn16en2gw" path="res://scene/ui/cursorhand.tscn" id="4_cursor"]
+[ext_resource type="FontFile" uid="uid://dnlcxmlvjasil" path="res://assets/fonts/MyPixel13_transparent.fnt" id="4_qi0ra"]
+[ext_resource type="Texture2D" uid="uid://c6etlbqy74gtj" path="res://assets/graphics/UI/preparations/prep_highlight_pill.png" id="5_pill"]
+[ext_resource type="Texture2D" uid="uid://b5bx2oetn2qwt" path="res://assets/graphics/UI/preparations/prep_scroll_track.png" id="6_scroll"]
+[ext_resource type="Shader" uid="uid://ki7745dtojgg" path="res://data/shader/UnitShader.gdshader" id="7_unit_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5u075"]
+shader = ExtResource("3_wgoaj")
+shader_parameter/main_color = Color(1, 1, 1, 1)
+shader_parameter/shadow_color = Color(0.3, 0.3, 0.3, 1)
+shader_parameter/bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="LabelSettings" id="LS_White9"]
+line_spacing = 0.0
+font_size = 9
+font_color = Color(0.98, 0.98, 0.96, 1)
+outline_size = 3
+outline_color = Color(0.08, 0.08, 0.14, 1)
+
+[sub_resource type="LabelSettings" id="LS_Gold8"]
+line_spacing = 0.0
+font_size = 8
+font_color = Color(1, 1, 0.22352941, 1)
+outline_size = 3
+outline_color = Color(0.08, 0.08, 0.14, 1)
+
+[sub_resource type="LabelSettings" id="LS_White8"]
+line_spacing = 0.0
+font_size = 8
+font_color = Color(0.98, 0.98, 0.96, 1)
+outline_size = 3
+outline_color = Color(0.08, 0.08, 0.14, 1)
+
+[sub_resource type="LabelSettings" id="LS_Green8"]
+line_spacing = 0.0
+font_size = 8
+font_color = Color(0.55, 0.98, 0.55, 1)
+outline_size = 3
+outline_color = Color(0.08, 0.08, 0.14, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_unit"]
+shader = ExtResource("7_unit_shader")
+shader_parameter/team = 0
+shader_parameter/grayscale = false
+shader_parameter/red_tint = false
+shader_parameter/remove_background = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mjrhd"]
+shader = ExtResource("3_wgoaj")
+shader_parameter/main_color = Color(1, 1, 0.23921569, 1)
+shader_parameter/shadow_color = Color(0.3, 0.3, 0.3, 1)
+shader_parameter/bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="LabelSettings" id="LS_Feedback"]
+line_spacing = 0.0
+font_size = 8
+font_color = Color(1, 0.94, 0.45, 1)
+outline_size = 4
+outline_color = Color(0.08, 0.08, 0.14, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_memsa"]
+shader = ExtResource("3_wgoaj")
+shader_parameter/main_color = Color(1, 1, 1, 1)
+shader_parameter/shadow_color = Color(0.3, 0.3, 0.3, 1)
+shader_parameter/bg_color = Color(0, 0, 0, 0)
+
+[node name="PrepUnitSelect" type="Control" unique_id=176169887]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 240.0
+offset_bottom = 160.0
+script = ExtResource("1_script")
+
+[node name="LeftTop" parent="." unique_id=775772217 instance=ExtResource("2_box")]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 100.0
+offset_bottom = 128.0
+
+[node name="PortraitBG" type="ColorRect" parent="LeftTop" unique_id=1810966872]
+clip_contents = true
+layout_mode = 0
+offset_left = 6.0
+offset_top = 8.0
+offset_right = 46.0
+offset_bottom = 44.0
+color = Color(0.16, 0.22, 0.34, 0.9)
+
+[node name="Portrait" type="TextureRect" parent="LeftTop/PortraitBG" unique_id=1200309417]
+texture_filter = 1
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 36.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="LeftTop" unique_id=1665377479]
+material = SubResource("ShaderMaterial_5u075")
+layout_mode = 0
+offset_left = 51.0
+offset_top = 12.0
+offset_right = 89.0
+offset_bottom = 26.0
+theme_override_fonts/font = ExtResource("4_qi0ra")
+text = "伊萨尔"
+label_settings = SubResource("LS_White9")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LvTag" type="Label" parent="LeftTop" unique_id=270339443]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 27.0
+offset_right = 62.0
+offset_bottom = 39.0
+text = "LV"
+label_settings = SubResource("LS_Gold8")
+vertical_alignment = 1
+
+[node name="LvLabel" type="Label" parent="LeftTop" unique_id=2051655591]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 27.0
+offset_right = 66.0
+offset_bottom = 39.0
+text = "1"
+label_settings = SubResource("LS_White8")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="ExpTag" type="Label" parent="LeftTop" unique_id=1541220700]
+layout_mode = 0
+offset_left = 74.0
+offset_top = 27.0
+offset_right = 87.0
+offset_bottom = 39.0
+text = "E"
+label_settings = SubResource("LS_Gold8")
+vertical_alignment = 1
+
+[node name="ExpLabel" type="Label" parent="LeftTop" unique_id=2061772707]
+layout_mode = 0
+offset_left = 69.0
+offset_top = 27.0
+offset_right = 91.0
+offset_bottom = 39.0
+text = "0"
+label_settings = SubResource("LS_White8")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="BagVBox" type="VBoxContainer" parent="LeftTop" unique_id=1975277778]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 44.0
+offset_right = 94.0
+offset_bottom = 124.0
+theme_override_constants/separation = 0
+
+[node name="ItemRow0" parent="LeftTop/BagVBox" unique_id=403127025 instance=ExtResource("3_itemrow")]
+custom_minimum_size = Vector2(84, 12)
+layout_mode = 2
+
+[node name="ItemRow1" parent="LeftTop/BagVBox" unique_id=765229626 instance=ExtResource("3_itemrow")]
+custom_minimum_size = Vector2(84, 12)
+layout_mode = 2
+
+[node name="ItemRow2" parent="LeftTop/BagVBox" unique_id=1638754550 instance=ExtResource("3_itemrow")]
+custom_minimum_size = Vector2(84, 12)
+layout_mode = 2
+
+[node name="ItemRow3" parent="LeftTop/BagVBox" unique_id=836489474 instance=ExtResource("3_itemrow")]
+custom_minimum_size = Vector2(84, 12)
+layout_mode = 2
+
+[node name="ItemRow4" parent="LeftTop/BagVBox" unique_id=1338026492 instance=ExtResource("3_itemrow")]
+custom_minimum_size = Vector2(84, 12)
+layout_mode = 2
+
+[node name="LeftBot" parent="." unique_id=1324040978 instance=ExtResource("2_box")]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 128.0
+offset_right = 100.0
+offset_bottom = 160.0
+
+[node name="ChapterLabel" type="Label" parent="LeftBot" unique_id=1780326394]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 7.0
+offset_right = 90.0
+offset_bottom = 21.0
+label_settings = SubResource("LS_White9")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HintLabel" type="Label" parent="LeftBot" unique_id=1070079674]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 17.0
+offset_right = 90.0
+offset_bottom = 29.0
+text = "R: 说明"
+label_settings = SubResource("LS_Gold8")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RightTop" parent="." unique_id=2104956716 instance=ExtResource("2_box")]
+layout_mode = 0
+offset_left = 102.0
+offset_right = 236.0
+offset_bottom = 128.0
+
+[node name="RemainLabel" type="Label" parent="RightTop" unique_id=46103949]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 56.0
+offset_bottom = 20.0
+text = "剩余 0"
+label_settings = SubResource("LS_Green8")
+vertical_alignment = 1
+
+[node name="CountLabel" type="Label" parent="RightTop" unique_id=1074458688]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 6.0
+offset_right = 126.0
+offset_bottom = 20.0
+text = "出击 0/0"
+label_settings = SubResource("LS_White8")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Highlight" type="TextureRect" parent="RightTop" unique_id=888744767]
+texture_filter = 1
+layout_mode = 0
+offset_left = 20.0
+offset_top = 34.0
+offset_right = 74.0
+offset_bottom = 45.0
+mouse_filter = 2
+texture = ExtResource("5_pill")
+expand_mode = 1
+
+[node name="Slots" type="Control" parent="RightTop" unique_id=699167562]
+anchors_preset = 0
+offset_right = 134.0
+offset_bottom = 124.0
+mouse_filter = 2
+
+[node name="Slot0" type="Control" parent="RightTop/Slots" unique_id=2029382530]
+anchors_preset = 0
+offset_left = 8.0
+offset_top = 29.0
+offset_right = 68.0
+offset_bottom = 46.0
+
+[node name="Sprite" type="AnimatedSprite2D" parent="RightTop/Slots/Slot0" unique_id=1268485425]
+texture_filter = 1
+material = SubResource("ShaderMaterial_unit")
+position = Vector2(8, 2)
+
+[node name="NameLabel" type="Label" parent="RightTop/Slots/Slot0" unique_id=1925223287]
+material = SubResource("ShaderMaterial_mjrhd")
+layout_mode = 0
+offset_left = 17.0
+offset_top = 4.0
+offset_right = 59.0
+offset_bottom = 18.0
+theme_override_fonts/font = ExtResource("4_qi0ra")
+text = "忒"
+label_settings = SubResource("LS_White9")
+vertical_alignment = 1
+
+[node name="Slot1" type="Control" parent="RightTop/Slots" unique_id=1390459400]
+anchors_preset = 0
+offset_left = 68.0
+offset_top = 29.0
+offset_right = 128.0
+offset_bottom = 46.0
+
+[node name="Sprite" type="AnimatedSprite2D" parent="RightTop/Slots/Slot1" unique_id=1660464685]
+texture_filter = 1
+material = SubResource("ShaderMaterial_unit")
+position = Vector2(8, 2)
+
+[node name="NameLabel" type="Label" parent="RightTop/Slots/Slot1" unique_id=1549600969]
+material = SubResource("ShaderMaterial_mjrhd")
+layout_mode = 0
+offset_left = 17.0
+offset_top = 4.0
+offset_right = 59.0
+offset_bottom = 18.0
+theme_override_fonts/font = ExtResource("4_qi0ra")
+label_settings = SubResource("LS_White9")
+vertical_alignment = 1
+
+[node name="Slot2" type="Control" parent="RightTop/Slots" unique_id=104880664]
+anchors_preset = 0
+offset_left = 8.0
+offset_top = 46.0
+offset_right = 68.0
+offset_bottom = 63.0
+
+[node name="Sprite" type="AnimatedSprite2D" parent="RightTop/Slots/Slot2" unique_id=1747176696]
+texture_filter = 1
+material = SubResource("ShaderMaterial_unit")
+position = Vector2(8, 2)
+
+[node name="NameLabel" type="Label" parent="RightTop/Slots/Slot2" unique_id=1683137602]
+material = SubResource("ShaderMaterial_mjrhd")
+layout_mode = 0
+offset_left = 17.0
+offset_top = 4.0
+offset_right = 59.0
+offset_bottom = 18.0
+theme_override_fonts/font = ExtResource("4_qi0ra")
+label_settings = SubResource("LS_White9")
+vertical_alignment = 1
+
+[node name="Slot3" type="Control" parent="RightTop/Slots" unique_id=1021777205]
+anchors_preset = 0
+offset_left = 68.0
+offset_top = 46.0
+offset_right = 128.0
+offset_bottom = 63.0
+
+[node name="Sprite" type="AnimatedSprite2D" parent="RightTop/Slots/Slot3" unique_id=1239842735]
+texture_filter = 1
+material = SubResource("ShaderMaterial_unit")
+position = Vector2(8, 2)
+
+[node name="NameLabel" type="Label" parent="RightTop/Slots/Slot3" unique_id=1213047960]
+material = SubResource("ShaderMaterial_mjrhd")
+layout_mode = 0
+offset_left = 17.0
+offset_top = 4.0
+offset_right = 59.0
+offset_bottom = 18.0
+theme_override_fonts/font = ExtResource("4_qi0ra")
+label_settings = SubResource("LS_White9")
+vertical_alignment = 1
+
+[node name="Slot4" type="Control" parent="RightTop/Slots" unique_id=1382852416]
+anchors_preset = 0
+offset_left = 8.0
+offset_top = 63.0
+offset_right = 68.0
+offset_bottom = 80.0
+
+[node name="Sprite" type="AnimatedSprite2D" parent="RightTop/Slots/Slot4" unique_id=1545503048]
+texture_filter = 1
+material = SubResource("ShaderMaterial_unit")
+position = Vector2(8, 2)
+
+[node name="NameLabel" type="Label" parent="RightTop/Slots/Slot4" unique_id=175169211]
+material = SubResource("ShaderMaterial_mjrhd")
+layout_mode = 0
+offset_left = 17.0
+offset_top = 4.0
+offset_right = 59.0
+offset_bottom = 18.0
+theme_override_fonts/font = ExtResource("4_qi0ra")
+label_settings = SubResource("LS_White9")
+vertical_alignment = 1
+
+[node name="Slot5" type="Control" parent="RightTop/Slots" unique_id=1195991213]
+anchors_preset = 0
+offset_left = 68.0
+offset_top = 63.0
+offset_right = 128.0
+offset_bottom = 80.0
+
+[node name="Sprite" type="AnimatedSprite2D" parent="RightTop/Slots/Slot5" unique_id=1763250470]
+texture_filter = 1
+material = SubResource("ShaderMaterial_unit")
+position = Vector2(8, 2)
+
+[node name="NameLabel" type="Label" parent="RightTop/Slots/Slot5" unique_id=1018341735]
+material = SubResource("ShaderMaterial_mjrhd")
+layout_mode = 0
+offset_left = 17.0
+offset_top = 4.0
+offset_right = 59.0
+offset_bottom = 18.0
+theme_override_fonts/font = ExtResource("4_qi0ra")
+label_settings = SubResource("LS_White9")
+vertical_alignment = 1
+
+[node name="Slot6" type="Control" parent="RightTop/Slots" unique_id=1791321937]
+anchors_preset = 0
+offset_left = 8.0
+offset_top = 80.0
+offset_right = 68.0
+offset_bottom = 97.0
+
+[node name="Sprite" type="AnimatedSprite2D" parent="RightTop/Slots/Slot6" unique_id=1534393467]
+texture_filter = 1
+material = SubResource("ShaderMaterial_unit")
+position = Vector2(8, 2)
+
+[node name="NameLabel" type="Label" parent="RightTop/Slots/Slot6" unique_id=561197988]
+material = SubResource("ShaderMaterial_mjrhd")
+layout_mode = 0
+offset_left = 17.0
+offset_top = 4.0
+offset_right = 59.0
+offset_bottom = 18.0
+theme_override_fonts/font = ExtResource("4_qi0ra")
+label_settings = SubResource("LS_White9")
+vertical_alignment = 1
+
+[node name="Slot7" type="Control" parent="RightTop/Slots" unique_id=1095957137]
+anchors_preset = 0
+offset_left = 68.0
+offset_top = 80.0
+offset_right = 128.0
+offset_bottom = 97.0
+
+[node name="Sprite" type="AnimatedSprite2D" parent="RightTop/Slots/Slot7" unique_id=391437088]
+texture_filter = 1
+material = SubResource("ShaderMaterial_unit")
+position = Vector2(8, 2)
+
+[node name="NameLabel" type="Label" parent="RightTop/Slots/Slot7" unique_id=1536834017]
+material = SubResource("ShaderMaterial_mjrhd")
+layout_mode = 0
+offset_left = 17.0
+offset_top = 4.0
+offset_right = 59.0
+offset_bottom = 18.0
+theme_override_fonts/font = ExtResource("4_qi0ra")
+label_settings = SubResource("LS_White9")
+vertical_alignment = 1
+
+[node name="Slot8" type="Control" parent="RightTop/Slots" unique_id=322075474]
+anchors_preset = 0
+offset_left = 8.0
+offset_top = 97.0
+offset_right = 68.0
+offset_bottom = 114.0
+
+[node name="Sprite" type="AnimatedSprite2D" parent="RightTop/Slots/Slot8" unique_id=861773389]
+texture_filter = 1
+material = SubResource("ShaderMaterial_unit")
+position = Vector2(8, 2)
+
+[node name="NameLabel" type="Label" parent="RightTop/Slots/Slot8" unique_id=737755149]
+material = SubResource("ShaderMaterial_mjrhd")
+layout_mode = 0
+offset_left = 17.0
+offset_top = 4.0
+offset_right = 59.0
+offset_bottom = 18.0
+theme_override_fonts/font = ExtResource("4_qi0ra")
+label_settings = SubResource("LS_White9")
+vertical_alignment = 1
+
+[node name="Slot9" type="Control" parent="RightTop/Slots" unique_id=334752340]
+anchors_preset = 0
+offset_left = 68.0
+offset_top = 97.0
+offset_right = 128.0
+offset_bottom = 114.0
+
+[node name="Sprite" type="AnimatedSprite2D" parent="RightTop/Slots/Slot9" unique_id=1405856056]
+texture_filter = 1
+material = SubResource("ShaderMaterial_unit")
+position = Vector2(8, 2)
+
+[node name="NameLabel" type="Label" parent="RightTop/Slots/Slot9" unique_id=1392704231]
+material = SubResource("ShaderMaterial_mjrhd")
+layout_mode = 0
+offset_left = 17.0
+offset_top = 4.0
+offset_right = 59.0
+offset_bottom = 18.0
+theme_override_fonts/font = ExtResource("4_qi0ra")
+label_settings = SubResource("LS_White9")
+vertical_alignment = 1
+
+[node name="ScrollTrack" type="NinePatchRect" parent="RightTop" unique_id=477359164]
+layout_mode = 0
+offset_left = 125.0
+offset_top = 28.0
+offset_right = 130.0
+offset_bottom = 116.0
+texture = ExtResource("6_scroll")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
+
+[node name="ScrollThumb" type="NinePatchRect" parent="RightTop" unique_id=20425226]
+modulate = Color(1, 0.92, 0.45, 1)
+layout_mode = 0
+offset_left = 125.0
+offset_top = 29.0
+offset_right = 130.0
+offset_bottom = 61.0
+texture = ExtResource("6_scroll")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
+
+[node name="FeedbackLabel" type="Label" parent="RightTop" unique_id=1620220943]
+visible = false
+layout_mode = 0
+offset_left = 6.0
+offset_top = 107.0
+offset_right = 128.0
+offset_bottom = 120.0
+label_settings = SubResource("LS_Feedback")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cursor" parent="RightTop" unique_id=798117831 instance=ExtResource("4_cursor")]
+layout_mode = 0
+offset_left = -2.0
+offset_top = 31.0
+offset_right = 14.0
+offset_bottom = 47.0
+mouse_filter = 2
+
+[node name="RightBot" parent="." unique_id=1184452551 instance=ExtResource("2_box")]
+layout_mode = 0
+offset_left = 102.0
+offset_top = 128.0
+offset_right = 236.0
+offset_bottom = 160.0
+
+[node name="ControlsHint" type="Label" parent="RightBot" unique_id=1831204211]
+material = SubResource("ShaderMaterial_memsa")
+layout_mode = 0
+offset_left = 6.0
+offset_top = 7.0
+offset_right = 128.0
+offset_bottom = 32.0
+theme_override_fonts/font = ExtResource("4_qi0ra")
+text = "   出击切换"
+label_settings = SubResource("LS_White8")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ControlsHint2" type="Label" parent="RightBot" unique_id=845796353]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 7.0
+offset_right = 128.0
+offset_bottom = 32.0
+text = "Z:                "
+label_settings = SubResource("LS_White8")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FeedbackTimer" type="Timer" parent="." unique_id=143889866]
+one_shot = true

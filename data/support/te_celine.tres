@@ -1,0 +1,106 @@
+[gd_resource type="Resource" script_class="SupportPair" format=3 uid="uid://btqkbakaxu5c7"]
+
+[ext_resource type="Script" uid="uid://by3xf6krwcmgy" path="res://scripts/support_pair.gd" id="1_sp"]
+[ext_resource type="Resource" uid="uid://caffireaff001" path="res://data/affinity/fire.tres" id="2_fire"]
+[ext_resource type="Resource" uid="uid://caiceaff0001" path="res://data/affinity/ice.tres" id="3_ice"]
+[ext_resource type="Texture2D" uid="uid://c4o2gbtitd5ig" path="res://assets/graphics/Character Portrait/忒.png" id="4_te"]
+[ext_resource type="Texture2D" uid="uid://dafhdudx1h66w" path="res://assets/graphics/Character Portrait/blue_hair_kanzashi_v3.png" id="5_celine"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_te"]
+atlas = ExtResource("4_te")
+region = Rect2(0, 0, 96, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_celine"]
+atlas = ExtResource("5_celine")
+region = Rect2(0, 0, 96, 80)
+
+[resource]
+script = ExtResource("1_sp")
+unit_a = "忒"
+unit_b = "赛琳"
+affinity_a = ExtResource("2_fire")
+affinity_b = ExtResource("3_ice")
+card_a = SubResource("AtlasTexture_te")
+card_b = SubResource("AtlasTexture_celine")
+req_flags_a = Array[String](["te_ch12_promoted"])
+c_lines = [{
+"side": "left1",
+"speaker": "赛琳",
+"text": "骑术不差，马鞍磨得也稳，偏偏每次冲到长枪刺程里才肯松弓——你在拿牧骑马脚当盾牌使？"
+}, {
+"side": "right1",
+"speaker": "忒",
+"text": "赛琳小姐……我拉太远的时候总觉得拿不准风向，反倒是压近一格打中了才安心。"
+}, {
+"side": "left1",
+"speaker": "赛琳",
+"text": "少把胆怯包装成仔细。我看惯了王城那帮老爷，整天拿算盘盯死门前两分利，门外冻死多少长工都假装看不见——明明只是不敢担责。"
+}, {
+"side": "right1",
+"speaker": "忒",
+"text": "……我没想推卸。要是一步算错把后面的人带进绝路，我赔不起。"
+}, {
+"side": "left1",
+"speaker": "赛琳",
+"text": "没人赔得起。可你躲在一格之内挨长矛，一样护不住你马背后面的人。想清楚再拉弓。"
+}]
+b_lines = [{
+"side": "right1",
+"speaker": "忒",
+"text": "赛琳小姐，你既厌恶原来的家门，怎么还一直贴身带着那两把家传的名剑不肯换掉？"
+}, {
+"side": "left1",
+"speaker": "赛琳",
+"text": "铁是好铁，铁匠铺的师傅没对不起谁，烂透了的是拿着印章缩进暖阁里的主事人。好刀干嘛扔？留着砍开挡道的门栓挺顺手。"
+}, {
+"side": "right1",
+"speaker": "忒",
+"text": "那天在孤山顶上，王室早下了弃山令，你一个人站在石垛上就不怕真等不到任何人？"
+}, {
+"side": "left1",
+"speaker": "赛琳",
+"text": "怎么不怕。可峡谷底那些牧民连甲都没有，我只要多站稳七个回合，南坡就能少横着抬出去十几个人。算清自己守的到底是什么，才站得住脚。"
+}]
+a_lines = [{
+"side": "left1",
+"speaker": "赛琳",
+"text": "这一路并肩走下来，你至少比刚上孤山时像个真正拿着武器的人了。"
+}, {
+"side": "right1",
+"speaker": "忒",
+"text": "多亏你在山顶当头那一盆冷水。后面这两侧，拜托你继续替我盯着。"
+}]
+a_lines_ranger = [{
+"side": "left1",
+"speaker": "赛琳",
+"text": "哦？终于肯把箭射到三步外了，顺便还替东侧步兵拦了两支冷箭。"
+}, {
+"side": "right1",
+"speaker": "忒",
+"text": "孤山顶上你问我到底在躲什么……在霜门无路可退那刻我才敢承认，我躲的不是敌人，是不敢拿定主意的那一瞬空白。"
+}, {
+"side": "left1",
+"speaker": "赛琳",
+"text": "（还剑入鞘，嘴角微扬）不算太晚。以后前排右翼交给我和必杀剑切开，后方高处和逃兵，你的「断弦」一个也别放过。"
+}, {
+"side": "right1",
+"speaker": "忒",
+"text": "一言为定。"
+}]
+a_lines_nomad = [{
+"side": "left1",
+"speaker": "赛琳",
+"text": "到底还是抄起了钢剑，缩回马头前面这几步了？"
+}, {
+"side": "right1",
+"speaker": "忒",
+"text": "……看笑话就直说吧。可那时候后面全是散掉的人，我只想先斩断眼前扑过来这一批，先带熟人走。"
+}, {
+"side": "left1",
+"speaker": "赛琳",
+"text": "我没笑话你，至少你没自己先跑。只是记清楚：拿一把剑堵门，门外的风不会自己停；这一趟我替你砍穿外面那层围，别让我看见你真把自己关死。"
+}, {
+"side": "right1",
+"speaker": "忒",
+"text": "……好。门口以外，多谢你了。"
+}]

@@ -1,3 +1,5 @@
+# 把两份城镇 TMX 的瓦片层绘制为 PNG 预览，便于检查图集映射。
+
 from PIL import Image
 from pathlib import Path
 import xml.etree.ElementTree as ET

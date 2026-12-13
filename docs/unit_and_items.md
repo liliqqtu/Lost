@@ -58,16 +58,17 @@
 
 ```text
 [外部系统: 关卡掉落/开箱/交换/运输队/换装]
-                 │
-                 ▼ 唯一调用入口（严禁直接操作 inventory 数组）
+				 │
+				 ▼ 唯一调用入口（严禁直接操作 inventory 数组）
 ┌────────────────────────────────────────────────────────┐
 │ Unit 物品生命周期统一接口：                             │
-│ • add_item(item: Item) -> bool                         │
+│ • add_item(item, slot_index = -1) -> bool              │
+│ • trade_item_at(index, other, other_index = -1) -> bool│
 │ • remove_item(item: Item) -> bool                      │
-│ • remove_item_at(index: int) -> Item                   │
+│ • remove_item_at(index: int) -> bool                   │
 │ • equip_item(weapon: Weapon) -> bool                   │
-│ • consume_weapon_durability(amount: int) -> bool       │
-│ • break_current_weapon() -> void                       │
+│ • consume_weapon_durability() -> bool                  │
+│ • break_current_weapon() -> bool                       │
 └────────────────────────────────────────────────────────┘
 ```
 
@@ -75,7 +76,8 @@
 1. **背包实例唯一性**：`current_weapon` 必须指向 `inventory` 数组内的某个具体实例，严禁脱离背包单独实例化武器。
 2. **模板隔离**：所有从 `.tres` 读取的物品，放入背包前必须执行 `duplicate()`，避免多个单位共享同一模板造成耐久互相污染。
 3. **损坏自卸装**：武器耐久降至 0 时，自动触发 `break_current_weapon()`，同时卸下装备并从背包中销毁。
-4. **背包上限**：常量 `Unit.BAG_LIMIT = 5`。
+4. **背包上限**由 `Unit.BAG_LIMIT = 5` 统一提供。
+5. **交换与整理**由 `Unit.trade_item_at(index, other, other_index)` 完成。指定本单位时调换两个槽位，装备绑定保持原物品实例。指定另一单位时，传入对方槽位可满包互换，省略该参数会追加到对方背包末尾。换走的装备自动卸下，失败不改变双方背包或装备。
 
 ---
 
@@ -114,7 +116,7 @@
 
 采用 FE8 属性加成与定制的章节出战积累机制：
 1. **积累规则**：我方胜利结算时，双方均登场出战的支援对自动增加 1 点支援值（上限达 A 级门槛）。
-2. **升级触发**：达到门槛后，行动菜单在相邻时动态显示“支援”选项，播放对话后正式升阶。
+2. **升级触发**：满足该组合的点数与剧情条件后，行动菜单在相邻时动态显示“支援”选项，播放对话后正式升阶。忒和伊萨尔升 B 需要 3 点，升 A 还需满足剧情条件。
 3. **加成结算**：曼哈顿距离 $\le 3$ 格生效，根据双方属性（炎/暗/理/雷/冰/光/风）贡献度之和乘以支援等级倍率（C:1x, B:2x, A:3x）。
 
 ---
@@ -126,6 +128,6 @@
    - `SaveSlotMenu` 通过 `data/shader/save_slot_card.gdshader` 将「困难」存档卡渲染为深红色并附加难度角标；「正常」保持原青蓝色卡片。
    - **战败规则**：剧情强制撤退保护之外的蓝军阵亡时，「正常」模式仅本关退场（`casual_withdrawn = true`）并于下一章满血归队；「困难」模式记入 `SaveManager.fallen_units` 永久阵亡。
 2. **兵种原型与数据驱动关卡 (`enemy_archetypes.gd` / `chapter_layouts.gd` / `chapter_roster.gd`)**：
-   - 0～6 章统一由 `ChapterLayouts.get_layout(chapter, SaveManager.is_hard_difficulty())` 装配；`base` 定义常规编成，`hard_override` 与 `hard_extra` 提供困难模式的额外单位、治疗手、魔道与强度补正。
+   - 各章通过 `ChapterLayouts.get_layout(chapter, SaveManager.is_hard_difficulty())` 筛选出场单位。`base` 定义基础阵容，`hard_override` 调整困难数值，`hard_extra` 追加困难单位。预摆单位在关卡场景中摆放，运行时按 `unit_id` 读取格坐标。
    - 敌军数值由 `EnemyArchetypes.compute_stats(type_key, lv, hard)` 按兵种基础值、成长率与难度补正推算后再叠加单兵定制字段。
    - 数值校验工具：`tools/level_audit.py` 解析全部 `.tscn` 地形、`player_team` 面板与武器/职业 `.tres`，审计全 7 章双难度的落点合法性、全图可达性、兵种克制与伤害/命中/追击/经验曲线。

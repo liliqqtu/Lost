@@ -26,6 +26,8 @@ var _confirm_btn_no: Label = null
 var _defeat_dialog := false
 var _shop: ShopPanel
 var _shop_traded := false
+const WEATHER_PANEL := preload("res://scripts/weather/weather_panel.gd")
+var weather_panel: WEATHER_PANEL
 
 
 func _init(level: Node2D, bm: BattleManager, canvas: CanvasLayer, cam: Camera2D, cursor: Node2D, font: LabelSettings) -> void:
@@ -70,6 +72,18 @@ func _setup_map_menu() -> void:
 	map_menu.return_to_title_selected.connect(prompt_return_to_title)
 	map_menu.objectives_selected.connect(_show_chapter_objectives)
 	map_menu.closed.connect(_on_map_menu_closed)
+	map_menu.weather_selected.connect(_open_weather)
+
+
+## 在系统菜单内截获输入，调节过程中保持地图光标静止。
+func _open_weather() -> void:
+	if weather_panel == null:
+		weather_panel = WEATHER_PANEL.new()
+		_canvas_layer.add_child(weather_panel)
+		weather_panel.finished.connect(_restore_menu_context)
+	_cursor_node.set_process(false)
+	weather_panel.open(_level.weather)
+
 
 func _show_chapter_objectives() -> void:
 	var lines: Array[String] = _level.chapter_objectives()
@@ -208,6 +222,10 @@ func _update_confirm_cursor() -> void:
 
 
 func handle_input(event: InputEvent) -> bool:
+	if weather_panel != null and weather_panel.visible:
+		weather_panel.handle_input(event)
+		_level.get_viewport().set_input_as_handled()
+		return true
 	if _shop != null and _shop.visible:
 		_shop.handle_input(event)
 		_level.get_viewport().set_input_as_handled()

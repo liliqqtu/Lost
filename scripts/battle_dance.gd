@@ -131,7 +131,9 @@ func _confirm_dance() -> void:
 
 	# 1. 播放跳舞战斗动画演出
 	if full_scene != null and full_scene.has_method("play_dance_refresh"):
-		await full_scene.play_dance_refresh(dancer, target, _action_label)
+		await full_scene.play_dance_refresh(dancer, target, _action_label,
+			Pathfinder.get_terrain_name(bm.tile_map, dancer.cell),
+			Pathfinder.get_terrain_name(bm.tile_map, target.cell))
 	else:
 		AudioManager.play_se(AudioCatalog.SE_DANCE)
 		await bm.combat.play_map_text(target, "再次行动", Color("#b9edff"))

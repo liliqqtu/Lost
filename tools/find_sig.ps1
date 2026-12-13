@@ -1,3 +1,5 @@
+# 从本地 FEBuilder 程序列出 LoadROM 相关方法的签名，供工具脚本核对参数。
+
 $bytes = [System.IO.File]::ReadAllBytes('E:\FFB\FEBuilderGBA.exe')
 $asm = [System.Reflection.Assembly]::Load($bytes)
 $program = $asm.GetType('FEBuilderGBA.Program')

@@ -141,14 +141,15 @@ func do_support() -> void:
 	if pair == null:
 		bm.commands.show_action_menu()
 		return
-	##先升级再播对话（对话内容取升级后等级的 c/b/a_lines）
+	##先升级再播对话（对话内容取升级后等级及路线分支）
 	var next_level := SupportStore.get_level(bm.selected_unit.unit_name, target.unit_name) + 1
 	SupportStore.level_up(bm.selected_unit.unit_name, target.unit_name)
-	var lines: Array = pair.lines_for_level(next_level)
+	var lines: Array = pair.lines_for_level(next_level, SupportStore.story_flags)
 	if not lines.is_empty():
+		var cd := preload("res://scripts/chapter_dialogue.gd")
 		var portraits := {
-			bm.selected_unit.unit_name: pair.card_of(bm.selected_unit.unit_name),
-			target.unit_name: pair.card_of(target.unit_name),
+			bm.selected_unit.unit_name: cd.load_portrait_texture(bm.selected_unit.unit_name, pair.card_of(bm.selected_unit.unit_name)),
+			target.unit_name: cd.load_portrait_texture(target.unit_name, pair.card_of(target.unit_name)),
 		}
 		await play_dialogue(lines, portraits)
 	##回到行动菜单继续行动（支援值已消费在等级上，门槛未到前"支援"项不再出现）
