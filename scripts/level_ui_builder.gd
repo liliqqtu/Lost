@@ -20,6 +20,7 @@ const PROMOTION_CEREMONY_SCENE := preload("res://scene/ui/promotion_ceremony.tsc
 var canvas: CanvasLayer
 var battle_manager: BattleManager
 var label_setting: LabelSettings
+var _warming := false
 
 
 ## 固定显示层级。运输队填充和系统菜单沿用关卡钩子，信息查看器在目标面板之后创建。
@@ -91,9 +92,29 @@ func _setup_convoy(seed_convoy: Callable) -> void:
 	convoy.current_items.text = str(ConvoyStore.get_current_items())
 
 
-##保留特写在 CanvasLayer 中的绘制位置，首次播放前再加载资源。
+## 保留特写在 CanvasLayer 中的绘制位置。地图模式不加载特写，切换模式时仍可按需创建。
 func _setup_battle_animation() -> void:
 	battle_manager.set_battle_scene_factory(_create_battle_animation.bind(canvas.get_child_count()))
+	battle_manager.turn_started.connect(_warm_battle)
+
+
+## 在回合开始时异步读取场景，主线程装配仍走原工厂，避免与首次确认争用同一个实例。
+func _warm_battle(_team: int) -> void:
+	if _warming or Global.map_battle_enabled or battle_manager.combat.battle_scene != null:
+		return
+	if DisplayServer.get_name() == "headless":
+		return
+	_warming = true
+	# 先在主线程解析特写脚本和类依赖，工作线程只读取场景及动画资源。
+	var entry_script := load("res://scene/ui/battle_animation.gd") as GDScript
+	if entry_script != null and ResourceLoader.load_threaded_request(BATTLE_ANIMATION_SCENE_PATH,"PackedScene") == OK:
+		var tree := canvas.get_tree()
+		while ResourceLoader.load_threaded_get_status(BATTLE_ANIMATION_SCENE_PATH) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			await tree.process_frame
+		var packed := ResourceLoader.load_threaded_get(BATTLE_ANIMATION_SCENE_PATH) as PackedScene
+		if packed != null and is_instance_valid(battle_manager) and battle_manager.is_inside_tree():
+			battle_manager.combat.get_full_scene()
+	_warming = false
 
 
 ## 仅在首次特写时实例化，按装配时记录的索引插入面板下方。
@@ -105,6 +126,15 @@ func _create_battle_animation(overlay_index: int) -> Node:
 	battle_anim.hide()
 	canvas.add_child(battle_anim)
 	canvas.move_child(battle_anim, overlay_index)
+	if battle_manager.weather_source is Node and battle_manager.camera != null:
+		var director := load("res://scene/battle/battle_presentation.gd") as GDScript
+		if director != null and director.can_instantiate():
+			var presentation: Node2D = director.new()
+			presentation.name = "BattlePresentation"
+			canvas.add_child(presentation)
+			canvas.move_child(presentation,overlay_index)
+			presentation.setup(battle_anim,battle_manager)
+			battle_anim.presentation = presentation
 	return battle_anim
 
 

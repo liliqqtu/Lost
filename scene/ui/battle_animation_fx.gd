@@ -193,7 +193,7 @@ func play_staff_heal(ba: Node2D, caster: Unit, target: Unit, staff: Weapon, heal
 		ba.back_ground.texture = ba.DEFAULT_BG
 		ba.player_terrain.texture = ba.DEFAULT_TERRAIN
 		ba.enemy_terrain.texture = ba.DEFAULT_TERRAIN
-	await ba.get_tree().create_timer(ba.INTRO_DELAY).timeout
+	await ba.enter_stage(target_terrain if not target_terrain.is_empty() else caster_terrain)
 
 	# 1. 播放举杖动作及对应的准备音效。
 	var action := Actions.resolve(ba.player_anim.sprite_frames, "staff")
@@ -255,7 +255,7 @@ func play_dance_refresh(ba: Node2D, dancer: Unit, target: Unit, _action_label: S
 		ba.back_ground.texture = ba.DEFAULT_BG
 		ba.player_terrain.texture = ba.DEFAULT_TERRAIN
 		ba.enemy_terrain.texture = ba.DEFAULT_TERRAIN
-	await ba.get_tree().create_timer(ba.INTRO_DELAY).timeout
+	await ba.enter_stage(target_terrain if not target_terrain.is_empty() else dancer_terrain)
 
 	var frames: SpriteFrames = ba.player_anim.sprite_frames
 	var action := Actions.resolve(frames, "refresh")

@@ -1,5 +1,7 @@
 # 山谷战斗试验场
 
+正式关卡与以下试验场共用 `res://scene/battle/valley/` 的模型、地形采样和天气材质。正式镜头由 `scene/battle/battle_presentation.gd` 控制。要验证真实伤害、经验和阵亡退场，请运行 `res://tests/test_battle_presentation.tscn`。下方两个试验场继续用于美术调试。
+
 ## 第二至五阶段 · 从地图进入山谷
 
 打开 `res://tests/valley/crossing.tscn`，按 F6。场景继承第一章，调用原转场试验场的加载流程，跳过剧情。两人仅在测试实例内换位，固定演示一次命中和 8 点伤害，随后沿原镜头路径返回地图。没有接入正式结算、经验、战后剧情或写档。
@@ -62,6 +64,8 @@ $scene = 'res://tests/valley/valley_preview.tscn'
 ```
 
 ## 调整模型
+
+打包脚本现在写入 `res://scene/battle/valley/terrain.res`，重新打包会同时更新试验场和正式关卡。
 
 `source/valley.blend` 按景深分组。编辑现有网格时保留材质的 `surface_kind` 属性，保存后用下面的命令重新导出和打包。导出时将材质基础色、法线和类别写入顶点。水流、道路和光照由 Godot 着色器绘制。
 

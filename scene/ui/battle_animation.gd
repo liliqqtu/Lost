@@ -127,6 +127,8 @@ var _strike_damage := 0
 var _impact_done := false
 var _strike_serial := 0
 var _reaction_tween: Tween
+## 正式关卡按需提供地图镜头和立体布景，独立预览仍使用本场景的二维背景。
+var presentation: Node
 
 func _ready() -> void:
 	projectile_fx.setup(self)
@@ -175,7 +177,15 @@ func play(attacker: Unit, defender: Unit, sequence: Array, attacker_terrain: Str
 	var enemy_terrain_name := attacker_terrain if enemy_unit == attacker else defender_terrain
 	prepare_weather_stage(defender_terrain, player_terrain_name, enemy_terrain_name)
 
-	await get_tree().create_timer(INTRO_DELAY).timeout
+	await enter_stage(defender_terrain)
+
+
+## 准备好双方真实站位和天气后交给转场。返回时即可播放交战台词、打击或辅助动作。
+func enter_stage(terrain: String) -> void:
+	if is_instance_valid(presentation) and presentation.can_enter(terrain):
+		await presentation.enter(terrain)
+	else:
+		await get_tree().create_timer(INTRO_DELAY).timeout
 
 ## 绑定地图天气控制器或预览状态源，供战斗视角同步天气时间与环境状态。
 func set_weather_source(source: Object) -> void:
@@ -454,9 +464,12 @@ func close() -> void:
 	fx.reset_hit_shake(battlefield)
 	fx.clear_hit_sparks()
 	await projectile_fx.return_to_opening(self)
-	var tween := create_tween()
-	tween.tween_property(self, "modulate:a", 0.0, CLOSE_FADE)
-	await tween.finished
+	if is_instance_valid(presentation) and presentation.active:
+		await presentation.leave()
+	else:
+		var tween := create_tween()
+		tween.tween_property(self, "modulate:a", 0.0, CLOSE_FADE)
+		await tween.finished
 	visible = false
 	if weather_controller != null:
 		weather_controller.on_battle_closed()

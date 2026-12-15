@@ -1,15 +1,17 @@
 extends "res://tests/transition/battle_entry.gd"
 
 ## 从第一章实景下沉到山谷，复用转场试验场的单位、异步装载和战斗首帧准备。
-const RIG := preload("res://tests/valley/valley_rig.gd")
-const MERGE := preload("res://tests/valley/descent.gdshader")
+const RIG := preload("res://scene/battle/valley/valley_rig.gd")
+const MERGE := preload("res://scene/battle/valley/descent.gdshader")
 const PROBE := preload("res://tests/valley/crossing_probe.gd")
 const DIRECTIONS := [Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT, Vector2i.UP]
 const WEATHER_NAMES := ["原图","日光","月夜","雨天","山雾","落雪","雨雾","动态"]
+const TEMPLATE_CHOICES := ["", "valley", "forest", "fort", "desert"]
 var rig := RIG.new()
 var _locations: Array[Vector2i] = [Vector2i(7,3)]
 var _site_index := 0
 var _axis := 0
+var _template_override := ""
 var _controls := true
 var _quick := false
 var _hud_origin: Vector2
@@ -44,7 +46,7 @@ func _start_level_flow() -> void:
 ## 从第一章实际图块中选择可比较的外景，保持双方不与其他预摆单位重合。
 func _collect_sites() -> void:
 	var used := tile_map.get_used_rect()
-	for names in [["森林","树林"],["桥梁","河流","海","湖"],["山地","高山","峰"],["村庄","民居","要塞","城堡"]]:
+	for names in [["森林","树林"],["要塞","城墙"],["桥梁","河流","海","湖"],["山地","高山","峰"],["村庄","民居"]]:
 		var best := -1
 		var found := Vector2i.ZERO
 		for cell in tile_map.get_used_cells():
@@ -103,7 +105,7 @@ func _select_pair(index: int) -> void:
 		target = cell + Vector2i(index+1,0)
 	_place(_enemy,cell)
 	_place(_heroes[index],target)
-	rig.compose(tile_map,cell,target)
+	rig.compose(tile_map,cell,target,"",_template_override)
 	camera.position = (_enemy.position+_heroes[index].position)*0.5 + Vector2(8,8)
 	for i in 2:
 		var actor: Unit = [_enemy,_heroes[index]][i]
@@ -115,8 +117,9 @@ func _select_pair(index: int) -> void:
 
 ## 保持地图上只显示选中的组合和快捷键，不在战斗画面叠加调试面板。
 func _update_hint() -> void:
-	_hint.text = "%s · %s · %s · %s   Z 攻击  Tab 换人\nT 地点  Q 方位  0–7 天气  空格 速度  H 隐藏" % [
-		READY[_pair],Pathfinder.get_terrain_name(tile_map,_enemy.cell),WEATHER_NAMES[weather.mode],"快" if _quick else "标准"]
+	var mode_tag := rig.active_template if _template_override.is_empty() else ("%s(强制)" % _template_override)
+	_hint.text = "%s · %s[%s] · %s · %s   Z 攻击  Tab 换人\nT 地点  M 模板  Q 方位  0–7 天气  空格 速度  H 隐藏" % [
+		READY[_pair],Pathfinder.get_terrain_name(tile_map,_enemy.cell),mode_tag,WEATHER_NAMES[weather.mode],"快" if _quick else "标准"]
 	_hint.visible = _controls and not _auto and not _busy
 
 
@@ -191,6 +194,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			_change(1-_pair,_site_index,_axis)
 		KEY_T:
 			_change(_pair,(_site_index+1)%_locations.size(),0)
+		KEY_M:
+			var next_idx := (TEMPLATE_CHOICES.find(_template_override) + 1) % TEMPLATE_CHOICES.size()
+			_template_override = TEMPLATE_CHOICES[next_idx]
+			_change(_pair,_site_index,_axis)
 		KEY_Q:
 			for offset in range(1,5):
 				var direction := (_axis+offset)%4

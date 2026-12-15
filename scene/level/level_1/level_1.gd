@@ -5,6 +5,7 @@ const LAYOUTS := preload("res://scene/level/chapter_layouts.gd")
 const ROSTER := preload("res://scene/level/chapter_roster.gd")
 const RULES := preload("res://scene/level/chapter_rules.gd")
 const MAP_EVENT_SCRIPT := preload("res://scripts/map_event.gd")
+const CH1_OPENING := preload("res://scene/level/level_1/ch1_opening.gd")
 const HERO_CREST_TRES := preload("res://data/items/fe8/hero_crest.tres")
 const CONVOY_IDS := ["convoy_a", "convoy_b", "convoy_c"]
 var chapter := 1
@@ -111,30 +112,7 @@ func _start_level_flow() -> void:
 	await play_chapter_title()
 	if not is_inside_tree() or is_queued_for_deletion():
 		return
-	var landed := false
-	for clip in get_opening_dialogue().clips:
-		if clip.bg == null and not landed:
-			landed = true
-			await _show_descent()
-		await play_chapter_dialogue(clip)
-	battle_manager.begin_battle()
-
-func _show_descent() -> void:
-	var reyn: Unit = $Units/Reyn
-	var convoy := get_node_or_null("Units/ConvoyB") as Unit
-	battle_manager.state = BattleManager.State.EVENT
-	battle_manager.cursor.set_process(false)
-	if convoy != null:
-		battle_manager.cutscene_focus = convoy
-		await get_tree().create_timer(0.28).timeout
-	battle_manager.cutscene_focus = reyn
-	var position_on_road := reyn.global_position
-	reyn.global_position -= Vector2(0, 36)
-	var tween := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	tween.tween_property(reyn, "global_position", position_on_road, 0.32)
-	await tween.finished
-	await battle_manager.combat.play_map_text(reyn, "腿伤", Color("#ffd28b"))
-	battle_manager.cutscene_focus = null
+	await CH1_OPENING.play(self, story)
 
 func get_ending_dialogue() -> Dictionary:
 	var keys := []

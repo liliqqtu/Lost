@@ -31,6 +31,7 @@ func _ready() -> void:
 	await _test_isar_and_hard_ch0_ch1_speeds()
 	await _test_garr_portrait_escorts_recruitment_and_hero_crest()
 	await _test_garr_carryover_ch2_and_ch3()
+	await _test_ch1_west_path_and_full_opening_choreography()
 	SaveManager.activate_game_data({})
 	SaveManagerClass.storage_directory = old_dir
 	print("CH1_GARR_AND_BALANCE: %d failures" % failures)
@@ -132,7 +133,13 @@ func _test_garr_portrait_escorts_recruitment_and_hero_crest() -> void:
 	check(garr != null and int(garr.move_table.get("高山", -1)) == 3 and garr.inventory.size() == 3,
 		"Garr traverses high mountains and brings Iron Axe, Hand Axe, Vulnerary")
 
-	for sid in ["soldier_b", "soldier_c", "soldier_d"]:
+	var b_tex := CHAPTER_DIALOGUE.load_portrait_texture("山贼")
+	check(b_tex != null and int(b_tex.get_size().x) == 96 and int(b_tex.get_size().y) == 80,
+		"Generic bandit portrait loads cleanly as 96x80 AtlasTexture")
+	var b_mouths: Array = b_tex.get_meta("story_mouth_frames", []) if b_tex != null else []
+	check(b_mouths.size() == 2, "Generic bandit portrait includes 2 aligned mouth frames")
+
+	for sid in ["soldier_b", "soldier_c", "soldier_d", "soldier_f"]:
 		var s: Unit = rules.unit(sid)
 		check(s != null and s.team == 2 and s.str <= 5 and s.spd <= 4,
 			"Ch1 spawns cannon-fodder green escort %s" % sid)
@@ -141,7 +148,7 @@ func _test_garr_portrait_escorts_recruitment_and_hero_crest() -> void:
 			bm.remove_unit(s)
 
 	check(not bm.battle_over and rules.outcome() == 0,
-		"Losing all 3 escort fodder soldiers does NOT cause defeat")
+		"Losing all 4 escort fodder soldiers does NOT cause defeat")
 
 	# 忒与雷恩均可说得加尔，且布雷特拥有对加尔首战台词
 	var te_talk: Dictionary = l1.get_talk_dialogue(te, garr)
@@ -171,6 +178,71 @@ func _test_garr_portrait_escorts_recruitment_and_hero_crest() -> void:
 	await get_tree().process_frame
 	# 用真实通关快照测第 2 章与第 3 章联动
 	SaveManager.activate_game_data(ch1_clear)
+
+
+func _test_ch1_west_path_and_full_opening_choreography() -> void:
+	print("=== 4. West Mountain Trail & Full Live Ch1 Opening Choreography ===")
+	var prev_map_battle := Global.map_battle_enabled
+	Global.map_battle_enabled = false
+	SaveManager.start_new_game(1, SaveManagerClass.DIFFICULTY_NORMAL)
+
+	var l1: Node2D = load(SNAPSHOT.CHAPTERS.level_1.scene).instantiate()
+	l1.play_chapter_title_on_start = false
+	add_child(l1)
+	var bm: BattleManager = l1.battle_manager
+	var rules = bm.chapter_rules
+	var talk: Node = bm.interaction.talk_scene
+	var reyn: Unit = rules.unit("reyn")
+	var vera: Unit = rules.unit("vera")
+	var sword_uses_before := reyn.current_weapon.durability
+
+	for key in ["车折在坡底/师徒先至", "车折在坡底", "车折在坡底/西侧小路", "车折在坡底/裂痕与屠戮", "车折在坡底/纵跃崖底", "车折在坡底/我即是英雄", "车折在坡底/战前呛声"]:
+		check(not l1.story.collect([key]).get("lines", []).is_empty(),
+			"Ch1 opening story key '%s' has lines" % key)
+
+	for cell in [Vector2i(0, 5), Vector2i(1, 5), Vector2i(2, 5), Vector2i(2, 4), Vector2i(3, 4), Vector2i(4, 4), Vector2i(4, 5), Vector2i(5, 5)]:
+		check(Pathfinder.get_terrain_cost(l1.tile_map, cell, vera.move_table) > 0,
+			"West mountain trail cell %s is passable for Vera & Reyn" % str(cell))
+
+	var running := [true]
+	var pump := func():
+		while running[0]:
+			if is_instance_valid(talk) and talk._active:
+				talk._typing = false
+				var ev := InputEventAction.new()
+				ev.action = "yes"
+				ev.pressed = true
+				talk.handle_input(ev)
+			await get_tree().process_frame
+	pump.call()
+
+	var started := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - started < 35000:
+		if bm.state == BattleManager.State.CURSOR and bm.turn >= 1:
+			break
+		await get_tree().process_frame
+	running[0] = false
+
+	check(bm.state == BattleManager.State.CURSOR and bm.turn >= 1,
+		"Ch1 opening finishes cleanly into Turn 1 CURSOR state")
+	check(rules.unit("te") != null and rules.unit("te").cell == Vector2i(6, 2) and rules.unit("isar") != null and rules.unit("isar").cell == Vector2i(7, 2),
+		"Te and Isar finish opening at their north spawn cells")
+	check(rules.unit("soldier_d") == null and rules.unit("soldier_f") == null,
+		"2 vanguard green escorts (soldier_d, soldier_f) fall on map during opening")
+	check(rules.unit("soldier_b") != null and rules.unit("soldier_c") != null and rules.unit("garr") != null,
+		"2 remaining green escorts + Garr remain ready for Turn 1")
+	check(reyn.cell == Vector2i(8, 6) and reyn.hp == maxi(1, reyn.max_hp / 2),
+		"Reyn lands from cliff leap at (8, 6) with half HP (%d/%d)" % [reyn.hp, reyn.max_hp])
+	check(reyn.current_weapon.durability == sword_uses_before and reyn.exp == 0,
+		"Reyn scripted crit preserves weapon durability and 0 EXP")
+	check(vera.cell == Vector2i(5, 5),
+		"Vera finishes west trail descent at (5, 5)")
+	check(rules.unit("bandit_intro") == null and rules.unit("boss") != null and rules.unit("soldier_a") != null,
+		"BanditIntro is slain & removed while regular enemies remain ready")
+
+	l1.free()
+	await get_tree().process_frame
+	Global.map_battle_enabled = prev_map_battle
 
 
 func _test_garr_carryover_ch2_and_ch3() -> void:

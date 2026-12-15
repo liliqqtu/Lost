@@ -43,7 +43,8 @@ const CHAPTERS := {
 			["garr", 2, {"ai_mode": Unit.AIMode.ALERT, "ai_alert_range": 4}],
 			["soldier_b", 2, {"node_name": "SoldierB", "scene_path": "res://scene/character/units/enemy/soldier_m.tscn", "name": "商队护卫", "info": "商队雇来的年轻护卫兵，握紧长枪守在货车旁", "lv": 2, "hp": 17, "str": 4, "skl": 3, "spd": 3, "def": 5, "res": 1, "luk": 1, "items": ["iron_lance", "vulnerary"], "drop": true, "ai_mode": Unit.AIMode.ALERT, "ai_alert_range": 3}],
 			["soldier_c", 2, {"node_name": "SoldierC", "scene_path": "res://scene/character/units/enemy/soldier_m.tscn", "name": "商队护卫", "info": "守在东侧山道口挡住流寇的商队护卫", "lv": 2, "hp": 16, "str": 4, "skl": 3, "spd": 3, "def": 5, "res": 1, "luk": 1, "items": ["iron_lance"], "ai_mode": Unit.AIMode.ALERT, "ai_alert_range": 3}],
-			["soldier_d", 2, {"node_name": "SoldierD", "scene_path": "res://scene/character/units/enemy/soldier_m.tscn", "name": "商队护卫", "info": "替车夫与药车垫后护翼的商队护卫", "lv": 2, "hp": 16, "str": 4, "skl": 3, "spd": 3, "def": 4, "res": 1, "luk": 1, "items": ["iron_lance"], "ai_mode": Unit.AIMode.ALERT, "ai_alert_range": 3}],
+			["soldier_d", 2, {"node_name": "SoldierD", "scene_path": "res://scene/character/units/enemy/soldier_m.tscn", "name": "商队护卫", "info": "顶在前锋阻挡流寇的商队护卫", "lv": 2, "hp": 16, "str": 4, "skl": 3, "spd": 3, "def": 4, "res": 1, "luk": 1, "items": ["iron_lance"], "ai_mode": Unit.AIMode.ALERT, "ai_alert_range": 3}],
+			["soldier_f", 2, {"node_name": "SoldierF", "scene_path": "res://scene/character/units/enemy/soldier_m.tscn", "name": "商队护卫", "info": "守在南侧官道前排挡住追兵的商队护卫", "lv": 2, "hp": 16, "str": 4, "skl": 3, "spd": 3, "def": 4, "res": 1, "luk": 1, "items": ["iron_lance"], "ai_mode": Unit.AIMode.ALERT, "ai_alert_range": 3}],
 			["convoy_a", 2, {"node_name": "ConvoyA", "scene_path": "res://scene/character/units/enemy/transporter.tscn", "name": "商队粮车", "info": "载满粮食的商队马车，挤在官道上无法掉头", "lv": 1, "hp": 28, "str": 0, "skl": 0, "spd": 3, "def": 7, "res": 4, "luk": 5, "con": 20, "move": 0, "ai_mode": Unit.AIMode.HOLD}],
 			["convoy_b", 2, {"node_name": "ConvoyB", "scene_path": "res://scene/character/units/enemy/transporter.tscn", "name": "商队粮车", "info": "载满粮食的商队马车，挤在官道上无法掉头", "lv": 1, "hp": 28, "str": 0, "skl": 0, "spd": 3, "def": 7, "res": 4, "luk": 5, "con": 20, "move": 0, "ai_mode": Unit.AIMode.HOLD}],
 			["convoy_c", 2, {"node_name": "ConvoyC", "scene_path": "res://scene/character/units/enemy/transporter.tscn", "name": "商队药车", "info": "车队商人随行的药材马车，挤在崖下路心", "lv": 1, "hp": 28, "str": 0, "skl": 0, "spd": 3, "def": 7, "res": 4, "luk": 5, "con": 20, "move": 0, "ai_mode": Unit.AIMode.HOLD}],
@@ -56,6 +57,7 @@ const CHAPTERS := {
 			["archer_a", 1, {"type": "archer", "lv": 2, "spd": 6, "items": ["iron_bow"]}],
 			["fighter_a", 1, {"type": "fighter", "lv": 3, "spd": 6, "items": ["iron_axe"], "ai_mode": Unit.AIMode.ALERT, "ai_alert_range": 4}],
 			["mercenary_a", 1, {"type": "mercenary", "lv": 2, "spd": 10, "items": ["iron_sword"], "ai_mode": Unit.AIMode.ALERT, "ai_alert_range": 4}],
+			["bandit_intro", 1, {"node_name": "BanditIntro", "type": "brigand", "name": "山贼", "info": "跟在布雷特手下抢先扑向药车的尖兵山贼", "lv": 2, "hp": 18, "str": 6, "skl": 4, "spd": 6, "def": 3, "items": ["iron_axe"]}],
 		],
 		"hard_override": {
 			"boss": {"hp": 33, "str": 10, "skl": 8, "spd": 7, "def": 9, "res": 5},
@@ -67,6 +69,7 @@ const CHAPTERS := {
 			"archer_a": {"lv": 3, "hp": 20, "str": 6, "skl": 8, "spd": 7},
 			"fighter_a": {"lv": 3, "hp": 24, "str": 8, "spd": 7, "def": 5, "ai_mode": Unit.AIMode.ALERT, "ai_alert_range": 5},
 			"mercenary_a": {"lv": 2, "hp": 21, "str": 7, "skl": 9, "spd": 11, "def": 6},
+			"bandit_intro": {"spd": 7},
 		},
 		"hard_extra": [
 			["archer_b", 1, {"type": "archer", "lv": 3, "spd": 7, "items": ["iron_bow"], "ai_mode": Unit.AIMode.ALERT, "ai_alert_range": 5}],

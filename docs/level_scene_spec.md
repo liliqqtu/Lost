@@ -66,6 +66,7 @@ LevelN (Node2D)                   # 挂载继承自 Level 的脚本（如 level_
 
 1. **坐标规范**：遵守 [AGENTS.md](../AGENTS.md) 核心约束——格子坐标统一用 `Vector2i` 并命名为 `cell`；场景中的节点 `position` 严格按 `16×16` 网格对齐（即 `x * 16, y * 16`）。
 2. **地形与图块集**：
+   - tools\tiled agent通过修改.tmx文件来修改地图。
    - `TileMapLayer` 所用 `TileSet` 必须符合 [地图瓦片集属性规范](tileset_resources.md) 与 `data/terrain/tileset_catalog.json` 字段定义，不得出现空白占位图块或未定义地形名。
    - 若关卡包含第 2–6 章的程序化地图布局修改，请先编辑 `tools/scripts/story_map_layouts.py`，再运行 `python tools/scripts/build_story_maps.py`（该脚本仅更新 `TileSet` 引用与 `tile_map_data`，会保留已同步的 `Units` 与 `Units/Enemy` 节点）。
    - 第 7–15 章通过 `tools/map_pipeline/build_finale_maps.py`（7–9 章）、`build_chapters_10_12.py`（10–12 章）及 `build_chapters_13_15.py`（13–15 章）维护，从蓝图编译 Tiled 草图、导出 TileSet 并更新场景地形，再运行 `sync_level_units.py` 同步单位。可用 `--chapter N` 指定单章。

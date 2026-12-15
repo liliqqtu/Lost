@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://scene/ui/battle_animation.tscn" id="1_battle"]
 [ext_resource type="Script" path="res://tests/valley/valley_preview.gd" id="2_script"]
-[ext_resource type="PackedScene" path="res://tests/valley/valley_stage.tscn" id="3_stage"]
+[ext_resource type="PackedScene" path="res://scene/battle/valley/valley_stage.tscn" id="3_stage"]
 
 [node name="ValleyPreview" type="Node"]
 script = ExtResource("2_script")

@@ -37,6 +37,11 @@ func execute(ctx) -> void:
 			Pathfinder.get_terrain_name(bm.tile_map, def.cell))
 
 	for entry in strikes:
+		var quote: Variant = entry.get("before_dialogue", {})
+		if quote is Dictionary and not quote.is_empty():
+			var lines: Array = quote.get("lines", [])
+			if not lines.is_empty():
+				await bm.play_dialogue(lines, quote.get("portraits", {}), quote.get("bg"))
 		var from_attacker: bool = entry.get("side", "attacker") == "attacker"
 		var a := atk if from_attacker else def
 		var d := def if from_attacker else atk

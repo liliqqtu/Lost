@@ -2,6 +2,7 @@ extends Node2D
 
 ## 独立立体布景。只输出一张低分辨率纹理，战斗精灵与 UI 仍由原来的 CanvasLayer 绘制。
 @onready var world: SubViewport = $World
+@onready var landscape: MeshInstance3D = $World/Landscape
 @onready var camera: Camera3D = $World/Camera
 @onready var sun: DirectionalLight3D = $World/Sun
 @onready var surface: ShaderMaterial = $World/Landscape.material_override

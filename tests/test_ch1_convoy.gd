@@ -85,7 +85,7 @@ func _test_convoy_spawn_ai_and_turn1_safety() -> void:
 	reyn.cell = Vector2i(6, 2)
 	reyn.position = Vector2(reyn.cell) * Global.TILE_SIZE
 	# Clear escort guards for this isolated fixture so enemies test direct wagon targeting cleanly.
-	for guard_id in ["garr", "soldier_b", "soldier_c", "soldier_d"]:
+	for guard_id in ["garr", "soldier_b", "soldier_c", "soldier_d", "soldier_f"]:
 		var guard: Unit = rules.unit(guard_id)
 		if guard != null:
 			bm.remove_unit(guard)

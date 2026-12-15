@@ -134,6 +134,26 @@ const PROFILES := {
 		"wind_scale": 0.95,
 		"tint_strength": 0.92,
 	},
+	"desert": {
+		"id": "desert",
+		"label": "荒漠",
+		"outdoor": 1.0,
+		"rain_scale": 0.75,
+		"snow_scale": 0.65,
+		"splash_scale": 0.40,
+		"puddle_scale": 0.25,
+		"snow_cover_scale": 0.40,
+		"mist_scale": 0.85,
+		"sunbeam_scale": 1.15,
+		"mote_scale": 1.25,
+		"firefly_scale": 0.25,
+		"indoor_lamp": 0.0,
+		"leaf_drift": 0.0,
+		"rock_sheen": 0.45,
+		"water_ripple": 0.0,
+		"wind_scale": 1.20,
+		"tint_strength": 0.96,
+	},
 	"indoor": {
 		"id": "indoor",
 		"label": "室内",
@@ -172,6 +192,8 @@ static func classify(terrain_name: String, bg_path := "") -> String:
 			return "bridge"
 		"要塞", "城墙":
 			return "fort"
+		"沙漠", "荒漠", "沙地", "沙丘":
+			return "desert"
 		"地板", "柱子", "墙壁", "可破坏墙壁", "楼梯", "宝箱", "宝箱开", "门", "宝座", "逃脱口", "室内", "城堡", "地牢":
 			return "indoor"
 		"遗迹":
@@ -182,6 +204,9 @@ static func classify(terrain_name: String, bg_path := "") -> String:
 	for hint in ["森林", "forest"]:
 		if lower_path.contains(hint):
 			return "forest"
+	for hint in ["沙漠", "荒漠", "desert", "sand"]:
+		if lower_path.contains(hint):
+			return "desert"
 	for hint in ["山", "mountain", "peak"]:
 		if lower_path.contains(hint):
 			return "mountain"

@@ -2,7 +2,7 @@ extends "res://tests/weather/battle_weather_preview.gd"
 
 ## 山谷试验场。沿用战斗预览的单位构造与六种演出，只替换布景。
 const OUTPUT := "res://tests/.runtime_saves/valley"
-const Stage := preload("res://tests/valley/valley_stage.gd")
+const Stage := preload("res://scene/battle/valley/valley_stage.gd")
 @onready var valley: Stage = $Valley
 var _started := false
 

@@ -437,6 +437,10 @@ func update_forecast() -> void:
 	var sequence := BattleCalculator.generate_battle_sequence(bm.selected_unit, target, bm.tile_map, bm.units)
 	forecast_panel.show_forecast(bm.selected_unit, sequence)
 	forecast_panel.update_side(bm.selected_unit, bm.camera)
+	# 仅复用已装配的舞台。预览期间不调用 play，不提前消耗交战台词，明确传入目标地形以共享选景。
+	var view := bm.combat.battle_scene
+	if not Global.map_battle_enabled and view != null and view.get("presentation") != null:
+		view.presentation.warm(target, bm.selected_unit, Pathfinder.get_terrain_name(bm.tile_map, target.cell))
 
 
 ##隐藏预览面板

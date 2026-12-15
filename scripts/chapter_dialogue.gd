@@ -18,6 +18,7 @@ const PORTRAITS := {
 	"达宁": "daning", "塞勒": "seller", "王卫统领": "royal_guard_commander", "魔王": "demon_king",
 	"赛琳": "blue_hair_kanzashi_v3",
 	"加尔": "garr",
+	"山贼": "bandit_mob",
 }
 ## 嘴型块的左上角坐标以当前入库的 96×80 闭嘴肖像为准。更换肖像时可用闭嘴块校对位置。
 const MOUTH_ORIGINS := {
@@ -36,6 +37,7 @@ const MOUTH_ORIGINS := {
 	"daning": Vector2i(21, 28), "seller": Vector2i(18, 29),
 	"royal_guard_commander": Vector2i(19, 29), "demon_king": Vector2i(17, 27),
 	"garr": Vector2i(20, 29),
+	"bandit_mob": Vector2i(16, 48),
 }
 var _sections: Dictionary
 var _textures := {}
