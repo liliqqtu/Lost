@@ -117,7 +117,10 @@ def stage(repo: Path, pack: Path, output: Path, *, linux_template=None, windows_
         raise FileExistsError(f"stage already exists: {output}")
     if not output.parent.is_dir() or output.parent.is_symlink():
         raise ValueError("stage parent must be an existing real directory")
-    if output.is_relative_to(repo.absolute()):
+    # Path.absolute() intentionally preserves ".."; canonicalize the existing
+    # parent before checking containment, without following a destination link.
+    output = output.parent.resolve() / output.name
+    if output.is_relative_to(repo.resolve()):
         raise ValueError("stage outside the original Godot project to avoid recursive import")
     pack_id = prepare(pack, repo)
     if not (repo / SCENE.removeprefix("res://")).is_file():
