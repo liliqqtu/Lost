@@ -112,6 +112,8 @@ func _setup_system_ui() -> void:
 func _campaign_save() -> void:
 	var saved: bool = controller.save_level(self)
 	var notice := "战役进度已保存。" if saved else "保存失败或当前不是可保存的状态。"
+	if not saved and not str(controller.last_error).is_empty():
+		notice = str(controller.last_error)
 	await battle_manager.open_dialogue("", [notice] as Array[String])
 
 

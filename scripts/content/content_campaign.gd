@@ -15,6 +15,7 @@ var automated_test := false
 var chapter_ids: Array = []
 var campaign_name := ""
 var campaign_identity := ""
+var _pinned_marker_path := ""
 var store: RefCounted
 var current_level: Node
 var current_envelope: Dictionary = {}
@@ -79,12 +80,22 @@ func _load_campaign() -> bool:
 		ids[ident] = true
 	campaign_name = record.name
 	chapter_ids = record.chapters.duplicate()
-	campaign_identity = FileAccess.get_sha256(reader.build_marker_path())
+	_pinned_marker_path = reader.build_marker_path()
+	campaign_identity = FileAccess.get_sha256(_pinned_marker_path)
 	reader.free()
 	if campaign_identity.length() != 64:
 		last_error = "无法确定构建版本。"
 		return false
 	store = STORE.new(pack_id, campaign_identity, chapter_ids, storage_root)
+	return true
+
+
+func _build_is_current() -> bool:
+	# Never mutate a checkpoint when its compiled campaign has changed since
+	# title assembly. Reopen the launcher instead of remapping old state.
+	if _pinned_marker_path.is_empty() or not FileAccess.file_exists(_pinned_marker_path) or FileAccess.get_sha256(_pinned_marker_path) != campaign_identity:
+		last_error = "战役构建已变化或缺失；请退出并重新启动。旧存档保留。"
+		return false
 	return true
 
 
@@ -118,6 +129,9 @@ func show_title(message := "") -> void:
 func start_new_game(force := false) -> bool:
 	if store == null or state not in ["title", "confirm_new"]:
 		return false
+	if not _build_is_current():
+		show_title(last_error)
+		return false
 	if store.has_slot(SLOT):
 		if not force:
 			state = "confirm_new"
@@ -131,6 +145,9 @@ func start_new_game(force := false) -> bool:
 			return false
 	current_envelope = {}
 	var envelope: Dictionary = SNAPSHOT.new_game(_context(chapter_ids[0]))
+	if not _build_is_current():
+		show_title(last_error)
+		return false
 	if envelope.is_empty() or not store.save_slot(SLOT, envelope):
 		show_title("新战役保存失败。" + str(store.last_error))
 		return false
@@ -139,6 +156,9 @@ func start_new_game(force := false) -> bool:
 
 func continue_game() -> bool:
 	if store == null or state != "title":
+		return false
+	if not _build_is_current():
+		show_title(last_error)
 		return false
 	var envelope: Dictionary = store.load_slot(SLOT)
 	if envelope.is_empty():
@@ -153,6 +173,9 @@ func continue_game() -> bool:
 
 
 func _load_envelope(envelope: Dictionary) -> bool:
+	if not _build_is_current():
+		show_title(last_error)
+		return false
 	var id: Variant = envelope.get("chapter_id")
 	if not id is String or id not in chapter_ids or envelope.get("state") not in ["chapter_start", "battle"]:
 		return false
@@ -184,9 +207,12 @@ func _remove_level() -> void:
 
 
 func save_level(level: Node) -> bool:
-	if state != "playing" or level != current_level:
+	last_error = ""
+	if state != "playing" or level != current_level or not _build_is_current():
 		return false
 	var envelope: Dictionary = SNAPSHOT.capture(level, _context(level.chapter_id))
+	if not _build_is_current():
+		return false
 	if envelope.is_empty() or not store.save_slot(SLOT, envelope):
 		last_error = str(store.last_error)
 		return false
@@ -204,6 +230,10 @@ func chapter_completed(level: Node) -> void:
 
 
 func _persist_clear() -> void:
+	if not _build_is_current():
+		state = "error"
+		_show_menu("结算未保存", last_error, [{"text": "返回标题", "action": show_title}])
+		return
 	if _pending_clear.is_empty() or not store.save_slot(SLOT, _pending_clear):
 		state = "error"
 		_show_menu("结算未保存", "请重试保存，或返回标题读取旧进度。", [
@@ -242,6 +272,9 @@ func chapter_defeated(level: Node) -> void:
 
 func retry_level() -> bool:
 	if state != "defeat":
+		return false
+	if not _build_is_current():
+		show_title(last_error)
 		return false
 	var saved: Dictionary = store.load_slot(SLOT)
 	if saved.is_empty():
