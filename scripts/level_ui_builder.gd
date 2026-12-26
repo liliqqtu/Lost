@@ -19,16 +19,14 @@ const PROMOTION_CEREMONY_SCENE := preload("res://scene/ui/promotion_ceremony.tsc
 
 var canvas: CanvasLayer
 var battle_manager: BattleManager
-var label_setting: LabelSettings
 var _warming := false
 
 
 ## 固定显示层级。运输队填充和系统菜单沿用关卡钩子，信息查看器在目标面板之后创建。
-func setup(layer: CanvasLayer, manager: BattleManager, labels: LabelSettings,
+func setup(layer: CanvasLayer, manager: BattleManager, _labels: LabelSettings,
 		seed_convoy: Callable, setup_system_ui: Callable) -> void:
 	canvas = layer
 	battle_manager = manager
-	label_setting = labels
 	var terrain_info := TERRAIN_INFO_PANEL_SCENE.instantiate()
 	terrain_info.setup(battle_manager)
 	canvas.add_child(terrain_info)
@@ -164,23 +162,17 @@ func _setup_promotion_ui() -> void:
 	battle_manager.set_promotion_ui(select, ceremony)
 
 
-##构建行动菜单面板（5F/UI 升级）：itemsbox 九宫格背景（宽 48，高度随选项数动态调整）
-##+ VBox（内容区从九宫格上/左边距起）+ 固定项 Label（物品/待机/运输队）
+## 创建行动菜单固定项。尺寸、字体、行距和光标由行动菜单统一设置。
 func _build_action_menu_panel() -> Control:
 	var panel: NinePatchRect = ITEMSBOX_SCENE.instantiate()
 	panel.name = "Action Menu"
 	panel.visible = false
 	var vbox := VBoxContainer.new()
 	vbox.name = "VBox"
-	vbox.position = Vector2(13, 13)
-	vbox.add_theme_constant_override("separation", 0)
 	panel.add_child(vbox)
 	for text in ["物品", "待机", "运输队", "保存", "主菜单"]:
 		var label := Label.new()
 		label.text = text
-		label.custom_minimum_size = Vector2(28, 10)
-		label.label_settings = label_setting
-		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		vbox.add_child(label)
 	canvas.add_child(panel)
 	return panel

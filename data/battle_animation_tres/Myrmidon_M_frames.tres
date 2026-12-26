@@ -1,71 +1,70 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://cvl0486yxablm"]
 
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_000.png" id="1_sword_Sword_000_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_001.png" id="2_sword_Sword_001_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_002.png" id="3_sword_Sword_002_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_003.png" id="4_sword_Sword_003_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_004.png" id="5_sword_Sword_004_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_005.png" id="6_sword_Sword_005_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_006.png" id="7_sword_Sword_006_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_007.png" id="8_sword_Sword_007_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_008.png" id="9_sword_Sword_008_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_009.png" id="10_sword_Sword_009_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_010.png" id="11_sword_Sword_010_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_011.png" id="12_sword_Sword_011_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_012.png" id="13_sword_Sword_012_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_013.png" id="14_sword_Sword_013_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_014.png" id="15_sword_Sword_014_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_015.png" id="16_sword_Sword_015_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_016.png" id="17_sword_Sword_016_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_017.png" id="18_sword_Sword_017_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_018.png" id="19_sword_Sword_018_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_019.png" id="20_sword_Sword_019_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_020.png" id="21_sword_Sword_020_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_021.png" id="22_sword_Sword_021_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_022.png" id="23_sword_Sword_022_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_023.png" id="24_sword_Sword_023_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_024.png" id="25_sword_Sword_024_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_025.png" id="26_sword_Sword_025_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_026.png" id="27_sword_Sword_026_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_027.png" id="28_sword_Sword_027_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_028.png" id="29_sword_Sword_028_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_029.png" id="30_sword_Sword_029_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_030.png" id="31_sword_Sword_030_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_031.png" id="32_sword_Sword_031_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_032.png" id="33_sword_Sword_032_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_033.png" id="34_sword_Sword_033_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_034.png" id="35_sword_Sword_034_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_035.png" id="36_sword_Sword_035_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_036.png" id="37_sword_Sword_036_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_037.png" id="38_sword_Sword_037_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_038.png" id="39_sword_Sword_038_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_039.png" id="40_sword_Sword_039_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_040.png" id="41_sword_Sword_040_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_041.png" id="42_sword_Sword_041_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_042.png" id="43_sword_Sword_042_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_043.png" id="44_sword_Sword_043_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_044.png" id="45_sword_Sword_044_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_045.png" id="46_sword_Sword_045_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_046.png" id="47_sword_Sword_046_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_047.png" id="48_sword_Sword_047_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_048.png" id="49_sword_Sword_048_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_049.png" id="50_sword_Sword_049_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_050.png" id="51_sword_Sword_050_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_051.png" id="52_sword_Sword_051_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_052.png" id="53_sword_Sword_052_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_053.png" id="54_sword_Sword_053_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_054.png" id="55_sword_Sword_054_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_055.png" id="56_sword_Sword_055_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_056.png" id="57_sword_Sword_056_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_057.png" id="58_sword_Sword_057_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_058.png" id="59_sword_Sword_058_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_059.png" id="60_sword_Sword_059_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_060.png" id="61_sword_Sword_060_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_061.png" id="62_sword_Sword_061_png"]
+[ext_resource type="Texture2D" uid="uid://cxorjxk2ic6yv" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_000.png" id="1_sword_Sword_000_png"]
+[ext_resource type="Texture2D" uid="uid://yauhghjspbn5" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_001.png" id="2_sword_Sword_001_png"]
+[ext_resource type="Texture2D" uid="uid://chsexs7fdyovv" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_002.png" id="3_sword_Sword_002_png"]
+[ext_resource type="Texture2D" uid="uid://bvd10574ajfm4" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_003.png" id="4_sword_Sword_003_png"]
+[ext_resource type="Texture2D" uid="uid://3yjo36kuilao" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_004.png" id="5_sword_Sword_004_png"]
+[ext_resource type="Texture2D" uid="uid://b2t07f0djexg6" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_005.png" id="6_sword_Sword_005_png"]
+[ext_resource type="Texture2D" uid="uid://buodkufac8fi0" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_006.png" id="7_sword_Sword_006_png"]
+[ext_resource type="Texture2D" uid="uid://tcaxganoycks" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_007.png" id="8_sword_Sword_007_png"]
+[ext_resource type="Texture2D" uid="uid://d3cy3fis6243w" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_008.png" id="9_sword_Sword_008_png"]
+[ext_resource type="Texture2D" uid="uid://dccm6fx3hw0l2" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_009.png" id="10_sword_Sword_009_png"]
+[ext_resource type="Texture2D" uid="uid://co8t3n0twnet3" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_010.png" id="11_sword_Sword_010_png"]
+[ext_resource type="Texture2D" uid="uid://dxeuuhgbrohu7" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_011.png" id="12_sword_Sword_011_png"]
+[ext_resource type="Texture2D" uid="uid://binonjgpjh443" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_012.png" id="13_sword_Sword_012_png"]
+[ext_resource type="Texture2D" uid="uid://55evoxolllc2" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_013.png" id="14_sword_Sword_013_png"]
+[ext_resource type="Texture2D" uid="uid://dyg0dha7wu85o" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_014.png" id="15_sword_Sword_014_png"]
+[ext_resource type="Texture2D" uid="uid://c6iyouq5gd2ac" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_015.png" id="16_sword_Sword_015_png"]
+[ext_resource type="Texture2D" uid="uid://h4ttrwahft07" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_016.png" id="17_sword_Sword_016_png"]
+[ext_resource type="Texture2D" uid="uid://c5m1gbv7itxdw" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_017.png" id="18_sword_Sword_017_png"]
+[ext_resource type="Texture2D" uid="uid://dtva72jc1tljs" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_018.png" id="19_sword_Sword_018_png"]
+[ext_resource type="Texture2D" uid="uid://oplbublaku60" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_019.png" id="20_sword_Sword_019_png"]
+[ext_resource type="Texture2D" uid="uid://c5w4krvd74i38" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_020.png" id="21_sword_Sword_020_png"]
+[ext_resource type="Texture2D" uid="uid://cln7u453m2j7n" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_021.png" id="22_sword_Sword_021_png"]
+[ext_resource type="Texture2D" uid="uid://druckskweudah" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_022.png" id="23_sword_Sword_022_png"]
+[ext_resource type="Texture2D" uid="uid://gci7dpyrykr0" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_023.png" id="24_sword_Sword_023_png"]
+[ext_resource type="Texture2D" uid="uid://60llkt1ffpvg" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_024.png" id="25_sword_Sword_024_png"]
+[ext_resource type="Texture2D" uid="uid://cn8i2x0s2281p" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_025.png" id="26_sword_Sword_025_png"]
+[ext_resource type="Texture2D" uid="uid://c6focg4ahvptv" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_026.png" id="27_sword_Sword_026_png"]
+[ext_resource type="Texture2D" uid="uid://c36x53g8swlti" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_027.png" id="28_sword_Sword_027_png"]
+[ext_resource type="Texture2D" uid="uid://dgxmkrwcqreb" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_028.png" id="29_sword_Sword_028_png"]
+[ext_resource type="Texture2D" uid="uid://c8uppg35ap1nc" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_029.png" id="30_sword_Sword_029_png"]
+[ext_resource type="Texture2D" uid="uid://dqh4nxfhlwrkx" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_030.png" id="31_sword_Sword_030_png"]
+[ext_resource type="Texture2D" uid="uid://dq2r1j438i7vj" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_031.png" id="32_sword_Sword_031_png"]
+[ext_resource type="Texture2D" uid="uid://mbhhetca42b" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_032.png" id="33_sword_Sword_032_png"]
+[ext_resource type="Texture2D" uid="uid://cqdkyu32ewwb0" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_033.png" id="34_sword_Sword_033_png"]
+[ext_resource type="Texture2D" uid="uid://dqysq1ihqv78b" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_034.png" id="35_sword_Sword_034_png"]
+[ext_resource type="Texture2D" uid="uid://dd4vryetvfjfl" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_035.png" id="36_sword_Sword_035_png"]
+[ext_resource type="Texture2D" uid="uid://e8ptb3nxlg1c" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_036.png" id="37_sword_Sword_036_png"]
+[ext_resource type="Texture2D" uid="uid://vni7w772h27g" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_037.png" id="38_sword_Sword_037_png"]
+[ext_resource type="Texture2D" uid="uid://d4i7dugb2uxtw" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_038.png" id="39_sword_Sword_038_png"]
+[ext_resource type="Texture2D" uid="uid://u6wjfmdvyofd" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_039.png" id="40_sword_Sword_039_png"]
+[ext_resource type="Texture2D" uid="uid://ga75uafrm6j5" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_040.png" id="41_sword_Sword_040_png"]
+[ext_resource type="Texture2D" uid="uid://dkmcst0u6y32j" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_041.png" id="42_sword_Sword_041_png"]
+[ext_resource type="Texture2D" uid="uid://8qi6f0geq723" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_042.png" id="43_sword_Sword_042_png"]
+[ext_resource type="Texture2D" uid="uid://btjo3h82r2jhc" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_043.png" id="44_sword_Sword_043_png"]
+[ext_resource type="Texture2D" uid="uid://ca4abih3q1fcj" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_044.png" id="45_sword_Sword_044_png"]
+[ext_resource type="Texture2D" uid="uid://cisicy3uto705" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_045.png" id="46_sword_Sword_045_png"]
+[ext_resource type="Texture2D" uid="uid://bl6g1j3nkdjbl" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_046.png" id="47_sword_Sword_046_png"]
+[ext_resource type="Texture2D" uid="uid://h7h07vpdgnyo" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_047.png" id="48_sword_Sword_047_png"]
+[ext_resource type="Texture2D" uid="uid://d0ylcmq2ak4so" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_048.png" id="49_sword_Sword_048_png"]
+[ext_resource type="Texture2D" uid="uid://be4ko5yfqexbm" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_049.png" id="50_sword_Sword_049_png"]
+[ext_resource type="Texture2D" uid="uid://blrsw28rsbvlq" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_050.png" id="51_sword_Sword_050_png"]
+[ext_resource type="Texture2D" uid="uid://cln8k7nvwo2p7" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_051.png" id="52_sword_Sword_051_png"]
+[ext_resource type="Texture2D" uid="uid://bksgc7wfsx083" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_052.png" id="53_sword_Sword_052_png"]
+[ext_resource type="Texture2D" uid="uid://bxknlelu24lfg" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_053.png" id="54_sword_Sword_053_png"]
+[ext_resource type="Texture2D" uid="uid://dlijqpojw8afq" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_054.png" id="55_sword_Sword_054_png"]
+[ext_resource type="Texture2D" uid="uid://1adpqvmdx4l6" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_055.png" id="56_sword_Sword_055_png"]
+[ext_resource type="Texture2D" uid="uid://bou1dhhloq1a" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_056.png" id="57_sword_Sword_056_png"]
+[ext_resource type="Texture2D" uid="uid://bsxi70ukkxtyr" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_057.png" id="58_sword_Sword_057_png"]
+[ext_resource type="Texture2D" uid="uid://2wr200plub4p" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_058.png" id="59_sword_Sword_058_png"]
+[ext_resource type="Texture2D" uid="uid://dxmkrpusb3t02" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_059.png" id="60_sword_Sword_059_png"]
+[ext_resource type="Texture2D" uid="uid://cu17tqtjvy1p2" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_060.png" id="61_sword_Sword_060_png"]
+[ext_resource type="Texture2D" uid="uid://dwskyus4svdhw" path="res://assets/battle_animations/Myrmidon-Base[M]/Sword/Sword_061.png" id="62_sword_Sword_061_png"]
 
 [resource]
-animations = [
-{
+animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_sword_Sword_000_png")
@@ -163,11 +162,10 @@ animations = [
 "duration": 2.0,
 "texture": ExtResource("31_sword_Sword_030_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"sword",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_sword_Sword_000_png")
@@ -337,68 +335,10 @@ animations = [
 "duration": 2.0,
 "texture": ExtResource("31_sword_Sword_030_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"sword_crit",
 "speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_sword_Sword_000_png")
 }, {
-"duration": 3.0,
-"texture": ExtResource("58_sword_Sword_057_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("59_sword_Sword_058_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("58_sword_Sword_057_png")
-}],
-"loop": false,
-"name": &"sword_ranged",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_sword_Sword_000_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("58_sword_Sword_057_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("60_sword_Sword_059_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("59_sword_Sword_058_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("60_sword_Sword_059_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("59_sword_Sword_058_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("60_sword_Sword_059_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("59_sword_Sword_058_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("60_sword_Sword_059_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("59_sword_Sword_058_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("58_sword_Sword_057_png")
-}],
-"loop": false,
-"name": &"sword_ranged_crit",
-"speed": 60.0
-},
-{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_sword_Sword_000_png")
@@ -415,20 +355,18 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("62_sword_Sword_061_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"sword_dodge",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_sword_Sword_000_png")
 }],
-"loop": true,
+"loop": 1,
 "name": &"sword_idle",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_sword_Sword_000_png")
@@ -526,11 +464,75 @@ animations = [
 "duration": 2.0,
 "texture": ExtResource("31_sword_Sword_030_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"sword_miss",
 "speed": 60.0
-}
-]
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_sword_Sword_000_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("58_sword_Sword_057_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_sword_Sword_058_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("58_sword_Sword_057_png")
+}],
+"loop": 0,
+"name": &"sword_ranged",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_sword_Sword_000_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("58_sword_Sword_057_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("60_sword_Sword_059_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("59_sword_Sword_058_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("60_sword_Sword_059_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("59_sword_Sword_058_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("60_sword_Sword_059_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("59_sword_Sword_058_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("60_sword_Sword_059_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_sword_Sword_058_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("58_sword_Sword_057_png")
+}],
+"loop": 0,
+"name": &"sword_ranged_crit",
+"speed": 60.0
+}]
 metadata/battle_animation_version = 1
-metadata/battle_animation_aliases = {"sword_critical": "sword_crit", "sword_stand": "sword_idle", "sword_mode_11": "sword_idle", "sword_idle_ranged": "sword_idle", "sword_dodge_ranged": "sword_dodge"}
-metadata/battle_animation_impacts = {"sword": 0.6166666666666667, "sword_crit": 1.2333333333333334, "sword_miss": 0.6833333333333333}
+metadata/battle_animation_aliases = {
+"sword_critical": "sword_crit",
+"sword_dodge_ranged": "sword_dodge",
+"sword_idle_ranged": "sword_idle",
+"sword_mode_11": "sword_idle",
+"sword_stand": "sword_idle"
+}
+metadata/battle_animation_impacts = {
+"sword": 0.6166666666666667,
+"sword_crit": 1.2333333333333334,
+"sword_miss": 0.6833333333333333
+}

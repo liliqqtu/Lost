@@ -1,37 +1,36 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://dq74n4xfu4546"]
 
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_000.png" id="1_Monster_000"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_001.png" id="2_Monster_001"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_002.png" id="3_Monster_002"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_003.png" id="4_Monster_003"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_004.png" id="5_Monster_004"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_005.png" id="6_Monster_005"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_006.png" id="7_Monster_006"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_007.png" id="8_Monster_007"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_008.png" id="9_Monster_008"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_009.png" id="10_Monster_009"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_010.png" id="11_Monster_010"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_011.png" id="12_Monster_011"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_012.png" id="13_Monster_012"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_013.png" id="14_Monster_013"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_014.png" id="15_Monster_014"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_015.png" id="16_Monster_015"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_016.png" id="17_Monster_016"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_017.png" id="18_Monster_017"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_018.png" id="19_Monster_018"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_019.png" id="20_Monster_019"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_020.png" id="21_Monster_020"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_021.png" id="22_Monster_021"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_022.png" id="23_Monster_022"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_023.png" id="24_Monster_023"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_024.png" id="25_Monster_024"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_025.png" id="26_Monster_025"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_026.png" id="27_Monster_026"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_027.png" id="28_Monster_027"]
+[ext_resource type="Texture2D" uid="uid://d3fxi0c1q0vs" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_000.png" id="1_Monster_000"]
+[ext_resource type="Texture2D" uid="uid://0ay484ehmpyq" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_001.png" id="2_Monster_001"]
+[ext_resource type="Texture2D" uid="uid://drunk6k6t60km" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_002.png" id="3_Monster_002"]
+[ext_resource type="Texture2D" uid="uid://cuaw51s37xsdi" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_003.png" id="4_Monster_003"]
+[ext_resource type="Texture2D" uid="uid://0gwahupk6r4f" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_004.png" id="5_Monster_004"]
+[ext_resource type="Texture2D" uid="uid://cio3vwh7l0v8a" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_005.png" id="6_Monster_005"]
+[ext_resource type="Texture2D" uid="uid://dmnjg88og2dsr" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_006.png" id="7_Monster_006"]
+[ext_resource type="Texture2D" uid="uid://nso0tqgpe" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_007.png" id="8_Monster_007"]
+[ext_resource type="Texture2D" uid="uid://b6sx52bditqeq" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_008.png" id="9_Monster_008"]
+[ext_resource type="Texture2D" uid="uid://1nlvnl1vb0ee" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_009.png" id="10_Monster_009"]
+[ext_resource type="Texture2D" uid="uid://58ms3tje2ow2" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_010.png" id="11_Monster_010"]
+[ext_resource type="Texture2D" uid="uid://c20gi8do86aus" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_011.png" id="12_Monster_011"]
+[ext_resource type="Texture2D" uid="uid://cqdhfqekbtjqs" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_012.png" id="13_Monster_012"]
+[ext_resource type="Texture2D" uid="uid://dle2y1of28ow6" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_013.png" id="14_Monster_013"]
+[ext_resource type="Texture2D" uid="uid://cmrw6upjmvoe1" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_014.png" id="15_Monster_014"]
+[ext_resource type="Texture2D" uid="uid://gx5jk5r8syk5" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_015.png" id="16_Monster_015"]
+[ext_resource type="Texture2D" uid="uid://butd2oyu5ah3l" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_016.png" id="17_Monster_016"]
+[ext_resource type="Texture2D" uid="uid://cb12x8soaokq7" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_017.png" id="18_Monster_017"]
+[ext_resource type="Texture2D" uid="uid://d1agjbrlqyug3" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_018.png" id="19_Monster_018"]
+[ext_resource type="Texture2D" uid="uid://c18fcx4tfp2n1" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_019.png" id="20_Monster_019"]
+[ext_resource type="Texture2D" uid="uid://dam1gejn1s0s6" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_020.png" id="21_Monster_020"]
+[ext_resource type="Texture2D" uid="uid://by8ewcjjwe1rg" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_021.png" id="22_Monster_021"]
+[ext_resource type="Texture2D" uid="uid://dusa57inh8y8l" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_022.png" id="23_Monster_022"]
+[ext_resource type="Texture2D" uid="uid://bh1e7dt05817l" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_023.png" id="24_Monster_023"]
+[ext_resource type="Texture2D" uid="uid://be6tfosc4d68d" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_024.png" id="25_Monster_024"]
+[ext_resource type="Texture2D" uid="uid://cxmlqneocncje" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_025.png" id="26_Monster_025"]
+[ext_resource type="Texture2D" uid="uid://c3p6n7fihbytf" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_026.png" id="27_Monster_026"]
+[ext_resource type="Texture2D" uid="uid://cx4eq40vbhjbf" path="res://assets/battle_animations/Gwyllgi-Base[U]/Monster/Monster_027.png" id="28_Monster_027"]
 
 [resource]
-animations = [
-{
+animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_Monster_000")
@@ -120,11 +119,10 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("1_Monster_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"monster",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_Monster_000")
@@ -234,29 +232,10 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("1_Monster_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"monster_crit",
 "speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_Monster_000")
-}],
-"loop": false,
-"name": &"monster_ranged",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_Monster_000")
-}],
-"loop": false,
-"name": &"monster_ranged_crit",
-"speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_Monster_000")
@@ -273,20 +252,18 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("28_Monster_027")
 }],
-"loop": false,
+"loop": 0,
 "name": &"monster_dodge",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_Monster_000")
 }],
-"loop": true,
+"loop": 1,
 "name": &"monster_idle",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_Monster_000")
@@ -375,11 +352,34 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("1_Monster_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"monster_miss",
 "speed": 60.0
-}
-]
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_Monster_000")
+}],
+"loop": 0,
+"name": &"monster_ranged",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_Monster_000")
+}],
+"loop": 0,
+"name": &"monster_ranged_crit",
+"speed": 60.0
+}]
 metadata/battle_animation_version = 1
-metadata/battle_animation_aliases = {"monster_critical": "monster_crit", "monster_stand": "monster_idle", "monster_dodge_ranged": "monster_dodge"}
-metadata/battle_animation_impacts = {"monster": 0.6166666666666667, "monster_crit": 1.5666666666666667, "monster_miss": 0.55}
+metadata/battle_animation_aliases = {
+"monster_critical": "monster_crit",
+"monster_dodge_ranged": "monster_dodge",
+"monster_stand": "monster_idle"
+}
+metadata/battle_animation_impacts = {
+"monster": 0.6166666666666667,
+"monster_crit": 1.5666666666666669,
+"monster_miss": 0.55
+}

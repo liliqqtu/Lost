@@ -64,13 +64,36 @@ func setup(stage: Node2D, manager: BattleManager) -> void:
 	_render(false)
 
 
-## 室内、缺失地图精灵、非本地图演出保留原二维舞台。
-func can_enter(terrain: String) -> bool:
+## 根据目标地形名与地图格坐标解析应选用的立体舞台模板 ID。
+func resolve_template(terrain := "", target_cell: Vector2i = TEMPLATES.INVALID_CELL) -> String:
+	var cell := _resolve_target_cell(terrain, target_cell)
+	var effective := terrain
+	if effective.is_empty() and _map != null and cell != TEMPLATES.INVALID_CELL:
+		effective = Pathfinder.get_terrain_name(_map, cell)
+	return TEMPLATES.select_template(effective, _map, cell)
+
+
+## 推断目标所在地图格；显式传入坐标时优先采用，否则对照场上双方格名或退回左侧目标格。
+func _resolve_target_cell(terrain: String, target_cell: Vector2i) -> Vector2i:
+	if target_cell != TEMPLATES.INVALID_CELL:
+		return target_cell
+	if _map != null:
+		if is_instance_valid(_stage.enemy_unit) and Pathfinder.get_terrain_name(_map, _stage.enemy_unit.cell) == terrain:
+			return _stage.enemy_unit.cell
+		if is_instance_valid(_stage.player_unit) and Pathfinder.get_terrain_name(_map, _stage.player_unit.cell) == terrain:
+			return _stage.player_unit.cell
+	if is_instance_valid(_stage.enemy_unit):
+		return _stage.enemy_unit.cell
+	return TEMPLATES.INVALID_CELL
+
+
+## 缺失地图精灵、非本地图演出或缺少相机时保留原二维舞台；含纯室内在内均可进入三维舞台并复用俯视降落。
+func can_enter(_terrain := "", _target_cell: Vector2i = TEMPLATES.INVALID_CELL) -> bool:
 	if active or not is_instance_valid(_camera) or not _camera.is_current():
 		return false
-	if ENV.classify(terrain) == "indoor" or not is_instance_valid(rig.weather_source):
+	if not is_instance_valid(rig.weather_source):
 		return false
-	for actor in [_stage.enemy_unit,_stage.player_unit]:
+	for actor in [_stage.enemy_unit, _stage.player_unit]:
 		if not is_instance_valid(actor) or not actor.is_inside_tree() or not actor.is_visible_in_tree():
 			return false
 		if actor.get_viewport() != _map.get_viewport() or not actor.has_node("MapSprite2D"):
@@ -88,21 +111,17 @@ func _render(enabled: bool) -> void:
 	_layer.render_target_update_mode = SubViewport.UPDATE_ALWAYS if enabled else SubViewport.UPDATE_DISABLED
 
 
-## 首次预览攻击目标时按目标地形预读并预绘制对应布景与姓名条；切换目标后忽略过期异步加载结果。
+## 首次预览攻击目标时按目标地形、图集语境与围合度预读并预绘制对应布景与姓名条；切换目标后忽略过期异步加载结果。
 func warm(left: Unit, right: Unit, terrain := "") -> void:
 	if active or not is_inside_tree():
 		return
 	_warm_revision += 1
 	var rev := _warm_revision
+	var target_cell := left.cell if is_instance_valid(left) else TEMPLATES.INVALID_CELL
 	var target_terrain := terrain
 	if target_terrain.is_empty() and is_instance_valid(left) and _map != null:
 		target_terrain = Pathfinder.get_terrain_name(_map, left.cell)
-	if TEMPLATES.is_indoor(target_terrain):
-		if visible:
-			_labels.reveal(0.0)
-			_render(false)
-		return
-	var template_id := TEMPLATES.select_template(target_terrain)
+	var template_id := TEMPLATES.select_template(target_terrain, _map, target_cell)
 	await rig.await_template(template_id, get_tree(), func() -> bool:
 		return not active and rev == _warm_revision and is_inside_tree()
 	)
@@ -113,7 +132,7 @@ func warm(left: Unit, right: Unit, terrain := "") -> void:
 	_labels.bind_units(left, right)
 	_labels.reveal(0.01)
 	_wipe.set_shader_parameter("reveal", 0.0)
-	rig.compose(_map, left.cell, right.cell, target_terrain)
+	rig.compose(_map, left.cell, right.cell, target_terrain, "", target_cell)
 	rig.view.show()
 	rig.sync()
 	rig.orbit(1.0, 0.0)
@@ -126,7 +145,7 @@ func warm(left: Unit, right: Unit, terrain := "") -> void:
 
 
 ## 以正式战斗的左右站位和目标地形交接；临时隐藏地图角色仅限运镜，打击前还原可见性。
-func enter(terrain := "") -> void:
+func enter(terrain := "", target_cell: Vector2i = TEMPLATES.INVALID_CELL) -> void:
 	_warm_revision += 1
 	active = true
 	_units.assign([_stage.enemy_unit,_stage.player_unit])
@@ -146,7 +165,8 @@ func enter(terrain := "") -> void:
 	_stage.enemy_terrain.hide()
 	_stage.player_terrain.hide()
 	_labels.bind_units(_units[0],_units[1])
-	rig.compose(_map,_units[0].cell,_units[1].cell,terrain)
+	var resolve_cell := _resolve_target_cell(terrain, target_cell)
+	rig.compose(_map, _units[0].cell, _units[1].cell, terrain, "", resolve_cell)
 	rig.view.show()
 	rig.sync()
 	rig.orbit(0.0,0.0)

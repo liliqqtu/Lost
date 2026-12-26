@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b8dh1tl2k6q6o"]
 
-[ext_resource type="Script" path="res://scene/character/units/unit.gd" id="1_unit"]
+[ext_resource type="Script" uid="uid://b8uk3167wau5l" path="res://scene/character/units/unit.gd" id="1_unit"]
 [ext_resource type="SpriteFrames" path="res://data/battle_animation_tres/Bael_frames.tres" id="2_battle"]
-[ext_resource type="Shader" path="res://data/shader/UnitShader.gdshader" id="3_shader"]
+[ext_resource type="Shader" uid="uid://ki7745dtojgg" path="res://data/shader/UnitShader.gdshader" id="3_shader"]
 [ext_resource type="SpriteFrames" path="res://data/map_sprite_frames/Bael_map_sprite.tres" id="4_map"]
 [ext_resource type="Resource" path="res://data/class_data/bael.tres" id="5_class"]
 
@@ -13,24 +13,23 @@ shader_parameter/grayscale = false
 shader_parameter/red_tint = false
 shader_parameter/remove_background = true
 
-[node name="Bael" type="Node2D"]
+[node name="Bael" type="Node2D" unique_id=1998749563]
 script = ExtResource("1_unit")
-class_data = ExtResource("5_class")
 unit_name = "巨蜘蛛"
 info = "潜伏在暗处的巨大毒蛛魔物，擅长在山地爬行突袭"
 team = 1
+class_data = ExtResource("5_class")
 con = 10
-move = 5
 battle_frames = ExtResource("2_battle")
 
-[node name="MapSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="MapSprite2D" type="AnimatedSprite2D" parent="." unique_id=1690112857]
 material = SubResource("ShaderMaterial_unit")
 position = Vector2(8, 0)
 sprite_frames = ExtResource("4_map")
 animation = &"idle"
 autoplay = "idle"
 
-[node name="hp" type="ProgressBar" parent="."]
+[node name="hp" type="ProgressBar" parent="." unique_id=2053191949]
 custom_maximum_size = Vector2(-1, 2)
 offset_top = 14.0
 offset_right = 16.0

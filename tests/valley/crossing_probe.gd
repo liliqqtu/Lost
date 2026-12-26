@@ -23,16 +23,19 @@ func run(scene, args: PackedStringArray) -> void:
 		if TEMPLATES.select_template(Pathfinder.get_terrain_name(scene.tile_map, scene._locations[idx])) == "fort":
 			fort_site = idx
 			break
-	var rounds := modes.size() if demo else modes.size() + 2
+	var rounds := modes.size() if demo else modes.size() + 4
+	var extra_templates := ["fort", "desert", "temple", "indoor"]
+	var extra_modes := [1, 6, 6, 6]
 	for i in rounds:
 		var is_forced_extra := not demo and i >= modes.size()
-		var mode: int = 1 if (not demo and i == modes.size()) else (6 if is_forced_extra else modes[i])
+		var extra_idx := i - modes.size()
+		var mode: int = extra_modes[extra_idx] if is_forced_extra else modes[i]
 		scene.weather.select(mode,true)
 		if mode == 7:
 			scene.weather.phase = 0.475
 		if is_forced_extra:
-			# 第一章缺少荒漠瓦片，在此按测试场强制模板验证 desert；若第一章无可行要塞邻格则同样测试 fort。
-			scene._template_override = "fort" if i == modes.size() else "desert"
+			# 第一章缺少荒漠、神殿与城堡室内图集，在此按测试场强制模板验证全部独立背景。
+			scene._template_override = extra_templates[extra_idx]
 			scene._change(i%2, 0, 0)
 		elif i > 0:
 			scene._template_override = ""
@@ -50,7 +53,7 @@ func run(scene, args: PackedStringArray) -> void:
 		var home: Vector2 = scene.camera.position
 		var enemy_hp: int = scene._enemy.hp
 		var terrain_name: String = Pathfinder.get_terrain_name(scene.tile_map, scene._enemy.cell)
-		var expected_template: String = scene._template_override if not scene._template_override.is_empty() else TEMPLATES.select_template(terrain_name)
+		var expected_template: String = scene._template_override if not scene._template_override.is_empty() else TEMPLATES.select_template(terrain_name, scene.tile_map, scene._enemy.cell)
 		var expected_mesh: String = TEMPLATES.get_spec(expected_template).mesh_path
 		seen_templates[expected_template] = true
 		if demo or stills or i > 0 or "--cross-ready" in args:
@@ -78,7 +81,7 @@ func run(scene, args: PackedStringArray) -> void:
 			return
 		print("CROSS PASS ",mode," template=",scene.rig.active_template," mesh=",scene.rig.active_mesh_path)
 	scene._template_override = ""
-	var required := ["valley", "forest"] if demo else ["valley", "forest", "fort", "desert"]
+	var required := ["valley", "forest"] if demo else ["valley", "forest", "fort", "desert", "temple", "indoor"]
 	for req in required:
 		if not seen_templates.has(req):
 			push_error("未覆盖模板切换 %s: %s" % [req, str(seen_templates.keys())])
@@ -111,6 +114,11 @@ func capture(scene) -> void:
 	if scene._stage.battle_screen.modulate.a < 0.99 or surface.get_shader_parameter("ground_cover") != Vector2(rs.wetness,rs.snow_cover):
 		push_error("HUD 或地表同步失败")
 		scene.get_tree().quit(1)
+	if scene.rig.active_template == "indoor" and scene.weather.mode == 6:
+		var outdoor_val: float = scene._stage.weather_controller._bg_env.outdoor
+		if outdoor_val > 0.01:
+			push_error("纯室内雨雾场景未能抑制室外降水权重: outdoor=%s" % outdoor_val)
+			scene.get_tree().quit(1)
 	if stills:
 		var tag: String = scene.rig.active_template if not scene._template_override.is_empty() else str(scene.weather.mode)
 		await _save(scene,"battle_"+tag)

@@ -28,6 +28,11 @@ shader_parameter/ally_palette = false
 shader_parameter/team_colors = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/flash_amount = 0.0
 shader_parameter/remove_background = true
+shader_parameter/weather_strength = 0.0
+shader_parameter/weather_tint = Vector4(1, 1, 1, 0)
+shader_parameter/weather_rim = Vector4(1, 0.92, 0.68, 0)
+shader_parameter/weather_rim_dir = -1.0
+shader_parameter/facing_sign = 1.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_h10f2"]
 resource_local_to_scene = true
@@ -38,6 +43,11 @@ shader_parameter/ally_palette = false
 shader_parameter/team_colors = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/flash_amount = 0.0
 shader_parameter/remove_background = true
+shader_parameter/weather_strength = 0.0
+shader_parameter/weather_tint = Vector4(1, 1, 1, 0)
+shader_parameter/weather_rim = Vector4(1, 0.92, 0.68, 0)
+shader_parameter/weather_rim_dir = -1.0
+shader_parameter/facing_sign = 1.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_85uid"]
 shader = ExtResource("7_n85w1")
@@ -264,14 +274,17 @@ flip_h = true
 metadata/_edit_lock_ = true
 
 [node name="MagicAnimation" type="AnimatedSprite2D" parent="BattleCamera/Battlefield" unique_id=1255692894]
+z_index = 2
 material = SubResource("ShaderMaterial_85uid")
 sprite_frames = ExtResource("8_y0ncb")
 animation = &"fire"
 
 [node name="PlayerHitAnchor" type="Marker2D" parent="BattleCamera/Battlefield" unique_id=1233825298]
+z_index = 2
 position = Vector2(30, 4)
 
 [node name="EnemyHitAnchor" type="Marker2D" parent="BattleCamera/Battlefield" unique_id=504046900]
+z_index = 2
 position = Vector2(-30, 4)
 
 [node name="ActionSfx" type="AudioStreamPlayer" parent="." unique_id=2146658509]

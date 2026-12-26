@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://by3xf6krwcmgy" path="res://scripts/support_pair.gd" id="1_sp"]
 [ext_resource type="Resource" uid="uid://caffireaff001" path="res://data/affinity/fire.tres" id="2_fire"]
 [ext_resource type="Resource" uid="uid://cawindaff001" path="res://data/affinity/wind.tres" id="3_wind"]
-[ext_resource type="Texture2D" uid="uid://c4o2gbtitd5ig" path="res://assets/graphics/Character Portrait/忒.png" id="4_te"]
+[ext_resource type="Texture2D" uid="uid://bkibogt734w7l" path="res://assets/graphics/Character Portrait/te_study_b.png" id="4_te"]
 [ext_resource type="Texture2D" uid="uid://bpwjppa1e2gu5" path="res://assets/graphics/Character Portrait/elaine.png" id="5_elaine"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_te"]

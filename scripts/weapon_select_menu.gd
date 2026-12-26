@@ -14,13 +14,12 @@ signal cancelled
 
 const ITEMSBOX_SCENE := preload("res://scene/ui/itemsbox.tscn")
 const CURSOR_HAND_SCENE := preload("res://scene/ui/cursorhand.tscn")
+const UI := preload("res://scene/ui/skin/pixel_ui.gd")
 const ITEM_ROW_SCENE := preload("res://scene/ui/itemrow.tscn")
 
-const COLOR_NORMAL := Color(1, 1, 1)
-const COLOR_DISABLED := Color(0.5, 0.5, 0.5)
-const COLOR_LABEL := Color(0.9, 0.85, 0.6)
-const COLOR_UP := Color(0.3, 0.8, 1.0)
-const COLOR_DOWN := Color(1.0, 0.4, 0.3)
+static var COLOR_NORMAL := UI.PAPER
+static var COLOR_DISABLED := UI.PACK.colors.disabled
+static var COLOR_LABEL := UI.LIGHT
 
 var unit: Unit = null
 var tile_map: TileMapLayer = null
@@ -62,6 +61,7 @@ func _build_ui() -> void:
 	_weapons_panel.size = Vector2(136, 60)
 
 	_weapons_bg = ITEMSBOX_SCENE.instantiate()
+	UI.frame(_weapons_bg)
 	_weapons_bg.custom_minimum_size = Vector2(0, 0)
 	_weapons_bg.custom_maximum_size = Vector2(-1, -1)
 	_weapons_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -75,6 +75,8 @@ func _build_ui() -> void:
 	for i in 5:
 		var row: ItemRow = ITEM_ROW_SCENE.instantiate()
 		_vbox.add_child(row)
+		UI.type_label(row.get_node("ItemName"))
+		UI.type_label(row.get_node("ItemDurability"), 10, UI.ICE)
 		_rows.append(row)
 
 	_cursor = CURSOR_HAND_SCENE.instantiate()
@@ -83,52 +85,53 @@ func _build_ui() -> void:
 
 	## 2. 右下角战斗属性预览面板
 	_stats_panel = Control.new()
-	_stats_panel.position = Vector2(118, 96)
-	_stats_panel.size = Vector2(116, 56)
+	_stats_panel.position = Vector2(114, 95)
+	_stats_panel.size = Vector2(120, 61)
 
 	_stats_bg = ITEMSBOX_SCENE.instantiate()
+	UI.frame(_stats_bg)
 	_stats_bg.custom_minimum_size = Vector2(0, 0)
 	_stats_bg.custom_maximum_size = Vector2(-1, -1)
 	_stats_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_stats_panel.add_child(_stats_bg)
 
-	_unit_name_label = _make_label(Vector2(12, 6), Vector2(50, 14), COLOR_NORMAL)
+	_unit_name_label = _make_label(Vector2(10, 5), Vector2(50, 14), COLOR_NORMAL)
 	_stats_panel.add_child(_unit_name_label)
 
 	_weapon_icon_rect = TextureRect.new()
-	_weapon_icon_rect.position = Vector2(86, 5)
+	_weapon_icon_rect.position = Vector2(94, 5)
 	_weapon_icon_rect.size = Vector2(16, 16)
 	_weapon_icon_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_stats_panel.add_child(_weapon_icon_rect)
 
 	# 攻击 & 必杀
 	_stats_panel.add_child(_make_label(Vector2(10, 22), Vector2(24, 14), COLOR_LABEL, "攻击"))
-	_atk_val_label = _make_label(Vector2(32, 22), Vector2(18, 14), COLOR_NORMAL)
+	_atk_val_label = _make_label(Vector2(34, 22), Vector2(18, 14), COLOR_NORMAL)
 	_stats_panel.add_child(_atk_val_label)
 	_atk_arrow = StatArrow.new()
-	_atk_arrow.set_base_pos(Vector2(48, 24))
+	_atk_arrow.set_base_pos(Vector2(51, 24))
 	_stats_panel.add_child(_atk_arrow)
 
 	_stats_panel.add_child(_make_label(Vector2(64, 22), Vector2(24, 14), COLOR_LABEL, "必杀"))
-	_crit_val_label = _make_label(Vector2(84, 22), Vector2(18, 14), COLOR_NORMAL)
+	_crit_val_label = _make_label(Vector2(88, 22), Vector2(18, 14), COLOR_NORMAL)
 	_stats_panel.add_child(_crit_val_label)
 	_crit_arrow = StatArrow.new()
-	_crit_arrow.set_base_pos(Vector2(97, 24))
+	_crit_arrow.set_base_pos(Vector2(105, 24))
 	_stats_panel.add_child(_crit_arrow)
 
 	# 命中 & 回避
 	_stats_panel.add_child(_make_label(Vector2(10, 38), Vector2(24, 14), COLOR_LABEL, "命中"))
-	_hit_val_label = _make_label(Vector2(30, 38), Vector2(20, 14), COLOR_NORMAL)
+	_hit_val_label = _make_label(Vector2(34, 38), Vector2(20, 14), COLOR_NORMAL)
 	_stats_panel.add_child(_hit_val_label)
 	_hit_arrow = StatArrow.new()
-	_hit_arrow.set_base_pos(Vector2(48, 40))
+	_hit_arrow.set_base_pos(Vector2(51, 40))
 	_stats_panel.add_child(_hit_arrow)
 
 	_stats_panel.add_child(_make_label(Vector2(64, 38), Vector2(24, 14), COLOR_LABEL, "回避"))
-	_avoid_val_label = _make_label(Vector2(84, 38), Vector2(18, 14), COLOR_NORMAL)
+	_avoid_val_label = _make_label(Vector2(88, 38), Vector2(18, 14), COLOR_NORMAL)
 	_stats_panel.add_child(_avoid_val_label)
 	_avoid_arrow = StatArrow.new()
-	_avoid_arrow.set_base_pos(Vector2(97, 40))
+	_avoid_arrow.set_base_pos(Vector2(105, 40))
 	_stats_panel.add_child(_avoid_arrow)
 
 	add_child(_stats_panel)
@@ -139,9 +142,7 @@ func _make_label(pos: Vector2, sz: Vector2, col: Color, text_content: String = "
 	l.position = pos
 	l.size = sz
 	l.text = text_content
-	l.add_theme_font_size_override("font_size", 10)
-	l.add_theme_color_override("font_color", col)
-	l.add_theme_constant_override("outline_size", 2)
+	UI.type_label(l, 10, col)
 	return l
 
 
@@ -190,7 +191,7 @@ func _cycle_index(dir: int) -> void:
 	if weapons.size() > 1:
 		AudioManager.play_se(AudioCatalog.UI_MOVE)
 	_index = wrapi(_index + dir, 0, weapons.size())
-	_cursor.position = Vector2(0, 12 + _index * 16)
+	_cursor.position = Vector2(-3, 12 + _index * 16)
 	_update_preview_stats()
 
 
@@ -209,7 +210,7 @@ func _confirm() -> void:
 
 func _refresh_list() -> void:
 	_weapons_panel.size.y = 12 + weapons.size() * 16 + 12
-	_cursor.position = Vector2(0, 12 + _index * 16)
+	_cursor.position = Vector2(-3, 12 + _index * 16)
 	for i in 5:
 		if i < weapons.size():
 			var w := weapons[i]
@@ -226,8 +227,8 @@ func _set_row_color(row: ItemRow, col: Color) -> void:
 	var name_lbl = row.get_node_or_null("ItemName") as Label
 	var dur_lbl = row.get_node_or_null("ItemDurability") as Label
 	var icon_rect = row.get_node_or_null("ItemIcon") as TextureRect
-	if name_lbl: name_lbl.add_theme_color_override("font_color", col)
-	if dur_lbl: dur_lbl.add_theme_color_override("font_color", col)
+	if name_lbl: name_lbl.label_settings.font_color = col
+	if dur_lbl: dur_lbl.label_settings.font_color = UI.ICE if col == COLOR_NORMAL else col
 	if icon_rect: icon_rect.modulate = Color(1, 1, 1, 1) if col == COLOR_NORMAL else Color(0.6, 0.6, 0.6, 0.8)
 
 

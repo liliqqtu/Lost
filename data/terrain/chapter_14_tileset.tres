@@ -1,5 +1,6 @@
-[gd_resource type="TileSet" format=3]
-[ext_resource type="Texture2D" path="res://assets/graphics/Tilesets/FE8 - Fields - 01000203.png" id="tex0"]
+[gd_resource type="TileSet" format=3 uid="uid://v5n8ih4iq1xn"]
+
+[ext_resource type="Texture2D" uid="uid://di2mb2udqmo0a" path="res://assets/graphics/Tilesets/FE8 - Fields - 01000203.png" id="tex0"]
 
 [sub_resource type="TileSetAtlasSource" id="Atlas0"]
 texture = ExtResource("tex0")
@@ -236,7 +237,6 @@ texture = ExtResource("tex0")
 10:25/0/custom_data_1 = "wall"
 10:25/0/custom_data_2 = "fe8_fields_10_25"
 10:25/0/custom_data_5 = "禁止"
-10:25/0/custom_data_6 = false
 4:27/0 = 0
 4:27/0/custom_data_0 = "要塞"
 4:27/0/custom_data_1 = "fort"

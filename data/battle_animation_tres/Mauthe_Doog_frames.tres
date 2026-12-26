@@ -1,32 +1,31 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://4qfm2pbqi3lf"]
 
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_000.png" id="1_Monster_000"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_001.png" id="2_Monster_001"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_002.png" id="3_Monster_002"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_003.png" id="4_Monster_003"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_004.png" id="5_Monster_004"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_005.png" id="6_Monster_005"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_006.png" id="7_Monster_006"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_007.png" id="8_Monster_007"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_008.png" id="9_Monster_008"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_009.png" id="10_Monster_009"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_010.png" id="11_Monster_010"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_011.png" id="12_Monster_011"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_012.png" id="13_Monster_012"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_013.png" id="14_Monster_013"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_014.png" id="15_Monster_014"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_015.png" id="16_Monster_015"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_016.png" id="17_Monster_016"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_017.png" id="18_Monster_017"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_018.png" id="19_Monster_018"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_019.png" id="20_Monster_019"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_020.png" id="21_Monster_020"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_021.png" id="22_Monster_021"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_022.png" id="23_Monster_022"]
+[ext_resource type="Texture2D" uid="uid://ddq1lye3hk8eu" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_000.png" id="1_Monster_000"]
+[ext_resource type="Texture2D" uid="uid://c6qgdms7h13b" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_001.png" id="2_Monster_001"]
+[ext_resource type="Texture2D" uid="uid://brh6ky3ef2p8x" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_002.png" id="3_Monster_002"]
+[ext_resource type="Texture2D" uid="uid://c6lnjajaabom0" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_003.png" id="4_Monster_003"]
+[ext_resource type="Texture2D" uid="uid://dp20dl4nwi5y7" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_004.png" id="5_Monster_004"]
+[ext_resource type="Texture2D" uid="uid://djnehtdfwu5ys" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_005.png" id="6_Monster_005"]
+[ext_resource type="Texture2D" uid="uid://d2qaeynj54i60" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_006.png" id="7_Monster_006"]
+[ext_resource type="Texture2D" uid="uid://cae1up5emg3bp" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_007.png" id="8_Monster_007"]
+[ext_resource type="Texture2D" uid="uid://dwyf2jde4gfs5" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_008.png" id="9_Monster_008"]
+[ext_resource type="Texture2D" uid="uid://crp36qc8k3p2g" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_009.png" id="10_Monster_009"]
+[ext_resource type="Texture2D" uid="uid://dp3d41im4qcwb" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_010.png" id="11_Monster_010"]
+[ext_resource type="Texture2D" uid="uid://b8dx6aeygnf1s" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_011.png" id="12_Monster_011"]
+[ext_resource type="Texture2D" uid="uid://c2kx71qy5knva" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_012.png" id="13_Monster_012"]
+[ext_resource type="Texture2D" uid="uid://bbi1bx71i4vtq" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_013.png" id="14_Monster_013"]
+[ext_resource type="Texture2D" uid="uid://cv3ipenrynde3" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_014.png" id="15_Monster_014"]
+[ext_resource type="Texture2D" uid="uid://dsgqu32nnkkau" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_015.png" id="16_Monster_015"]
+[ext_resource type="Texture2D" uid="uid://8maiss12t434" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_016.png" id="17_Monster_016"]
+[ext_resource type="Texture2D" uid="uid://58pw5qeh7j3" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_017.png" id="18_Monster_017"]
+[ext_resource type="Texture2D" uid="uid://cl5sc48k7kv58" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_018.png" id="19_Monster_018"]
+[ext_resource type="Texture2D" uid="uid://dicdxnrf4imqq" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_019.png" id="20_Monster_019"]
+[ext_resource type="Texture2D" uid="uid://bej41sk4thkae" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_020.png" id="21_Monster_020"]
+[ext_resource type="Texture2D" uid="uid://dxbyl4u13tb6d" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_021.png" id="22_Monster_021"]
+[ext_resource type="Texture2D" uid="uid://j7pbxcd34blr" path="res://assets/battle_animations/Mauthe_Doog-Base[U]/Monster/Monster_022.png" id="23_Monster_022"]
 
 [resource]
-animations = [
-{
+animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_Monster_000")
@@ -103,11 +102,10 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("1_Monster_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"monster",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_Monster_000")
@@ -202,29 +200,10 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("1_Monster_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"monster_crit",
 "speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_Monster_000")
-}],
-"loop": false,
-"name": &"monster_ranged",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_Monster_000")
-}],
-"loop": false,
-"name": &"monster_ranged_crit",
-"speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_Monster_000")
@@ -241,20 +220,18 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("1_Monster_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"monster_dodge",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_Monster_000")
 }],
-"loop": true,
+"loop": 1,
 "name": &"monster_idle",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_Monster_000")
@@ -331,11 +308,34 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("1_Monster_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"monster_miss",
 "speed": 60.0
-}
-]
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_Monster_000")
+}],
+"loop": 0,
+"name": &"monster_ranged",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_Monster_000")
+}],
+"loop": 0,
+"name": &"monster_ranged_crit",
+"speed": 60.0
+}]
 metadata/battle_animation_version = 1
-metadata/battle_animation_aliases = {"monster_critical": "monster_crit", "monster_stand": "monster_idle", "monster_dodge_ranged": "monster_dodge"}
-metadata/battle_animation_impacts = {"monster": 0.45, "monster_crit": 1.2, "monster_miss": 0.4166666666666667}
+metadata/battle_animation_aliases = {
+"monster_critical": "monster_crit",
+"monster_dodge_ranged": "monster_dodge",
+"monster_stand": "monster_idle"
+}
+metadata/battle_animation_impacts = {
+"monster": 0.45,
+"monster_crit": 1.2,
+"monster_miss": 0.4166666666666667
+}

@@ -1,54 +1,53 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://dtv0m2pfjso8v"]
 
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_000.png" id="1_Axe_000"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_001.png" id="2_Axe_001"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_002.png" id="3_Axe_002"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_003.png" id="4_Axe_003"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_004.png" id="5_Axe_004"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_005.png" id="6_Axe_005"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_006.png" id="7_Axe_006"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_007.png" id="8_Axe_007"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_008.png" id="9_Axe_008"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_009.png" id="10_Axe_009"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_010.png" id="11_Axe_010"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_011.png" id="12_Axe_011"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_012.png" id="13_Axe_012"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_013.png" id="14_Axe_013"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_014.png" id="15_Axe_014"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_015.png" id="16_Axe_015"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_016.png" id="17_Axe_016"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_017.png" id="18_Axe_017"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_018.png" id="19_Axe_018"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_019.png" id="20_Axe_019"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_020.png" id="21_Axe_020"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_021.png" id="22_Axe_021"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_022.png" id="23_Axe_022"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_023.png" id="24_Axe_023"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_000.png" id="25_Bow_000"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_001.png" id="26_Bow_001"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_002.png" id="27_Bow_002"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_003.png" id="28_Bow_003"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_004.png" id="29_Bow_004"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_005.png" id="30_Bow_005"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_006.png" id="31_Bow_006"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_007.png" id="32_Bow_007"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_008.png" id="33_Bow_008"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_009.png" id="34_Bow_009"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_010.png" id="35_Bow_010"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_011.png" id="36_Bow_011"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_012.png" id="37_Bow_012"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_013.png" id="38_Bow_013"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_014.png" id="39_Bow_014"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_015.png" id="40_Bow_015"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_016.png" id="41_Bow_016"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_017.png" id="42_Bow_017"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Unarmed/Unarmed_000.png" id="43_Unarmed_000"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Unarmed/Unarmed_001.png" id="44_Unarmed_001"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cyclops-Base[U]/Unarmed/Unarmed_002.png" id="45_Unarmed_002"]
+[ext_resource type="Texture2D" uid="uid://rej71ykoetg5" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_000.png" id="1_Axe_000"]
+[ext_resource type="Texture2D" uid="uid://cymxh011xbh6l" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_001.png" id="2_Axe_001"]
+[ext_resource type="Texture2D" uid="uid://brv8otreteast" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_002.png" id="3_Axe_002"]
+[ext_resource type="Texture2D" uid="uid://cvcghmy63kjfq" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_003.png" id="4_Axe_003"]
+[ext_resource type="Texture2D" uid="uid://d16b4fwgk6rxu" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_004.png" id="5_Axe_004"]
+[ext_resource type="Texture2D" uid="uid://bxk5873xyrc0r" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_005.png" id="6_Axe_005"]
+[ext_resource type="Texture2D" uid="uid://c0f417uxykh3k" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_006.png" id="7_Axe_006"]
+[ext_resource type="Texture2D" uid="uid://bvus2ytne2e63" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_007.png" id="8_Axe_007"]
+[ext_resource type="Texture2D" uid="uid://ymk4h0jtu4y1" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_008.png" id="9_Axe_008"]
+[ext_resource type="Texture2D" uid="uid://dg2eq543ygiq6" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_009.png" id="10_Axe_009"]
+[ext_resource type="Texture2D" uid="uid://tao4j0nu2vh1" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_010.png" id="11_Axe_010"]
+[ext_resource type="Texture2D" uid="uid://dwdvcdjq42u2f" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_011.png" id="12_Axe_011"]
+[ext_resource type="Texture2D" uid="uid://dl6korxgd1q1r" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_012.png" id="13_Axe_012"]
+[ext_resource type="Texture2D" uid="uid://bm8ukva1hw2w3" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_013.png" id="14_Axe_013"]
+[ext_resource type="Texture2D" uid="uid://cb7mi88x5qbvm" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_014.png" id="15_Axe_014"]
+[ext_resource type="Texture2D" uid="uid://c8ivq53mi70ki" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_015.png" id="16_Axe_015"]
+[ext_resource type="Texture2D" uid="uid://xb5oxdwyh4b2" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_016.png" id="17_Axe_016"]
+[ext_resource type="Texture2D" uid="uid://dlweb36acanii" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_017.png" id="18_Axe_017"]
+[ext_resource type="Texture2D" uid="uid://6gug7pwkxyul" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_018.png" id="19_Axe_018"]
+[ext_resource type="Texture2D" uid="uid://k6yqda18uwqc" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_019.png" id="20_Axe_019"]
+[ext_resource type="Texture2D" uid="uid://knvx0abcj4mw" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_020.png" id="21_Axe_020"]
+[ext_resource type="Texture2D" uid="uid://coqbemgd77wpl" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_021.png" id="22_Axe_021"]
+[ext_resource type="Texture2D" uid="uid://b676yogk4b837" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_022.png" id="23_Axe_022"]
+[ext_resource type="Texture2D" uid="uid://337in0o1gnhl" path="res://assets/battle_animations/Cyclops-Base[U]/Axe/Axe_023.png" id="24_Axe_023"]
+[ext_resource type="Texture2D" uid="uid://56a3x0oevm24" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_000.png" id="25_Bow_000"]
+[ext_resource type="Texture2D" uid="uid://b5jdhjsde4mec" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_001.png" id="26_Bow_001"]
+[ext_resource type="Texture2D" uid="uid://5v5haqoc0abb" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_002.png" id="27_Bow_002"]
+[ext_resource type="Texture2D" uid="uid://c0hxqo1qi4yoe" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_003.png" id="28_Bow_003"]
+[ext_resource type="Texture2D" uid="uid://b78jwmow8utiw" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_004.png" id="29_Bow_004"]
+[ext_resource type="Texture2D" uid="uid://ccormqcqpcae" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_005.png" id="30_Bow_005"]
+[ext_resource type="Texture2D" uid="uid://cx5e08pcmh4r" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_006.png" id="31_Bow_006"]
+[ext_resource type="Texture2D" uid="uid://n0xme3wx3qqi" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_007.png" id="32_Bow_007"]
+[ext_resource type="Texture2D" uid="uid://cp7lciy1mr1jf" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_008.png" id="33_Bow_008"]
+[ext_resource type="Texture2D" uid="uid://0uvq54wxsxb7" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_009.png" id="34_Bow_009"]
+[ext_resource type="Texture2D" uid="uid://dgwjm7t3polj3" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_010.png" id="35_Bow_010"]
+[ext_resource type="Texture2D" uid="uid://id3fcqq4ldm0" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_011.png" id="36_Bow_011"]
+[ext_resource type="Texture2D" uid="uid://dhm6n0iaaoyv2" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_012.png" id="37_Bow_012"]
+[ext_resource type="Texture2D" uid="uid://dgpxohiqunl4m" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_013.png" id="38_Bow_013"]
+[ext_resource type="Texture2D" uid="uid://datqrk7ynfu0y" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_014.png" id="39_Bow_014"]
+[ext_resource type="Texture2D" uid="uid://cor2gnrjmg7va" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_015.png" id="40_Bow_015"]
+[ext_resource type="Texture2D" uid="uid://qm067v4wmyq6" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_016.png" id="41_Bow_016"]
+[ext_resource type="Texture2D" uid="uid://du8ho3ba4pfmu" path="res://assets/battle_animations/Cyclops-Base[U]/Bow/Bow_017.png" id="42_Bow_017"]
+[ext_resource type="Texture2D" uid="uid://dllgmtlalcuu3" path="res://assets/battle_animations/Cyclops-Base[U]/Unarmed/Unarmed_000.png" id="43_Unarmed_000"]
+[ext_resource type="Texture2D" uid="uid://gwlmvoep4fmr" path="res://assets/battle_animations/Cyclops-Base[U]/Unarmed/Unarmed_001.png" id="44_Unarmed_001"]
+[ext_resource type="Texture2D" uid="uid://cdahascce3j2g" path="res://assets/battle_animations/Cyclops-Base[U]/Unarmed/Unarmed_002.png" id="45_Unarmed_002"]
 
 [resource]
-animations = [
-{
+animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_Axe_000")
@@ -119,11 +118,10 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("1_Axe_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"axe",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_Axe_000")
@@ -221,29 +219,10 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("1_Axe_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"axe_crit",
 "speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_Axe_000")
-}],
-"loop": false,
-"name": &"axe_ranged",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_Axe_000")
-}],
-"loop": false,
-"name": &"axe_ranged_crit",
-"speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_Axe_000")
@@ -260,20 +239,18 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("1_Axe_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"axe_dodge",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_Axe_000")
 }],
-"loop": true,
+"loop": 1,
 "name": &"axe_idle",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_Axe_000")
@@ -344,11 +321,26 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("1_Axe_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"axe_miss",
 "speed": 60.0
-},
-{
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_Axe_000")
+}],
+"loop": 0,
+"name": &"axe_ranged",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_Axe_000")
+}],
+"loop": 0,
+"name": &"axe_ranged_crit",
+"speed": 60.0
+}, {
 "frames": [{
 "duration": 6.0,
 "texture": ExtResource("25_Bow_000")
@@ -398,11 +390,10 @@ animations = [
 "duration": 6.0,
 "texture": ExtResource("25_Bow_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"bow",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 6.0,
 "texture": ExtResource("25_Bow_000")
@@ -479,146 +470,10 @@ animations = [
 "duration": 6.0,
 "texture": ExtResource("25_Bow_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"bow_crit",
 "speed": 60.0
-},
-{
-"frames": [{
-"duration": 6.0,
-"texture": ExtResource("25_Bow_000")
 }, {
-"duration": 2.0,
-"texture": ExtResource("26_Bow_001")
-}, {
-"duration": 3.0,
-"texture": ExtResource("27_Bow_002")
-}, {
-"duration": 3.0,
-"texture": ExtResource("28_Bow_003")
-}, {
-"duration": 2.0,
-"texture": ExtResource("29_Bow_004")
-}, {
-"duration": 2.0,
-"texture": ExtResource("30_Bow_005")
-}, {
-"duration": 2.0,
-"texture": ExtResource("31_Bow_006")
-}, {
-"duration": 2.0,
-"texture": ExtResource("32_Bow_007")
-}, {
-"duration": 3.0,
-"texture": ExtResource("33_Bow_008")
-}, {
-"duration": 3.0,
-"texture": ExtResource("34_Bow_009")
-}, {
-"duration": 10.0,
-"texture": ExtResource("35_Bow_010")
-}, {
-"duration": 2.0,
-"texture": ExtResource("36_Bow_011")
-}, {
-"duration": 4.0,
-"texture": ExtResource("37_Bow_012")
-}, {
-"duration": 3.0,
-"texture": ExtResource("38_Bow_013")
-}, {
-"duration": 2.0,
-"texture": ExtResource("39_Bow_014")
-}, {
-"duration": 6.0,
-"texture": ExtResource("25_Bow_000")
-}],
-"loop": false,
-"name": &"bow_ranged",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 6.0,
-"texture": ExtResource("25_Bow_000")
-}, {
-"duration": 2.0,
-"texture": ExtResource("26_Bow_001")
-}, {
-"duration": 3.0,
-"texture": ExtResource("27_Bow_002")
-}, {
-"duration": 3.0,
-"texture": ExtResource("28_Bow_003")
-}, {
-"duration": 14.0,
-"texture": ExtResource("29_Bow_004")
-}, {
-"duration": 1.0,
-"texture": ExtResource("30_Bow_005")
-}, {
-"duration": 1.0,
-"texture": ExtResource("31_Bow_006")
-}, {
-"duration": 1.0,
-"texture": ExtResource("32_Bow_007")
-}, {
-"duration": 1.0,
-"texture": ExtResource("40_Bow_015")
-}, {
-"duration": 1.0,
-"texture": ExtResource("30_Bow_005")
-}, {
-"duration": 1.0,
-"texture": ExtResource("31_Bow_006")
-}, {
-"duration": 1.0,
-"texture": ExtResource("32_Bow_007")
-}, {
-"duration": 1.0,
-"texture": ExtResource("40_Bow_015")
-}, {
-"duration": 1.0,
-"texture": ExtResource("30_Bow_005")
-}, {
-"duration": 1.0,
-"texture": ExtResource("31_Bow_006")
-}, {
-"duration": 1.0,
-"texture": ExtResource("32_Bow_007")
-}, {
-"duration": 1.0,
-"texture": ExtResource("40_Bow_015")
-}, {
-"duration": 3.0,
-"texture": ExtResource("33_Bow_008")
-}, {
-"duration": 2.0,
-"texture": ExtResource("34_Bow_009")
-}, {
-"duration": 14.0,
-"texture": ExtResource("35_Bow_010")
-}, {
-"duration": 2.0,
-"texture": ExtResource("36_Bow_011")
-}, {
-"duration": 4.0,
-"texture": ExtResource("37_Bow_012")
-}, {
-"duration": 3.0,
-"texture": ExtResource("38_Bow_013")
-}, {
-"duration": 2.0,
-"texture": ExtResource("39_Bow_014")
-}, {
-"duration": 6.0,
-"texture": ExtResource("25_Bow_000")
-}],
-"loop": false,
-"name": &"bow_ranged_crit",
-"speed": 60.0
-},
-{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("25_Bow_000")
@@ -635,20 +490,18 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("25_Bow_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"bow_dodge",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("25_Bow_000")
 }],
-"loop": true,
+"loop": 1,
 "name": &"bow_idle",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 6.0,
 "texture": ExtResource("25_Bow_000")
@@ -698,11 +551,143 @@ animations = [
 "duration": 6.0,
 "texture": ExtResource("25_Bow_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"bow_miss",
 "speed": 60.0
-},
-{
+}, {
+"frames": [{
+"duration": 6.0,
+"texture": ExtResource("25_Bow_000")
+}, {
+"duration": 2.0,
+"texture": ExtResource("26_Bow_001")
+}, {
+"duration": 3.0,
+"texture": ExtResource("27_Bow_002")
+}, {
+"duration": 3.0,
+"texture": ExtResource("28_Bow_003")
+}, {
+"duration": 2.0,
+"texture": ExtResource("29_Bow_004")
+}, {
+"duration": 2.0,
+"texture": ExtResource("30_Bow_005")
+}, {
+"duration": 2.0,
+"texture": ExtResource("31_Bow_006")
+}, {
+"duration": 2.0,
+"texture": ExtResource("32_Bow_007")
+}, {
+"duration": 3.0,
+"texture": ExtResource("33_Bow_008")
+}, {
+"duration": 3.0,
+"texture": ExtResource("34_Bow_009")
+}, {
+"duration": 10.0,
+"texture": ExtResource("35_Bow_010")
+}, {
+"duration": 2.0,
+"texture": ExtResource("36_Bow_011")
+}, {
+"duration": 4.0,
+"texture": ExtResource("37_Bow_012")
+}, {
+"duration": 3.0,
+"texture": ExtResource("38_Bow_013")
+}, {
+"duration": 2.0,
+"texture": ExtResource("39_Bow_014")
+}, {
+"duration": 6.0,
+"texture": ExtResource("25_Bow_000")
+}],
+"loop": 0,
+"name": &"bow_ranged",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 6.0,
+"texture": ExtResource("25_Bow_000")
+}, {
+"duration": 2.0,
+"texture": ExtResource("26_Bow_001")
+}, {
+"duration": 3.0,
+"texture": ExtResource("27_Bow_002")
+}, {
+"duration": 3.0,
+"texture": ExtResource("28_Bow_003")
+}, {
+"duration": 14.0,
+"texture": ExtResource("29_Bow_004")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_Bow_005")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_Bow_006")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_Bow_007")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_Bow_015")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_Bow_005")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_Bow_006")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_Bow_007")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_Bow_015")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_Bow_005")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_Bow_006")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_Bow_007")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_Bow_015")
+}, {
+"duration": 3.0,
+"texture": ExtResource("33_Bow_008")
+}, {
+"duration": 2.0,
+"texture": ExtResource("34_Bow_009")
+}, {
+"duration": 14.0,
+"texture": ExtResource("35_Bow_010")
+}, {
+"duration": 2.0,
+"texture": ExtResource("36_Bow_011")
+}, {
+"duration": 4.0,
+"texture": ExtResource("37_Bow_012")
+}, {
+"duration": 3.0,
+"texture": ExtResource("38_Bow_013")
+}, {
+"duration": 2.0,
+"texture": ExtResource("39_Bow_014")
+}, {
+"duration": 6.0,
+"texture": ExtResource("25_Bow_000")
+}],
+"loop": 0,
+"name": &"bow_ranged_crit",
+"speed": 60.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("43_Unarmed_000")
@@ -719,20 +704,31 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("43_Unarmed_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"unarmed_dodge",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("43_Unarmed_000")
 }],
-"loop": true,
+"loop": 1,
 "name": &"unarmed_idle",
 "speed": 60.0
-}
-]
+}]
 metadata/battle_animation_version = 1
-metadata/battle_animation_aliases = {"unarmed_stand": "unarmed_idle", "unarmed_dodge_ranged": "unarmed_dodge", "axe_critical": "axe_crit", "axe_stand": "axe_idle", "axe_dodge_ranged": "axe_dodge", "bow_critical": "bow_crit", "bow_stand": "bow_idle", "bow_dodge_ranged": "bow_dodge"}
-metadata/battle_animation_impacts = {"axe": 0.85, "axe_crit": 1.45, "axe_miss": 0.8166666666666667}
+metadata/battle_animation_aliases = {
+"axe_critical": "axe_crit",
+"axe_dodge_ranged": "axe_dodge",
+"axe_stand": "axe_idle",
+"bow_critical": "bow_crit",
+"bow_dodge_ranged": "bow_dodge",
+"bow_stand": "bow_idle",
+"unarmed_dodge_ranged": "unarmed_dodge",
+"unarmed_stand": "unarmed_idle"
+}
+metadata/battle_animation_impacts = {
+"axe": 0.85,
+"axe_crit": 1.45,
+"axe_miss": 0.8166666666666667
+}

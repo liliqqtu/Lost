@@ -1,6 +1,8 @@
 class_name BattleCombat
 extends RefCounted
 
+const UI := preload("res://scene/ui/skin/pixel_ui.gd")
+
 const MAP_FX := preload("res://scripts/map_combat_fx.gd")
 const COMBAT_AUDIO := preload("res://scripts/combat_audio.gd")
 const SWORD_GUARD := preload("res://scripts/battle_sword_guard.gd")
@@ -179,7 +181,7 @@ func _resolve_strike(attacker: Unit, defender: Unit, strike: Dictionary, stats: 
 		if full_scene != null and full_scene.has_method("show_skill_activation"):
 			await full_scene.show_skill_activation(attacker, skill)
 		else:
-			await play_map_text(attacker, skill.display_name, Color("#f9db84"))
+			await play_map_text(attacker, skill.display_name, UI.PACK.colors.skill)
 
 	var strikes := 5 if effect == Skill.StrikeEffect.ASTRA else 1
 	var bulwark_guard: Unit = bm.tactical_skills.consume_bulwark_guard(attacker, defender) if (hit and bm.tactical_skills != null) else null
@@ -210,7 +212,7 @@ func _resolve_strike(attacker: Unit, defender: Unit, strike: Dictionary, stats: 
 					if full_scene != null and full_scene.has_method("show_skill_activation"):
 						await full_scene.show_skill_activation(defender, guard_skill)
 					else:
-						await play_map_text(defender, guard_skill.display_name, Color("#9ee6ff"))
+						await play_map_text(defender, guard_skill.display_name, UI.PACK.colors.guard)
 			if bm.tactical_skills != null:
 				var hold_pass: Skill = bm.tactical_skills.consume_hold_pass(attacker, defender, weapon)
 				if hold_pass != null:
@@ -219,7 +221,7 @@ func _resolve_strike(attacker: Unit, defender: Unit, strike: Dictionary, stats: 
 					if full_scene != null and full_scene.has_method("show_skill_activation"):
 						await full_scene.show_skill_activation(defender, hold_pass)
 					else:
-						await play_map_text(defender, hold_pass.display_name, Color("#9ee6ff"))
+						await play_map_text(defender, hold_pass.display_name, UI.PACK.colors.guard)
 		if full_scene != null:
 			await full_scene.play_strike(attacker, hit, critical, damage)
 		else:
@@ -256,7 +258,7 @@ func _resolve_bulwark_hit(attacker: Unit, defender: Unit, guard: Unit, weapon: W
 	if full_scene != null:
 		await full_scene.play_strike(attacker, false, false, 0)
 	else:
-		await play_map_text(guard, "稳阵", Color("#9ee6ff"))
+		await play_map_text(guard, "稳阵", UI.PACK.colors.guard)
 		await play_map_strike(attacker, guard.global_position, guard, true, damage, critical)
 	_consume_weapon(attacker)
 	var actual_damage := mini(guard.hp, damage)
@@ -285,7 +287,7 @@ func _apply_sol(attacker: Unit, actual_damage: int, full_scene: Node) -> void:
 	if full_scene != null and full_scene.has_method("show_skill_recovery"):
 		await full_scene.show_skill_recovery(attacker, healing)
 	else:
-		await play_map_text(attacker, "+%d" % healing, Color("#a0f6ab"))
+		await play_map_text(attacker, "+%d" % healing, UI.PACK.colors.heal)
 
 ##"""战后经验结算（升级系统）：参战的玩家单位（team 0）按 FE8 公式获得经验
 ##经验条逐段填充：填满 100 → grade_up 升级加点动画 → 继续填余下经验（可连升多级）
@@ -309,7 +311,7 @@ func award_exp(unit: Unit, gain: int) -> void:
 	var full_scene := get_full_scene()
 	if Global.map_battle_enabled and gain > 0 and unit.lv < Unit.LEVEL_CAP:
 		AudioManager.play_se(AudioCatalog.SE_EXP_TICK, 0.0, 0.09, -12.0)
-		await play_map_text(unit, "EXP +%d" % gain, Color("#f8ec9d"))
+		await play_map_text(unit, "EXP +%d" % gain, UI.PACK.colors.experience)
 	var remaining := gain
 	while remaining > 0 and unit.lv < Unit.LEVEL_CAP:
 		var old_exp := unit.exp as int
@@ -326,7 +328,7 @@ func award_exp(unit: Unit, gain: int) -> void:
 				await full_scene.show_level_up(unit, gains)
 			elif Global.map_battle_enabled:
 				AudioManager.play_se(AudioCatalog.SE_LEVEL_UP)
-				await play_map_text(unit, "升级 Lv.%d" % unit.lv, Color("#f8ec9d"))
+				await play_map_text(unit, "升级 Lv.%d" % unit.lv, UI.PACK.colors.experience)
 
 
 ##消耗攻击方武器耐久（每次打击后调）；归零由 Unit.consume_weapon_durability 内部负责移除背包并卸装

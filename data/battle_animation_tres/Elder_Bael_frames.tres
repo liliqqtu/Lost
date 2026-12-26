@@ -1,35 +1,34 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://cddmdalt7c67a"]
 
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_000.png" id="1_Monster_000"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_001.png" id="2_Monster_001"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_002.png" id="3_Monster_002"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_003.png" id="4_Monster_003"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_004.png" id="5_Monster_004"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_005.png" id="6_Monster_005"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_006.png" id="7_Monster_006"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_007.png" id="8_Monster_007"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_008.png" id="9_Monster_008"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_009.png" id="10_Monster_009"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_010.png" id="11_Monster_010"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_011.png" id="12_Monster_011"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_012.png" id="13_Monster_012"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_013.png" id="14_Monster_013"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_014.png" id="15_Monster_014"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_015.png" id="16_Monster_015"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_016.png" id="17_Monster_016"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_017.png" id="18_Monster_017"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_018.png" id="19_Monster_018"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_019.png" id="20_Monster_019"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_020.png" id="21_Monster_020"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_021.png" id="22_Monster_021"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_022.png" id="23_Monster_022"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_023.png" id="24_Monster_023"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_024.png" id="25_Monster_024"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_025.png" id="26_Monster_025"]
+[ext_resource type="Texture2D" uid="uid://dbc13eqqa84rv" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_000.png" id="1_Monster_000"]
+[ext_resource type="Texture2D" uid="uid://ckf2jps63ynsu" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_001.png" id="2_Monster_001"]
+[ext_resource type="Texture2D" uid="uid://dgtvorc54wbx7" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_002.png" id="3_Monster_002"]
+[ext_resource type="Texture2D" uid="uid://bsmrgkcd6401a" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_003.png" id="4_Monster_003"]
+[ext_resource type="Texture2D" uid="uid://lr1vhipbe8bq" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_004.png" id="5_Monster_004"]
+[ext_resource type="Texture2D" uid="uid://bkowhebmussp7" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_005.png" id="6_Monster_005"]
+[ext_resource type="Texture2D" uid="uid://cr415u6djevvk" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_006.png" id="7_Monster_006"]
+[ext_resource type="Texture2D" uid="uid://du3l2em834fai" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_007.png" id="8_Monster_007"]
+[ext_resource type="Texture2D" uid="uid://don2vtimqcfi6" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_008.png" id="9_Monster_008"]
+[ext_resource type="Texture2D" uid="uid://y4u1letfca4j" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_009.png" id="10_Monster_009"]
+[ext_resource type="Texture2D" uid="uid://vcmjav6jb820" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_010.png" id="11_Monster_010"]
+[ext_resource type="Texture2D" uid="uid://corsm6u4xh0ml" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_011.png" id="12_Monster_011"]
+[ext_resource type="Texture2D" uid="uid://cfe466dalwfqd" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_012.png" id="13_Monster_012"]
+[ext_resource type="Texture2D" uid="uid://cef6snyd85dfa" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_013.png" id="14_Monster_013"]
+[ext_resource type="Texture2D" uid="uid://dpg3qtva6iy77" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_014.png" id="15_Monster_014"]
+[ext_resource type="Texture2D" uid="uid://b1r7mb2bbjejw" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_015.png" id="16_Monster_015"]
+[ext_resource type="Texture2D" uid="uid://bjjbni2u4t8w3" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_016.png" id="17_Monster_016"]
+[ext_resource type="Texture2D" uid="uid://ch3hucwrijwvr" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_017.png" id="18_Monster_017"]
+[ext_resource type="Texture2D" uid="uid://b0bi1gqmwhuyc" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_018.png" id="19_Monster_018"]
+[ext_resource type="Texture2D" uid="uid://dyqrd1o6s4h3i" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_019.png" id="20_Monster_019"]
+[ext_resource type="Texture2D" uid="uid://bx40qh4qu47d" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_020.png" id="21_Monster_020"]
+[ext_resource type="Texture2D" uid="uid://bmj2i6irgjn0m" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_021.png" id="22_Monster_021"]
+[ext_resource type="Texture2D" uid="uid://b3m2mluuukyba" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_022.png" id="23_Monster_022"]
+[ext_resource type="Texture2D" uid="uid://cqjk4ablc4bny" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_023.png" id="24_Monster_023"]
+[ext_resource type="Texture2D" uid="uid://dqngafnynsu72" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_024.png" id="25_Monster_024"]
+[ext_resource type="Texture2D" uid="uid://diyi0dwh5e7so" path="res://assets/battle_animations/Elder_Bael-Base[U]/Monster/Monster_025.png" id="26_Monster_025"]
 
 [resource]
-animations = [
-{
+animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_Monster_000")
@@ -118,11 +117,10 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("1_Monster_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"monster",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_Monster_000")
@@ -235,29 +233,10 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("1_Monster_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"monster_crit",
 "speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_Monster_000")
-}],
-"loop": false,
-"name": &"monster_ranged",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_Monster_000")
-}],
-"loop": false,
-"name": &"monster_ranged_crit",
-"speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_Monster_000")
@@ -274,20 +253,18 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("24_Monster_023")
 }],
-"loop": false,
+"loop": 0,
 "name": &"monster_dodge",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_Monster_000")
 }],
-"loop": true,
+"loop": 1,
 "name": &"monster_idle",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_Monster_000")
@@ -376,11 +353,34 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("1_Monster_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"monster_miss",
 "speed": 60.0
-}
-]
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_Monster_000")
+}],
+"loop": 0,
+"name": &"monster_ranged",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_Monster_000")
+}],
+"loop": 0,
+"name": &"monster_ranged_crit",
+"speed": 60.0
+}]
 metadata/battle_animation_version = 1
-metadata/battle_animation_aliases = {"monster_critical": "monster_crit", "monster_stand": "monster_idle", "monster_dodge_ranged": "monster_dodge"}
-metadata/battle_animation_impacts = {"monster": 1.0666666666666667, "monster_crit": 1.5666666666666667, "monster_miss": 1.0333333333333334}
+metadata/battle_animation_aliases = {
+"monster_critical": "monster_crit",
+"monster_dodge_ranged": "monster_dodge",
+"monster_stand": "monster_idle"
+}
+metadata/battle_animation_impacts = {
+"monster": 1.0666666666666669,
+"monster_crit": 1.5666666666666669,
+"monster_miss": 1.0333333333333334
+}

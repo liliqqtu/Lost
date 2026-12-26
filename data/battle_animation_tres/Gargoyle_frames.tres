@@ -1,57 +1,56 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://cla6wcepxvfpa"]
 
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_000.png" id="1_Lance_000"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_001.png" id="2_Lance_001"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_002.png" id="3_Lance_002"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_003.png" id="4_Lance_003"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_004.png" id="5_Lance_004"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_005.png" id="6_Lance_005"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_006.png" id="7_Lance_006"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_007.png" id="8_Lance_007"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_008.png" id="9_Lance_008"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_009.png" id="10_Lance_009"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_010.png" id="11_Lance_010"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_011.png" id="12_Lance_011"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_012.png" id="13_Lance_012"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_013.png" id="14_Lance_013"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_014.png" id="15_Lance_014"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_015.png" id="16_Lance_015"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_016.png" id="17_Lance_016"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_017.png" id="18_Lance_017"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_018.png" id="19_Lance_018"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_019.png" id="20_Lance_019"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_020.png" id="21_Lance_020"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_021.png" id="22_Lance_021"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_022.png" id="23_Lance_022"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_023.png" id="24_Lance_023"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_024.png" id="25_Lance_024"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_025.png" id="26_Lance_025"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_026.png" id="27_Lance_026"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_027.png" id="28_Lance_027"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_028.png" id="29_Lance_028"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_029.png" id="30_Lance_029"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_030.png" id="31_Lance_030"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_031.png" id="32_Lance_031"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_032.png" id="33_Lance_032"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_033.png" id="34_Lance_033"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_034.png" id="35_Lance_034"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_035.png" id="36_Lance_035"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_036.png" id="37_Lance_036"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_037.png" id="38_Lance_037"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_038.png" id="39_Lance_038"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_039.png" id="40_Lance_039"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_040.png" id="41_Lance_040"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_041.png" id="42_Lance_041"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Unarmed/Unarmed_000.png" id="43_Unarmed_000"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Unarmed/Unarmed_001.png" id="44_Unarmed_001"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Unarmed/Unarmed_002.png" id="45_Unarmed_002"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Unarmed/Unarmed_003.png" id="46_Unarmed_003"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Unarmed/Unarmed_004.png" id="47_Unarmed_004"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Goyle-Base[U]/Unarmed/Unarmed_005.png" id="48_Unarmed_005"]
+[ext_resource type="Texture2D" uid="uid://dlrs8mnu08qam" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_000.png" id="1_Lance_000"]
+[ext_resource type="Texture2D" uid="uid://cma3022x2e1kl" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_001.png" id="2_Lance_001"]
+[ext_resource type="Texture2D" uid="uid://dmidxjkpnaxsb" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_002.png" id="3_Lance_002"]
+[ext_resource type="Texture2D" uid="uid://c02aptsbveanu" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_003.png" id="4_Lance_003"]
+[ext_resource type="Texture2D" uid="uid://cper32rmn1qer" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_004.png" id="5_Lance_004"]
+[ext_resource type="Texture2D" uid="uid://crisxp5e4gtvl" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_005.png" id="6_Lance_005"]
+[ext_resource type="Texture2D" uid="uid://c5ntmvp8a056y" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_006.png" id="7_Lance_006"]
+[ext_resource type="Texture2D" uid="uid://daf2nsknuw23" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_007.png" id="8_Lance_007"]
+[ext_resource type="Texture2D" uid="uid://h5pn1053kvfs" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_008.png" id="9_Lance_008"]
+[ext_resource type="Texture2D" uid="uid://641v7bm8b0ob" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_009.png" id="10_Lance_009"]
+[ext_resource type="Texture2D" uid="uid://brqehvjrnodnu" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_010.png" id="11_Lance_010"]
+[ext_resource type="Texture2D" uid="uid://b23je6yhd2rwi" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_011.png" id="12_Lance_011"]
+[ext_resource type="Texture2D" uid="uid://555bsa3erkns" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_012.png" id="13_Lance_012"]
+[ext_resource type="Texture2D" uid="uid://b76pm31a3fr6s" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_013.png" id="14_Lance_013"]
+[ext_resource type="Texture2D" uid="uid://ce3cgu0kdtyu6" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_014.png" id="15_Lance_014"]
+[ext_resource type="Texture2D" uid="uid://dhgx3fsacvrw5" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_015.png" id="16_Lance_015"]
+[ext_resource type="Texture2D" uid="uid://dbr64tcvx2r06" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_016.png" id="17_Lance_016"]
+[ext_resource type="Texture2D" uid="uid://cdeims03k2buj" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_017.png" id="18_Lance_017"]
+[ext_resource type="Texture2D" uid="uid://di2wiot4u4m1b" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_018.png" id="19_Lance_018"]
+[ext_resource type="Texture2D" uid="uid://d5h85q4g27aw" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_019.png" id="20_Lance_019"]
+[ext_resource type="Texture2D" uid="uid://dhvjb72ploutd" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_020.png" id="21_Lance_020"]
+[ext_resource type="Texture2D" uid="uid://cxypej7gneuxo" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_021.png" id="22_Lance_021"]
+[ext_resource type="Texture2D" uid="uid://cpbe4hknymxy3" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_022.png" id="23_Lance_022"]
+[ext_resource type="Texture2D" uid="uid://sv6n1r2q8po2" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_023.png" id="24_Lance_023"]
+[ext_resource type="Texture2D" uid="uid://c5kk6h457nj5t" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_024.png" id="25_Lance_024"]
+[ext_resource type="Texture2D" uid="uid://csx0rkxh2cucd" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_025.png" id="26_Lance_025"]
+[ext_resource type="Texture2D" uid="uid://cdqhhjrfytvaf" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_026.png" id="27_Lance_026"]
+[ext_resource type="Texture2D" uid="uid://mlq7cjxen5pp" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_027.png" id="28_Lance_027"]
+[ext_resource type="Texture2D" uid="uid://dllt14p5cam1t" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_028.png" id="29_Lance_028"]
+[ext_resource type="Texture2D" uid="uid://choo7sev0tpw" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_029.png" id="30_Lance_029"]
+[ext_resource type="Texture2D" uid="uid://d34oer7fa5s73" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_030.png" id="31_Lance_030"]
+[ext_resource type="Texture2D" uid="uid://bvb2dpgv5uah8" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_031.png" id="32_Lance_031"]
+[ext_resource type="Texture2D" uid="uid://bxaqmfevvjy10" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_032.png" id="33_Lance_032"]
+[ext_resource type="Texture2D" uid="uid://bws0vmxhd7xmv" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_033.png" id="34_Lance_033"]
+[ext_resource type="Texture2D" uid="uid://djav3bhr0la70" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_034.png" id="35_Lance_034"]
+[ext_resource type="Texture2D" uid="uid://b4pypnrcj5os8" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_035.png" id="36_Lance_035"]
+[ext_resource type="Texture2D" uid="uid://2jds6cab5phy" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_036.png" id="37_Lance_036"]
+[ext_resource type="Texture2D" uid="uid://tdex8vddaj14" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_037.png" id="38_Lance_037"]
+[ext_resource type="Texture2D" uid="uid://b46lic04uqtuj" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_038.png" id="39_Lance_038"]
+[ext_resource type="Texture2D" uid="uid://us3guctk0xk5" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_039.png" id="40_Lance_039"]
+[ext_resource type="Texture2D" uid="uid://bshhx7wse2m6y" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_040.png" id="41_Lance_040"]
+[ext_resource type="Texture2D" uid="uid://brmnhbvl0htm6" path="res://assets/battle_animations/Goyle-Base[U]/Lance/Lance_041.png" id="42_Lance_041"]
+[ext_resource type="Texture2D" uid="uid://c1ww846e5ntra" path="res://assets/battle_animations/Goyle-Base[U]/Unarmed/Unarmed_000.png" id="43_Unarmed_000"]
+[ext_resource type="Texture2D" uid="uid://dknv5kek7nmhb" path="res://assets/battle_animations/Goyle-Base[U]/Unarmed/Unarmed_001.png" id="44_Unarmed_001"]
+[ext_resource type="Texture2D" uid="uid://c4c3ceo4lm27" path="res://assets/battle_animations/Goyle-Base[U]/Unarmed/Unarmed_002.png" id="45_Unarmed_002"]
+[ext_resource type="Texture2D" uid="uid://dva6kfmf5l5" path="res://assets/battle_animations/Goyle-Base[U]/Unarmed/Unarmed_003.png" id="46_Unarmed_003"]
+[ext_resource type="Texture2D" uid="uid://cdlgpj2rhw4e8" path="res://assets/battle_animations/Goyle-Base[U]/Unarmed/Unarmed_004.png" id="47_Unarmed_004"]
+[ext_resource type="Texture2D" uid="uid://cjchc11n034up" path="res://assets/battle_animations/Goyle-Base[U]/Unarmed/Unarmed_005.png" id="48_Unarmed_005"]
 
 [resource]
-animations = [
-{
+animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_Lance_000")
@@ -131,11 +130,10 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("1_Lance_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"lance",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_Lance_000")
@@ -293,155 +291,10 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("1_Lance_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"lance_crit",
 "speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_Lance_000")
 }, {
-"duration": 2.0,
-"texture": ExtResource("2_Lance_001")
-}, {
-"duration": 10.0,
-"texture": ExtResource("3_Lance_002")
-}, {
-"duration": 4.0,
-"texture": ExtResource("4_Lance_003")
-}, {
-"duration": 2.0,
-"texture": ExtResource("30_Lance_029")
-}, {
-"duration": 4.0,
-"texture": ExtResource("31_Lance_030")
-}, {
-"duration": 6.0,
-"texture": ExtResource("32_Lance_031")
-}, {
-"duration": 30.0,
-"texture": ExtResource("33_Lance_032")
-}, {
-"duration": 2.0,
-"texture": ExtResource("34_Lance_033")
-}, {
-"duration": 2.0,
-"texture": ExtResource("35_Lance_034")
-}, {
-"duration": 1.0,
-"texture": ExtResource("36_Lance_035")
-}, {
-"duration": 2.0,
-"texture": ExtResource("30_Lance_029")
-}, {
-"duration": 6.0,
-"texture": ExtResource("3_Lance_002")
-}, {
-"duration": 8.0,
-"texture": ExtResource("2_Lance_001")
-}, {
-"duration": 4.0,
-"texture": ExtResource("2_Lance_001")
-}, {
-"duration": 1.0,
-"texture": ExtResource("1_Lance_000")
-}],
-"loop": false,
-"name": &"lance_ranged",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_Lance_000")
-}, {
-"duration": 4.0,
-"texture": ExtResource("37_Lance_036")
-}, {
-"duration": 8.0,
-"texture": ExtResource("38_Lance_037")
-}, {
-"duration": 4.0,
-"texture": ExtResource("39_Lance_038")
-}, {
-"duration": 4.0,
-"texture": ExtResource("37_Lance_036")
-}, {
-"duration": 8.0,
-"texture": ExtResource("38_Lance_037")
-}, {
-"duration": 4.0,
-"texture": ExtResource("39_Lance_038")
-}, {
-"duration": 4.0,
-"texture": ExtResource("37_Lance_036")
-}, {
-"duration": 8.0,
-"texture": ExtResource("38_Lance_037")
-}, {
-"duration": 4.0,
-"texture": ExtResource("39_Lance_038")
-}, {
-"duration": 4.0,
-"texture": ExtResource("37_Lance_036")
-}, {
-"duration": 8.0,
-"texture": ExtResource("38_Lance_037")
-}, {
-"duration": 4.0,
-"texture": ExtResource("39_Lance_038")
-}, {
-"duration": 2.0,
-"texture": ExtResource("2_Lance_001")
-}, {
-"duration": 10.0,
-"texture": ExtResource("3_Lance_002")
-}, {
-"duration": 4.0,
-"texture": ExtResource("4_Lance_003")
-}, {
-"duration": 2.0,
-"texture": ExtResource("30_Lance_029")
-}, {
-"duration": 4.0,
-"texture": ExtResource("31_Lance_030")
-}, {
-"duration": 6.0,
-"texture": ExtResource("32_Lance_031")
-}, {
-"duration": 30.0,
-"texture": ExtResource("33_Lance_032")
-}, {
-"duration": 2.0,
-"texture": ExtResource("34_Lance_033")
-}, {
-"duration": 2.0,
-"texture": ExtResource("35_Lance_034")
-}, {
-"duration": 1.0,
-"texture": ExtResource("36_Lance_035")
-}, {
-"duration": 2.0,
-"texture": ExtResource("30_Lance_029")
-}, {
-"duration": 6.0,
-"texture": ExtResource("3_Lance_002")
-}, {
-"duration": 8.0,
-"texture": ExtResource("2_Lance_001")
-}, {
-"duration": 4.0,
-"texture": ExtResource("2_Lance_001")
-}, {
-"duration": 1.0,
-"texture": ExtResource("1_Lance_000")
-}],
-"loop": false,
-"name": &"lance_ranged_crit",
-"speed": 60.0
-},
-{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_Lance_000")
@@ -464,20 +317,18 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("1_Lance_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"lance_dodge",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_Lance_000")
 }],
-"loop": true,
+"loop": 1,
 "name": &"lance_idle",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_Lance_000")
@@ -557,11 +408,152 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("1_Lance_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"lance_miss",
 "speed": 60.0
-},
-{
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_Lance_000")
+}, {
+"duration": 2.0,
+"texture": ExtResource("2_Lance_001")
+}, {
+"duration": 10.0,
+"texture": ExtResource("3_Lance_002")
+}, {
+"duration": 4.0,
+"texture": ExtResource("4_Lance_003")
+}, {
+"duration": 2.0,
+"texture": ExtResource("30_Lance_029")
+}, {
+"duration": 4.0,
+"texture": ExtResource("31_Lance_030")
+}, {
+"duration": 6.0,
+"texture": ExtResource("32_Lance_031")
+}, {
+"duration": 30.0,
+"texture": ExtResource("33_Lance_032")
+}, {
+"duration": 2.0,
+"texture": ExtResource("34_Lance_033")
+}, {
+"duration": 2.0,
+"texture": ExtResource("35_Lance_034")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_Lance_035")
+}, {
+"duration": 2.0,
+"texture": ExtResource("30_Lance_029")
+}, {
+"duration": 6.0,
+"texture": ExtResource("3_Lance_002")
+}, {
+"duration": 8.0,
+"texture": ExtResource("2_Lance_001")
+}, {
+"duration": 4.0,
+"texture": ExtResource("2_Lance_001")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_Lance_000")
+}],
+"loop": 0,
+"name": &"lance_ranged",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_Lance_000")
+}, {
+"duration": 4.0,
+"texture": ExtResource("37_Lance_036")
+}, {
+"duration": 8.0,
+"texture": ExtResource("38_Lance_037")
+}, {
+"duration": 4.0,
+"texture": ExtResource("39_Lance_038")
+}, {
+"duration": 4.0,
+"texture": ExtResource("37_Lance_036")
+}, {
+"duration": 8.0,
+"texture": ExtResource("38_Lance_037")
+}, {
+"duration": 4.0,
+"texture": ExtResource("39_Lance_038")
+}, {
+"duration": 4.0,
+"texture": ExtResource("37_Lance_036")
+}, {
+"duration": 8.0,
+"texture": ExtResource("38_Lance_037")
+}, {
+"duration": 4.0,
+"texture": ExtResource("39_Lance_038")
+}, {
+"duration": 4.0,
+"texture": ExtResource("37_Lance_036")
+}, {
+"duration": 8.0,
+"texture": ExtResource("38_Lance_037")
+}, {
+"duration": 4.0,
+"texture": ExtResource("39_Lance_038")
+}, {
+"duration": 2.0,
+"texture": ExtResource("2_Lance_001")
+}, {
+"duration": 10.0,
+"texture": ExtResource("3_Lance_002")
+}, {
+"duration": 4.0,
+"texture": ExtResource("4_Lance_003")
+}, {
+"duration": 2.0,
+"texture": ExtResource("30_Lance_029")
+}, {
+"duration": 4.0,
+"texture": ExtResource("31_Lance_030")
+}, {
+"duration": 6.0,
+"texture": ExtResource("32_Lance_031")
+}, {
+"duration": 30.0,
+"texture": ExtResource("33_Lance_032")
+}, {
+"duration": 2.0,
+"texture": ExtResource("34_Lance_033")
+}, {
+"duration": 2.0,
+"texture": ExtResource("35_Lance_034")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_Lance_035")
+}, {
+"duration": 2.0,
+"texture": ExtResource("30_Lance_029")
+}, {
+"duration": 6.0,
+"texture": ExtResource("3_Lance_002")
+}, {
+"duration": 8.0,
+"texture": ExtResource("2_Lance_001")
+}, {
+"duration": 4.0,
+"texture": ExtResource("2_Lance_001")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_Lance_000")
+}],
+"loop": 0,
+"name": &"lance_ranged_crit",
+"speed": 60.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("43_Unarmed_000")
@@ -584,20 +576,28 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("43_Unarmed_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"unarmed_dodge",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("43_Unarmed_000")
 }],
-"loop": true,
+"loop": 1,
 "name": &"unarmed_idle",
 "speed": 60.0
-}
-]
+}]
 metadata/battle_animation_version = 1
-metadata/battle_animation_aliases = {"unarmed_stand": "unarmed_idle", "unarmed_dodge_ranged": "unarmed_dodge", "lance_critical": "lance_crit", "lance_stand": "lance_idle", "lance_dodge_ranged": "lance_dodge"}
-metadata/battle_animation_impacts = {"lance": 1.85, "lance_crit": 4.066666666666666, "lance_miss": 1.8166666666666667}
+metadata/battle_animation_aliases = {
+"lance_critical": "lance_crit",
+"lance_dodge_ranged": "lance_dodge",
+"lance_stand": "lance_idle",
+"unarmed_dodge_ranged": "unarmed_dodge",
+"unarmed_stand": "unarmed_idle"
+}
+metadata/battle_animation_impacts = {
+"lance": 1.85,
+"lance_crit": 4.066666666666666,
+"lance_miss": 1.8166666666666669
+}

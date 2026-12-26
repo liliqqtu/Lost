@@ -117,7 +117,7 @@ func _refresh_unit_grid(roster: Array[Unit]) -> void:
 	_grid_highlight.visible = not roster.is_empty()
 	_grid_highlight.position = cell_pos + Vector2(14, 4)
 	_cursor.visible = not roster.is_empty()
-	_cursor.position = _grid_panel.position + cell_pos + Vector2(-9, 2)
+	_cursor.position = _grid_panel.position + cell_pos + Vector2(-14, 1)
 	_prompt_label.text = "请选择人物"
 
 

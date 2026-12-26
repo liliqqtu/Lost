@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://b2ekem131d47a"]
 
-[ext_resource type="Script" path="res://tests/shop_capture.gd" id="1"]
+[ext_resource type="Script" uid="uid://cydm4tgxjpnjd" path="res://tests/shop_capture.gd" id="1"]
 
-[node name="ShopCapture" type="Node"]
+[node name="ShopCapture" type="Node" unique_id=1401767643]
 script = ExtResource("1")

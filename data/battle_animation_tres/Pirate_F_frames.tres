@@ -1,30 +1,29 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://rer3nsu87t6q"]
 
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_000.png" id="1_axe_Axe_000_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_001.png" id="2_axe_Axe_001_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_002.png" id="3_axe_Axe_002_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_003.png" id="4_axe_Axe_003_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_004.png" id="5_axe_Axe_004_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_005.png" id="6_axe_Axe_005_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_006.png" id="7_axe_Axe_006_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_007.png" id="8_axe_Axe_007_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_008.png" id="9_axe_Axe_008_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_009.png" id="10_axe_Axe_009_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_010.png" id="11_axe_Axe_010_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_011.png" id="12_axe_Axe_011_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_012.png" id="13_axe_Axe_012_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_013.png" id="14_axe_Axe_013_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_014.png" id="15_axe_Axe_014_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_015.png" id="16_axe_Axe_015_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_016.png" id="17_axe_Axe_016_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_017.png" id="18_axe_Axe_017_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_018.png" id="19_axe_Axe_018_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_019.png" id="20_axe_Axe_019_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_020.png" id="21_axe_Axe_020_png"]
+[ext_resource type="Texture2D" uid="uid://dt86e2luckf0p" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_000.png" id="1_axe_Axe_000_png"]
+[ext_resource type="Texture2D" uid="uid://dwms0thn88de3" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_001.png" id="2_axe_Axe_001_png"]
+[ext_resource type="Texture2D" uid="uid://dvw32pmu0l2uk" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_002.png" id="3_axe_Axe_002_png"]
+[ext_resource type="Texture2D" uid="uid://blwxrdhvpa4kh" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_003.png" id="4_axe_Axe_003_png"]
+[ext_resource type="Texture2D" uid="uid://df28ju4qayler" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_004.png" id="5_axe_Axe_004_png"]
+[ext_resource type="Texture2D" uid="uid://dfdsnvk2vcg55" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_005.png" id="6_axe_Axe_005_png"]
+[ext_resource type="Texture2D" uid="uid://dy0jdmwi5mj58" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_006.png" id="7_axe_Axe_006_png"]
+[ext_resource type="Texture2D" uid="uid://df4dyy0wki2v" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_007.png" id="8_axe_Axe_007_png"]
+[ext_resource type="Texture2D" uid="uid://bca60yjord1uk" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_008.png" id="9_axe_Axe_008_png"]
+[ext_resource type="Texture2D" uid="uid://p2ipyja2kcwe" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_009.png" id="10_axe_Axe_009_png"]
+[ext_resource type="Texture2D" uid="uid://b17ai80onxqq7" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_010.png" id="11_axe_Axe_010_png"]
+[ext_resource type="Texture2D" uid="uid://yuotwgegp2cw" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_011.png" id="12_axe_Axe_011_png"]
+[ext_resource type="Texture2D" uid="uid://dr3obj4sg56kb" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_012.png" id="13_axe_Axe_012_png"]
+[ext_resource type="Texture2D" uid="uid://deuwbyy3xk1tl" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_013.png" id="14_axe_Axe_013_png"]
+[ext_resource type="Texture2D" uid="uid://dfqraqyk6scgc" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_014.png" id="15_axe_Axe_014_png"]
+[ext_resource type="Texture2D" uid="uid://durex45m6e50r" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_015.png" id="16_axe_Axe_015_png"]
+[ext_resource type="Texture2D" uid="uid://xgymbmwix3pq" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_016.png" id="17_axe_Axe_016_png"]
+[ext_resource type="Texture2D" uid="uid://b0kovv76f7i8x" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_017.png" id="18_axe_Axe_017_png"]
+[ext_resource type="Texture2D" uid="uid://yrgxu3wry7e5" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_018.png" id="19_axe_Axe_018_png"]
+[ext_resource type="Texture2D" uid="uid://bnpaxxismqpbu" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_019.png" id="20_axe_Axe_019_png"]
+[ext_resource type="Texture2D" uid="uid://cc8qwl8vcjms" path="res://assets/battle_animations/Pirate-Base[F]/Axe/Axe_020.png" id="21_axe_Axe_020_png"]
 
 [resource]
-animations = [
-{
+animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_axe_Axe_000_png")
@@ -86,11 +85,10 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("13_axe_Axe_012_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"axe",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_axe_Axe_000_png")
@@ -167,29 +165,10 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("13_axe_Axe_012_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"axe_crit",
 "speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_axe_Axe_000_png")
-}],
-"loop": false,
-"name": &"axe_ranged",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_axe_Axe_000_png")
-}],
-"loop": false,
-"name": &"axe_ranged_crit",
-"speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 3.0,
 "texture": ExtResource("18_axe_Axe_017_png")
@@ -203,20 +182,18 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("1_axe_Axe_000_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"axe_dodge",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_axe_Axe_000_png")
 }],
-"loop": true,
+"loop": 1,
 "name": &"axe_idle",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_axe_Axe_000_png")
@@ -278,11 +255,39 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("13_axe_Axe_012_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"axe_miss",
 "speed": 60.0
-}
-]
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_axe_Axe_000_png")
+}],
+"loop": 0,
+"name": &"axe_ranged",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_axe_Axe_000_png")
+}],
+"loop": 0,
+"name": &"axe_ranged_crit",
+"speed": 60.0
+}]
 metadata/battle_animation_version = 1
-metadata/battle_animation_aliases = {"axe_critical": "axe_crit", "axe_stand": "axe_idle", "axe_mode_11": "axe_idle", "axe_idle_ranged": "axe_idle", "axe_dodge_ranged": "axe_dodge"}
-metadata/battle_animation_impacts = {"axe": 0.48333333333333334, "axe_crit": 1.1, "axe_ranged": 0.016666666666666666, "axe_ranged_crit": 0.016666666666666666, "axe_idle": 0.016666666666666666, "axe_miss": 0.4166666666666667}
+metadata/battle_animation_aliases = {
+"axe_critical": "axe_crit",
+"axe_dodge_ranged": "axe_dodge",
+"axe_idle_ranged": "axe_idle",
+"axe_mode_11": "axe_idle",
+"axe_stand": "axe_idle"
+}
+metadata/battle_animation_impacts = {
+"axe": 0.48333333333333334,
+"axe_crit": 1.1,
+"axe_idle": 0.01666666666666666,
+"axe_miss": 0.4166666666666667,
+"axe_ranged": 0.01666666666666666,
+"axe_ranged_crit": 0.01666666666666666
+}

@@ -5,6 +5,8 @@ signal closed
 signal transaction_completed(kind: StringName, item: Item)
 enum ShopType { ARMORY, VENDOR, SECRET }
 enum Phase { CLOSED, DIALOGUE, MODE, BUY, SELL, CONFIRM_BUY, CONFIRM_SELL, CONVOY }
+const UI := preload("res://scene/ui/skin/pixel_ui.gd")
+var _selection: TextureRect
 const ROW_SCENE := preload("res://scene/ui/itemrow.tscn")
 const ROW_COUNT := 5
 const ROW_HEIGHT := 16.0
@@ -37,6 +39,30 @@ func _ready() -> void:
 	if background_texture != null:
 		$Background.texture = background_texture
 	_talk.closed.connect(_on_dialogue_closed)
+	# 暗化背景保留店面原画，文字下方留出不透明的底色。
+	var shade := UI.fill(self, Rect2i(0, 0, 240, 160), UI.PACK.colors.shop_shade)
+	move_child(shade, 1)
+	var portrait_frame := UI.panel(self, Rect2i(7, 2, 58, 51), UI.PANEL, UI.BRASS)
+	move_child(portrait_frame, 2)
+	UI.place($Portrait, 12, 5, 48, 45)
+	UI.frame($ListPanel)
+	UI.place($ListPanel, 6, 63, 228, 86)
+	for i in [0, 2, 4]:
+		UI.fill($ListPanel, Rect2i(4, 3 + i * 16, 220, 16), UI.PACK.colors.row)
+	_selection = TextureRect.new()
+	$ListPanel.add_child(_selection)
+	UI.highlight(_selection)
+	UI.place(_selection, 15, 3, 208, 16)
+	UI.type_label($ShopTitle, 10, UI.LIGHT)
+	UI.place($ShopTitle, 11, 51, 74, 13)
+	UI.type_label(_gold, 10, UI.LIGHT)
+	UI.place(_gold, 146, 51, 82, 13)
+	UI.type_label(_page, 8, UI.PAPER)
+	UI.place(_page, 4, 148, 232, 12)
+	_page.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	for option in _choices.get_children():
+		UI.type_label(option)
+	_choices.position.y = 33
 	_build_rows()
 	info_viewer = InfoViewer.new()
 	add_child(info_viewer)
@@ -266,19 +292,15 @@ func _build_rows() -> void:
 	for i in ROW_COUNT:
 		var row := ROW_SCENE.instantiate() as ItemRow
 		add_child(row)
-		row.focus_mode = Control.FOCUS_CLICK
-		row.position = Vector2(28, 66 + i * ROW_HEIGHT)
+		row.position = Vector2(26, 66 + i * ROW_HEIGHT)
 		row.size = Vector2(142, 16)
-		row.get_node("ItemName").custom_minimum_size.x = 82
-		row.get_node("ItemName").horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-		row.get_node("ItemName").add_theme_font_size_override("font_size", 9)
-		row.get_node("ItemDurability").add_theme_font_size_override("font_size", 9)
+		UI.item_row(row, 84)
 		_rows.append(row)
 		var price := Label.new()
-		price.position = Vector2(174, 66 + i * ROW_HEIGHT)
-		price.size = Vector2(48, 16)
+		price.position = Vector2(174, 62 + i * ROW_HEIGHT)
 		price.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		price.add_theme_font_size_override("font_size", 10)
+		UI.type_label(price, 10, UI.LIGHT)
+		price.size = Vector2(48, 16)
 		add_child(price)
 		_prices.append(price)
 	move_child(_cursor, -1)
@@ -299,21 +321,26 @@ func _refresh() -> void:
 		var price := ShopTransactions.sell_price(item) if _phase == Phase.SELL or _phase == Phase.CONFIRM_SELL else _transactions.get_buy_price(item)
 		_prices[i].text = str(price) if price > 0 else "—"
 		var usable := unit == null or not item is Weapon or unit.can_equip(item as Weapon)
-		_rows[i].modulate = Color.WHITE if usable else Color(0.65, 0.65, 0.65)
-		_prices[i].modulate = Color.WHITE if price > 0 and (_phase == Phase.SELL or _transactions.gold() >= price) else Color(0.65, 0.65, 0.65)
-	_page.text = "%d/%d   ↑↓选择  Z确定 X返回 R说明" % [mini(_index + 1, items.size()), items.size()]
+		_rows[i].modulate = Color.WHITE if usable else UI.PACK.colors.unusable
+		_rows[i].get_node("ItemName").label_settings.font_color = UI.PAPER if usable else UI.MUTED
+		_prices[i].label_settings.font_color = UI.LIGHT if price > 0 and (_phase in [Phase.SELL, Phase.CONFIRM_SELL] or _transactions.gold() >= price) else UI.RED
+	_page.text = tr("%d/%d   ↑↓选择  Z确定 X返回 R说明") % [mini(_index + 1, items.size()), items.size()]
 	_refresh_choices()
 
 func _refresh_choices() -> void:
 	_choices.visible = _phase in [Phase.MODE, Phase.CONFIRM_BUY, Phase.CONFIRM_SELL, Phase.CONVOY]
+	_selection.visible = _phase in [Phase.BUY, Phase.SELL, Phase.CONFIRM_BUY, Phase.CONFIRM_SELL] and not _items().is_empty()
+	_selection.position.y = 3 + (_index - _top) * ROW_HEIGHT
+	for i in _choices.get_child_count():
+		_choices.get_child(i).label_settings.font_color = UI.LIGHT if i == _choice else UI.PAPER
 	if _choices.visible:
 		_choices.get_node("First").text = "买入" if _phase == Phase.MODE else "确定"
 		_choices.get_node("Second").text = "卖出" if _phase == Phase.MODE else "取消"
 		_choices.get_node("Third").visible = _phase == Phase.MODE
-		_cursor.position = Vector2(76 + _choice * 46, 41)
+		_cursor.position = Vector2(73 + _choice * 46, 32)
 		_cursor.show()
 	elif _phase == Phase.BUY or _phase == Phase.SELL:
-		_cursor.position = Vector2(12, 66 + (_index - _top) * ROW_HEIGHT)
+		_cursor.position = Vector2(6, 66 + (_index - _top) * ROW_HEIGHT)
 		_cursor.visible = not _items().is_empty()
 	else:
 		_cursor.hide()

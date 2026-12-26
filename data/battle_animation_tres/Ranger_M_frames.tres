@@ -14,188 +14,68 @@
 [ext_resource type="Texture2D" uid="uid://c2tq1sqlr28tm" path="res://assets/battle_animations/Ranger-Base[M]/Sword/Sword_011.png" id="12_3u2pb"]
 [ext_resource type="Texture2D" uid="uid://d4no0u7ucguw5" path="res://assets/battle_animations/Ranger-Base[M]/Sword/Sword_012.png" id="13_6ka13"]
 [ext_resource type="Texture2D" uid="uid://cvfouh02pkllw" path="res://assets/battle_animations/Ranger-Base[M]/Sword/Sword_013.png" id="14_62jtq"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_000.png" id="bow_1_bow_Bow_000_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_001.png" id="bow_2_bow_Bow_001_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_002.png" id="bow_3_bow_Bow_002_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_003.png" id="bow_4_bow_Bow_003_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_004.png" id="bow_5_bow_Bow_004_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_005.png" id="bow_6_bow_Bow_005_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_006.png" id="bow_7_bow_Bow_006_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_007.png" id="bow_8_bow_Bow_007_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_008.png" id="bow_9_bow_Bow_008_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_009.png" id="bow_10_bow_Bow_009_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_010.png" id="bow_11_bow_Bow_010_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_011.png" id="bow_12_bow_Bow_011_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_012.png" id="bow_13_bow_Bow_012_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_013.png" id="bow_14_bow_Bow_013_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_014.png" id="bow_15_bow_Bow_014_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_015.png" id="bow_16_bow_Bow_015_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_016.png" id="bow_17_bow_Bow_016_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_017.png" id="bow_18_bow_Bow_017_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_018.png" id="bow_19_bow_Bow_018_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_019.png" id="bow_20_bow_Bow_019_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_020.png" id="bow_21_bow_Bow_020_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_021.png" id="bow_22_bow_Bow_021_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_022.png" id="bow_23_bow_Bow_022_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_023.png" id="bow_24_bow_Bow_023_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_024.png" id="bow_25_bow_Bow_024_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_025.png" id="bow_26_bow_Bow_025_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_026.png" id="bow_27_bow_Bow_026_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_027.png" id="bow_28_bow_Bow_027_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_028.png" id="bow_29_bow_Bow_028_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_029.png" id="bow_30_bow_Bow_029_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_030.png" id="bow_31_bow_Bow_030_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_031.png" id="bow_32_bow_Bow_031_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_032.png" id="bow_33_bow_Bow_032_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_033.png" id="bow_34_bow_Bow_033_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_034.png" id="bow_35_bow_Bow_034_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_035.png" id="bow_36_bow_Bow_035_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_036.png" id="bow_37_bow_Bow_036_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_037.png" id="bow_38_bow_Bow_037_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_038.png" id="bow_39_bow_Bow_038_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_039.png" id="bow_40_bow_Bow_039_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_040.png" id="bow_41_bow_Bow_040_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_041.png" id="bow_42_bow_Bow_041_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_042.png" id="bow_43_bow_Bow_042_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_043.png" id="bow_44_bow_Bow_043_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_044.png" id="bow_45_bow_Bow_044_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_045.png" id="bow_46_bow_Bow_045_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_046.png" id="bow_47_bow_Bow_046_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_047.png" id="bow_48_bow_Bow_047_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_048.png" id="bow_49_bow_Bow_048_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_049.png" id="bow_50_bow_Bow_049_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_050.png" id="bow_51_bow_Bow_050_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_051.png" id="bow_52_bow_Bow_051_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_052.png" id="bow_53_bow_Bow_052_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_053.png" id="bow_54_bow_Bow_053_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_054.png" id="bow_55_bow_Bow_054_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_055.png" id="bow_56_bow_Bow_055_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_056.png" id="bow_57_bow_Bow_056_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_057.png" id="bow_58_bow_Bow_057_png"]
-
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_058.png" id="bow_59_bow_Bow_058_png"]
+[ext_resource type="Texture2D" uid="uid://b1866jmk34m7o" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_000.png" id="bow_1_bow_Bow_000_png"]
+[ext_resource type="Texture2D" uid="uid://cpk3i7rtq2ll1" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_001.png" id="bow_2_bow_Bow_001_png"]
+[ext_resource type="Texture2D" uid="uid://b7kyjgisi4fcj" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_002.png" id="bow_3_bow_Bow_002_png"]
+[ext_resource type="Texture2D" uid="uid://bc1o8qt0ixqe3" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_003.png" id="bow_4_bow_Bow_003_png"]
+[ext_resource type="Texture2D" uid="uid://dpk1pbwr5frr1" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_004.png" id="bow_5_bow_Bow_004_png"]
+[ext_resource type="Texture2D" uid="uid://carg3teetfbax" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_005.png" id="bow_6_bow_Bow_005_png"]
+[ext_resource type="Texture2D" uid="uid://dqr5rj6nyca1n" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_006.png" id="bow_7_bow_Bow_006_png"]
+[ext_resource type="Texture2D" uid="uid://dbm5qmsr4uj8k" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_007.png" id="bow_8_bow_Bow_007_png"]
+[ext_resource type="Texture2D" uid="uid://bs2iqchcx83xw" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_008.png" id="bow_9_bow_Bow_008_png"]
+[ext_resource type="Texture2D" uid="uid://pse5jn303fy1" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_009.png" id="bow_10_bow_Bow_009_png"]
+[ext_resource type="Texture2D" uid="uid://ctoex7cf4isp8" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_010.png" id="bow_11_bow_Bow_010_png"]
+[ext_resource type="Texture2D" uid="uid://dp2kgwlxl675b" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_011.png" id="bow_12_bow_Bow_011_png"]
+[ext_resource type="Texture2D" uid="uid://dd88qvyy4otja" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_012.png" id="bow_13_bow_Bow_012_png"]
+[ext_resource type="Texture2D" uid="uid://ck4hrt08t5d5m" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_013.png" id="bow_14_bow_Bow_013_png"]
+[ext_resource type="Texture2D" uid="uid://csh0hfvnk70a6" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_014.png" id="bow_15_bow_Bow_014_png"]
+[ext_resource type="Texture2D" uid="uid://bsqag2l4ewkk2" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_015.png" id="bow_16_bow_Bow_015_png"]
+[ext_resource type="Texture2D" uid="uid://cgmr12rjggd45" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_016.png" id="bow_17_bow_Bow_016_png"]
+[ext_resource type="Texture2D" uid="uid://m0l5nvh3cowb" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_017.png" id="bow_18_bow_Bow_017_png"]
+[ext_resource type="Texture2D" uid="uid://d0rxnqi0jdkoe" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_018.png" id="bow_19_bow_Bow_018_png"]
+[ext_resource type="Texture2D" uid="uid://uh31d0d6r4hd" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_019.png" id="bow_20_bow_Bow_019_png"]
+[ext_resource type="Texture2D" uid="uid://o5es74uof6tp" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_020.png" id="bow_21_bow_Bow_020_png"]
+[ext_resource type="Texture2D" uid="uid://cpw6drvp3j7g2" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_021.png" id="bow_22_bow_Bow_021_png"]
+[ext_resource type="Texture2D" uid="uid://dl10dd01e0rg2" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_022.png" id="bow_23_bow_Bow_022_png"]
+[ext_resource type="Texture2D" uid="uid://bks33vhl7cxj1" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_023.png" id="bow_24_bow_Bow_023_png"]
+[ext_resource type="Texture2D" uid="uid://32etu8vkcgvr" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_024.png" id="bow_25_bow_Bow_024_png"]
+[ext_resource type="Texture2D" uid="uid://dmklsmmd872vq" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_025.png" id="bow_26_bow_Bow_025_png"]
+[ext_resource type="Texture2D" uid="uid://dwcbxsmw04nep" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_026.png" id="bow_27_bow_Bow_026_png"]
+[ext_resource type="Texture2D" uid="uid://ckn34egv361df" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_027.png" id="bow_28_bow_Bow_027_png"]
+[ext_resource type="Texture2D" uid="uid://cuccqth1i41tr" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_028.png" id="bow_29_bow_Bow_028_png"]
+[ext_resource type="Texture2D" uid="uid://dq4mi84kklefg" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_029.png" id="bow_30_bow_Bow_029_png"]
+[ext_resource type="Texture2D" uid="uid://6rmqu0vf5ubb" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_030.png" id="bow_31_bow_Bow_030_png"]
+[ext_resource type="Texture2D" uid="uid://cyclgewib4f8j" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_031.png" id="bow_32_bow_Bow_031_png"]
+[ext_resource type="Texture2D" uid="uid://dw7rsit4yxkwd" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_032.png" id="bow_33_bow_Bow_032_png"]
+[ext_resource type="Texture2D" uid="uid://jvlfxb7hxqxf" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_033.png" id="bow_34_bow_Bow_033_png"]
+[ext_resource type="Texture2D" uid="uid://c8dojlo6tc25f" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_034.png" id="bow_35_bow_Bow_034_png"]
+[ext_resource type="Texture2D" uid="uid://dbm1lo4hk5uo7" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_035.png" id="bow_36_bow_Bow_035_png"]
+[ext_resource type="Texture2D" uid="uid://d4m5axm3wjh1f" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_036.png" id="bow_37_bow_Bow_036_png"]
+[ext_resource type="Texture2D" uid="uid://t667po7k2l0t" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_037.png" id="bow_38_bow_Bow_037_png"]
+[ext_resource type="Texture2D" uid="uid://lmfqv0i02isj" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_038.png" id="bow_39_bow_Bow_038_png"]
+[ext_resource type="Texture2D" uid="uid://775nwj536ekb" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_039.png" id="bow_40_bow_Bow_039_png"]
+[ext_resource type="Texture2D" uid="uid://cijw2jbpfdck2" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_040.png" id="bow_41_bow_Bow_040_png"]
+[ext_resource type="Texture2D" uid="uid://cu1fd33w2meco" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_041.png" id="bow_42_bow_Bow_041_png"]
+[ext_resource type="Texture2D" uid="uid://de77b8vrb0jrr" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_042.png" id="bow_43_bow_Bow_042_png"]
+[ext_resource type="Texture2D" uid="uid://d3l6kpvfr3wnl" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_043.png" id="bow_44_bow_Bow_043_png"]
+[ext_resource type="Texture2D" uid="uid://djnn5n73m0uyo" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_044.png" id="bow_45_bow_Bow_044_png"]
+[ext_resource type="Texture2D" uid="uid://b7x2gc4x5m2r2" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_045.png" id="bow_46_bow_Bow_045_png"]
+[ext_resource type="Texture2D" uid="uid://dvclbieyjeunp" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_046.png" id="bow_47_bow_Bow_046_png"]
+[ext_resource type="Texture2D" uid="uid://c1qarwfcual8k" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_047.png" id="bow_48_bow_Bow_047_png"]
+[ext_resource type="Texture2D" uid="uid://cumoiq1f7ki4m" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_048.png" id="bow_49_bow_Bow_048_png"]
+[ext_resource type="Texture2D" uid="uid://dftl1vah1hcwn" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_049.png" id="bow_50_bow_Bow_049_png"]
+[ext_resource type="Texture2D" uid="uid://ual1fgkkj1oo" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_050.png" id="bow_51_bow_Bow_050_png"]
+[ext_resource type="Texture2D" uid="uid://bjkbwk7wsxtop" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_051.png" id="bow_52_bow_Bow_051_png"]
+[ext_resource type="Texture2D" uid="uid://ble46kd521jap" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_052.png" id="bow_53_bow_Bow_052_png"]
+[ext_resource type="Texture2D" uid="uid://ma05dayhy4i" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_053.png" id="bow_54_bow_Bow_053_png"]
+[ext_resource type="Texture2D" uid="uid://hdbbsqk274gs" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_054.png" id="bow_55_bow_Bow_054_png"]
+[ext_resource type="Texture2D" uid="uid://e1itj5cd7p3n" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_055.png" id="bow_56_bow_Bow_055_png"]
+[ext_resource type="Texture2D" uid="uid://chpdh3t8wp1uc" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_056.png" id="bow_57_bow_Bow_056_png"]
+[ext_resource type="Texture2D" uid="uid://b2arrn6ffs7oj" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_057.png" id="bow_58_bow_Bow_057_png"]
+[ext_resource type="Texture2D" uid="uid://0x2t8bdfg0tj" path="res://assets/battle_animations/Ranger-Base[M]/Bow/Bow_058.png" id="bow_59_bow_Bow_058_png"]
 
 [resource]
-animations = [
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_5vx4p")
-}, {
-"duration": 6.0,
-"texture": ExtResource("2_thw7d")
-}, {
-"duration": 6.0,
-"texture": ExtResource("3_lqt2u")
-}, {
-"duration": 9.0,
-"texture": ExtResource("4_3ybjs")
-}, {
-"duration": 5.0,
-"texture": ExtResource("5_teqsr")
-}, {
-"duration": 10.0,
-"texture": ExtResource("6_pag17")
-}, {
-"duration": 3.0,
-"texture": ExtResource("7_6y3fv")
-}, {
-"duration": 1.0,
-"texture": ExtResource("8_d03xb")
-}, {
-"duration": 4.0,
-"texture": ExtResource("9_medfy")
-}, {
-"duration": 5.0,
-"texture": ExtResource("10_nm3o6")
-}, {
-"duration": 4.0,
-"texture": ExtResource("11_4gfro")
-}, {
-"duration": 4.0,
-"texture": ExtResource("12_3u2pb")
-}, {
-"duration": 4.0,
-"texture": ExtResource("13_6ka13")
-}, {
-"duration": 4.0,
-"texture": ExtResource("14_62jtq")
-}, {
-"duration": 5.0,
-"texture": ExtResource("1_5vx4p")
-}],
-"loop": false,
-"name": &"sword",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_5vx4p")
-}],
-"loop": true,
-"name": &"sword_idle",
-"speed": 60.0
-},
-{
+animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("bow_1_bow_Bow_000_png")
@@ -299,11 +179,10 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("bow_1_bow_Bow_000_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"bow",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("bow_1_bow_Bow_000_png")
@@ -407,11 +286,38 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("bow_1_bow_Bow_000_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"bow_crit",
 "speed": 60.0
-},
-{
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("bow_1_bow_Bow_000_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("bow_58_bow_Bow_057_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("bow_59_bow_Bow_058_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("bow_58_bow_Bow_057_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("bow_1_bow_Bow_000_png")
+}],
+"loop": 0,
+"name": &"bow_dodge",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("bow_1_bow_Bow_000_png")
+}],
+"loop": 1,
+"name": &"bow_idle",
+"speed": 60.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("bow_1_bow_Bow_000_png")
@@ -515,11 +421,117 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("bow_1_bow_Bow_000_png")
 }],
-"loop": false,
+"loop": 0,
+"name": &"bow_miss",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("bow_1_bow_Bow_000_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("bow_2_bow_Bow_001_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("bow_3_bow_Bow_002_png")
+}, {
+"duration": 6.0,
+"texture": ExtResource("bow_4_bow_Bow_003_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("bow_5_bow_Bow_004_png")
+}, {
+"duration": 5.0,
+"texture": ExtResource("bow_6_bow_Bow_005_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("bow_7_bow_Bow_006_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("bow_8_bow_Bow_007_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("bow_9_bow_Bow_008_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("bow_10_bow_Bow_009_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("bow_11_bow_Bow_010_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("bow_12_bow_Bow_011_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("bow_13_bow_Bow_012_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("bow_14_bow_Bow_013_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("bow_15_bow_Bow_014_png")
+}, {
+"duration": 20.0,
+"texture": ExtResource("bow_16_bow_Bow_015_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("bow_17_bow_Bow_016_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("bow_18_bow_Bow_017_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("bow_19_bow_Bow_018_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("bow_20_bow_Bow_019_png")
+}, {
+"duration": 6.0,
+"texture": ExtResource("bow_21_bow_Bow_020_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("bow_22_bow_Bow_021_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("bow_23_bow_Bow_022_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("bow_24_bow_Bow_023_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("bow_25_bow_Bow_024_png")
+}, {
+"duration": 5.0,
+"texture": ExtResource("bow_26_bow_Bow_025_png")
+}, {
+"duration": 6.0,
+"texture": ExtResource("bow_27_bow_Bow_026_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("bow_28_bow_Bow_027_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("bow_29_bow_Bow_028_png")
+}, {
+"duration": 5.0,
+"texture": ExtResource("bow_30_bow_Bow_029_png")
+}, {
+"duration": 5.0,
+"texture": ExtResource("bow_31_bow_Bow_030_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("bow_32_bow_Bow_031_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("bow_33_bow_Bow_032_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("bow_1_bow_Bow_000_png")
+}],
+"loop": 0,
 "name": &"bow_ranged",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("bow_1_bow_Bow_000_png")
@@ -659,149 +671,79 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("bow_1_bow_Bow_000_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"bow_ranged_crit",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("bow_1_bow_Bow_000_png")
+"texture": ExtResource("1_5vx4p")
 }, {
-"duration": 2.0,
-"texture": ExtResource("bow_58_bow_Bow_057_png")
+"duration": 6.0,
+"texture": ExtResource("2_thw7d")
+}, {
+"duration": 6.0,
+"texture": ExtResource("3_lqt2u")
+}, {
+"duration": 9.0,
+"texture": ExtResource("4_3ybjs")
+}, {
+"duration": 5.0,
+"texture": ExtResource("5_teqsr")
+}, {
+"duration": 10.0,
+"texture": ExtResource("6_pag17")
+}, {
+"duration": 3.0,
+"texture": ExtResource("7_6y3fv")
 }, {
 "duration": 1.0,
-"texture": ExtResource("bow_59_bow_Bow_058_png")
+"texture": ExtResource("8_d03xb")
 }, {
 "duration": 4.0,
-"texture": ExtResource("bow_58_bow_Bow_057_png")
+"texture": ExtResource("9_medfy")
 }, {
-"duration": 1.0,
-"texture": ExtResource("bow_1_bow_Bow_000_png")
+"duration": 5.0,
+"texture": ExtResource("10_nm3o6")
+}, {
+"duration": 4.0,
+"texture": ExtResource("11_4gfro")
+}, {
+"duration": 4.0,
+"texture": ExtResource("12_3u2pb")
+}, {
+"duration": 4.0,
+"texture": ExtResource("13_6ka13")
+}, {
+"duration": 4.0,
+"texture": ExtResource("14_62jtq")
+}, {
+"duration": 5.0,
+"texture": ExtResource("1_5vx4p")
 }],
-"loop": false,
-"name": &"bow_dodge",
+"loop": 0,
+"name": &"sword",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("bow_1_bow_Bow_000_png")
+"texture": ExtResource("1_5vx4p")
 }],
-"loop": true,
-"name": &"bow_idle",
+"loop": 1,
+"name": &"sword_idle",
 "speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("bow_1_bow_Bow_000_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("bow_2_bow_Bow_001_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("bow_3_bow_Bow_002_png")
-}, {
-"duration": 6.0,
-"texture": ExtResource("bow_4_bow_Bow_003_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("bow_5_bow_Bow_004_png")
-}, {
-"duration": 5.0,
-"texture": ExtResource("bow_6_bow_Bow_005_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("bow_7_bow_Bow_006_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("bow_8_bow_Bow_007_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("bow_9_bow_Bow_008_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("bow_10_bow_Bow_009_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("bow_11_bow_Bow_010_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("bow_12_bow_Bow_011_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("bow_13_bow_Bow_012_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("bow_14_bow_Bow_013_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("bow_15_bow_Bow_014_png")
-}, {
-"duration": 20.0,
-"texture": ExtResource("bow_16_bow_Bow_015_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("bow_17_bow_Bow_016_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("bow_18_bow_Bow_017_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("bow_19_bow_Bow_018_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("bow_20_bow_Bow_019_png")
-}, {
-"duration": 6.0,
-"texture": ExtResource("bow_21_bow_Bow_020_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("bow_22_bow_Bow_021_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("bow_23_bow_Bow_022_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("bow_24_bow_Bow_023_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("bow_25_bow_Bow_024_png")
-}, {
-"duration": 5.0,
-"texture": ExtResource("bow_26_bow_Bow_025_png")
-}, {
-"duration": 6.0,
-"texture": ExtResource("bow_27_bow_Bow_026_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("bow_28_bow_Bow_027_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("bow_29_bow_Bow_028_png")
-}, {
-"duration": 5.0,
-"texture": ExtResource("bow_30_bow_Bow_029_png")
-}, {
-"duration": 5.0,
-"texture": ExtResource("bow_31_bow_Bow_030_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("bow_32_bow_Bow_031_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("bow_33_bow_Bow_032_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("bow_1_bow_Bow_000_png")
-}],
-"loop": false,
-"name": &"bow_miss",
-"speed": 60.0
-}
-]
+}]
 metadata/battle_animation_version = 1
-metadata/battle_animation_aliases = {"bow_critical": "bow_crit", "bow_stand": "bow_idle", "bow_mode_11": "bow_idle", "bow_idle_ranged": "bow_idle", "bow_dodge_ranged": "bow_dodge"}
-metadata/battle_animation_impacts = {"bow": 1.0, "bow_ranged": 1.0, "bow_crit": 1.4666667, "bow_ranged_crit": 1.4666667}
+metadata/battle_animation_aliases = {
+"bow_critical": "bow_crit",
+"bow_dodge_ranged": "bow_dodge",
+"bow_idle_ranged": "bow_idle",
+"bow_mode_11": "bow_idle",
+"bow_stand": "bow_idle"
+}
+metadata/battle_animation_impacts = {
+"bow": 1.0,
+"bow_crit": 1.4666667,
+"bow_ranged": 1.0,
+"bow_ranged_crit": 1.4666667
+}

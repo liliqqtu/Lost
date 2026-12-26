@@ -4,18 +4,18 @@
 [ext_resource type="PackedScene" uid="uid://bfrx3eeqe2vcs" path="res://scene/ui/camera.tscn" id="2_fxowc"]
 [ext_resource type="TileSet" uid="uid://ciw06hmjp2hae" path="res://data/Tilesets/Abandoned_temple.tres" id="3_7ogla"]
 [ext_resource type="Texture2D" uid="uid://c5n5wawfxq0xr" path="res://assets/graphics/UI/maphighlight.png" id="4_4h1fj"]
-[ext_resource type="PackedScene" uid="uid://d2kohdrb8xqeu" path="res://scene/ui/cursor.tscn" id="6_h10f2"]
-[ext_resource type="Texture2D" uid="uid://bnql5g5oaxrsq" path="res://assets/graphics/UI/{Lukiroh} Player Phase.png" id="11_h10f2"]
-[ext_resource type="PackedScene" uid="uid://c73b8favdp0fg" path="res://scene/character/units/enemy/brigand.tscn" id="6_fxowc"]
-[ext_resource type="Resource" uid="uid://beig1j25qtx7y" path="res://data/class_data/boss_zaka.tres" id="8_zaka"]
-[ext_resource type="Resource" path="res://data/items/fe8/hatchet.tres" id="sync_hatchet"]
-[ext_resource type="Resource" uid="uid://d1dvhals2hcah" path="res://data/items/fe8/vulnerary.tres" id="sync_vulnerary"]
-[ext_resource type="Script" uid="uid://ki2tfb5awnwe" path="res://scripts/item.gd" id="sync_item"]
-[ext_resource type="Resource" path="res://data/items/fe8/iron_axe.tres" id="sync_iron_axe"]
-[ext_resource type="PackedScene" path="res://scene/character/units/enemy/mercenary_m.tscn" id="sync_mercenary_m"]
-[ext_resource type="Resource" path="res://data/items/fe8/iron_sword.tres" id="sync_iron_sword"]
 [ext_resource type="PackedScene" uid="uid://cxj0kcl55613h" path="res://scene/character/units/player_team/te/te.tscn" id="5_7ogla"]
+[ext_resource type="PackedScene" uid="uid://c73b8favdp0fg" path="res://scene/character/units/enemy/brigand.tscn" id="6_fxowc"]
+[ext_resource type="PackedScene" uid="uid://d2kohdrb8xqeu" path="res://scene/ui/cursor.tscn" id="6_h10f2"]
 [ext_resource type="PackedScene" uid="uid://bf6qs4f42l1db" path="res://scene/character/units/player_team/isar/isar.tscn" id="7_7vhj7"]
+[ext_resource type="Resource" uid="uid://beig1j25qtx7y" path="res://data/class_data/boss_zaka.tres" id="8_zaka"]
+[ext_resource type="Texture2D" uid="uid://bnql5g5oaxrsq" path="res://assets/graphics/UI/{Lukiroh} Player Phase.png" id="11_h10f2"]
+[ext_resource type="Resource" path="res://data/items/fe8/hatchet.tres" id="sync_hatchet"]
+[ext_resource type="Resource" path="res://data/items/fe8/iron_axe.tres" id="sync_iron_axe"]
+[ext_resource type="Resource" path="res://data/items/fe8/iron_sword.tres" id="sync_iron_sword"]
+[ext_resource type="Script" uid="uid://ki2tfb5awnwe" path="res://scripts/item.gd" id="sync_item"]
+[ext_resource type="PackedScene" uid="uid://cyti0qnxisn7h" path="res://scene/character/units/enemy/mercenary_m.tscn" id="sync_mercenary_m"]
+[ext_resource type="Resource" uid="uid://d1dvhals2hcah" path="res://data/items/fe8/vulnerary.tres" id="sync_vulnerary"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_uafsf"]
 texture = ExtResource("4_4h1fj")
@@ -53,21 +53,15 @@ lv = 3
 max_hp = 25
 hp = 25
 str = 7
-mag = 0
 skl = 6
 spd = 7
-def_h = 5
-res = 2
 luk = 1
-move = 5
-con = 11
 inventory = Array[ExtResource("sync_item")]([ExtResource("sync_hatchet"), ExtResource("sync_vulnerary")])
 current_weapon = ExtResource("sync_hatchet")
-rank_axe = 0
+drop_last_item = true
 weapon_xp = {
 2: 1
 }
-drop_last_item = true
 ai_mode = 1
 
 [node name="Bandit3" parent="Units/Enemy" unique_id=2028581135 instance=ExtResource("6_fxowc")]
@@ -78,17 +72,12 @@ lv = 1
 max_hp = 19
 hp = 19
 str = 6
-mag = 0
-skl = 5
 spd = 7
 def_h = 4
 res = 0
 luk = 1
-move = 5
-con = 11
 inventory = Array[ExtResource("sync_item")]([ExtResource("sync_iron_axe")])
 current_weapon = ExtResource("sync_iron_axe")
-rank_axe = 0
 weapon_xp = {
 2: 1
 }
@@ -100,18 +89,12 @@ unit_id = &"bandit_b"
 lv = 1
 max_hp = 19
 hp = 19
-str = 5
-mag = 0
 skl = 8
 spd = 10
-def_h = 5
 res = 1
 luk = 3
-move = 5
-con = 9
 inventory = Array[ExtResource("sync_item")]([ExtResource("sync_iron_sword")])
 current_weapon = ExtResource("sync_iron_sword")
-rank_sword = 0
 weapon_xp = {
 0: 1
 }
@@ -124,29 +107,23 @@ lv = 1
 max_hp = 19
 hp = 19
 str = 6
-mag = 0
-skl = 5
 spd = 7
 def_h = 4
 res = 0
 luk = 1
-move = 5
-con = 11
 inventory = Array[ExtResource("sync_item")]([ExtResource("sync_iron_axe")])
 current_weapon = ExtResource("sync_iron_axe")
-rank_axe = 0
 weapon_xp = {
 2: 1
 }
 ai_mode = 2
-ai_alert_range = 4
 
 [node name="Te" parent="Units" unique_id=1000888376 instance=ExtResource("5_7ogla")]
 position = Vector2(-32, -96)
 
 [node name="Isar" parent="Units" unique_id=1361609664 instance=ExtResource("7_7vhj7")]
-position = Vector2(32, 0)
 visible = false
+position = Vector2(32, 0)
 
 [node name="Cursor" parent="." unique_id=1560125616 instance=ExtResource("6_h10f2")]
 position = Vector2(-32, -96)

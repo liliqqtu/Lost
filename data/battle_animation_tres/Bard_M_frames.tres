@@ -1,35 +1,34 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://xk1y2glga4wc"]
 
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_000.png" id="1_refresh_Refresh_000_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_001.png" id="2_refresh_Refresh_001_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_002.png" id="3_refresh_Refresh_002_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_003.png" id="4_refresh_Refresh_003_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_004.png" id="5_refresh_Refresh_004_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_005.png" id="6_refresh_Refresh_005_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_006.png" id="7_refresh_Refresh_006_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_007.png" id="8_refresh_Refresh_007_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_008.png" id="9_refresh_Refresh_008_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_009.png" id="10_refresh_Refresh_009_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_010.png" id="11_refresh_Refresh_010_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_011.png" id="12_refresh_Refresh_011_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_012.png" id="13_refresh_Refresh_012_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_013.png" id="14_refresh_Refresh_013_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_014.png" id="15_refresh_Refresh_014_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_015.png" id="16_refresh_Refresh_015_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_016.png" id="17_refresh_Refresh_016_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_017.png" id="18_refresh_Refresh_017_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_018.png" id="19_refresh_Refresh_018_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_019.png" id="20_refresh_Refresh_019_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_020.png" id="21_refresh_Refresh_020_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_021.png" id="22_refresh_Refresh_021_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_022.png" id="23_refresh_Refresh_022_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_023.png" id="24_refresh_Refresh_023_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_024.png" id="25_refresh_Refresh_024_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_025.png" id="26_refresh_Refresh_025_png"]
+[ext_resource type="Texture2D" uid="uid://gt27mv8mn5o0" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_000.png" id="1_refresh_Refresh_000_png"]
+[ext_resource type="Texture2D" uid="uid://cfwvhur7c8ed5" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_001.png" id="2_refresh_Refresh_001_png"]
+[ext_resource type="Texture2D" uid="uid://cc2rwyugg01ph" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_002.png" id="3_refresh_Refresh_002_png"]
+[ext_resource type="Texture2D" uid="uid://m7377wgbfq5c" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_003.png" id="4_refresh_Refresh_003_png"]
+[ext_resource type="Texture2D" uid="uid://dnpkfa8sedui0" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_004.png" id="5_refresh_Refresh_004_png"]
+[ext_resource type="Texture2D" uid="uid://81gbyc7tt43r" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_005.png" id="6_refresh_Refresh_005_png"]
+[ext_resource type="Texture2D" uid="uid://b3ybw2kcnmi2t" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_006.png" id="7_refresh_Refresh_006_png"]
+[ext_resource type="Texture2D" uid="uid://d3biht0i52q2m" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_007.png" id="8_refresh_Refresh_007_png"]
+[ext_resource type="Texture2D" uid="uid://dwq2uxtwm1u5l" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_008.png" id="9_refresh_Refresh_008_png"]
+[ext_resource type="Texture2D" uid="uid://d5efk6orkjhr" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_009.png" id="10_refresh_Refresh_009_png"]
+[ext_resource type="Texture2D" uid="uid://byhy2b1fo8q3d" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_010.png" id="11_refresh_Refresh_010_png"]
+[ext_resource type="Texture2D" uid="uid://c313jkgbuvung" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_011.png" id="12_refresh_Refresh_011_png"]
+[ext_resource type="Texture2D" uid="uid://dkkpaq8ilwkma" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_012.png" id="13_refresh_Refresh_012_png"]
+[ext_resource type="Texture2D" uid="uid://0pd8rj5o1m1" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_013.png" id="14_refresh_Refresh_013_png"]
+[ext_resource type="Texture2D" uid="uid://bde7086bdtbvl" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_014.png" id="15_refresh_Refresh_014_png"]
+[ext_resource type="Texture2D" uid="uid://wara6n0vp1dx" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_015.png" id="16_refresh_Refresh_015_png"]
+[ext_resource type="Texture2D" uid="uid://bx3vu6c81ui6u" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_016.png" id="17_refresh_Refresh_016_png"]
+[ext_resource type="Texture2D" uid="uid://c66fpbdnrj2kv" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_017.png" id="18_refresh_Refresh_017_png"]
+[ext_resource type="Texture2D" uid="uid://dyqlb4ncg3hh6" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_018.png" id="19_refresh_Refresh_018_png"]
+[ext_resource type="Texture2D" uid="uid://di8n4j3gu2bpp" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_019.png" id="20_refresh_Refresh_019_png"]
+[ext_resource type="Texture2D" uid="uid://bbu37ixw5w7qu" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_020.png" id="21_refresh_Refresh_020_png"]
+[ext_resource type="Texture2D" uid="uid://bi2l6wxhdwi8s" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_021.png" id="22_refresh_Refresh_021_png"]
+[ext_resource type="Texture2D" uid="uid://df2yqhxlrsvej" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_022.png" id="23_refresh_Refresh_022_png"]
+[ext_resource type="Texture2D" uid="uid://bdycw3rexilrp" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_023.png" id="24_refresh_Refresh_023_png"]
+[ext_resource type="Texture2D" uid="uid://bqhup5f6vxrgt" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_024.png" id="25_refresh_Refresh_024_png"]
+[ext_resource type="Texture2D" uid="uid://diibe4xenyd6c" path="res://assets/battle_animations/Bard-Base[M]/Refresh/Refresh_025.png" id="26_refresh_Refresh_025_png"]
 
 [resource]
-animations = [
-{
+animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_refresh_Refresh_000_png")
@@ -94,11 +93,10 @@ animations = [
 "duration": 4.0,
 "texture": ExtResource("1_refresh_Refresh_000_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"refresh",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_refresh_Refresh_000_png")
@@ -223,11 +221,10 @@ animations = [
 "duration": 4.0,
 "texture": ExtResource("1_refresh_Refresh_000_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"refresh_crit",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_refresh_Refresh_000_png")
@@ -244,20 +241,89 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("26_refresh_Refresh_025_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"refresh_dodge",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_refresh_Refresh_000_png")
 }],
-"loop": true,
+"loop": 1,
 "name": &"refresh_idle",
 "speed": 60.0
-},
-{
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_refresh_Refresh_000_png")
+}, {
+"duration": 5.0,
+"texture": ExtResource("2_refresh_Refresh_001_png")
+}, {
+"duration": 5.0,
+"texture": ExtResource("3_refresh_Refresh_002_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("4_refresh_Refresh_003_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("5_refresh_Refresh_004_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("6_refresh_Refresh_005_png")
+}, {
+"duration": 6.0,
+"texture": ExtResource("7_refresh_Refresh_006_png")
+}, {
+"duration": 7.0,
+"texture": ExtResource("8_refresh_Refresh_007_png")
+}, {
+"duration": 5.0,
+"texture": ExtResource("9_refresh_Refresh_008_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("10_refresh_Refresh_009_png")
+}, {
+"duration": 6.0,
+"texture": ExtResource("11_refresh_Refresh_010_png")
+}, {
+"duration": 11.0,
+"texture": ExtResource("12_refresh_Refresh_011_png")
+}, {
+"duration": 6.0,
+"texture": ExtResource("13_refresh_Refresh_012_png")
+}, {
+"duration": 9.0,
+"texture": ExtResource("14_refresh_Refresh_013_png")
+}, {
+"duration": 8.0,
+"texture": ExtResource("15_refresh_Refresh_014_png")
+}, {
+"duration": 8.0,
+"texture": ExtResource("16_refresh_Refresh_015_png")
+}, {
+"duration": 7.0,
+"texture": ExtResource("17_refresh_Refresh_016_png")
+}, {
+"duration": 5.0,
+"texture": ExtResource("18_refresh_Refresh_017_png")
+}, {
+"duration": 16.0,
+"texture": ExtResource("18_refresh_Refresh_017_png")
+}, {
+"duration": 6.0,
+"texture": ExtResource("19_refresh_Refresh_018_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("20_refresh_Refresh_019_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("1_refresh_Refresh_000_png")
+}],
+"loop": 0,
+"name": &"refresh_miss",
+"speed": 60.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_refresh_Refresh_000_png")
@@ -322,11 +388,10 @@ animations = [
 "duration": 4.0,
 "texture": ExtResource("1_refresh_Refresh_000_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"refresh_ranged",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_refresh_Refresh_000_png")
@@ -451,83 +516,22 @@ animations = [
 "duration": 4.0,
 "texture": ExtResource("1_refresh_Refresh_000_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"refresh_ranged_crit",
 "speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_refresh_Refresh_000_png")
-}, {
-"duration": 5.0,
-"texture": ExtResource("2_refresh_Refresh_001_png")
-}, {
-"duration": 5.0,
-"texture": ExtResource("3_refresh_Refresh_002_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("4_refresh_Refresh_003_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("5_refresh_Refresh_004_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("6_refresh_Refresh_005_png")
-}, {
-"duration": 6.0,
-"texture": ExtResource("7_refresh_Refresh_006_png")
-}, {
-"duration": 7.0,
-"texture": ExtResource("8_refresh_Refresh_007_png")
-}, {
-"duration": 5.0,
-"texture": ExtResource("9_refresh_Refresh_008_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("10_refresh_Refresh_009_png")
-}, {
-"duration": 6.0,
-"texture": ExtResource("11_refresh_Refresh_010_png")
-}, {
-"duration": 11.0,
-"texture": ExtResource("12_refresh_Refresh_011_png")
-}, {
-"duration": 6.0,
-"texture": ExtResource("13_refresh_Refresh_012_png")
-}, {
-"duration": 9.0,
-"texture": ExtResource("14_refresh_Refresh_013_png")
-}, {
-"duration": 8.0,
-"texture": ExtResource("15_refresh_Refresh_014_png")
-}, {
-"duration": 8.0,
-"texture": ExtResource("16_refresh_Refresh_015_png")
-}, {
-"duration": 7.0,
-"texture": ExtResource("17_refresh_Refresh_016_png")
-}, {
-"duration": 5.0,
-"texture": ExtResource("18_refresh_Refresh_017_png")
-}, {
-"duration": 16.0,
-"texture": ExtResource("18_refresh_Refresh_017_png")
-}, {
-"duration": 6.0,
-"texture": ExtResource("19_refresh_Refresh_018_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("20_refresh_Refresh_019_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("1_refresh_Refresh_000_png")
-}],
-"loop": false,
-"name": &"refresh_miss",
-"speed": 60.0
-}
-]
+}]
 metadata/battle_animation_version = 1
-metadata/battle_animation_aliases = {"refresh_stand": "refresh_idle", "refresh_mode_11": "refresh_idle", "refresh_mode_5": "refresh_ranged", "refresh_mode_6": "refresh_ranged_crit", "refresh_mode_8": "refresh_dodge", "refresh_mode_12": "refresh_miss", "refresh_idle_ranged": "refresh_idle", "dance": "refresh", "play": "refresh", "dance_dodge": "refresh_dodge", "refresh_dodge_ranged": "refresh_dodge"}
+metadata/battle_animation_aliases = {
+"dance": "refresh",
+"dance_dodge": "refresh_dodge",
+"play": "refresh",
+"refresh_dodge_ranged": "refresh_dodge",
+"refresh_idle_ranged": "refresh_idle",
+"refresh_mode_11": "refresh_idle",
+"refresh_mode_12": "refresh_miss",
+"refresh_mode_5": "refresh_ranged",
+"refresh_mode_6": "refresh_ranged_crit",
+"refresh_mode_8": "refresh_dodge",
+"refresh_stand": "refresh_idle"
+}
 metadata/battle_animation_impacts = {}

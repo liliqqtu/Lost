@@ -1,13 +1,16 @@
 extends Control
+
 ##人物信息面板（阶段五 5B）：光标停在单位上按 R 开关，左右键切页
 ##数据全部从 Unit/ClassData/Weapon 实时读取，面板不复制任何数据
 class_name UnitInfoPanel
+
+const UI := preload("res://scene/ui/skin/pixel_ui.gd")
 
 ##能力值顺序：力/魔/技/速/幸/守/防/移（与能力条列顺序一致）
 const STAT_KEYS := ["str", "mag", "skl", "spd", "luk", "def_h", "res", "move"]
 ##能力值标签节点名（与 STAT_KEYS 一一对应）
 const STAT_LABEL_NAMES := ["Str", "Mag", "Skl", "Spd", "Luk", "Def H", "Res", "Move"]
-##能力条的绝对满刻度
+##能力条在布局中可占的最大宽度，实际满刻度取职业上限。
 const BAR_MAX_VALUE := 40
 
 ##武器类型 -> 武器等级页的类型图标（魔法/杖暂无图标，隐藏）
@@ -99,12 +102,13 @@ var _weapon_providers: Array = []
 @onready var _support_row_template: HBoxContainer = $"Weapon&SupportLevel/SupportLevel/character"
 @onready var _weapon_xp_box: HFlowContainer = $"Weapon&SupportLevel/WeaponXP"
 @onready var _weapon_class_template: HBoxContainer = $"Weapon&SupportLevel/WeaponXP/WeaponClass"
-@onready var _weapon_level_box: HFlowContainer = $"Weapon&SupportLevel/WeaponLevel"
-@onready var _weapon_level_template: Label = $"Weapon&SupportLevel/WeaponLevel/Label"
+@onready var _weapon_level_template: Label = $"Weapon&SupportLevel/Label"
 @onready var _item_rows: Array[ItemRow] = [$Items/VBoxItems/itemrow, $Items/VBoxItems/itemrow2, $Items/VBoxItems/itemrow3, $Items/VBoxItems/itemrow4, $Items/VBoxItems/itemrow5]
 
 
 func _ready() -> void:
+	UI.PACK.apply_art(self)
+	$BG.bind(self)
 	_pages = [$InfoData, $Items, $"Weapon&SupportLevel"]
 	visible = false
 	## 手光标（cursorhand.tscn，信息查看时跟随当前项）
@@ -132,6 +136,7 @@ func _ready() -> void:
 	if _map_sprite.material != null:
 		_map_sprite.material = _map_sprite.material.duplicate()
 
+## 附加值用小一档的像素数字，独立于成长率文字。
 func _setup_bonus_label(btn: Button) -> void:
 	if btn == null or btn.has_node("BonusLabel"):
 		return
@@ -139,13 +144,15 @@ func _setup_bonus_label(btn: Button) -> void:
 	lbl.name = "BonusLabel"
 	lbl.position = Vector2(27, 1)
 	lbl.size = Vector2(24, 14)
-	lbl.add_theme_font_size_override("font_size", 9)
-	lbl.add_theme_color_override("font_color", Color(0.25, 0.95, 0.35))
-	lbl.add_theme_constant_override("outline_size", 2)
+	lbl.add_theme_font_override("font", UI.face(8))
+	lbl.add_theme_font_size_override("font_size", 8)
+	lbl.add_theme_color_override("font_color", UI.PACK.colors.bonus)
+	lbl.add_theme_constant_override("outline_size", 0)
 	lbl.add_theme_color_override("font_outline_color", Color(0, 0, 0, 1))
 	lbl.visible = false
 	btn.add_child(lbl)
 
+## 保持基础数值居中，仅在数值实际增减时显示修正。
 func _apply_stat_display(btn: InfoProvider, base_val: int, eff_val: int) -> void:
 	var bonus := eff_val - base_val
 	var bonus_lbl = btn.get_node_or_null("BonusLabel") as Label
@@ -153,7 +160,7 @@ func _apply_stat_display(btn: InfoProvider, base_val: int, eff_val: int) -> void
 	btn.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	if bonus != 0 and bonus_lbl != null:
 		bonus_lbl.text = ("+%d" if bonus > 0 else "%d") % bonus
-		bonus_lbl.add_theme_color_override("font_color", Color(0.25, 0.95, 0.35) if bonus > 0 else Color(1.0, 0.4, 0.3))
+		bonus_lbl.add_theme_color_override("font_color", UI.PACK.colors.bonus if bonus > 0 else UI.PACK.colors.penalty)
 		var font: Font = btn.get_theme_font("font")
 		var font_sz: int = btn.get_theme_font_size("font_size")
 		var text_w: float = font.get_string_size(btn.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_sz if font_sz > 0 else 10).x if font != null else (btn.text.length() * 6.0)
@@ -162,6 +169,13 @@ func _apply_stat_display(btn: InfoProvider, base_val: int, eff_val: int) -> void
 		bonus_lbl.visible = true
 	elif bonus_lbl != null:
 		bonus_lbl.visible = false
+
+## 同一上限同时决定条长与满刻度。装备额外加成超过职业上限时，数字仍显示全值。
+func _update_stat_bar(bar: TextureProgressBar, cap: int, value: int) -> void:
+	bar.custom_maximum_size.x = clampi(cap, 1, BAR_MAX_VALUE)
+	bar.max_value = maxi(1, cap)
+	bar.value = value
+
 
 ##显示面板并填充 unit 的当前数据（keep_page 为 true 时保持当前页，切换单位用）
 func show_panel(unit: Unit, keep_page := false, in_units: Array = []) -> void:
@@ -224,6 +238,7 @@ func cycle_page(dir: int) -> void:
 
 ##只显示当前页
 func _apply_page() -> void:
+	$BG.show_page(_page_index)
 	for i in _pages.size():
 		_pages[i].visible = i == _page_index
 
@@ -243,30 +258,35 @@ func _fill(unit: Unit) -> void:
 		_class.text = cd.job_name
 		_class.description = cd.job_info
 		_class_card.texture = cd.class_card
+		if cd.class_card != null:
+			# 切换时清掉上张卡片留下的最小尺寸。小图保持原像素，大图等比缩入头像框。
+			var source := cd.class_card.get_size()
+			var scale_factor := minf(1.0, minf(96.0 / source.x, 80.0 / source.y))
+			_class_card.size = (source * scale_factor).floor()
+			_class_card.position = Vector2(floorf((97 - _class_card.size.x) / 2.0), 82 - _class_card.size.y)
 	else:
 		_class.text = "——"
 		_class_card.texture = null
 
+	$BG.refresh(unit, STAT_KEYS, _stat_labels, _hp)
 	#八项能力值（方案A：基础属性保持原样，加成属性以绿色 +x 区分显示）
 	for i in STAT_KEYS.size():
 		var key: String = STAT_KEYS[i]
 		var base_val: int = unit.get(key) if key in unit else 0
 		var eff_val: int = unit.get_effective_stat(key, all_units) if unit.has_method("get_effective_stat") else base_val
 		_apply_stat_display(_stat_labels[i], base_val, eff_val)
-		_stat_bars[i].custom_maximum_size.x = _get_cap(unit, key)
-		_stat_bars[i].value = eff_val
+		_update_stat_bar(_stat_bars[i], _get_cap(unit, key), eff_val)
 
 	var base_con: int = unit.con
 	var con_val: int = unit.get_effective_con(all_units) if unit.has_method("get_effective_con") else base_con
 	_apply_stat_display(_con_label, base_con, con_val)
-	_con_bar.custom_maximum_size.x = _get_cap(unit, "con")
-	_con_bar.value = con_val
+	_update_stat_bar(_con_bar, _get_cap(unit, "con"), con_val)
 
-	#救出（5E 实现救援时填真值）/ 状态异常（未实现）/ 指挥⭐ / 对话对象
-	_rescue_label.text = "——"
-	_states_label.text = "——"
-	_cmd_label.text = "%d⭐" % unit.cmd if unit.cmd > 0 else "——"
-	_talk_label.text = unit.talk if unit.talk != "" else "——"
+	# 救出中的目标在左右切页后仍来自同一个单位。
+	_rescue_label.text = unit.carried_unit.unit_name if unit.carried_unit != null else "—"
+	_states_label.text = "—"
+	_cmd_label.text = "%d★" % unit.cmd if unit.cmd > 0 else "—"
+	_talk_label.text = unit.talk if unit.talk != "" else "—"
 
 	_fill_skills(unit)
 	_fill_map_sprite(unit)
@@ -384,9 +404,6 @@ func _fill_weapon_page(unit: Unit) -> void:
 	for child in _weapon_xp_box.get_children():
 		_weapon_xp_box.remove_child(child)
 		child.queue_free()
-	for child in _weapon_level_box.get_children():
-		_weapon_level_box.remove_child(child)
-		child.queue_free()
 	_weapon_providers.clear()
 	for type in Weapon.WeaponType.values():
 		if not unit.can_use_weapon(type):
@@ -422,7 +439,10 @@ func _fill_weapon_page(unit: Unit) -> void:
 		var lv_label: Label = _weapon_level_template.duplicate()
 		lv_label.visible = true
 		lv_label.text = Weapon.WeaponRank.find_key(rank)
-		_weapon_level_box.add_child(lv_label)
+		lv_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		lv_label.custom_minimum_size.x = 9
+		row.add_child(lv_label)
+		row.move_child(lv_label, 1)
 
 	##编排武器等级 2x2 网格焦点
 	_link_grid_focus(_weapon_providers, 2)
@@ -457,11 +477,14 @@ func _fill_support_list(unit: Unit) -> void:
 		_support_box.add_child(row)
 
 
-##取能力上限：优先 ClassData，无职业数据时回落到 Unit 自身的 max_* 字段
+## 取能力上限：优先 ClassData；无职业数据或缺少上限字段时回落到默认上限。
 func _get_cap(unit: Unit, key: String) -> int:
-	if unit.class_data != null:
-		return unit.class_data.get("cap_" + key)
-	return 10 if key == "move" else (20 if key == "con" else unit.get("max_" + key))
+	var cap_prop := "cap_" + key
+	if unit.class_data != null and cap_prop in unit.class_data:
+		var cap: Variant = unit.class_data.get(cap_prop)
+		if cap != null:
+			return int(cap)
+	return int(StatBoosters.DEFAULT_CAPS.get(cap_prop, 20))
 
 ##==================== 信息查看（信息查看系统） ====================
 

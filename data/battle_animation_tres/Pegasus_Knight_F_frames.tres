@@ -1,54 +1,53 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://cxpipfavdqtnd"]
 
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_000.png" id="1_lance_Lance_000_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_001.png" id="2_lance_Lance_001_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_002.png" id="3_lance_Lance_002_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_003.png" id="4_lance_Lance_003_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_004.png" id="5_lance_Lance_004_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_005.png" id="6_lance_Lance_005_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_006.png" id="7_lance_Lance_006_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_007.png" id="8_lance_Lance_007_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_008.png" id="9_lance_Lance_008_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_009.png" id="10_lance_Lance_009_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_010.png" id="11_lance_Lance_010_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_011.png" id="12_lance_Lance_011_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_012.png" id="13_lance_Lance_012_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_013.png" id="14_lance_Lance_013_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_014.png" id="15_lance_Lance_014_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_015.png" id="16_lance_Lance_015_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_016.png" id="17_lance_Lance_016_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_017.png" id="18_lance_Lance_017_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_018.png" id="19_lance_Lance_018_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_019.png" id="20_lance_Lance_019_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_020.png" id="21_lance_Lance_020_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_021.png" id="22_lance_Lance_021_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_022.png" id="23_lance_Lance_022_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_023.png" id="24_lance_Lance_023_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_024.png" id="25_lance_Lance_024_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_025.png" id="26_lance_Lance_025_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_026.png" id="27_lance_Lance_026_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_027.png" id="28_lance_Lance_027_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_028.png" id="29_lance_Lance_028_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_029.png" id="30_lance_Lance_029_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_030.png" id="31_lance_Lance_030_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_031.png" id="32_lance_Lance_031_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_032.png" id="33_lance_Lance_032_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_033.png" id="34_lance_Lance_033_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_034.png" id="35_lance_Lance_034_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_035.png" id="36_lance_Lance_035_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_036.png" id="37_lance_Lance_036_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_037.png" id="38_lance_Lance_037_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_038.png" id="39_lance_Lance_038_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_039.png" id="40_lance_Lance_039_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_040.png" id="41_lance_Lance_040_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_041.png" id="42_lance_Lance_041_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_042.png" id="43_lance_Lance_042_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_043.png" id="44_lance_Lance_043_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_044.png" id="45_lance_Lance_044_png"]
+[ext_resource type="Texture2D" uid="uid://ctv6b8fvpna3t" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_000.png" id="1_lance_Lance_000_png"]
+[ext_resource type="Texture2D" uid="uid://yfsp1lp80bmp" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_001.png" id="2_lance_Lance_001_png"]
+[ext_resource type="Texture2D" uid="uid://di1qvh2gvksrx" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_002.png" id="3_lance_Lance_002_png"]
+[ext_resource type="Texture2D" uid="uid://ccp6inmwrf6vg" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_003.png" id="4_lance_Lance_003_png"]
+[ext_resource type="Texture2D" uid="uid://dst86uxunjk8" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_004.png" id="5_lance_Lance_004_png"]
+[ext_resource type="Texture2D" uid="uid://bdcx3oue4hb7l" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_005.png" id="6_lance_Lance_005_png"]
+[ext_resource type="Texture2D" uid="uid://cehu81k8cbnpf" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_006.png" id="7_lance_Lance_006_png"]
+[ext_resource type="Texture2D" uid="uid://duimhvwv3jfca" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_007.png" id="8_lance_Lance_007_png"]
+[ext_resource type="Texture2D" uid="uid://beywvl2p7unwo" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_008.png" id="9_lance_Lance_008_png"]
+[ext_resource type="Texture2D" uid="uid://cg6vaa6vjugfy" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_009.png" id="10_lance_Lance_009_png"]
+[ext_resource type="Texture2D" uid="uid://cjd27wuoda8od" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_010.png" id="11_lance_Lance_010_png"]
+[ext_resource type="Texture2D" uid="uid://def0greaqwrho" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_011.png" id="12_lance_Lance_011_png"]
+[ext_resource type="Texture2D" uid="uid://by5owe5g8tnb" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_012.png" id="13_lance_Lance_012_png"]
+[ext_resource type="Texture2D" uid="uid://c2o7o5fys726e" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_013.png" id="14_lance_Lance_013_png"]
+[ext_resource type="Texture2D" uid="uid://bnh3m10tewo3b" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_014.png" id="15_lance_Lance_014_png"]
+[ext_resource type="Texture2D" uid="uid://d15nyq430yg08" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_015.png" id="16_lance_Lance_015_png"]
+[ext_resource type="Texture2D" uid="uid://cl5u4y8vctdpe" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_016.png" id="17_lance_Lance_016_png"]
+[ext_resource type="Texture2D" uid="uid://cit4wxrejrk44" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_017.png" id="18_lance_Lance_017_png"]
+[ext_resource type="Texture2D" uid="uid://c8shom122tc1j" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_018.png" id="19_lance_Lance_018_png"]
+[ext_resource type="Texture2D" uid="uid://df8t1dmnc1g6t" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_019.png" id="20_lance_Lance_019_png"]
+[ext_resource type="Texture2D" uid="uid://bilokxe5fo4dq" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_020.png" id="21_lance_Lance_020_png"]
+[ext_resource type="Texture2D" uid="uid://ctuw5t1e2rp6" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_021.png" id="22_lance_Lance_021_png"]
+[ext_resource type="Texture2D" uid="uid://btj32luoxealu" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_022.png" id="23_lance_Lance_022_png"]
+[ext_resource type="Texture2D" uid="uid://2l1xh8dokpw" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_023.png" id="24_lance_Lance_023_png"]
+[ext_resource type="Texture2D" uid="uid://tqvnorj12s6j" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_024.png" id="25_lance_Lance_024_png"]
+[ext_resource type="Texture2D" uid="uid://ca57x465a038n" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_025.png" id="26_lance_Lance_025_png"]
+[ext_resource type="Texture2D" uid="uid://cjq32npo5x6eh" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_026.png" id="27_lance_Lance_026_png"]
+[ext_resource type="Texture2D" uid="uid://cjmu2dfla14q1" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_027.png" id="28_lance_Lance_027_png"]
+[ext_resource type="Texture2D" uid="uid://cjq7fnf28l4by" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_028.png" id="29_lance_Lance_028_png"]
+[ext_resource type="Texture2D" uid="uid://q3o4n2c6gn0k" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_029.png" id="30_lance_Lance_029_png"]
+[ext_resource type="Texture2D" uid="uid://dbe1x4muvjycp" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_030.png" id="31_lance_Lance_030_png"]
+[ext_resource type="Texture2D" uid="uid://cd3xhxfdofiny" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_031.png" id="32_lance_Lance_031_png"]
+[ext_resource type="Texture2D" uid="uid://ic5i10mkwcit" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_032.png" id="33_lance_Lance_032_png"]
+[ext_resource type="Texture2D" uid="uid://dusekfu5lyyem" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_033.png" id="34_lance_Lance_033_png"]
+[ext_resource type="Texture2D" uid="uid://cpy8udobk3rd6" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_034.png" id="35_lance_Lance_034_png"]
+[ext_resource type="Texture2D" uid="uid://c6eya2g8u6ie3" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_035.png" id="36_lance_Lance_035_png"]
+[ext_resource type="Texture2D" uid="uid://b2vegocxwp2i" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_036.png" id="37_lance_Lance_036_png"]
+[ext_resource type="Texture2D" uid="uid://dmkijkaml6riy" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_037.png" id="38_lance_Lance_037_png"]
+[ext_resource type="Texture2D" uid="uid://b4rwbviwtps2y" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_038.png" id="39_lance_Lance_038_png"]
+[ext_resource type="Texture2D" uid="uid://0ks6l4yy6334" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_039.png" id="40_lance_Lance_039_png"]
+[ext_resource type="Texture2D" uid="uid://dkh71rt036qw" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_040.png" id="41_lance_Lance_040_png"]
+[ext_resource type="Texture2D" uid="uid://cmdquo1wbicov" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_041.png" id="42_lance_Lance_041_png"]
+[ext_resource type="Texture2D" uid="uid://m2b3bo8cr2ec" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_042.png" id="43_lance_Lance_042_png"]
+[ext_resource type="Texture2D" uid="uid://didksw6q5l8k5" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_043.png" id="44_lance_Lance_043_png"]
+[ext_resource type="Texture2D" uid="uid://bfww3aotsp2kr" path="res://assets/battle_animations/Pegasus_Knight-Base[F]/Lance/Lance_044.png" id="45_lance_Lance_044_png"]
 
 [resource]
-animations = [
-{
+animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_lance_Lance_000_png")
@@ -137,11 +136,10 @@ animations = [
 "duration": 3.0,
 "texture": ExtResource("28_lance_Lance_027_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"lance",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_lance_Lance_000_png")
@@ -287,89 +285,10 @@ animations = [
 "duration": 3.0,
 "texture": ExtResource("28_lance_Lance_027_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"lance_crit",
 "speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_lance_Lance_000_png")
 }, {
-"duration": 6.0,
-"texture": ExtResource("35_lance_Lance_034_png")
-}, {
-"duration": 10.0,
-"texture": ExtResource("36_lance_Lance_035_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("37_lance_Lance_036_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("38_lance_Lance_037_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("34_lance_Lance_033_png")
-}],
-"loop": false,
-"name": &"lance_ranged",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_lance_Lance_000_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("29_lance_Lance_028_png")
-}, {
-"duration": 6.0,
-"texture": ExtResource("35_lance_Lance_034_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("30_lance_Lance_029_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("31_lance_Lance_030_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("32_lance_Lance_031_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("33_lance_Lance_032_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("30_lance_Lance_029_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("31_lance_Lance_030_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("32_lance_Lance_031_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("33_lance_Lance_032_png")
-}, {
-"duration": 8.0,
-"texture": ExtResource("35_lance_Lance_034_png")
-}, {
-"duration": 12.0,
-"texture": ExtResource("36_lance_Lance_035_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("37_lance_Lance_036_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("38_lance_Lance_037_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("34_lance_Lance_033_png")
-}],
-"loop": false,
-"name": &"lance_ranged_crit",
-"speed": 60.0
-},
-{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_lance_Lance_000_png")
@@ -386,20 +305,18 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("40_lance_Lance_039_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"lance_dodge",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_lance_Lance_000_png")
 }],
-"loop": true,
+"loop": 1,
 "name": &"lance_idle",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_lance_Lance_000_png")
@@ -488,11 +405,96 @@ animations = [
 "duration": 3.0,
 "texture": ExtResource("28_lance_Lance_027_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"lance_miss",
 "speed": 60.0
-}
-]
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_lance_Lance_000_png")
+}, {
+"duration": 6.0,
+"texture": ExtResource("35_lance_Lance_034_png")
+}, {
+"duration": 10.0,
+"texture": ExtResource("36_lance_Lance_035_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("37_lance_Lance_036_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_lance_Lance_037_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("34_lance_Lance_033_png")
+}],
+"loop": 0,
+"name": &"lance_ranged",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_lance_Lance_000_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("29_lance_Lance_028_png")
+}, {
+"duration": 6.0,
+"texture": ExtResource("35_lance_Lance_034_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_lance_Lance_029_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_lance_Lance_030_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("32_lance_Lance_031_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("33_lance_Lance_032_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_lance_Lance_029_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_lance_Lance_030_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("32_lance_Lance_031_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("33_lance_Lance_032_png")
+}, {
+"duration": 8.0,
+"texture": ExtResource("35_lance_Lance_034_png")
+}, {
+"duration": 12.0,
+"texture": ExtResource("36_lance_Lance_035_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("37_lance_Lance_036_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_lance_Lance_037_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("34_lance_Lance_033_png")
+}],
+"loop": 0,
+"name": &"lance_ranged_crit",
+"speed": 60.0
+}]
 metadata/battle_animation_version = 1
-metadata/battle_animation_aliases = {"lance_critical": "lance_crit", "lance_stand": "lance_idle", "lance_mode_11": "lance_idle", "lance_idle_ranged": "lance_idle", "lance_dodge_ranged": "lance_dodge"}
-metadata/battle_animation_impacts = {"lance": 0.26666666666666666, "lance_crit": 0.8, "lance_miss": 0.26666666666666666}
+metadata/battle_animation_aliases = {
+"lance_critical": "lance_crit",
+"lance_dodge_ranged": "lance_dodge",
+"lance_idle_ranged": "lance_idle",
+"lance_mode_11": "lance_idle",
+"lance_stand": "lance_idle"
+}
+metadata/battle_animation_impacts = {
+"lance": 0.26666666666666666,
+"lance_crit": 0.8,
+"lance_miss": 0.26666666666666666
+}

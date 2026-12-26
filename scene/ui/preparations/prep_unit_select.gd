@@ -42,7 +42,7 @@ func _ready() -> void:
 	for row_node in _bag_vbox.get_children():
 		var row := row_node as ItemRow
 		if row != null:
-			PrepUIStyle.setup_item_row(row, 52.0, 8)
+			PrepUIStyle.setup_item_row(row, 42.0, 8)
 			_bag_rows.append(row)
 	_slots = PrepUIStyle.collect_unit_slots(_slots_container)
 	_feedback_timer.timeout.connect(func() -> void: _feedback_label.visible = false)
@@ -102,7 +102,7 @@ func refresh() -> void:
 	_highlight.visible = not roster.is_empty()
 	_highlight.position = cell_pos + Vector2(12, 4)
 	_cursor.visible = not roster.is_empty()
-	_cursor.position = cell_pos + Vector2(-9, 2)
+	_cursor.position = cell_pos + Vector2(-13, 2)
 
 	var max_scroll := maxi(1, total_rows - VISIBLE_ROWS)
 	var thumb_h := clampf(86.0 * float(VISIBLE_ROWS) / float(total_rows), 16.0, 86.0)

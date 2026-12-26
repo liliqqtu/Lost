@@ -1,12 +1,11 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://b7kaqidtm3aom"]
 
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Gorgon_Egg-Base[U]/Unarmed/Unarmed_000.png" id="1_Unarmed_000"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Gorgon_Egg-Base[U]/Unarmed/Unarmed_001.png" id="2_Unarmed_001"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Gorgon_Egg-Base[U]/Unarmed/Unarmed_002.png" id="3_Unarmed_002"]
+[ext_resource type="Texture2D" uid="uid://vmj2eaygvb2i" path="res://assets/battle_animations/Gorgon_Egg-Base[U]/Unarmed/Unarmed_000.png" id="1_Unarmed_000"]
+[ext_resource type="Texture2D" uid="uid://bbispe7jdjfxx" path="res://assets/battle_animations/Gorgon_Egg-Base[U]/Unarmed/Unarmed_001.png" id="2_Unarmed_001"]
+[ext_resource type="Texture2D" uid="uid://dtpvfdbtndmh3" path="res://assets/battle_animations/Gorgon_Egg-Base[U]/Unarmed/Unarmed_002.png" id="3_Unarmed_002"]
 
 [resource]
-animations = [
-{
+animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_Unarmed_000")
@@ -23,20 +22,21 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("3_Unarmed_002")
 }],
-"loop": false,
+"loop": 0,
 "name": &"unarmed_dodge",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_Unarmed_000")
 }],
-"loop": true,
+"loop": 1,
 "name": &"unarmed_idle",
 "speed": 60.0
-}
-]
+}]
 metadata/battle_animation_version = 1
-metadata/battle_animation_aliases = {"unarmed_stand": "unarmed_idle", "unarmed_dodge_ranged": "unarmed_dodge"}
+metadata/battle_animation_aliases = {
+"unarmed_dodge_ranged": "unarmed_dodge",
+"unarmed_stand": "unarmed_idle"
+}
 metadata/battle_animation_impacts = {}

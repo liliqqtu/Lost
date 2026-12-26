@@ -1,30 +1,20 @@
 [gd_scene format=3 uid="uid://bpgvnpujy5en5"]
 
 [ext_resource type="Script" uid="uid://dbvhircwqs3ej" path="res://scene/ui/preparations/prep_screen.gd" id="1_script"]
-[ext_resource type="Texture2D" uid="uid://celjxvnjqh02f" path="res://assets/graphics/UI/save_bg.png" id="2_savebg"]
 [ext_resource type="PackedScene" uid="uid://pnhe6gwc8isv" path="res://scene/ui/itemsbox.tscn" id="3_box"]
 [ext_resource type="PackedScene" uid="uid://hkvgn16en2gw" path="res://scene/ui/cursorhand.tscn" id="4_cursor"]
-[ext_resource type="Texture2D" uid="uid://c6etlbqy74gtj" path="res://assets/graphics/UI/preparations/prep_highlight_pill.png" id="5_pill"]
-[ext_resource type="FontFile" uid="uid://dnlcxmlvjasil" path="res://assets/fonts/MyPixel13_transparent.fnt" id="6_font"]
-[ext_resource type="Shader" uid="uid://c0ar22ek0cxok" path="res://data/shader/MyPixel13_transparent.gdshader" id="7_font_shader"]
-[ext_resource type="PackedScene" path="res://scene/ui/preparations/prep_unit_select.tscn" id="8_unit_select"]
-[ext_resource type="PackedScene" path="res://scene/ui/preparations/prep_item_hub.tscn" id="9_item_hub"]
+[ext_resource type="PackedScene" uid="uid://c4m01irk1j6x0" path="res://scene/ui/preparations/prep_unit_select.tscn" id="8_unit_select"]
+[ext_resource type="PackedScene" uid="uid://dw0s8gmw186y2" path="res://scene/ui/preparations/prep_item_hub.tscn" id="9_item_hub"]
 [ext_resource type="PackedScene" path="res://scene/ui/preparations/prep_supports.tscn" id="10_supports"]
-[ext_resource type="PackedScene" path="res://scene/ui/preparations/prep_map_controller.tscn" id="11_map_ctrl"]
+[ext_resource type="PackedScene" uid="uid://dj372mnkuyy34" path="res://scene/ui/preparations/prep_map_controller.tscn" id="11_map_ctrl"]
 [ext_resource type="Script" uid="uid://dq07114rwfi2x" path="res://scripts/trade_menu.gd" id="12_trade"]
 [ext_resource type="PackedScene" uid="uid://c7cjfpvpw6ma5" path="res://scene/ui/convoy.tscn" id="13_convoy"]
 [ext_resource type="PackedScene" uid="uid://cr0cqbudhu3hp" path="res://scene/ui/shop.tscn" id="14_shop"]
 [ext_resource type="PackedScene" uid="uid://rbd2ehl2ehqc" path="res://scene/ui/unit_info_panel.tscn" id="15_unit_info"]
 [ext_resource type="PackedScene" uid="uid://cp43dv5l3pq8m" path="res://scene/ui/talk.tscn" id="16_talk"]
-[ext_resource type="PackedScene" path="res://scene/ui/promotion_select.tscn" id="17_promo_select"]
-[ext_resource type="PackedScene" path="res://scene/ui/promotion_ceremony.tscn" id="18_promo_ceremony"]
+[ext_resource type="PackedScene" uid="uid://bkl137ghlbocf" path="res://scene/ui/promotion_select.tscn" id="17_promo_select"]
+[ext_resource type="PackedScene" uid="uid://dniophauxd0xv" path="res://scene/ui/promotion_ceremony.tscn" id="18_promo_ceremony"]
 [ext_resource type="Script" uid="uid://donekgs46cqnw" path="res://scripts/info_viewer.gd" id="19_info_viewer"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_title"]
-shader = ExtResource("7_font_shader")
-shader_parameter/main_color = Color(0.98, 0.98, 0.96, 1)
-shader_parameter/shadow_color = Color(0.14, 0.12, 0.18, 1)
-shader_parameter/bg_color = Color(0, 0, 0, 0)
 
 [sub_resource type="LabelSettings" id="LS_White9"]
 line_spacing = 0.0
@@ -39,12 +29,6 @@ font_size = 8
 font_color = Color(0.98, 0.98, 0.96, 1)
 outline_size = 3
 outline_color = Color(0.08, 0.08, 0.14, 1)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_bcf2l"]
-shader = ExtResource("7_font_shader")
-shader_parameter/main_color = Color(1, 1, 1, 1)
-shader_parameter/shadow_color = Color(0.3, 0.3, 0.3, 1)
-shader_parameter/bg_color = Color(0, 0, 0, 0)
 
 [sub_resource type="LabelSettings" id="LS_GoldHeader"]
 line_spacing = 0.0
@@ -77,29 +61,12 @@ offset_right = 240.0
 offset_bottom = 160.0
 mouse_filter = 2
 
-[node name="Strip" type="Control" parent="Root/Backdrop" unique_id=661660466]
-anchors_preset = 0
-offset_right = 480.0
-offset_bottom = 160.0
-mouse_filter = 2
-
-[node name="BG1" type="TextureRect" parent="Root/Backdrop/Strip" unique_id=1207747407]
+[node name="BG1" type="TextureRect" parent="Root/Backdrop" unique_id=1207747407]
 texture_filter = 1
 layout_mode = 0
 offset_right = 240.0
 offset_bottom = 160.0
 mouse_filter = 2
-texture = ExtResource("2_savebg")
-expand_mode = 1
-
-[node name="BG2" type="TextureRect" parent="Root/Backdrop/Strip" unique_id=1645851510]
-texture_filter = 1
-layout_mode = 0
-offset_left = 240.0
-offset_right = 480.0
-offset_bottom = 160.0
-mouse_filter = 2
-texture = ExtResource("2_savebg")
 expand_mode = 1
 
 [node name="MainMenu" type="Control" parent="Root" unique_id=2142846358]
@@ -109,67 +76,62 @@ offset_bottom = 160.0
 
 [node name="TitleLabel" type="Label" parent="Root/MainMenu" unique_id=992185135]
 texture_filter = 1
-material = SubResource("ShaderMaterial_title")
 layout_mode = 0
 offset_left = 14.0
 offset_top = 5.0
 offset_right = 110.0
 offset_bottom = 23.0
-theme_override_fonts/font = ExtResource("6_font")
-theme_override_font_sizes/font_size = 13
 text = "出击准备"
 vertical_alignment = 1
 
-[node name="BannerTab" parent="Root/MainMenu" unique_id=1667281108 instance=ExtResource("3_box")]
+[node name="BannerTab" type="Control" parent="Root/MainMenu" unique_id=1667281108]
 layout_mode = 0
-offset_left = 120.0
-offset_top = 17.0
-offset_right = 236.0
-offset_bottom = 49.0
+offset_left = 58.0
+offset_top = 22.0
+offset_right = 174.0
+offset_bottom = 36.0
 
 [node name="ChapterSubLabel" type="Label" parent="Root/MainMenu/BannerTab" unique_id=157425637]
 layout_mode = 0
-offset_left = 10.0
-offset_top = 13.0
-offset_right = 108.0
-offset_bottom = 28.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 116.0
+offset_bottom = 14.0
 label_settings = SubResource("LS_White9")
-horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ChapterNoTag" parent="Root/MainMenu" unique_id=194778975 instance=ExtResource("3_box")]
+[node name="ChapterNoTag" type="Control" parent="Root/MainMenu" unique_id=194778975]
 layout_mode = 0
-offset_left = 154.0
-offset_right = 236.0
-offset_bottom = 29.0
+offset_left = 14.0
+offset_top = 22.0
+offset_right = 57.0
+offset_bottom = 36.0
 
 [node name="ChapterNoLabel" type="Label" parent="Root/MainMenu/ChapterNoTag" unique_id=78070459]
 layout_mode = 0
-offset_left = 10.0
-offset_top = 7.0
-offset_right = 74.0
-offset_bottom = 22.0
-text = "Chapter 02"
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 43.0
+offset_bottom = 14.0
+text = "第二章"
 label_settings = SubResource("LS_White8")
-horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="MenuPanel" parent="Root/MainMenu" unique_id=1427410722 instance=ExtResource("3_box")]
 layout_mode = 0
-offset_left = 10.0
-offset_top = 49.0
-offset_right = 86.0
-offset_bottom = 139.0
+offset_left = 5.0
+offset_top = 43.0
+offset_right = 83.0
+offset_bottom = 135.0
 
 [node name="Highlight" type="TextureRect" parent="Root/MainMenu/MenuPanel" unique_id=2042405335]
 texture_filter = 1
 layout_mode = 0
-offset_left = 14.0
-offset_top = 12.0
-offset_right = 70.0
+offset_left = 15.0
+offset_top = 10.0
+offset_right = 73.0
 offset_bottom = 23.0
 mouse_filter = 2
-texture = ExtResource("5_pill")
 expand_mode = 1
 
 [node name="MenuItems" type="Control" parent="Root/MainMenu/MenuPanel" unique_id=1972754505]
@@ -178,109 +140,88 @@ offset_right = 76.0
 offset_bottom = 90.0
 
 [node name="Item0" type="Label" parent="Root/MainMenu/MenuPanel/MenuItems" unique_id=394397328]
-material = SubResource("ShaderMaterial_bcf2l")
 layout_mode = 0
-offset_left = 18.0
+offset_left = 21.0
 offset_top = 9.0
-offset_right = 70.0
+offset_right = 72.0
 offset_bottom = 23.0
-theme_override_fonts/font = ExtResource("6_font")
 text = "人物选择"
 label_settings = SubResource("LS_White9")
 vertical_alignment = 1
 
 [node name="Item1" type="Label" parent="Root/MainMenu/MenuPanel/MenuItems" unique_id=103805]
-material = SubResource("ShaderMaterial_bcf2l")
 layout_mode = 0
-offset_left = 18.0
+offset_left = 21.0
 offset_top = 24.0
-offset_right = 70.0
+offset_right = 72.0
 offset_bottom = 38.0
-theme_override_fonts/font = ExtResource("6_font")
 text = "物品整理"
 label_settings = SubResource("LS_White9")
 vertical_alignment = 1
 
 [node name="Item2" type="Label" parent="Root/MainMenu/MenuPanel/MenuItems" unique_id=1993613808]
-material = SubResource("ShaderMaterial_bcf2l")
 layout_mode = 0
-offset_left = 18.0
+offset_left = 21.0
 offset_top = 39.0
-offset_right = 70.0
+offset_right = 72.0
 offset_bottom = 53.0
-theme_override_fonts/font = ExtResource("6_font")
 text = "支援关系"
 label_settings = SubResource("LS_White9")
 vertical_alignment = 1
 
 [node name="Item3" type="Label" parent="Root/MainMenu/MenuPanel/MenuItems" unique_id=1011932074]
-material = SubResource("ShaderMaterial_bcf2l")
 layout_mode = 0
-offset_left = 18.0
+offset_left = 21.0
 offset_top = 54.0
-offset_right = 70.0
+offset_right = 72.0
 offset_bottom = 68.0
-theme_override_fonts/font = ExtResource("6_font")
 text = "进入地图"
 label_settings = SubResource("LS_White9")
 vertical_alignment = 1
 
 [node name="Item4" type="Label" parent="Root/MainMenu/MenuPanel/MenuItems" unique_id=1875198141]
-material = SubResource("ShaderMaterial_bcf2l")
 layout_mode = 0
-offset_left = 18.0
+offset_left = 21.0
 offset_top = 69.0
-offset_right = 70.0
+offset_right = 72.0
 offset_bottom = 83.0
-theme_override_fonts/font = ExtResource("6_font")
 text = "记录"
 label_settings = SubResource("LS_White9")
 vertical_alignment = 1
 
 [node name="Cursor" parent="Root/MainMenu/MenuPanel" unique_id=1900831954 instance=ExtResource("4_cursor")]
 layout_mode = 0
-offset_left = 2.0
-offset_top = 10.0
-offset_right = 18.0
-offset_bottom = 26.0
+offset_left = 1.0
+offset_top = 8.0
+offset_right = 17.0
+offset_bottom = 24.0
 mouse_filter = 2
 
 [node name="InfoPanel" parent="Root/MainMenu" unique_id=1616561648 instance=ExtResource("3_box")]
 layout_mode = 0
 offset_left = 86.0
-offset_top = 49.0
-offset_right = 230.0
-offset_bottom = 139.0
+offset_top = 43.0
+offset_right = 235.0
+offset_bottom = 135.0
 
 [node name="InfoHeader" type="Label" parent="Root/MainMenu/InfoPanel" unique_id=82105047]
 layout_mode = 0
-offset_left = 16.0
-offset_top = -6.0
-offset_right = 114.0
-offset_bottom = 8.0
-text = "Information"
+offset_left = 10.0
+offset_top = 6.0
+offset_right = 86.0
+offset_bottom = 20.0
+text = "出击"
 label_settings = SubResource("LS_GoldHeader")
 vertical_alignment = 1
 
 [node name="InfoLabel" type="Label" parent="Root/MainMenu/InfoPanel" unique_id=1826492479]
 layout_mode = 0
-offset_left = 12.0
-offset_top = 16.0
-offset_right = 134.0
-offset_bottom = 78.0
+offset_left = 10.0
+offset_top = 54.0
+offset_right = 140.0
+offset_bottom = 85.0
 label_settings = SubResource("LS_White9")
 autowrap_mode = 3
-
-[node name="FooterLabel" type="Label" parent="Root/MainMenu" unique_id=405485950]
-layout_mode = 0
-offset_left = 12.0
-offset_top = 141.0
-offset_right = 228.0
-offset_bottom = 157.0
-text = "Z:决定   START:战斗开始"
-label_settings = SubResource("LS_White8")
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="UnitSelect" parent="Root" unique_id=1884874757 instance=ExtResource("8_unit_select")]
 visible = false

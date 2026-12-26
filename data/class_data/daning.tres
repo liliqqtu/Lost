@@ -1,10 +1,10 @@
-[gd_resource type="Resource" script_class="ClassData" format=3]
+[gd_resource type="Resource" script_class="ClassData" format=3 uid="uid://cllbfkc0mfah"]
 
-[ext_resource type="Script" path="res://scripts/class_data.gd" id="1_class"]
-[ext_resource type="Texture2D" path="res://assets/graphics/Character Portrait/daning.png" id="2_portrait"]
-[ext_resource type="Script" path="res://scripts/skill.gd" id="3_skill"]
+[ext_resource type="Script" uid="uid://b7tgj14glu46f" path="res://scripts/class_data.gd" id="1_class"]
+[ext_resource type="Texture2D" uid="uid://d0xyl5xx0lk3t" path="res://assets/graphics/Character Portrait/daning.png" id="2_portrait"]
+[ext_resource type="Script" uid="uid://ya11tcahbnio" path="res://scripts/skill.gd" id="3_skill"]
 [ext_resource type="Resource" path="res://data/skills/keep_edge.tres" id="4_keep_edge"]
-[ext_resource type="Resource" path="res://data/affinity/light.tres" id="5_affinity"]
+[ext_resource type="Resource" uid="uid://calightaff001" path="res://data/affinity/light.tres" id="5_affinity"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_portrait"]
 atlas = ExtResource("2_portrait")
@@ -19,19 +19,17 @@ class_card = SubResource("AtlasTexture_portrait")
 is_promoted = true
 affinity = ExtResource("5_affinity")
 cap_hp = 58
-cap_str = 25
-cap_skl = 29
-cap_spd = 28
-cap_def_h = 24
-cap_res = 23
-cap_luk = 30
 growths_hp = 65
-growths_str = 40
+cap_str = 25
 growths_mag = 10
+cap_skl = 29
 growths_skl = 55
+cap_spd = 28
 growths_spd = 45
+cap_luk = 30
+cap_def_h = 24
 growths_def_h = 35
+cap_res = 23
 growths_res = 30
-growths_luk = 40
-class_traits = Array[StringName]([&"swordsman"])
 skills = Array[ExtResource("3_skill")]([ExtResource("4_keep_edge")])
+class_traits = Array[StringName]([&"swordsman"])

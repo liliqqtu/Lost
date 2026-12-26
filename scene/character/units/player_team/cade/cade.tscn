@@ -1,15 +1,15 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://304fsoglp4f2"]
 
-[ext_resource type="PackedScene" path="res://scene/character/unit.tscn" id="1_unit"]
-[ext_resource type="Resource" path="res://data/class_data/cade.tres" id="3_class"]
-[ext_resource type="SpriteFrames" path="res://data/map_sprite_frames/story_cade.tres" id="4_map"]
+[ext_resource type="PackedScene" uid="uid://cx0lkcbo2loqh" path="res://scene/character/unit.tscn" id="1_unit"]
+[ext_resource type="Resource" uid="uid://clxynsewe1bb" path="res://data/class_data/cade.tres" id="3_class"]
+[ext_resource type="SpriteFrames" uid="uid://da1aaenuwkala" path="res://data/map_sprite_frames/story_cade.tres" id="4_map"]
 [ext_resource type="SpriteFrames" path="res://data/battle_animation_tres/Knight_M_frames.tres" id="5_battle"]
-[ext_resource type="Script" path="res://scripts/item.gd" id="6_item"]
+[ext_resource type="Script" uid="uid://ki2tfb5awnwe" path="res://scripts/item.gd" id="6_item"]
 [ext_resource type="Resource" path="res://data/items/fe8/iron_lance.tres" id="7_weapon"]
 [ext_resource type="Resource" path="res://data/items/fe8/javelin.tres" id="8_jav"]
-[ext_resource type="Resource" path="res://data/items/fe8/vulnerary.tres" id="9_heal"]
+[ext_resource type="Resource" uid="uid://d1dvhals2hcah" path="res://data/items/fe8/vulnerary.tres" id="9_heal"]
 
-[node name="Cade" instance=ExtResource("1_unit")]
+[node name="Cade" unique_id=1060489890 instance=ExtResource("1_unit")]
 unit_name = "凯德"
 unit_id = &"cade"
 info = "在冷杉堡值守三年的枪重甲兵，随身护送第二枚召魔铃。"
@@ -20,9 +20,7 @@ max_hp = 32
 hp = 32
 str = 11
 skl = 8
-spd = 5
 def_h = 15
-res = 2
 luk = 6
 con = 12
 inventory = Array[ExtResource("6_item")]([ExtResource("7_weapon"), ExtResource("8_jav"), ExtResource("9_heal")])
@@ -32,10 +30,10 @@ weapon_xp = {
 }
 battle_frames = ExtResource("5_battle")
 
-[node name="MapSprite2D" parent="." index="0"]
+[node name="MapSprite2D" parent="." index="0" unique_id=1848687586]
 sprite_frames = ExtResource("4_map")
 
-[node name="hp" type="ProgressBar" parent="." index="1"]
+[node name="hp" type="ProgressBar" parent="." index="1" unique_id=1298309853]
 custom_maximum_size = Vector2(-1, 2)
 offset_top = 14.0
 offset_right = 16.0

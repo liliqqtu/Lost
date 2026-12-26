@@ -1,5 +1,6 @@
-[gd_resource type="TileSet" format=3]
-[ext_resource type="Texture2D" path="res://assets/graphics/Tilesets/FE8 - Village - 0e000f10.png" id="tex0"]
+[gd_resource type="TileSet" format=3 uid="uid://dseqr5ouwpsmv"]
+
+[ext_resource type="Texture2D" uid="uid://dl52awq67ddnt" path="res://assets/graphics/Tilesets/FE8 - Village - 0e000f10.png" id="tex0"]
 
 [sub_resource type="TileSetAtlasSource" id="Atlas0"]
 texture = ExtResource("tex0")
@@ -98,19 +99,16 @@ texture = ExtResource("tex0")
 12:19/0/custom_data_1 = "wall"
 12:19/0/custom_data_2 = "fe8_village_12_19"
 12:19/0/custom_data_5 = "禁止"
-12:19/0/custom_data_6 = false
 17:20/0 = 0
 17:20/0/custom_data_0 = "墙壁"
 17:20/0/custom_data_1 = "wall"
 17:20/0/custom_data_2 = "fe8_village_17_20"
 17:20/0/custom_data_5 = "禁止"
-17:20/0/custom_data_6 = false
 12:21/0 = 0
 12:21/0/custom_data_0 = "墙壁"
 12:21/0/custom_data_1 = "wall"
 12:21/0/custom_data_2 = "fe8_village_12_21"
 12:21/0/custom_data_5 = "禁止"
-12:21/0/custom_data_6 = false
 3:29/0 = 0
 3:29/0/custom_data_0 = "建筑"
 3:29/0/custom_data_1 = "building"

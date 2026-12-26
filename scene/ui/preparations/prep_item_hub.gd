@@ -1,6 +1,8 @@
 class_name PrepItemHub
 extends Control
 
+const UI := preload("res://scene/ui/skin/pixel_ui.gd")
+
 ## 战前准备 —— 物品整理界面（场景预布局于 prep_item_hub.tscn）。
 
 signal closed
@@ -172,7 +174,7 @@ func _refresh_bag_preview(unit: Unit) -> void:
 		_bag_rows[i].set_item(item)
 		if _mode == Mode.USE_BAG and item != null:
 			var check := PrepItemService.can_use_in_prep(unit, item)
-			_bag_rows[i].modulate = Color.WHITE if check.ok else Color(0.55, 0.58, 0.65, 1.0)
+			_bag_rows[i].modulate = Color.WHITE if check.ok else UI.PACK.colors.inactive
 		else:
 			_bag_rows[i].modulate = Color.WHITE
 
@@ -185,15 +187,15 @@ func _refresh_cursors(roster: Array[Unit]) -> void:
 
 	if _mode in [Mode.UNIT_PICK, Mode.TRADE_TARGET_PICK]:
 		_cursor.visible = not roster.is_empty()
-		_cursor.position = Vector2(4, 2) + local_pos + Vector2(-9, 2)
+		_cursor.position = Vector2(4, 2) + local_pos + Vector2(-13, 0)
 	elif _mode == Mode.ACTION_GRID:
 		var c := _action_index % 2
 		var r := int(_action_index / 2)
-		_action_highlight.position = Vector2(14 + c * 46, 11 + r * 13)
+		_action_highlight.position = Vector2(14 + c * 46, 9 + r * 13)
 		for i in _action_labels.size():
 			PrepUIStyle.set_label_color(_action_labels[i], PrepUIStyle.COLOR_GOLD if i == _action_index else PrepUIStyle.COLOR_TEXT)
 		_cursor.visible = true
-		_cursor.position = Vector2(124 + c * 46, 86 + r * 13)
+		_cursor.position = Vector2(116 + c * 46, 82 + r * 13)
 	elif _mode == Mode.USE_BAG:
 		var actor := _current_actor()
 		var cnt := actor.inventory.size() if actor != null else 0

@@ -1,4 +1,6 @@
 extends RefCounted
+
+const UI := preload("res://scene/ui/skin/pixel_ui.gd")
 const COMBAT_AUDIO := preload("res://scripts/combat_audio.gd")
 ## 地图演出只移动精灵，不改单位坐标、武器或战斗结果。
 
@@ -16,11 +18,11 @@ static func strike(host: Node2D, attacker: Unit, target_position: Vector2, targe
 		sprite.create_tween().tween_property(sprite, "position", origin, 0.16)
 	if target != null:
 		COMBAT_AUDIO.play_impact(attacker.current_weapon, hit, critical, damage, ranged)
-	var color := Color("#f6efdc")
+	var color := UI.PACK.colors.miss
 	var caption := "MISS"
 	if hit:
 		caption = str(damage) + ("!" if critical else "")
-		color = Color("#ffa55c") if critical else Color("#ffdf83")
+		color = UI.PACK.colors.critical if critical else UI.PACK.colors.damage
 		if target != null:
 			var target_sprite := target.get_node_or_null("MapSprite2D") as Node2D
 			if target_sprite != null:
@@ -39,7 +41,7 @@ static func float_text(host: Node2D, position: Vector2, text: String, color: Col
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.add_theme_font_size_override("font_size", 10)
 	label.add_theme_color_override("font_color", color)
-	label.add_theme_color_override("font_outline_color", Color("#211528"))
+	label.add_theme_color_override("font_outline_color", UI.PACK.colors.float_outline)
 	label.add_theme_constant_override("outline_size", 3)
 	label.z_index = 20
 	host.add_child(label)
@@ -54,7 +56,7 @@ static func float_text(host: Node2D, position: Vector2, text: String, color: Col
 static func collapse(host: Node2D, position: Vector2) -> void:
 	AudioManager.play_se(AudioCatalog.SE_WALL_BREAK)
 	_debris(host, position, true)
-	await float_text(host, position, "墙壁崩塌", Color("#f6ce91"))
+	await float_text(host, position, "墙壁崩塌", UI.PACK.colors.wall)
 
 static func _debris(host: Node2D, position: Vector2, collapse_wall: bool) -> void:
 	var fragments := [Vector2(-8, -5), Vector2(6, -9), Vector2(11, -3), Vector2(-5, 5), Vector2(8, 5), Vector2(-12, 1)]

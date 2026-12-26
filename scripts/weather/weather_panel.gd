@@ -3,7 +3,7 @@ extends Control
 ## 地图菜单天气分栏。左侧看即时效果，右侧调整各项参数。
 const SETTINGS := preload("res://scripts/weather/weather_settings.gd")
 const BOX := preload("res://scene/ui/itemsbox.tscn")
-const FONT := preload("res://assets/graphics/UI/label_settings.tres")
+const UI := preload("res://scene/ui/skin/pixel_ui.gd")
 signal finished
 var _weather
 var _draft: SETTINGS
@@ -15,11 +15,12 @@ var _hint: Label
 ## 复用地图菜单的像素边框和字体。
 func _ready() -> void:
 	var panel := BOX.instantiate()
+	UI.frame(panel)
 	panel.position = Vector2(121, 3)
 	panel.size = Vector2(116, 154)
 	add_child(panel)
 	for i in 8:
-		var row := _label(panel, 9 + i * 15, 9)
+		var row := _label(panel, 9 + i * 15, 10)
 		_rows.append(row)
 	_hint = _label(panel, 131, 8)
 	_hint.text = "← → 调节  Z存 X退"
@@ -29,8 +30,7 @@ func _ready() -> void:
 ## 给每一行独立字体样式，以便高亮当前值。
 func _label(panel: Control, y: int, font_size: int) -> Label:
 	var label := Label.new()
-	label.label_settings = FONT.duplicate()
-	label.label_settings.font_size = font_size
+	UI.type_label(label, font_size)
 	label.position = Vector2(8, y)
 	label.size = Vector2(100, 14)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -88,7 +88,7 @@ func _refresh() -> void:
 		_rows[i].text = "%s     %3d%%" % [SETTINGS.NAMES[i], _draft.levels[i]]
 	_rows[7].text = "恢复默认"
 	for i in _rows.size():
-		_rows[i].label_settings.font_color = Color("#ffdc73") if i == _selected else Color.WHITE
+		_rows[i].label_settings.font_color = UI.LIGHT if i == _selected else UI.PAPER
 		if i == _selected:
 			_rows[i].text = "‹ " + _rows[i].text + " ›"
 	_hint.text = "Z 重置   X 取消" if _selected == 7 else "← → 调节  Z存 X退"

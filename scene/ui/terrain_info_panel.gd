@@ -12,6 +12,24 @@ var _tile_data_id := 0
 @onready var _avoid_value: Label = $AvoidValue
 
 
+## 地形小窗保留地形预览图与光标避让逻辑。
+func _ready() -> void:
+	var ui := preload("res://scene/ui/skin/pixel_ui.gd")
+	if ui.PACK.id != "classic":
+		var frame := get_theme_stylebox("panel").duplicate() as StyleBoxFlat
+		frame.bg_color = ui.PANEL
+		frame.border_color = ui.BRASS
+		frame.shadow_color = ui.INK
+		add_theme_stylebox_override("panel", frame)
+	ui.type_label(_terrain_name, 10, ui.LIGHT)
+	$DefenseLabel.text = "防守"
+	$AvoidLabel.text = "回避"
+	for label in [$DefenseLabel, $AvoidLabel]:
+		ui.type_label(label)
+	for label in [_defense_value, _avoid_value]:
+		ui.type_label(label, 10, ui.ICE)
+
+
 func setup(battle_manager: BattleManager) -> void:
 	_battle_manager = battle_manager
 

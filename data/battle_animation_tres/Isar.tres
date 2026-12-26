@@ -38,64 +38,66 @@
 [ext_resource type="Texture2D" uid="uid://h41cq2beyyyj" path="res://assets/battle_animations/Isar/Magic/Magic_035.png" id="36_8on6y"]
 [ext_resource type="Texture2D" uid="uid://brlor8kbkcyeg" path="res://assets/battle_animations/Isar/Magic/Magic_036.png" id="37_elvy2"]
 [ext_resource type="Texture2D" uid="uid://v0ii6e0p8efe" path="res://assets/battle_animations/Isar/Magic/Magic_037.png" id="38_1j71o"]
+[ext_resource type="Texture2D" uid="uid://cgi5ah4qylarr" path="res://assets/battle_animations/Isar/Sword/Sword_000.png" id="sword_sword_000_png"]
+[ext_resource type="Texture2D" uid="uid://dgvmn6b4667yq" path="res://assets/battle_animations/Isar/Sword/Sword_001.png" id="sword_sword_001_png"]
+[ext_resource type="Texture2D" uid="uid://dkuiksweweuku" path="res://assets/battle_animations/Isar/Sword/Sword_002.png" id="sword_sword_002_png"]
+[ext_resource type="Texture2D" uid="uid://yjyx6t3dpcg7" path="res://assets/battle_animations/Isar/Sword/Sword_003.png" id="sword_sword_003_png"]
+[ext_resource type="Texture2D" uid="uid://b5m2mwmroaeeh" path="res://assets/battle_animations/Isar/Sword/Sword_004.png" id="sword_sword_004_png"]
+[ext_resource type="Texture2D" uid="uid://bk8qnedimb3c7" path="res://assets/battle_animations/Isar/Sword/Sword_005.png" id="sword_sword_005_png"]
+[ext_resource type="Texture2D" uid="uid://dn1k6uk4w15xo" path="res://assets/battle_animations/Isar/Sword/Sword_006.png" id="sword_sword_006_png"]
+[ext_resource type="Texture2D" uid="uid://tm15rm3tptcm" path="res://assets/battle_animations/Isar/Sword/Sword_007.png" id="sword_sword_007_png"]
+[ext_resource type="Texture2D" uid="uid://bx6kf4x10ghak" path="res://assets/battle_animations/Isar/Sword/Sword_008.png" id="sword_sword_008_png"]
+[ext_resource type="Texture2D" uid="uid://ccugq0pbu8b2t" path="res://assets/battle_animations/Isar/Sword/Sword_009.png" id="sword_sword_009_png"]
+[ext_resource type="Texture2D" uid="uid://2g4ss13snmux" path="res://assets/battle_animations/Isar/Sword/Sword_010.png" id="sword_sword_010_png"]
+[ext_resource type="Texture2D" uid="uid://0sfggy3iaur3" path="res://assets/battle_animations/Isar/Sword/Sword_011.png" id="sword_sword_011_png"]
+[ext_resource type="Texture2D" uid="uid://c64mm64nd75k3" path="res://assets/battle_animations/Isar/Sword/Sword_012.png" id="sword_sword_012_png"]
+[ext_resource type="Texture2D" uid="uid://7vwplyct4pdv" path="res://assets/battle_animations/Isar/Sword/Sword_013.png" id="sword_sword_013_png"]
+[ext_resource type="Texture2D" uid="uid://cpug61kafp3ny" path="res://assets/battle_animations/Isar/Sword/Sword_014.png" id="sword_sword_014_png"]
+[ext_resource type="Texture2D" uid="uid://2nmlj138xklk" path="res://assets/battle_animations/Isar/Sword/Sword_015.png" id="sword_sword_015_png"]
+[ext_resource type="Texture2D" uid="uid://cgra3jdsbghed" path="res://assets/battle_animations/Isar/Sword/Sword_016.png" id="sword_sword_016_png"]
+[ext_resource type="Texture2D" uid="uid://c3652u1gb702b" path="res://assets/battle_animations/Isar/Sword/Sword_017.png" id="sword_sword_017_png"]
+[ext_resource type="Texture2D" uid="uid://da15nsobqyu2v" path="res://assets/battle_animations/Isar/Sword/Sword_018.png" id="sword_sword_018_png"]
+[ext_resource type="Texture2D" uid="uid://q1iky8jih7ty" path="res://assets/battle_animations/Isar/Sword/Sword_019.png" id="sword_sword_019_png"]
+[ext_resource type="Texture2D" uid="uid://cjrsrufc7gx5b" path="res://assets/battle_animations/Isar/Sword/Sword_020.png" id="sword_sword_020_png"]
+[ext_resource type="Texture2D" uid="uid://dx4odlxycsx56" path="res://assets/battle_animations/Isar/Sword/Sword_021.png" id="sword_sword_021_png"]
+[ext_resource type="Texture2D" uid="uid://ck2ry47ejd5iw" path="res://assets/battle_animations/Isar/Sword/Sword_022.png" id="sword_sword_022_png"]
+[ext_resource type="Texture2D" uid="uid://thefynu3vvvc" path="res://assets/battle_animations/Isar/Sword/Sword_023.png" id="sword_sword_023_png"]
+[ext_resource type="Texture2D" uid="uid://b6kqrk5b1suig" path="res://assets/battle_animations/Isar/Sword/Sword_024.png" id="sword_sword_024_png"]
+[ext_resource type="Texture2D" uid="uid://bge8gs4j4jmgf" path="res://assets/battle_animations/Isar/Sword/Sword_025.png" id="sword_sword_025_png"]
+[ext_resource type="Texture2D" uid="uid://dlfoib0iv2j4a" path="res://assets/battle_animations/Isar/Sword/Sword_026.png" id="sword_sword_026_png"]
+[ext_resource type="Texture2D" uid="uid://dc7wynhl52pg5" path="res://assets/battle_animations/Isar/Sword/Sword_027.png" id="sword_sword_027_png"]
+[ext_resource type="Texture2D" uid="uid://cc06pmi4e71n0" path="res://assets/battle_animations/Isar/Sword/Sword_028.png" id="sword_sword_028_png"]
+[ext_resource type="Texture2D" uid="uid://bvv004vxb2pox" path="res://assets/battle_animations/Isar/Sword/Sword_029.png" id="sword_sword_029_png"]
+[ext_resource type="Texture2D" uid="uid://ccp3uqyyvcej5" path="res://assets/battle_animations/Isar/Sword/Sword_030.png" id="sword_sword_030_png"]
+[ext_resource type="Texture2D" uid="uid://c8xn2wuk0tkds" path="res://assets/battle_animations/Isar/Sword/Sword_031.png" id="sword_sword_031_png"]
+[ext_resource type="Texture2D" uid="uid://dq2fqbf5is2rj" path="res://assets/battle_animations/Isar/Sword/Sword_032.png" id="sword_sword_032_png"]
+[ext_resource type="Texture2D" uid="uid://cg5jsef7pr8lo" path="res://assets/battle_animations/Isar/Sword/Sword_033.png" id="sword_sword_033_png"]
+[ext_resource type="Texture2D" uid="uid://co6la6ygsgv7o" path="res://assets/battle_animations/Isar/Sword/Sword_034.png" id="sword_sword_034_png"]
+[ext_resource type="Texture2D" uid="uid://f0huaevf8bb4" path="res://assets/battle_animations/Isar/Sword/Sword_035.png" id="sword_sword_035_png"]
+[ext_resource type="Texture2D" uid="uid://cq0b4ap4d80nm" path="res://assets/battle_animations/Isar/Sword/Sword_036.png" id="sword_sword_036_png"]
+[ext_resource type="Texture2D" uid="uid://bqoi7cta7vspi" path="res://assets/battle_animations/Isar/Sword/Sword_037.png" id="sword_sword_037_png"]
+[ext_resource type="Texture2D" uid="uid://ccqkfx6q2bxwy" path="res://assets/battle_animations/Isar/Sword/Sword_038.png" id="sword_sword_038_png"]
+[ext_resource type="Texture2D" uid="uid://b48nqvs5nv44a" path="res://assets/battle_animations/Isar/Sword/Sword_039.png" id="sword_sword_039_png"]
+[ext_resource type="Texture2D" uid="uid://dxgpgsah3iqpj" path="res://assets/battle_animations/Isar/Sword/Sword_040.png" id="sword_sword_040_png"]
+[ext_resource type="Texture2D" uid="uid://bmmqco6d3ljtc" path="res://assets/battle_animations/Isar/Sword/Sword_041.png" id="sword_sword_041_png"]
+[ext_resource type="Texture2D" uid="uid://c42gtpl0rolqh" path="res://assets/battle_animations/Isar/Sword/Sword_042.png" id="sword_sword_042_png"]
+[ext_resource type="Texture2D" uid="uid://dt3bu5u0emfcu" path="res://assets/battle_animations/Isar/Sword/Sword_043.png" id="sword_sword_043_png"]
+[ext_resource type="Texture2D" uid="uid://vw1y17apv4vd" path="res://assets/battle_animations/Isar/Sword/Sword_044.png" id="sword_sword_044_png"]
+[ext_resource type="Texture2D" uid="uid://elwrxwoaofdo" path="res://assets/battle_animations/Isar/Sword/Sword_045.png" id="sword_sword_045_png"]
+[ext_resource type="Texture2D" uid="uid://d33xpstpx07fe" path="res://assets/battle_animations/Isar/Sword/Sword_046.png" id="sword_sword_046_png"]
+[ext_resource type="Texture2D" uid="uid://lwbg367kqqng" path="res://assets/battle_animations/Isar/Sword/Sword_047.png" id="sword_sword_047_png"]
+[ext_resource type="Texture2D" uid="uid://efa2bomqohh2" path="res://assets/battle_animations/Isar/Sword/Sword_048.png" id="sword_sword_048_png"]
+[ext_resource type="Texture2D" uid="uid://ddwr5xf2bsmd6" path="res://assets/battle_animations/Isar/Sword/Sword_049.png" id="sword_sword_049_png"]
+[ext_resource type="Texture2D" uid="uid://c84j2n5628bcj" path="res://assets/battle_animations/Isar/Sword/Sword_050.png" id="sword_sword_050_png"]
+[ext_resource type="Texture2D" uid="uid://cwqs6xjbh5q4w" path="res://assets/battle_animations/Isar/Sword/Sword_051.png" id="sword_sword_051_png"]
+[ext_resource type="Texture2D" uid="uid://bomgkyoe4akhw" path="res://assets/battle_animations/Isar/Sword/Sword_052.png" id="sword_sword_052_png"]
+[ext_resource type="Texture2D" uid="uid://dwqnovumc30sn" path="res://assets/battle_animations/Isar/Sword/Sword_053.png" id="sword_sword_053_png"]
+[ext_resource type="Texture2D" uid="uid://ct0ii2mv72pxv" path="res://assets/battle_animations/Isar/Sword/Sword_054.png" id="sword_sword_054_png"]
+[ext_resource type="Texture2D" uid="uid://0rlonhqhsn2c" path="res://assets/battle_animations/Isar/Sword/Sword_055.png" id="sword_sword_055_png"]
+[ext_resource type="Texture2D" uid="uid://blg8iuqxkp083" path="res://assets/battle_animations/Isar/Sword/Sword_056.png" id="sword_sword_056_png"]
 
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_000.png" id="sword_sword_000_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_001.png" id="sword_sword_001_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_002.png" id="sword_sword_002_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_003.png" id="sword_sword_003_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_004.png" id="sword_sword_004_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_005.png" id="sword_sword_005_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_006.png" id="sword_sword_006_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_007.png" id="sword_sword_007_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_008.png" id="sword_sword_008_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_009.png" id="sword_sword_009_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_010.png" id="sword_sword_010_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_011.png" id="sword_sword_011_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_012.png" id="sword_sword_012_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_013.png" id="sword_sword_013_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_014.png" id="sword_sword_014_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_015.png" id="sword_sword_015_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_016.png" id="sword_sword_016_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_017.png" id="sword_sword_017_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_018.png" id="sword_sword_018_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_019.png" id="sword_sword_019_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_020.png" id="sword_sword_020_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_021.png" id="sword_sword_021_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_022.png" id="sword_sword_022_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_023.png" id="sword_sword_023_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_024.png" id="sword_sword_024_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_025.png" id="sword_sword_025_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_026.png" id="sword_sword_026_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_027.png" id="sword_sword_027_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_028.png" id="sword_sword_028_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_029.png" id="sword_sword_029_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_030.png" id="sword_sword_030_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_031.png" id="sword_sword_031_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_032.png" id="sword_sword_032_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_033.png" id="sword_sword_033_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_034.png" id="sword_sword_034_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_035.png" id="sword_sword_035_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_036.png" id="sword_sword_036_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_037.png" id="sword_sword_037_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_038.png" id="sword_sword_038_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_039.png" id="sword_sword_039_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_040.png" id="sword_sword_040_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_041.png" id="sword_sword_041_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_042.png" id="sword_sword_042_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_043.png" id="sword_sword_043_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_044.png" id="sword_sword_044_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_045.png" id="sword_sword_045_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_046.png" id="sword_sword_046_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_047.png" id="sword_sword_047_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_048.png" id="sword_sword_048_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_049.png" id="sword_sword_049_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_050.png" id="sword_sword_050_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_051.png" id="sword_sword_051_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_052.png" id="sword_sword_052_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Isar/Sword/Sword_053.png" id="sword_sword_053_png"]
 [resource]
-animations = [
-{
+animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_xa7vu")
@@ -136,20 +138,18 @@ animations = [
 "duration": 12.0,
 "texture": ExtResource("13_k72mu")
 }],
-"loop": false,
+"loop": 0,
 "name": &"magic_end",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("13_k72mu")
 }],
-"loop": true,
+"loop": 1,
 "name": &"magic_idle",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 2.0,
 "texture": ExtResource("1_xa7vu")
@@ -178,11 +178,10 @@ animations = [
 "duration": 4.0,
 "texture": ExtResource("15_yevmc")
 }],
-"loop": true,
+"loop": 1,
 "name": &"magic_loop",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("13_k72mu")
@@ -208,11 +207,10 @@ animations = [
 "duration": 4.0,
 "texture": ExtResource("23_w5fsq")
 }],
-"loop": false,
+"loop": 0,
 "name": &"magic_start",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("13_k72mu")
@@ -283,11 +281,10 @@ animations = [
 "duration": 4.0,
 "texture": ExtResource("23_w5fsq")
 }],
-"loop": false,
+"loop": 0,
 "name": &"magic_start_crit",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("sword_sword_000_png")
@@ -304,8 +301,11 @@ animations = [
 "duration": 8.0,
 "texture": ExtResource("sword_sword_004_png")
 }, {
-"duration": 11.0,
+"duration": 8.0,
 "texture": ExtResource("sword_sword_005_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("sword_sword_054_png")
 }, {
 "duration": 4.0,
 "texture": ExtResource("sword_sword_006_png")
@@ -313,10 +313,16 @@ animations = [
 "duration": 4.0,
 "texture": ExtResource("sword_sword_007_png")
 }, {
+"duration": 3.0,
+"texture": ExtResource("sword_sword_055_png")
+}, {
 "duration": 2.0,
 "texture": ExtResource("sword_sword_008_png")
 }, {
-"duration": 1.0,
+"duration": 3.0,
+"texture": ExtResource("sword_sword_056_png")
+}, {
+"duration": 2.0,
 "texture": ExtResource("sword_sword_009_png")
 }, {
 "duration": 4.0,
@@ -367,11 +373,10 @@ animations = [
 "duration": 6.0,
 "texture": ExtResource("sword_sword_000_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"sword",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("sword_sword_000_png")
@@ -439,8 +444,11 @@ animations = [
 "duration": 8.0,
 "texture": ExtResource("sword_sword_004_png")
 }, {
-"duration": 11.0,
+"duration": 8.0,
 "texture": ExtResource("sword_sword_005_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("sword_sword_054_png")
 }, {
 "duration": 4.0,
 "texture": ExtResource("sword_sword_006_png")
@@ -448,10 +456,16 @@ animations = [
 "duration": 4.0,
 "texture": ExtResource("sword_sword_007_png")
 }, {
+"duration": 3.0,
+"texture": ExtResource("sword_sword_055_png")
+}, {
 "duration": 2.0,
 "texture": ExtResource("sword_sword_008_png")
 }, {
-"duration": 1.0,
+"duration": 3.0,
+"texture": ExtResource("sword_sword_056_png")
+}, {
+"duration": 2.0,
 "texture": ExtResource("sword_sword_009_png")
 }, {
 "duration": 4.0,
@@ -502,11 +516,10 @@ animations = [
 "duration": 6.0,
 "texture": ExtResource("sword_sword_000_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"sword_crit",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("sword_sword_000_png")
@@ -523,20 +536,18 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("sword_sword_048_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"sword_dodge",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 4.0,
 "texture": ExtResource("sword_sword_000_png")
 }],
-"loop": true,
+"loop": 1,
 "name": &"sword_idle",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("sword_sword_000_png")
@@ -553,8 +564,11 @@ animations = [
 "duration": 8.0,
 "texture": ExtResource("sword_sword_004_png")
 }, {
-"duration": 11.0,
+"duration": 8.0,
 "texture": ExtResource("sword_sword_005_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("sword_sword_054_png")
 }, {
 "duration": 4.0,
 "texture": ExtResource("sword_sword_006_png")
@@ -562,8 +576,14 @@ animations = [
 "duration": 4.0,
 "texture": ExtResource("sword_sword_007_png")
 }, {
+"duration": 3.0,
+"texture": ExtResource("sword_sword_055_png")
+}, {
 "duration": 2.0,
 "texture": ExtResource("sword_sword_008_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("sword_sword_056_png")
 }, {
 "duration": 1.0,
 "texture": ExtResource("sword_sword_049_png")
@@ -616,11 +636,10 @@ animations = [
 "duration": 6.0,
 "texture": ExtResource("sword_sword_000_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"sword_miss",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("sword_sword_000_png")
@@ -637,8 +656,11 @@ animations = [
 "duration": 8.0,
 "texture": ExtResource("sword_sword_004_png")
 }, {
-"duration": 11.0,
+"duration": 8.0,
 "texture": ExtResource("sword_sword_005_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("sword_sword_054_png")
 }, {
 "duration": 4.0,
 "texture": ExtResource("sword_sword_006_png")
@@ -721,11 +743,10 @@ animations = [
 "duration": 6.0,
 "texture": ExtResource("sword_sword_000_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"sword_ranged",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("sword_sword_000_png")
@@ -793,8 +814,11 @@ animations = [
 "duration": 8.0,
 "texture": ExtResource("sword_sword_004_png")
 }, {
-"duration": 11.0,
+"duration": 8.0,
 "texture": ExtResource("sword_sword_005_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("sword_sword_054_png")
 }, {
 "duration": 4.0,
 "texture": ExtResource("sword_sword_006_png")
@@ -877,11 +901,25 @@ animations = [
 "duration": 6.0,
 "texture": ExtResource("sword_sword_000_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"sword_ranged_crit",
 "speed": 60.0
-}
-]
+}]
 metadata/battle_animation_version = 1
-metadata/battle_animation_aliases = {"sword_critical": "sword_crit", "sword_dodge_ranged": "sword_dodge", "sword_idle_ranged": "sword_idle", "sword_mode_11": "sword_idle", "sword_stand": "sword_idle"}
-metadata/battle_animation_impacts = {"sword": 0.8166666666666667, "sword_crit": 2.55, "sword_miss": 0.8166666666666667}
+metadata/battle_animation_aliases = {
+"sword_critical": "sword_crit",
+"sword_dodge_ranged": "sword_dodge",
+"sword_idle_ranged": "sword_idle",
+"sword_mode_11": "sword_idle",
+"sword_stand": "sword_idle"
+}
+metadata/battle_animation_impact_frames = {
+"sword": 11,
+"sword_crit": 28,
+"sword_miss": 11
+}
+metadata/battle_animation_impacts = {
+"sword": 0.8666666666666667,
+"sword_crit": 2.6,
+"sword_miss": 0.8666666666666667
+}

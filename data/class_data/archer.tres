@@ -1,22 +1,13 @@
-[gd_resource type="Resource" script_class="ClassData" format=3]
+[gd_resource type="Resource" script_class="ClassData" format=3 uid="uid://d0kemmuyyb4ed"]
 
-[ext_resource type="Script" path="res://scripts/class_data.gd" id="1_class"]
-[ext_resource type="Texture2D" path="res://assets/graphics/Class Card/Archer (M) Bow {IS}.png" id="2_card"]
+[ext_resource type="Script" uid="uid://b7tgj14glu46f" path="res://scripts/class_data.gd" id="1_class"]
+[ext_resource type="Texture2D" uid="uid://dh1ghekutx8c0" path="res://assets/graphics/Class Card/Archer (M) Bow {IS}.png" id="2_card"]
+[ext_resource type="Script" uid="uid://ya11tcahbnio" path="res://scripts/skill.gd" id="3_m81xh"]
 
 [resource]
 script = ExtResource("1_class")
 job_name = "弓箭手"
 job_info = "使用弓箭远距离杀伤敌人的男性步兵"
 class_card = ExtResource("2_card")
-is_promoted = false
-mount_type = 0
-enemy_objective = 0
 cap_hp = 50
-cap_str = 20
-cap_mag = 20
-cap_skl = 20
-cap_spd = 20
-cap_def_h = 20
-cap_res = 20
 cap_luk = 30
-cap_con = 20

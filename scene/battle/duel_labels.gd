@@ -1,12 +1,14 @@
 extends Node2D
 
+const UI := preload("res://scene/ui/skin/pixel_ui.gd")
+
 
 ## 战斗转场姓名条：适配 240x160 复古战棋顶部两角
 const BOX: Rect2 = Rect2(3.0, 3.0, 84.0, 27.0)
 const FONT_SIZE: int = 8
-const C_INK: Color = Color(0.07, 0.05, 0.08, 0.96)
-const C_GOLD: Color = Color(0.86, 0.70, 0.28, 1.0)
-var _bg: Array[Color] = [Color(0.12, 0.25, 0.52, 0.92), Color(0.52, 0.13, 0.17, 0.92), Color(0.13, 0.40, 0.22, 0.92)]
+static var C_INK: Color = UI.PACK.colors.duel_ink
+static var C_GOLD: Color = UI.PACK.colors.duel_edge
+var _bg: Array[Color] = [UI.PACK.colors.duel_ally, UI.PACK.colors.duel_enemy, UI.PACK.colors.duel_other]
 var _names: Array[String] = ["", ""]
 var _hp: Array[Vector2i] = [Vector2i(0, -1), Vector2i(0, -1)]
 var _teams: Array[int] = [0, 0]
@@ -52,21 +54,21 @@ func _draw_card(idx: int, x: float) -> void:
 	if hp.y < 0 or font == null:
 		return
 	var y: float = BOX.position.y
-	var bg: Color = _bg[_teams[idx]] if _teams[idx] >= 0 and _teams[idx] < 3 else Color(0.22, 0.22, 0.26, 0.92)
+	var bg: Color = _bg[_teams[idx]] if _teams[idx] >= 0 and _teams[idx] < 3 else UI.PACK.colors.duel_neutral
 	draw_rect(Rect2(x, y, BOX.size.x, BOX.size.y), C_INK)
 	draw_rect(Rect2(x + 1.0, y + 1.0, BOX.size.x - 2.0, BOX.size.y - 2.0), C_GOLD)
 	draw_rect(Rect2(x + 2.0, y + 2.0, BOX.size.x - 4.0, BOX.size.y - 4.0), bg)
 	draw_rect(Rect2(x + 2.0, y + 14.0, BOX.size.x - 4.0, BOX.size.y - 16.0), bg.darkened(0.38))
 	var ix: float = x + 4.0
 	var iw: float = BOX.size.x - 8.0
-	_draw_text(font, Vector2(ix, y + 11.0), _clip(font, _names[idx], iw), Color(0.97, 0.96, 0.92))
+	_draw_text(font, Vector2(ix, y + 11.0), _clip(font, _names[idx], iw), UI.PACK.colors.duel_text)
 	var hp_str: String = "%d/%d" % [hp.x, hp.y]
 	_draw_text(font, Vector2(ix, y + 20.0), "HP", C_GOLD)
-	_draw_text(font, Vector2(roundf(ix + iw - font.get_string_size(hp_str, HORIZONTAL_ALIGNMENT_LEFT, -1.0, FONT_SIZE).x), y + 20.0), hp_str, Color(0.97, 0.96, 0.92))
+	_draw_text(font, Vector2(roundf(ix + iw - font.get_string_size(hp_str, HORIZONTAL_ALIGNMENT_LEFT, -1.0, FONT_SIZE).x), y + 20.0), hp_str, UI.PACK.colors.duel_text)
 	draw_rect(Rect2(ix, y + 23.0, iw, 1.0), C_INK)
 	if hp.x > 0:
 		var ratio: float = clampf(float(hp.x) / float(maxi(1, hp.y)), 0.0, 1.0)
-		draw_rect(Rect2(ix, y + 23.0, maxf(1.0, roundf(iw * ratio)), 1.0), Color(0.92, 0.30, 0.28) if ratio <= 0.25 else Color(0.32, 0.90, 0.42))
+		draw_rect(Rect2(ix, y + 23.0, maxf(1.0, roundf(iw * ratio)), 1.0), UI.PACK.colors.duel_low if ratio <= 0.25 else UI.PACK.colors.duel_hp)
 
 
 ## 绘制带 1px 深色阴影的像素文字

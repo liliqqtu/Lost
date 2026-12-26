@@ -8,7 +8,7 @@ var _ambushed := false
 func begin_range(unit: Unit, budget: int, extra := false) -> void:
 	bm.move_range = Pathfinder.get_move_range(bm.tile_map, unit.cell, budget, unit.move_table, bm.get_blocked_cells(unit))
 	bm.cursor.set_cell(unit.cell)
-	bm.cursor.restrict_to = bm.move_range
+	bm.cursor.restrict_to = bm.move_range if extra else {}
 	bm.cursor.set_process(true)
 	bm.last_path_cursor = unit.cell
 	bm.current_path = [unit.cell]
@@ -79,12 +79,17 @@ func travel(unit: Unit, plan: Dictionary, relay := false) -> void:
 		await bm.combat.play_map_text(unit, "遭遇伏兵！", Color("#ff8888"))
 
 
-## 仅确认后提交路径，取消不会扣除移动力。
+## 仅确认后提交路径，取消不会扣除移动力；支持按 R 查看光标下的敌我信息。
 func _handle_unit_selected_input(event: InputEvent) -> void:
 	if event.is_action_pressed("yes"):
+		if not bm.move_range.has(bm.cursor.cell):
+			AudioManager.play_se(AudioCatalog.UI_INVALID)
+			return
 		_start_move(bm.cursor.cell)
 	elif event.is_action_pressed("no"):
 		_cancel_selection()
+	elif event.is_action_pressed("R"):
+		bm.open_unit_info_at_cursor(BattleManager.State.UNIT_SELECTED)
 
 
 ## 选中后开始一次完整的移动。

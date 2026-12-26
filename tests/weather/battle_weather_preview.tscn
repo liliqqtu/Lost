@@ -1,11 +1,11 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://y24lwatmrbwo"]
 
-[ext_resource type="Script" path="res://tests/weather/battle_weather_preview.gd" id="1_preview"]
+[ext_resource type="Script" uid="uid://d33vq80iqe3wv" path="res://tests/weather/battle_weather_preview.gd" id="1_preview"]
 [ext_resource type="PackedScene" uid="uid://do580p4g2s6pu" path="res://scene/ui/battle_animation.tscn" id="2_battle"]
 
-[node name="BattleWeatherPreview" type="Node"]
+[node name="BattleWeatherPreview" type="Node" unique_id=1210923019]
 script = ExtResource("1_preview")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1798642214]
 
-[node name="BattleAnimation" parent="CanvasLayer" instance=ExtResource("2_battle")]
+[node name="BattleAnimation" parent="CanvasLayer" unique_id=1084014545 instance=ExtResource("2_battle")]

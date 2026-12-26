@@ -213,7 +213,6 @@ func _test_story_dialogue_layout(talk: Node) -> void:
 	const Story = preload("res://scripts/chapter_dialogue.gd")
 	var right_short := false
 	var three_rows := false
-	var foreground := false
 	var opening: Dictionary = Story.new(0).collect(["驿站没点灯/进门"])
 	var chapter_one: Dictionary = Story.new(1).collect(["车折在坡底"])
 	for clip in opening.clips + chapter_one.clips:
@@ -230,13 +229,18 @@ func _test_story_dialogue_layout(talk: Node) -> void:
 				right_short = box.position.x > 120.0 and is_equal_approx(box.end.x, 232.0)
 			if line.text.begins_with("少打听。"):
 				three_rows = talk.text_label.get_visible_line_count() == 3 and box.size.y > 48.0
-			if line.text.begins_with("从上头掉下来的？"):
-				var reyn: TextureRect = talk.slots["left1"]
-				var brett: TextureRect = talk.slots["left2"]
-				foreground = reyn.visible and brett.visible and brett.get_index() > reyn.get_index()
 	check(right_short, "Zaka's short speech appears on the right")
 	check(three_rows, "Zaka's long speech occupies three lines in a single window")
-	check(foreground, "Brett's speaking portrait is drawn above Reyn")
+	# 独立构造同侧重叠，避免剧本改词或换站位时失去覆盖。
+	talk.open([{"speaker": "雷恩", "side": "left1", "text": "一"},
+			{"speaker": "布雷特", "side": "left2", "text": "二"},
+			{"speaker": "雷恩", "side": "left1", "text": "三"}])
+	var reyn: TextureRect = talk.slots["left1"]
+	var brett: TextureRect = talk.slots["left2"]
+	talk._show_line(1)
+	check(reyn.visible and brett.visible and brett.get_index() > reyn.get_index(), "Brett's speaking portrait is drawn above Reyn")
+	talk._show_line(2)
+	check(reyn.visible and brett.visible and reyn.get_index() > brett.get_index(), "Reyn returns to the foreground when speaking again")
 
 
 func _test_chapter_one_recruit_and_heal() -> void:
@@ -247,6 +251,8 @@ func _test_chapter_one_recruit_and_heal() -> void:
 	wagon.position = Vector2(9, 7) * Global.TILE_SIZE
 	add_child(level)
 	var bm := level.battle_manager
+	# QuietChapter 跳过了雷恩反击。按开场脚本的收尾清走西侧山贼，再验证招募和治疗。
+	bm.remove_unit(bm.chapter_rules.unit("bandit_intro"))
 	bm.interaction.talk_scene = null
 	var te: Unit = bm.chapter_rules.unit("te")
 	var reyn: Unit = bm.chapter_rules.unit("reyn")

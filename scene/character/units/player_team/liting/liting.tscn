@@ -1,14 +1,14 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c4xt8j1uuh6kl"]
 
-[ext_resource type="Script" path="res://scene/character/units/unit.gd" id="1_unit"]
-[ext_resource type="Resource" path="res://data/class_data/liting.tres" id="2_class"]
-[ext_resource type="SpriteFrames" path="res://data/map_sprite_frames/Cleric_F_map_sprite.tres" id="3_map"]
-[ext_resource type="SpriteFrames" path="res://data/battle_animation_tres/Cleric_F_frames.tres" id="4_battle"]
-[ext_resource type="Shader" path="res://data/shader/UnitShader.gdshader" id="5_shader"]
-[ext_resource type="Script" path="res://scripts/item.gd" id="6_item"]
+[ext_resource type="Script" uid="uid://b8uk3167wau5l" path="res://scene/character/units/unit.gd" id="1_unit"]
+[ext_resource type="Resource" uid="uid://c3hcgu25od1hy" path="res://data/class_data/liting.tres" id="2_class"]
+[ext_resource type="SpriteFrames" uid="uid://ct6uha314n34l" path="res://data/map_sprite_frames/Cleric_F_map_sprite.tres" id="3_map"]
+[ext_resource type="SpriteFrames" uid="uid://bd4y4g86mjwtb" path="res://data/battle_animation_tres/Cleric_F_frames.tres" id="4_battle"]
+[ext_resource type="Shader" uid="uid://ki7745dtojgg" path="res://data/shader/UnitShader.gdshader" id="5_shader"]
+[ext_resource type="Script" uid="uid://ki2tfb5awnwe" path="res://scripts/item.gd" id="6_item"]
 [ext_resource type="Resource" path="res://data/items/fe8/heal.tres" id="7_heal"]
 [ext_resource type="Resource" path="res://data/items/fe8/mend.tres" id="8_mend"]
-[ext_resource type="Resource" path="res://data/items/fe8/vulnerary.tres" id="9_vulnerary"]
+[ext_resource type="Resource" uid="uid://d1dvhals2hcah" path="res://data/items/fe8/vulnerary.tres" id="9_vulnerary"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_liting"]
 shader = ExtResource("5_shader")
@@ -17,7 +17,7 @@ shader_parameter/grayscale = false
 shader_parameter/red_tint = false
 shader_parameter/remove_background = true
 
-[node name="Liting" type="Node2D"]
+[node name="Liting" type="Node2D" unique_id=1190263398]
 script = ExtResource("1_unit")
 unit_name = "莉汀"
 unit_id = &"liting"
@@ -34,22 +34,22 @@ spd = 9
 def_h = 4
 res = 10
 luk = 8
-con = 5
-move = 5
-ai_mode = 1
-rank_staff = 3
-weapon_xp = {7: 31}
 inventory = Array[ExtResource("6_item")]([ExtResource("7_heal"), ExtResource("8_mend"), ExtResource("9_vulnerary")])
+rank_staff = 3
+weapon_xp = {
+7: 31
+}
 battle_frames = ExtResource("4_battle")
+ai_mode = 1
 
-[node name="MapSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="MapSprite2D" type="AnimatedSprite2D" parent="." unique_id=690883461]
 material = SubResource("ShaderMaterial_liting")
 position = Vector2(8, 0)
 sprite_frames = ExtResource("3_map")
 animation = &"idle"
 autoplay = "idle"
 
-[node name="hp" type="ProgressBar" parent="."]
+[node name="hp" type="ProgressBar" parent="." unique_id=1966571756]
 custom_maximum_size = Vector2(-1, 2)
 offset_top = 14.0
 offset_right = 16.0

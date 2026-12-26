@@ -1,21 +1,20 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://d37pdrsg5le34"]
 
-[ext_resource type="PackedScene" path="res://scene/character/unit.tscn" id="1_unit"]
-[ext_resource type="Resource" path="res://data/class_data/rohan.tres" id="3_class"]
-[ext_resource type="SpriteFrames" path="res://data/map_sprite_frames/story_rohan.tres" id="4_map"]
+[ext_resource type="PackedScene" uid="uid://cx0lkcbo2loqh" path="res://scene/character/unit.tscn" id="1_unit"]
+[ext_resource type="Resource" uid="uid://cvcnllkyqinpd" path="res://data/class_data/rohan.tres" id="3_class"]
+[ext_resource type="SpriteFrames" uid="uid://btvrd364cy1og" path="res://data/map_sprite_frames/story_rohan.tres" id="4_map"]
 [ext_resource type="SpriteFrames" path="res://data/battle_animation_tres/Thief_M_frames.tres" id="5_battle"]
-[ext_resource type="Script" path="res://scripts/item.gd" id="6_item"]
+[ext_resource type="Script" uid="uid://ki2tfb5awnwe" path="res://scripts/item.gd" id="6_item"]
 [ext_resource type="Resource" path="res://data/items/fe8/iron_sword.tres" id="7_weapon"]
-[ext_resource type="Resource" path="res://data/items/fe8/vulnerary.tres" id="8_heal"]
+[ext_resource type="Resource" uid="uid://d1dvhals2hcah" path="res://data/items/fe8/vulnerary.tres" id="8_heal"]
 [ext_resource type="Resource" path="res://data/items/fe8/door_key.tres" id="9_key"]
 
-[node name="Rohan" instance=ExtResource("1_unit")]
+[node name="Rohan" unique_id=1667702617 instance=ExtResource("1_unit")]
 unit_name = "罗安"
 unit_id = &"rohan"
 info = "白石关的年轻锁匠，替车行修货箱，也认得绕过验货的岔路。"
 team = 2
 class_data = ExtResource("3_class")
-lv = 5
 move = 6
 max_hp = 23
 hp = 23
@@ -23,7 +22,6 @@ str = 7
 skl = 9
 spd = 13
 def_h = 4
-res = 2
 luk = 6
 con = 9
 inventory = Array[ExtResource("6_item")]([ExtResource("7_weapon"), ExtResource("8_heal"), ExtResource("9_key")])
@@ -33,10 +31,10 @@ weapon_xp = {
 }
 battle_frames = ExtResource("5_battle")
 
-[node name="MapSprite2D" parent="." index="0"]
+[node name="MapSprite2D" parent="." index="0" unique_id=1848687586]
 sprite_frames = ExtResource("4_map")
 
-[node name="hp" type="ProgressBar" parent="." index="1"]
+[node name="hp" type="ProgressBar" parent="." index="1" unique_id=600912600]
 custom_maximum_size = Vector2(-1, 2)
 offset_top = 14.0
 offset_right = 16.0

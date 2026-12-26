@@ -1,9 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dj372mnkuyy34"]
 
-[ext_resource type="Script" path="res://scene/ui/preparations/prep_map_controller.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://6w5uqmmu0amq" path="res://scene/ui/preparations/prep_map_controller.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://pnhe6gwc8isv" path="res://scene/ui/itemsbox.tscn" id="2_box"]
 [ext_resource type="PackedScene" uid="uid://hkvgn16en2gw" path="res://scene/ui/cursorhand.tscn" id="3_cursor"]
-[ext_resource type="Texture2D" path="res://assets/graphics/UI/preparations/prep_highlight_pill.png" id="4_pill"]
+[ext_resource type="Texture2D" uid="uid://c6etlbqy74gtj" path="res://assets/graphics/UI/preparations/prep_highlight_pill.png" id="4_pill"]
 
 [sub_resource type="LabelSettings" id="LS_White9"]
 line_spacing = 0.0
@@ -19,21 +19,21 @@ font_color = Color(0.98, 0.98, 0.96, 1)
 outline_size = 3
 outline_color = Color(0.08, 0.08, 0.14, 1)
 
-[node name="PrepMapController" type="Control"]
+[node name="PrepMapController" type="Control" unique_id=490811144]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 240.0
 offset_bottom = 160.0
 script = ExtResource("1_script")
 
-[node name="MenuPanel" parent="." instance=ExtResource("2_box")]
+[node name="MenuPanel" parent="." unique_id=1902357861 instance=ExtResource("2_box")]
 layout_mode = 0
 offset_left = 80.0
 offset_top = 34.0
 offset_right = 160.0
 offset_bottom = 94.0
 
-[node name="MenuHighlight" type="TextureRect" parent="MenuPanel"]
+[node name="MenuHighlight" type="TextureRect" parent="MenuPanel" unique_id=34972986]
 texture_filter = 1
 layout_mode = 0
 offset_left = 14.0
@@ -44,12 +44,12 @@ mouse_filter = 2
 texture = ExtResource("4_pill")
 expand_mode = 1
 
-[node name="Items" type="Control" parent="MenuPanel"]
+[node name="Items" type="Control" parent="MenuPanel" unique_id=1548859669]
 anchors_preset = 0
 offset_right = 80.0
 offset_bottom = 60.0
 
-[node name="Item0" type="Label" parent="MenuPanel/Items"]
+[node name="Item0" type="Label" parent="MenuPanel/Items" unique_id=11955437]
 layout_mode = 0
 offset_left = 16.0
 offset_top = 8.0
@@ -59,7 +59,7 @@ text = "查看地图"
 label_settings = SubResource("LS_White9")
 vertical_alignment = 1
 
-[node name="Item1" type="Label" parent="MenuPanel/Items"]
+[node name="Item1" type="Label" parent="MenuPanel/Items" unique_id=1176668837]
 layout_mode = 0
 offset_left = 16.0
 offset_top = 22.0
@@ -69,7 +69,7 @@ text = "交换位置"
 label_settings = SubResource("LS_White9")
 vertical_alignment = 1
 
-[node name="Item2" type="Label" parent="MenuPanel/Items"]
+[node name="Item2" type="Label" parent="MenuPanel/Items" unique_id=1439793344]
 layout_mode = 0
 offset_left = 16.0
 offset_top = 36.0
@@ -79,14 +79,13 @@ text = "记录"
 label_settings = SubResource("LS_White9")
 vertical_alignment = 1
 
-[node name="MenuCursor" parent="MenuPanel" instance=ExtResource("3_cursor")]
+[node name="MenuCursor" parent="MenuPanel" unique_id=1492210289 instance=ExtResource("3_cursor")]
 layout_mode = 0
 offset_top = 9.0
-offset_right = 16.0
 offset_bottom = 25.0
 mouse_filter = 2
 
-[node name="SwapMarker" type="ColorRect" parent="."]
+[node name="SwapMarker" type="ColorRect" parent="." unique_id=823050207]
 visible = false
 layout_mode = 0
 offset_right = 16.0
@@ -94,7 +93,7 @@ offset_bottom = 16.0
 mouse_filter = 2
 color = Color(1, 0.94, 0.35, 0.35)
 
-[node name="SwapBorder" type="ReferenceRect" parent="SwapMarker"]
+[node name="SwapBorder" type="ReferenceRect" parent="SwapMarker" unique_id=888377728]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -105,7 +104,7 @@ mouse_filter = 2
 border_color = Color(1, 0.94, 0.45, 0.95)
 editor_only = false
 
-[node name="HintBar" type="ColorRect" parent="."]
+[node name="HintBar" type="ColorRect" parent="." unique_id=1234238595]
 layout_mode = 0
 offset_top = 143.0
 offset_right = 240.0
@@ -113,7 +112,7 @@ offset_bottom = 160.0
 mouse_filter = 2
 color = Color(0.06, 0.08, 0.14, 0.72)
 
-[node name="HintLabel" type="Label" parent="HintBar"]
+[node name="HintLabel" type="Label" parent="HintBar" unique_id=1371570370]
 layout_mode = 0
 offset_left = 4.0
 offset_top = 1.0

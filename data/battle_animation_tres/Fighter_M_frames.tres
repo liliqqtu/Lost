@@ -1,55 +1,54 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://rchcdkgar1w2"]
 
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_000.png" id="1_axe_Axe_000_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_001.png" id="2_axe_Axe_001_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_002.png" id="3_axe_Axe_002_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_003.png" id="4_axe_Axe_003_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_004.png" id="5_axe_Axe_004_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_005.png" id="6_axe_Axe_005_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_006.png" id="7_axe_Axe_006_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_007.png" id="8_axe_Axe_007_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_008.png" id="9_axe_Axe_008_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_009.png" id="10_axe_Axe_009_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_010.png" id="11_axe_Axe_010_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_011.png" id="12_axe_Axe_011_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_012.png" id="13_axe_Axe_012_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_013.png" id="14_axe_Axe_013_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_014.png" id="15_axe_Axe_014_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_015.png" id="16_axe_Axe_015_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_016.png" id="17_axe_Axe_016_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_017.png" id="18_axe_Axe_017_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_018.png" id="19_axe_Axe_018_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_019.png" id="20_axe_Axe_019_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_020.png" id="21_axe_Axe_020_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_021.png" id="22_axe_Axe_021_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_022.png" id="23_axe_Axe_022_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_023.png" id="24_axe_Axe_023_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_024.png" id="25_axe_Axe_024_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_025.png" id="26_axe_Axe_025_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_026.png" id="27_axe_Axe_026_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_027.png" id="28_axe_Axe_027_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_028.png" id="29_axe_Axe_028_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_029.png" id="30_axe_Axe_029_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_030.png" id="31_axe_Axe_030_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_031.png" id="32_axe_Axe_031_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_032.png" id="33_axe_Axe_032_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_033.png" id="34_axe_Axe_033_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_034.png" id="35_axe_Axe_034_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_035.png" id="36_axe_Axe_035_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_036.png" id="37_axe_Axe_036_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_037.png" id="38_axe_Axe_037_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_038.png" id="39_axe_Axe_038_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_039.png" id="40_axe_Axe_039_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_040.png" id="41_axe_Axe_040_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_041.png" id="42_axe_Axe_041_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_042.png" id="43_axe_Axe_042_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_043.png" id="44_axe_Axe_043_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_044.png" id="45_axe_Axe_044_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_045.png" id="46_axe_Axe_045_png"]
+[ext_resource type="Texture2D" uid="uid://dwtm6177rtcfr" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_000.png" id="1_axe_Axe_000_png"]
+[ext_resource type="Texture2D" uid="uid://qi0ct0qbhu1j" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_001.png" id="2_axe_Axe_001_png"]
+[ext_resource type="Texture2D" uid="uid://codpxbinqiixt" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_002.png" id="3_axe_Axe_002_png"]
+[ext_resource type="Texture2D" uid="uid://dm8gnu3ecfpaw" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_003.png" id="4_axe_Axe_003_png"]
+[ext_resource type="Texture2D" uid="uid://c5txofdgkwfbv" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_004.png" id="5_axe_Axe_004_png"]
+[ext_resource type="Texture2D" uid="uid://cp4t3qumihef6" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_005.png" id="6_axe_Axe_005_png"]
+[ext_resource type="Texture2D" uid="uid://c770qhm1f758" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_006.png" id="7_axe_Axe_006_png"]
+[ext_resource type="Texture2D" uid="uid://bnbr1sv6qthbm" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_007.png" id="8_axe_Axe_007_png"]
+[ext_resource type="Texture2D" uid="uid://buu6ixpdsl8mf" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_008.png" id="9_axe_Axe_008_png"]
+[ext_resource type="Texture2D" uid="uid://dqib3pqp40rma" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_009.png" id="10_axe_Axe_009_png"]
+[ext_resource type="Texture2D" uid="uid://bw3mf5x5urx52" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_010.png" id="11_axe_Axe_010_png"]
+[ext_resource type="Texture2D" uid="uid://vvbvudxbo3m7" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_011.png" id="12_axe_Axe_011_png"]
+[ext_resource type="Texture2D" uid="uid://6hwje0knga4g" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_012.png" id="13_axe_Axe_012_png"]
+[ext_resource type="Texture2D" uid="uid://drgpuyvk06im7" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_013.png" id="14_axe_Axe_013_png"]
+[ext_resource type="Texture2D" uid="uid://2cq60tbovqgk" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_014.png" id="15_axe_Axe_014_png"]
+[ext_resource type="Texture2D" uid="uid://bpsjvfnf2mg5r" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_015.png" id="16_axe_Axe_015_png"]
+[ext_resource type="Texture2D" uid="uid://bqgjewehhvy8o" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_016.png" id="17_axe_Axe_016_png"]
+[ext_resource type="Texture2D" uid="uid://qjh24fknj7b5" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_017.png" id="18_axe_Axe_017_png"]
+[ext_resource type="Texture2D" uid="uid://dwsep3q2vrtj" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_018.png" id="19_axe_Axe_018_png"]
+[ext_resource type="Texture2D" uid="uid://ccy8wp01t3laa" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_019.png" id="20_axe_Axe_019_png"]
+[ext_resource type="Texture2D" uid="uid://o0ut1d3yu5tq" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_020.png" id="21_axe_Axe_020_png"]
+[ext_resource type="Texture2D" uid="uid://bukeowbglbkky" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_021.png" id="22_axe_Axe_021_png"]
+[ext_resource type="Texture2D" uid="uid://cpgfkrs1rkk2l" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_022.png" id="23_axe_Axe_022_png"]
+[ext_resource type="Texture2D" uid="uid://dkgpxdsyyqk0r" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_023.png" id="24_axe_Axe_023_png"]
+[ext_resource type="Texture2D" uid="uid://pd3ev24rhiqt" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_024.png" id="25_axe_Axe_024_png"]
+[ext_resource type="Texture2D" uid="uid://dvjviq21pbvoi" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_025.png" id="26_axe_Axe_025_png"]
+[ext_resource type="Texture2D" uid="uid://bymupn0muxh6o" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_026.png" id="27_axe_Axe_026_png"]
+[ext_resource type="Texture2D" uid="uid://kgmm82l5k0ft" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_027.png" id="28_axe_Axe_027_png"]
+[ext_resource type="Texture2D" uid="uid://w6t4tlrdjpex" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_028.png" id="29_axe_Axe_028_png"]
+[ext_resource type="Texture2D" uid="uid://bjktl2hgcpwwy" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_029.png" id="30_axe_Axe_029_png"]
+[ext_resource type="Texture2D" uid="uid://d1ya1cv6cpfl4" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_030.png" id="31_axe_Axe_030_png"]
+[ext_resource type="Texture2D" uid="uid://p460yblt6r1" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_031.png" id="32_axe_Axe_031_png"]
+[ext_resource type="Texture2D" uid="uid://d1v5sm2apowq" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_032.png" id="33_axe_Axe_032_png"]
+[ext_resource type="Texture2D" uid="uid://cri4prj8crlok" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_033.png" id="34_axe_Axe_033_png"]
+[ext_resource type="Texture2D" uid="uid://cskgni0td4bux" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_034.png" id="35_axe_Axe_034_png"]
+[ext_resource type="Texture2D" uid="uid://cg3nw2p4n57gl" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_035.png" id="36_axe_Axe_035_png"]
+[ext_resource type="Texture2D" uid="uid://djrul00ih6ylp" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_036.png" id="37_axe_Axe_036_png"]
+[ext_resource type="Texture2D" uid="uid://wqsu8jfq0s24" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_037.png" id="38_axe_Axe_037_png"]
+[ext_resource type="Texture2D" uid="uid://611r54cj0nep" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_038.png" id="39_axe_Axe_038_png"]
+[ext_resource type="Texture2D" uid="uid://du51gpptvo3p7" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_039.png" id="40_axe_Axe_039_png"]
+[ext_resource type="Texture2D" uid="uid://by8yssp7pbdyi" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_040.png" id="41_axe_Axe_040_png"]
+[ext_resource type="Texture2D" uid="uid://dc2c5xaqylhxo" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_041.png" id="42_axe_Axe_041_png"]
+[ext_resource type="Texture2D" uid="uid://3haaob8txi7y" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_042.png" id="43_axe_Axe_042_png"]
+[ext_resource type="Texture2D" uid="uid://cpv2mpd6ilawa" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_043.png" id="44_axe_Axe_043_png"]
+[ext_resource type="Texture2D" uid="uid://dvfqbpfl8gmb1" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_044.png" id="45_axe_Axe_044_png"]
+[ext_resource type="Texture2D" uid="uid://en8k1jfwbfxh" path="res://assets/battle_animations/Fighter-Base[M]/Axe/Axe_045.png" id="46_axe_Axe_045_png"]
 
 [resource]
-animations = [
-{
+animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_axe_Axe_000_png")
@@ -129,11 +128,10 @@ animations = [
 "duration": 5.0,
 "texture": ExtResource("26_axe_Axe_025_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"axe",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_axe_Axe_000_png")
@@ -219,83 +217,10 @@ animations = [
 "duration": 5.0,
 "texture": ExtResource("26_axe_Axe_025_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"axe_crit",
 "speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_axe_Axe_000_png")
 }, {
-"duration": 3.0,
-"texture": ExtResource("39_axe_Axe_038_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("36_axe_Axe_035_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("36_axe_Axe_035_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("40_axe_Axe_039_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("1_axe_Axe_000_png")
-}],
-"loop": false,
-"name": &"axe_ranged",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_axe_Axe_000_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("39_axe_Axe_038_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("36_axe_Axe_035_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("41_axe_Axe_040_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("36_axe_Axe_035_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("41_axe_Axe_040_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("36_axe_Axe_035_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("41_axe_Axe_040_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("36_axe_Axe_035_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("41_axe_Axe_040_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("36_axe_Axe_035_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("36_axe_Axe_035_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("40_axe_Axe_039_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("1_axe_Axe_000_png")
-}],
-"loop": false,
-"name": &"axe_ranged_crit",
-"speed": 60.0
-},
-{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_axe_Axe_000_png")
@@ -312,20 +237,18 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("43_axe_Axe_042_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"axe_dodge",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_axe_Axe_000_png")
 }],
-"loop": true,
+"loop": 1,
 "name": &"axe_idle",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_axe_Axe_000_png")
@@ -393,11 +316,92 @@ animations = [
 "duration": 5.0,
 "texture": ExtResource("26_axe_Axe_025_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"axe_miss",
 "speed": 60.0
-}
-]
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_axe_Axe_000_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("39_axe_Axe_038_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("36_axe_Axe_035_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("36_axe_Axe_035_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("40_axe_Axe_039_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_axe_Axe_000_png")
+}],
+"loop": 0,
+"name": &"axe_ranged",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_axe_Axe_000_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("39_axe_Axe_038_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("36_axe_Axe_035_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("41_axe_Axe_040_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("36_axe_Axe_035_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("41_axe_Axe_040_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("36_axe_Axe_035_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("41_axe_Axe_040_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("36_axe_Axe_035_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("41_axe_Axe_040_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_axe_Axe_035_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("36_axe_Axe_035_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("40_axe_Axe_039_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_axe_Axe_000_png")
+}],
+"loop": 0,
+"name": &"axe_ranged_crit",
+"speed": 60.0
+}]
 metadata/battle_animation_version = 1
-metadata/battle_animation_aliases = {"axe_critical": "axe_crit", "axe_stand": "axe_idle", "axe_mode_11": "axe_idle", "axe_idle_ranged": "axe_idle", "axe_dodge_ranged": "axe_dodge"}
-metadata/battle_animation_impacts = {"axe": 0.5333333333333333, "axe_crit": 0.8166666666666667, "axe_ranged_crit": 0.4666666666666667, "axe_idle": 0.016666666666666666, "axe_miss": 0.48333333333333334}
+metadata/battle_animation_aliases = {
+"axe_critical": "axe_crit",
+"axe_dodge_ranged": "axe_dodge",
+"axe_idle_ranged": "axe_idle",
+"axe_mode_11": "axe_idle",
+"axe_stand": "axe_idle"
+}
+metadata/battle_animation_impacts = {
+"axe": 0.5333333333333333,
+"axe_crit": 0.8166666666666667,
+"axe_idle": 0.01666666666666666,
+"axe_miss": 0.48333333333333334,
+"axe_ranged_crit": 0.4666666666666667
+}

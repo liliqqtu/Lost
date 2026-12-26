@@ -1,6 +1,6 @@
 # 第一章天气试验场
 
-在 Godot 4.7 打开 `res://tests/weather/weather_preview.tscn` 后按 F6。默认展示雨雾。选中根节点可在检查器调整启动预设。强度沿用已保存的画面偏好。
+在 Godot 4.8 打开 `res://tests/weather/weather_preview.tscn` 后按 F6。默认展示雨雾。选中根节点可在检查器调整启动预设。强度沿用已保存的画面偏好。
 
 | 按键 | 用途 |
 | --- | --- |
@@ -40,14 +40,14 @@
 使用图形渲染器运行下列命令会把七张同机位截图与六宫格对照图写入 `tests/.runtime_saves/weather/`，然后自动退出。
 
 ```powershell
-& "E:\Godot\Godot_v4.7-stable_mono_win64\Godot_v4.7-stable_mono_win64_console.exe" --path . --resolution 960x640 --fixed-fps 60 --audio-driver Dummy res://tests/weather/weather_preview.tscn -- --weather-capture
+& "E:\Godot\Godot_v4.8-stable_win64\Godot_v4.8-stable_win64_console.exe" --path . --resolution 960x640 --fixed-fps 60 --audio-driver Dummy res://tests/weather/weather_preview.tscn -- --weather-capture
 ```
 
 ---
 
 # 战斗天气试验场
 
-在 Godot 4.7 打开 `res://tests/weather/battle_weather_preview.tscn` 后按 F6，可独立观察真实战斗特写场景下的六种天气、动态昼夜、不同地形环境以及待机、近战、必杀、闪避、远程投斧、火炎魔法和治愈法杖演出。
+在 Godot 4.8 打开 `res://tests/weather/battle_weather_preview.tscn` 后按 F6，可独立观察真实战斗特写场景下的六种天气、动态昼夜、不同地形环境以及待机、近战、必杀、闪避、远程投斧、火炎魔法和治愈法杖演出。
 
 | 按键 | 用途 |
 | --- | --- |
@@ -69,5 +69,5 @@
 运行下列命令会把六种固定天气对照图、昼夜四时段图、环境适配对照图及夜间魔法/雨战抓拍写入 `tests/.runtime_saves/battle_weather/`：
 
 ```powershell
-& "E:\Godot\Godot_v4.7-stable_mono_win64\Godot_v4.7-stable_mono_win64_console.exe" --path . --resolution 960x640 --fixed-fps 60 --audio-driver Dummy res://tests/weather/battle_weather_preview.tscn -- --battle-weather-capture
+& "E:\Godot\Godot_v4.8-stable_win64\Godot_v4.8-stable_win64_console.exe" --path . --resolution 960x640 --fixed-fps 60 --audio-driver Dummy res://tests/weather/battle_weather_preview.tscn -- --battle-weather-capture
 ```

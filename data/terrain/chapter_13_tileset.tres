@@ -1,5 +1,6 @@
-[gd_resource type="TileSet" format=3]
-[ext_resource type="Texture2D" path="res://assets/graphics/Tilesets/FE8 - Fields - 01000203.png" id="tex0"]
+[gd_resource type="TileSet" format=3 uid="uid://cgh1ip5y37ukc"]
+
+[ext_resource type="Texture2D" uid="uid://di2mb2udqmo0a" path="res://assets/graphics/Tilesets/FE8 - Fields - 01000203.png" id="tex0"]
 
 [sub_resource type="TileSetAtlasSource" id="Atlas0"]
 texture = ExtResource("tex0")
@@ -236,7 +237,6 @@ texture = ExtResource("tex0")
 10:25/0/custom_data_1 = "wall"
 10:25/0/custom_data_2 = "fe8_fields_10_25"
 10:25/0/custom_data_5 = "禁止"
-10:25/0/custom_data_6 = false
 7:28/0 = 0
 7:28/0/custom_data_0 = "遗迹"
 7:28/0/custom_data_1 = "ruins"
@@ -278,31 +278,26 @@ texture = ExtResource("tex0")
 13:29/0/custom_data_1 = "wall"
 13:29/0/custom_data_2 = "fe8_fields_13_29"
 13:29/0/custom_data_5 = "禁止"
-13:29/0/custom_data_6 = false
 14:29/0 = 0
 14:29/0/custom_data_0 = "墙壁"
 14:29/0/custom_data_1 = "wall"
 14:29/0/custom_data_2 = "fe8_fields_14_29"
 14:29/0/custom_data_5 = "禁止"
-14:29/0/custom_data_6 = false
 15:29/0 = 0
 15:29/0/custom_data_0 = "墙壁"
 15:29/0/custom_data_1 = "wall"
 15:29/0/custom_data_2 = "fe8_fields_15_29"
 15:29/0/custom_data_5 = "禁止"
-15:29/0/custom_data_6 = false
 14:30/0 = 0
 14:30/0/custom_data_0 = "墙壁"
 14:30/0/custom_data_1 = "wall"
 14:30/0/custom_data_2 = "fe8_fields_14_30"
 14:30/0/custom_data_5 = "禁止"
-14:30/0/custom_data_6 = false
 13:31/0 = 0
 13:31/0/custom_data_0 = "墙壁"
 13:31/0/custom_data_1 = "wall"
 13:31/0/custom_data_2 = "fe8_fields_13_31"
 13:31/0/custom_data_5 = "禁止"
-13:31/0/custom_data_6 = false
 14:31/0 = 0
 14:31/0/custom_data_0 = "要塞"
 14:31/0/custom_data_1 = "fort"
@@ -314,7 +309,6 @@ texture = ExtResource("tex0")
 15:31/0/custom_data_1 = "wall"
 15:31/0/custom_data_2 = "fe8_fields_15_31"
 15:31/0/custom_data_5 = "禁止"
-15:31/0/custom_data_6 = false
 
 [resource]
 custom_data_layer_0/name = "Name"

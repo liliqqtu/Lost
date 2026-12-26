@@ -1,15 +1,15 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://demyflg2pbuv"]
 
-[ext_resource type="PackedScene" path="res://scene/ui/battle_animation.tscn" id="1_battle"]
-[ext_resource type="Script" path="res://tests/desert/desert_preview.gd" id="2_script"]
-[ext_resource type="PackedScene" path="res://scene/battle/valley/valley_stage.tscn" id="3_stage"]
+[ext_resource type="PackedScene" uid="uid://do580p4g2s6pu" path="res://scene/ui/battle_animation.tscn" id="1_battle"]
+[ext_resource type="Script" uid="uid://bl02wpf0f0d4a" path="res://tests/desert/desert_preview.gd" id="2_script"]
+[ext_resource type="PackedScene" uid="uid://crndauo7gn2lu" path="res://scene/battle/valley/valley_stage.tscn" id="3_stage"]
 
-[node name="DesertPreview" type="Node"]
+[node name="DesertPreview" type="Node" unique_id=1869424317]
 script = ExtResource("2_script")
 preset = 0
 
-[node name="Stage" parent="." instance=ExtResource("3_stage")]
+[node name="Stage" parent="." unique_id=191787349 instance=ExtResource("3_stage")]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=690525939]
 
-[node name="BattleAnimation" parent="CanvasLayer" instance=ExtResource("1_battle")]
+[node name="BattleAnimation" parent="CanvasLayer" unique_id=1874720572 instance=ExtResource("1_battle")]

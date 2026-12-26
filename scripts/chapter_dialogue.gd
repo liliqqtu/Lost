@@ -3,7 +3,7 @@ extends RefCounted
 const BG_DIR := "res://assets/graphics/cutscene/dialogue_bg/"
 const PORTRAIT_DIR := "res://assets/graphics/Character Portrait/"
 const PORTRAITS := {
-	"忒": "忒", "伊萨尔": "Isar", "扎卡": "扎卡", "布雷特": "布雷特", "雷恩": "雷恩", "薇拉": "薇拉",
+	"忒": "te_study_b", "伊萨尔": "Isar", "扎卡": "扎卡", "布雷特": "布雷特", "雷恩": "雷恩", "薇拉": "薇拉",
 	"艾莲": "elaine", "克洛伊": "chloe", "奥伦": "oren", "罗安": "rohan", "阿黛拉": "adaella", "凯德": "cade",
 	"神父": "priest", "船工": "ferryman", "守备官": "gate_officer", "车队商人": "merchant", "车夫": "merchant",
 	"袭击队长": "chapel_captain", "闸房头目": "gate_chief", "渡口头目": "ferry_chief", "夺铃领队": "fort_raider",
@@ -22,6 +22,7 @@ const PORTRAITS := {
 }
 ## 嘴型块的左上角坐标以当前入库的 96×80 闭嘴肖像为准。更换肖像时可用闭嘴块校对位置。
 const MOUTH_ORIGINS := {
+	"te_study_b": Vector2i(24, 40),
 	"elaine": Vector2i(24, 48), "chloe": Vector2i(25, 30), "oren": Vector2i(21, 29),
 	"rohan": Vector2i(22, 30), "adaella": Vector2i(22, 30), "cade": Vector2i(20, 29),
 	"priest": Vector2i(20, 29), "ferryman": Vector2i(21, 26), "gate_officer": Vector2i(20, 27),

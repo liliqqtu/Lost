@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c6nl54pcynbnd"]
 
-[ext_resource type="Script" path="res://scene/ui/title_screen.gd" id="1_ts001"]
+[ext_resource type="Script" uid="uid://d12oxsn4tm8po" path="res://scene/ui/title_screen.gd" id="1_ts001"]
 [ext_resource type="Texture2D" uid="uid://decq4d4ve36w6" path="res://assets/graphics/UI/界面标题.png" id="2_pgr5r"]
 [ext_resource type="Shader" uid="uid://cbe5n44jae1m6" path="res://data/shader/press_start.gdshader" id="3_rwnin"]
 [ext_resource type="Texture2D" uid="uid://dvqm1nl3lvuhn" path="res://assets/graphics/UI/01.png" id="4_6jh0p"]

@@ -13,6 +13,7 @@ extends Node
 ##  方向键 → nav 切换对象；R / X → 退出查看
 ##描述显示复用 scene/ui/textbox.tscn（与对话系统同一文字框场景，不重复实现）"""
 
+const UI := preload("res://scene/ui/skin/pixel_ui.gd")
 const TEXTBOX_SCENE := preload("res://scene/ui/textbox.tscn")
 
 ## 焦点变化与关闭信号（供光标手跟随及面板联动）
@@ -30,6 +31,10 @@ var _textbox: TextBox
 func _ready() -> void:
 	_textbox = TEXTBOX_SCENE.instantiate()
 	add_child(_textbox)
+	# 仅给说明框实例换肤，保留剧情文本的排版与逐行滚动。
+	UI.frame(_textbox, UI.PANEL, UI.BRASS)
+	UI.type_label(_textbox.text_label)
+	_textbox.text_label.size_flags_horizontal = Control.SIZE_FILL
 	_textbox.hide_box()
 
 
@@ -37,20 +42,27 @@ func _ready() -> void:
 func open(provider, nav: Callable) -> bool:
 	if provider == null or not provider.has_method("get_info"):
 		return false
-	_provider = provider
+	_nav = nav
+	# 焦点控件由 Godot 的邻居关系导航，列表则交给界面传入的回调。
+	# 在激活前获取焦点，避免首次打开时重复触发文字刷新和光标信号。
+	if provider.has_method("grab_focus") and provider.focus_mode == Control.FOCUS_ALL:
+		provider.grab_focus()
 	active = true
-	var text: String = _provider.get_info()
+	_present(provider)
+	AudioManager.play_se(AudioCatalog.UI_INFO_OPEN)
+	return true
+
+
+## 各页面只提供 get_info()。无说明的条目仍能移动焦点。
+func _present(provider) -> void:
+	_provider = provider
+	var text: String = provider.get_info()
 	if text.is_empty():
 		_textbox.hide_box()
 	else:
 		_textbox.show_text(text)
-		_update_textbox_position(_provider)
-	if _provider is Control and _provider.has_method("grab_focus"):
-		_provider.grab_focus()
-	_nav = nav
-	AudioManager.play_se(AudioCatalog.UI_INFO_OPEN)
-	focused_changed.emit(_provider)
-	return true
+		_update_textbox_position(provider)
+	focused_changed.emit(provider)
 
 
 ##退出信息查看，收起文字框
@@ -74,22 +86,16 @@ func handle_input(event: InputEvent) -> void:
 	if event.is_action_pressed("R") or event.is_action_pressed("no"):
 		close()
 		return
-	if _provider is not InfoProvider:
-		var dir := _direction_of(event)
-		if dir != Vector2i.ZERO and _nav.is_valid():
-			var next = _nav.call(dir)
-			if next != null and next.has_method("get_info"):
-				_provider = next
-				var text: String = next.get_info()
-				if text.is_empty():
-					_textbox.hide_box()
-				else:
-					_textbox.show_text(text)
-					_update_textbox_position(next)
-				focused_changed.emit(next)
-			elif next == null:
-				_textbox.hide_box()
-				focused_changed.emit(null)
+	if get_viewport().gui_get_focus_owner() == _provider:
+		return
+	var dir := _direction_of(event)
+	if dir != Vector2i.ZERO and _nav.is_valid():
+		var next = _nav.call(dir)
+		if next != null and next.has_method("get_info"):
+			_present(next)
+		elif next == null:
+			_textbox.hide_box()
+			focused_changed.emit(null)
 
 
 ##方向键 -> 方向向量（无方向键按下返回 ZERO）
@@ -105,59 +111,32 @@ func _direction_of(event: InputEvent) -> Vector2i:
 	return Vector2i.ZERO
 
 
-func _on_button_focus_entered(btn: InfoProvider) -> void:
-	if not active:
-		return
-	_provider = btn
-	var text: String = btn.get_info()
-	if text.is_empty():
-		_textbox.hide_box()
-	else:
-		_textbox.show_text(text)
-		_update_textbox_position(btn)
-	focused_changed.emit(btn)
+## 已打开的说明窗跟随焦点移动，避免重复处理同一次方向键。
+func _on_button_focus_entered(btn: Control) -> void:
+	if active:
+		_present(btn)
 
 
-##根据当前查看对象动态调整文字框位置（跟随物品/条目屏幕位置）
+## 使用条目的屏幕矩形与可选偏移量。能换边时，优先保证说明框不压住当前行。
 func _update_textbox_position(provider) -> void:
-	if _textbox == null:
+	if not provider.has_method("get_global_rect"):
 		return
-	if provider is InfoProvider:
-		_textbox.set_pos(provider.global_position + provider.info_position)
-	elif provider is Control:
-		var view_rect := provider.get_viewport_rect() as Rect2
-		var view_w := view_rect.size.x
-		var view_h := view_rect.size.y
-		var row_pos: Vector2 = provider.global_position
-		var row_size: Vector2 = provider.size
-		var box_size: Vector2 = _textbox.size
-
-		## 垂直排版：上下原则（复刻 GBA 火焰纹章）
-		## 避免描述框遮挡正在查看的物品行及手光标。
-		## 屏幕上半部分（row_pos.y < 70）优先向下展开；下半部分优先向上展开。
-		var fits_below := (row_pos.y + row_size.y + 2.0 + box_size.y <= view_h - 4.0)
-		var fits_above := (row_pos.y - 2.0 - box_size.y >= 4.0)
-		var pos_y: float
-		if row_pos.y < 70.0:
-			if fits_below:
-				pos_y = row_pos.y + row_size.y + 2.0
-			elif fits_above:
-				pos_y = row_pos.y - box_size.y - 2.0
-			else:
-				pos_y = clampf(row_pos.y + row_size.y + 2.0, 4.0, view_h - box_size.y - 4.0)
-		else:
-			if fits_above:
-				pos_y = row_pos.y - box_size.y - 2.0
-			elif fits_below:
-				pos_y = row_pos.y + row_size.y + 2.0
-			else:
-				pos_y = clampf(row_pos.y - box_size.y - 2.0, 4.0, view_h - box_size.y - 4.0)
-
-		## 水平排版：
-		## 从物品节点左侧一点起步（对齐手光标/物品左缘），向右展开；
-		## 若向右展开超出屏幕右边缘（留 4px 边距），则自动向左平移，确保完整容纳于屏幕内。
-		var target_left: float = row_pos.x - 12.0
-		var pos_x: float = minf(target_left, view_w - box_size.x - 4.0)
-		pos_x = clampf(pos_x, 4.0, view_w - box_size.x - 4.0)
-
-		_textbox.set_pos(Vector2(pos_x, pos_y))
+	var row: Rect2 = provider.get_global_rect()
+	var viewport := _textbox.get_viewport_rect().size
+	var size := _textbox.size
+	var offset := Vector2(-12, 0)
+	var prefer_above := row.position.y >= 70.0
+	if "info_position" in provider:
+		offset = provider.info_position
+		prefer_above = offset.y < 0
+	var above := row.position.y - size.y - 2.0
+	var below := row.end.y + 2.0
+	var max_y := viewport.y - size.y - 4.0
+	var anchor := row.position + offset
+	anchor.x = clampf(anchor.x, 4.0, viewport.x - size.x - 4.0)
+	if (prefer_above and above >= 4.0) or below > max_y:
+		anchor.y = minf(anchor.y, above)
+	else:
+		anchor.y = maxf(anchor.y, below)
+	anchor.y = clampf(anchor.y, 4.0, max_y)
+	_textbox.set_pos(anchor)

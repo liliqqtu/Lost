@@ -1,10 +1,8 @@
 class_name LevelSystemUI
 extends RefCounted
 
-##"""关卡系统级菜单与弹窗控制器（LevelSystemUI）
-##管理地图菜单（MapMenu）、保存提示吐司（Toast）与返回主菜单二次确认弹窗。
-##保持 Level 基类精简并严格控制在 500 行以内。"""
-
+## 地图菜单、保存提示与返回标题或战败后的确认框。
+const UI := preload("res://scene/ui/skin/pixel_ui.gd")
 const ITEMSBOX_SCENE := preload("res://scene/ui/itemsbox.tscn")
 const CURSOR_HAND_SCENE := preload("res://scene/ui/cursorhand.tscn")
 const MAP_MENU_SCRIPT := preload("res://scripts/map_menu.gd")
@@ -15,7 +13,6 @@ var _bm: BattleManager
 var _canvas_layer: CanvasLayer
 var _camera: Camera2D
 var _cursor_node: Node2D
-var _label_setting: LabelSettings
 
 var map_menu: MapMenu = null
 var _confirm_dialog: NinePatchRect = null
@@ -30,13 +27,12 @@ const WEATHER_PANEL := preload("res://scripts/weather/weather_panel.gd")
 var weather_panel: WEATHER_PANEL
 
 
-func _init(level: Node2D, bm: BattleManager, canvas: CanvasLayer, cam: Camera2D, cursor: Node2D, font: LabelSettings) -> void:
+func _init(level: Node2D, bm: BattleManager, canvas: CanvasLayer, cam: Camera2D, cursor: Node2D, _font: LabelSettings) -> void:
 	_level = level
 	_bm = bm
 	_canvas_layer = canvas
 	_camera = cam
 	_cursor_node = cursor
-	_label_setting = font
 	_setup_map_menu()
 	_bm.interaction.shop_opener = _open_shop
 
@@ -126,11 +122,12 @@ func _restore_menu_context() -> void:
 
 func _show_save_toast(text: String) -> void:
 	var toast: NinePatchRect = ITEMSBOX_SCENE.instantiate()
+	UI.frame(toast)
 	toast.size = Vector2(80, 26)
 	toast.position = Vector2(80, 10)
 	var lbl := Label.new()
 	lbl.text = text
-	lbl.label_settings = _label_setting
+	UI.type_label(lbl, 10, UI.LIGHT)
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	lbl.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -173,32 +170,31 @@ func _retry_battle() -> void:
 func _build_confirm_dialog() -> void:
 	_confirm_dialog = ITEMSBOX_SCENE.instantiate()
 	_confirm_dialog.name = "ReturnToTitleDialog"
-	_confirm_dialog.size = Vector2(140, 52)
-	_confirm_dialog.position = Vector2(50, 54)
+	UI.frame(_confirm_dialog, UI.PANEL, UI.BRASS)
+	UI.place(_confirm_dialog, 24, 48, 192, 64)
 
 	var lbl_prompt := Label.new()
 	lbl_prompt.text = "返回开始界面？"
-	lbl_prompt.label_settings = _label_setting
+	UI.type_label(lbl_prompt, 10, UI.LIGHT)
+	lbl_prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	lbl_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	lbl_prompt.position = Vector2(0, 8)
-	lbl_prompt.size = Vector2(140, 16)
+	UI.place(lbl_prompt, 8, 5, 176, 30)
 	_confirm_dialog.add_child(lbl_prompt)
 
 	var hbox := HBoxContainer.new()
-	hbox.position = Vector2(0, 28)
-	hbox.size = Vector2(140, 16)
+	UI.place(hbox, 0, 39, 192, 16)
 	hbox.alignment = BoxContainer.ALIGNMENT_CENTER
 	hbox.add_theme_constant_override("separation", 24)
 	_confirm_dialog.add_child(hbox)
 
 	_confirm_btn_yes = Label.new()
 	_confirm_btn_yes.text = "确定"
-	_confirm_btn_yes.label_settings = _label_setting
+	UI.type_label(_confirm_btn_yes)
 	hbox.add_child(_confirm_btn_yes)
 
 	_confirm_btn_no = Label.new()
 	_confirm_btn_no.text = "取消"
-	_confirm_btn_no.label_settings = _label_setting
+	UI.type_label(_confirm_btn_no)
 	hbox.add_child(_confirm_btn_no)
 
 	_confirm_cursor = CURSOR_HAND_SCENE.instantiate()
@@ -207,8 +203,8 @@ func _build_confirm_dialog() -> void:
 	_canvas_layer.add_child(_confirm_dialog)
 
 
-const CONFIRM_CURSOR_X: Array[float] = [24.0, 66.0]
-const CONFIRM_CURSOR_Y: float = 28.0
+const CONFIRM_CURSOR_X: Array[float] = [44.0, 88.0]
+const CONFIRM_CURSOR_Y: float = 39.0
 
 
 func _update_confirm_cursor() -> void:
@@ -217,7 +213,9 @@ func _update_confirm_cursor() -> void:
 	var target := _confirm_btn_yes if _confirm_index == 0 else _confirm_btn_no
 	var cursor_x: float = CONFIRM_CURSOR_X[_confirm_index]
 	if target != null and target.position.x > 0:
-		cursor_x = target.position.x - 16.0
+		cursor_x = target.position.x - 20.0
+	_confirm_btn_yes.label_settings.font_color = UI.LIGHT if _confirm_index == 0 else UI.PAPER
+	_confirm_btn_no.label_settings.font_color = UI.LIGHT if _confirm_index == 1 else UI.PAPER
 	_confirm_cursor.position = Vector2(cursor_x, CONFIRM_CURSOR_Y)
 
 

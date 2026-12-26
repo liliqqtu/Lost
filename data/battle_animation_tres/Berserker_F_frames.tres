@@ -1,49 +1,48 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://bn64jjjfwifhe"]
 
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_000.png" id="1_axe_Axe_000_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_001.png" id="2_axe_Axe_001_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_002.png" id="3_axe_Axe_002_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_003.png" id="4_axe_Axe_003_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_004.png" id="5_axe_Axe_004_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_005.png" id="6_axe_Axe_005_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_006.png" id="7_axe_Axe_006_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_007.png" id="8_axe_Axe_007_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_008.png" id="9_axe_Axe_008_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_009.png" id="10_axe_Axe_009_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_010.png" id="11_axe_Axe_010_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_011.png" id="12_axe_Axe_011_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_012.png" id="13_axe_Axe_012_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_013.png" id="14_axe_Axe_013_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_014.png" id="15_axe_Axe_014_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_015.png" id="16_axe_Axe_015_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_016.png" id="17_axe_Axe_016_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_017.png" id="18_axe_Axe_017_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_018.png" id="19_axe_Axe_018_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_019.png" id="20_axe_Axe_019_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_020.png" id="21_axe_Axe_020_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_021.png" id="22_axe_Axe_021_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_022.png" id="23_axe_Axe_022_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_023.png" id="24_axe_Axe_023_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_024.png" id="25_axe_Axe_024_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_025.png" id="26_axe_Axe_025_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_026.png" id="27_axe_Axe_026_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_027.png" id="28_axe_Axe_027_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_028.png" id="29_axe_Axe_028_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_029.png" id="30_axe_Axe_029_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_030.png" id="31_axe_Axe_030_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_031.png" id="32_axe_Axe_031_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_032.png" id="33_axe_Axe_032_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_033.png" id="34_axe_Axe_033_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_034.png" id="35_axe_Axe_034_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_035.png" id="36_axe_Axe_035_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_036.png" id="37_axe_Axe_036_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_037.png" id="38_axe_Axe_037_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_038.png" id="39_axe_Axe_038_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_039.png" id="40_axe_Axe_039_png"]
+[ext_resource type="Texture2D" uid="uid://dp2lu77w16j7j" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_000.png" id="1_axe_Axe_000_png"]
+[ext_resource type="Texture2D" uid="uid://byn2dmfjbbc54" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_001.png" id="2_axe_Axe_001_png"]
+[ext_resource type="Texture2D" uid="uid://bxqyqbiupoy5t" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_002.png" id="3_axe_Axe_002_png"]
+[ext_resource type="Texture2D" uid="uid://hwsswqcxa8ll" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_003.png" id="4_axe_Axe_003_png"]
+[ext_resource type="Texture2D" uid="uid://dkyomywblh7xk" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_004.png" id="5_axe_Axe_004_png"]
+[ext_resource type="Texture2D" uid="uid://cvwir6ijyxhqm" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_005.png" id="6_axe_Axe_005_png"]
+[ext_resource type="Texture2D" uid="uid://b0wa8vnqipcao" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_006.png" id="7_axe_Axe_006_png"]
+[ext_resource type="Texture2D" uid="uid://cthl1bgxcj8k" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_007.png" id="8_axe_Axe_007_png"]
+[ext_resource type="Texture2D" uid="uid://ta1kk0q3t576" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_008.png" id="9_axe_Axe_008_png"]
+[ext_resource type="Texture2D" uid="uid://wxjauun57sis" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_009.png" id="10_axe_Axe_009_png"]
+[ext_resource type="Texture2D" uid="uid://cewg527rql4vi" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_010.png" id="11_axe_Axe_010_png"]
+[ext_resource type="Texture2D" uid="uid://dc4glhiggdcj0" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_011.png" id="12_axe_Axe_011_png"]
+[ext_resource type="Texture2D" uid="uid://chaufgc0dunq0" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_012.png" id="13_axe_Axe_012_png"]
+[ext_resource type="Texture2D" uid="uid://b406r2dqi65st" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_013.png" id="14_axe_Axe_013_png"]
+[ext_resource type="Texture2D" uid="uid://cuns7ydr2p1po" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_014.png" id="15_axe_Axe_014_png"]
+[ext_resource type="Texture2D" uid="uid://xdspi8hkfhpo" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_015.png" id="16_axe_Axe_015_png"]
+[ext_resource type="Texture2D" uid="uid://60fbw1xitjwl" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_016.png" id="17_axe_Axe_016_png"]
+[ext_resource type="Texture2D" uid="uid://bq4mx81a5o10p" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_017.png" id="18_axe_Axe_017_png"]
+[ext_resource type="Texture2D" uid="uid://bfj83wf63j24c" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_018.png" id="19_axe_Axe_018_png"]
+[ext_resource type="Texture2D" uid="uid://k4ayot5k6loo" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_019.png" id="20_axe_Axe_019_png"]
+[ext_resource type="Texture2D" uid="uid://bmyq4ouqm4ypq" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_020.png" id="21_axe_Axe_020_png"]
+[ext_resource type="Texture2D" uid="uid://dhwglkhdnj6ww" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_021.png" id="22_axe_Axe_021_png"]
+[ext_resource type="Texture2D" uid="uid://byann5al4im58" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_022.png" id="23_axe_Axe_022_png"]
+[ext_resource type="Texture2D" uid="uid://ddux1rl7j7pu6" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_023.png" id="24_axe_Axe_023_png"]
+[ext_resource type="Texture2D" uid="uid://crbrm10e05wac" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_024.png" id="25_axe_Axe_024_png"]
+[ext_resource type="Texture2D" uid="uid://bw4nodrownncc" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_025.png" id="26_axe_Axe_025_png"]
+[ext_resource type="Texture2D" uid="uid://xywnjr5ng8l7" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_026.png" id="27_axe_Axe_026_png"]
+[ext_resource type="Texture2D" uid="uid://c361vbe62gbk7" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_027.png" id="28_axe_Axe_027_png"]
+[ext_resource type="Texture2D" uid="uid://b3h1bm3wewfrc" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_028.png" id="29_axe_Axe_028_png"]
+[ext_resource type="Texture2D" uid="uid://568ql3o553au" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_029.png" id="30_axe_Axe_029_png"]
+[ext_resource type="Texture2D" uid="uid://cv2la83ky4umc" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_030.png" id="31_axe_Axe_030_png"]
+[ext_resource type="Texture2D" uid="uid://cd42af0n0os6u" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_031.png" id="32_axe_Axe_031_png"]
+[ext_resource type="Texture2D" uid="uid://cmd2wea2o070x" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_032.png" id="33_axe_Axe_032_png"]
+[ext_resource type="Texture2D" uid="uid://cnl2s8xnbeacj" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_033.png" id="34_axe_Axe_033_png"]
+[ext_resource type="Texture2D" uid="uid://bgdak1thvl10u" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_034.png" id="35_axe_Axe_034_png"]
+[ext_resource type="Texture2D" uid="uid://cb4sbxp47k86h" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_035.png" id="36_axe_Axe_035_png"]
+[ext_resource type="Texture2D" uid="uid://lhe2n36sstp2" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_036.png" id="37_axe_Axe_036_png"]
+[ext_resource type="Texture2D" uid="uid://dpdkcvgpl6yn" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_037.png" id="38_axe_Axe_037_png"]
+[ext_resource type="Texture2D" uid="uid://bl4yogux35fa4" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_038.png" id="39_axe_Axe_038_png"]
+[ext_resource type="Texture2D" uid="uid://c5fn0skgemren" path="res://assets/battle_animations/Berserker-Base[F]/Axe/Axe_039.png" id="40_axe_Axe_039_png"]
 
 [resource]
-animations = [
-{
+animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_axe_Axe_000_png")
@@ -81,11 +80,10 @@ animations = [
 "duration": 6.0,
 "texture": ExtResource("1_axe_Axe_000_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"axe",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_axe_Axe_000_png")
@@ -219,29 +217,10 @@ animations = [
 "duration": 6.0,
 "texture": ExtResource("1_axe_Axe_000_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"axe_crit",
 "speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_axe_Axe_000_png")
-}],
-"loop": false,
-"name": &"axe_ranged",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_axe_Axe_000_png")
-}],
-"loop": false,
-"name": &"axe_ranged_crit",
-"speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_axe_Axe_000_png")
@@ -258,20 +237,18 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("35_axe_Axe_034_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"axe_dodge",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_axe_Axe_000_png")
 }],
-"loop": true,
+"loop": 1,
 "name": &"axe_idle",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_axe_Axe_000_png")
@@ -309,11 +286,39 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("1_axe_Axe_000_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"axe_miss",
 "speed": 60.0
-}
-]
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_axe_Axe_000_png")
+}],
+"loop": 0,
+"name": &"axe_ranged",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_axe_Axe_000_png")
+}],
+"loop": 0,
+"name": &"axe_ranged_crit",
+"speed": 60.0
+}]
 metadata/battle_animation_version = 1
-metadata/battle_animation_aliases = {"axe_critical": "axe_crit", "axe_stand": "axe_idle", "axe_mode_11": "axe_idle", "axe_idle_ranged": "axe_idle", "axe_dodge_ranged": "axe_dodge"}
-metadata/battle_animation_impacts = {"axe": 0.13333333333333333, "axe_crit": 1.1, "axe_ranged": 0.016666666666666666, "axe_ranged_crit": 0.016666666666666666, "axe_idle": 0.016666666666666666, "axe_miss": 0.13333333333333333}
+metadata/battle_animation_aliases = {
+"axe_critical": "axe_crit",
+"axe_dodge_ranged": "axe_dodge",
+"axe_idle_ranged": "axe_idle",
+"axe_mode_11": "axe_idle",
+"axe_stand": "axe_idle"
+}
+metadata/battle_animation_impacts = {
+"axe": 0.13333333333333333,
+"axe_crit": 1.1,
+"axe_idle": 0.01666666666666666,
+"axe_miss": 0.13333333333333333,
+"axe_ranged": 0.01666666666666666,
+"axe_ranged_crit": 0.01666666666666666
+}

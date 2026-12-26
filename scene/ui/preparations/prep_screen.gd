@@ -10,11 +10,11 @@ enum Screen { MAIN, UNIT_SELECT, ITEM_HUB, SUPPORTS, MAP_SUB }
 enum Overlay { NONE, UNIT_INFO, TRADE, CONVOY, SHOP, TALK, PROMO_SELECT, PROMO_CEREMONY, START_CONFIRM }
 
 const MENU_ITEMS := [
-	{"label": "人物选择", "info": "决定本关出击的同伴\n并查看人员状态"},
-	{"label": "物品整理", "info": "整理人物所持物品、交换\n存取运输队或购买基础装备"},
-	{"label": "支援关系", "info": "查看同伴间的支援等级\n与回顾已解锁的支援对话"},
+	{"label": "人物选择", "info": "选择出击同伴\n按 R 查看属性与成长率"},
+	{"label": "物品整理", "info": "交换、使用或寄存物品\n也可前往武器店补给"},
+	{"label": "支援关系", "info": "查看同伴的支援等级\n回顾已解锁的支援对话"},
 	{"label": "进入地图", "info": "查看地图与敌军信息\n调整我方出击位置或保存"},
-	{"label": "记录", "info": "保存当前战前整备进度\n下次读取将直接进入战前准备"},
+	{"label": "记录", "info": "保存当前编队和物品\n下次从战前准备继续"},
 ]
 
 var capture_input := true
@@ -31,7 +31,7 @@ var _pending_promo_item: Item
 var _main_labels: Array[Label] = []
 
 @onready var _backdrop: Control = $Root/Backdrop
-@onready var _backdrop_strip: Control = $Root/Backdrop/Strip
+var _style := PrepUIStyle.new()
 @onready var _main_panel: Control = $Root/MainMenu
 @onready var _main_chapter_no: Label = $Root/MainMenu/ChapterNoTag/ChapterNoLabel
 @onready var _main_chapter_sub: Label = $Root/MainMenu/BannerTab/ChapterSubLabel
@@ -70,7 +70,7 @@ func _init() -> void:
 
 func _ready() -> void:
 	visible = false
-	PrepUIStyle.play_backdrop_scroll(self, _backdrop_strip)
+	_style.setup($Root)
 	for child in _main_items_box.get_children():
 		var lbl := child as Label
 		if lbl != null:
@@ -166,9 +166,10 @@ func _enter_screen(target: int) -> void:
 func _refresh_main() -> void:
 	for i in _main_labels.size():
 		PrepUIStyle.set_label_color(_main_labels[i], PrepUIStyle.COLOR_GOLD if i == _main_index else PrepUIStyle.COLOR_TEXT)
-	_main_highlight.position = Vector2(14, 12 + _main_index * 15)
-	_main_cursor.position = Vector2(2, 10 + _main_index * 15)
+	_main_highlight.position = Vector2(15, 10 + _main_index * 15)
+	_main_cursor.position = Vector2(1, 8 + _main_index * 15)
 	_main_info_label.text = MENU_ITEMS[_main_index]["info"]
+	_style.refresh(_roster_service)
 
 
 func _unhandled_input(event: InputEvent) -> void:

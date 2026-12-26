@@ -32,7 +32,7 @@ Godot 图形模式运行 `res://tests/valley/crossing.tscn`，在 `--` 后传入
 
 ## 第一阶段 · 独立布景
 
-在 Godot 4.7 中打开 `res://tests/valley/valley_preview.tscn`，按 F6。运行时直接加载 `terrain.res`，无需安装 Blender。
+在 Godot 4.8 中打开 `res://tests/valley/valley_preview.tscn`，按 F6。运行时直接加载 `terrain.res`，无需安装 Blender。
 
 | 按键 | 效果 |
 | --- | --- |
@@ -56,7 +56,7 @@ Godot 图形模式运行 `res://tests/valley/crossing.tscn`，在 `--` 后传入
 在项目根目录运行 PowerShell。检查时确认有六行 VALLEY PASS 且无脚本错误。截图输出到 `tests/.runtime_saves/valley/`。
 
 ```powershell
-$godot = 'E:/Godot/Godot_v4.7-stable_mono_win64/Godot_v4.7-stable_mono_win64_console.exe'
+$godot = 'E:/Godot/Godot_v4.8-stable_win64/Godot_v4.8-stable_win64_console.exe'
 $scene = 'res://tests/valley/valley_preview.tscn'
 & $godot --path . --fixed-fps 60 --audio-driver Dummy $scene -- --valley-check
 & $godot --path . --fixed-fps 60 --resolution 960x640 $scene -- --valley-capture

@@ -1,16 +1,16 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dr1yfy1akmuax"]
 
-[ext_resource type="PackedScene" path="res://scene/character/unit.tscn" id="1_unit"]
-[ext_resource type="Script" path="res://scene/character/units/player_team/adaella/adaella.gd" id="2_adaella"]
-[ext_resource type="Resource" path="res://data/class_data/adaella.tres" id="3_class"]
-[ext_resource type="SpriteFrames" path="res://data/map_sprite_frames/story_adaella.tres" id="4_map"]
+[ext_resource type="PackedScene" uid="uid://cx0lkcbo2loqh" path="res://scene/character/unit.tscn" id="1_unit"]
+[ext_resource type="Script" uid="uid://mpfwrwol17cm" path="res://scene/character/units/player_team/adaella/adaella.gd" id="2_adaella"]
+[ext_resource type="Resource" uid="uid://dcpneeye34xlq" path="res://data/class_data/adaella.tres" id="3_class"]
+[ext_resource type="SpriteFrames" uid="uid://8d3fjievte1n" path="res://data/map_sprite_frames/story_adaella.tres" id="4_map"]
 [ext_resource type="SpriteFrames" path="res://data/battle_animation_tres/Pegasus_Knight_F_frames.tres" id="5_battle"]
-[ext_resource type="Script" path="res://scripts/item.gd" id="6_item"]
+[ext_resource type="Script" uid="uid://ki2tfb5awnwe" path="res://scripts/item.gd" id="6_item"]
 [ext_resource type="Resource" path="res://data/items/fe8/iron_lance.tres" id="7_weapon"]
 [ext_resource type="Resource" path="res://data/items/fe8/javelin.tres" id="8_jav"]
-[ext_resource type="Resource" path="res://data/items/fe8/vulnerary.tres" id="9_heal"]
+[ext_resource type="Resource" uid="uid://d1dvhals2hcah" path="res://data/items/fe8/vulnerary.tres" id="9_heal"]
 
-[node name="Adaella" instance=ExtResource("1_unit")]
+[node name="Adaella" unique_id=1803735191 instance=ExtResource("1_unit")]
 script = ExtResource("2_adaella")
 unit_name = "阿黛拉"
 unit_id = &"adaella"
@@ -34,10 +34,10 @@ weapon_xp = {
 }
 battle_frames = ExtResource("5_battle")
 
-[node name="MapSprite2D" parent="." index="0"]
+[node name="MapSprite2D" parent="." index="0" unique_id=1848687586]
 sprite_frames = ExtResource("4_map")
 
-[node name="hp" type="ProgressBar" parent="." index="1"]
+[node name="hp" type="ProgressBar" parent="." index="1" unique_id=1754544201]
 custom_maximum_size = Vector2(-1, 2)
 offset_top = 14.0
 offset_right = 16.0

@@ -1,44 +1,44 @@
-[gd_scene format=3]
+[gd_scene format=4 uid="uid://bypfhbhbmgift"]
 
-[ext_resource type="Script" path="res://scene/level/story_chapter.gd" id="1"]
-[ext_resource type="TileSet" path="res://data/terrain/chapter_11_tileset.tres" id="2"]
-[ext_resource type="PackedScene" path="res://scene/ui/camera.tscn" id="cam"]
-[ext_resource type="PackedScene" path="res://scene/ui/cursor.tscn" id="cursor"]
-[ext_resource type="Texture2D" path="res://assets/graphics/UI/maphighlight.png" id="highlight"]
-[ext_resource type="PackedScene" path="res://scene/character/units/enemy/general_m.tscn" id="sync_general_m"]
-[ext_resource type="Resource" path="res://data/class_data/story_boss_11.tres" id="sync_story_boss_11"]
-[ext_resource type="Resource" path="res://data/items/fe8/short_spear.tres" id="sync_short_spear"]
-[ext_resource type="Resource" path="res://data/items/fe8/steel_axe.tres" id="sync_steel_axe"]
+[ext_resource type="Script" uid="uid://u0qm2xsnblob" path="res://scene/level/story_chapter.gd" id="1"]
+[ext_resource type="TileSet" uid="uid://d277u5ah7dm7l" path="res://data/terrain/chapter_11_tileset.tres" id="2"]
+[ext_resource type="PackedScene" uid="uid://bfrx3eeqe2vcs" path="res://scene/ui/camera.tscn" id="cam"]
+[ext_resource type="PackedScene" uid="uid://d2kohdrb8xqeu" path="res://scene/ui/cursor.tscn" id="cursor"]
+[ext_resource type="Texture2D" uid="uid://c5n5wawfxq0xr" path="res://assets/graphics/UI/maphighlight.png" id="highlight"]
+[ext_resource type="PackedScene" uid="uid://dr1yfy1akmuax" path="res://scene/character/units/player_team/adaella/adaella.tscn" id="sync_adaella"]
+[ext_resource type="PackedScene" uid="uid://cohamnaf1mpl4" path="res://scene/character/units/enemy/archer_m.tscn" id="sync_archer_m"]
 [ext_resource type="Resource" path="res://data/items/fe8/blue_gem.tres" id="sync_blue_gem"]
-[ext_resource type="Script" path="res://scripts/item.gd" id="sync_item"]
-[ext_resource type="PackedScene" path="res://scene/character/units/enemy/soldier_m.tscn" id="sync_soldier_m"]
-[ext_resource type="Resource" path="res://data/items/fe8/steel_lance.tres" id="sync_steel_lance"]
-[ext_resource type="PackedScene" path="res://scene/character/units/enemy/archer_m.tscn" id="sync_archer_m"]
-[ext_resource type="Resource" path="res://data/items/fe8/steel_bow.tres" id="sync_steel_bow"]
-[ext_resource type="PackedScene" path="res://scene/character/units/enemy/knight_m.tscn" id="sync_knight_m"]
+[ext_resource type="PackedScene" uid="uid://304fsoglp4f2" path="res://scene/character/units/player_team/cade/cade.tscn" id="sync_cade"]
+[ext_resource type="PackedScene" uid="uid://dbkmfdl7jvhkd" path="res://scene/character/units/enemy/cavalier_m.tscn" id="sync_cavalier_m"]
 [ext_resource type="Resource" uid="uid://eo5cyyieql2i" path="res://data/items/fe8/chest_key.tres" id="sync_chest_key"]
-[ext_resource type="PackedScene" path="res://scene/character/units/enemy/fighter_m.tscn" id="sync_fighter_m"]
-[ext_resource type="Resource" path="res://data/items/fe8/hand_axe.tres" id="sync_hand_axe"]
-[ext_resource type="PackedScene" path="res://scene/character/units/enemy/mercenary_m.tscn" id="sync_mercenary_m"]
-[ext_resource type="Resource" path="res://data/items/fe8/steel_sword.tres" id="sync_steel_sword"]
 [ext_resource type="Resource" path="res://data/items/fe8/door_key.tres" id="sync_door_key"]
-[ext_resource type="PackedScene" path="res://scene/character/units/enemy/mage_m.tscn" id="sync_mage_m"]
-[ext_resource type="Resource" path="res://data/items/fe8/elfire.tres" id="sync_elfire"]
-[ext_resource type="PackedScene" path="res://scene/character/units/enemy/cavalier_m.tscn" id="sync_cavalier_m"]
-[ext_resource type="Resource" path="res://data/items/fe8/longbow.tres" id="sync_longbow"]
-[ext_resource type="PackedScene" path="res://scene/character/units/enemy/wyvern_rider_m.tscn" id="sync_wyvern_rider_m"]
-[ext_resource type="PackedScene" uid="uid://cxj0kcl55613h" path="res://scene/character/units/player_team/te/te.tscn" id="sync_te"]
-[ext_resource type="PackedScene" path="res://scene/character/units/player_team/miko/miko.tscn" id="sync_miko"]
-[ext_resource type="PackedScene" path="res://scene/character/units/player_team/cade/cade.tscn" id="sync_cade"]
-[ext_resource type="PackedScene" uid="uid://bf6qs4f42l1db" path="res://scene/character/units/player_team/isar/isar.tscn" id="sync_isar"]
-[ext_resource type="PackedScene" uid="uid://hs5ycs8p88vu" path="res://scene/character/units/player_team/vera/vera.tscn" id="sync_vera"]
-[ext_resource type="PackedScene" uid="uid://cpppxvkyv26hm" path="res://scene/character/units/player_team/reyn/reyn.tscn" id="sync_reyn"]
 [ext_resource type="PackedScene" uid="uid://crl7115wcw0yi" path="res://scene/character/units/player_team/elaine/elaine.tscn" id="sync_elaine"]
-[ext_resource type="PackedScene" path="res://scene/character/units/player_team/adaella/adaella.tscn" id="sync_adaella"]
-[ext_resource type="PackedScene" path="res://scene/character/units/npc/villager.tscn" id="sync_villager"]
-[ext_resource type="Resource" path="res://data/class_data/quartermaster.tres" id="sync_quartermaster"]
-[ext_resource type="Resource" path="res://data/class_data/story_carter.tres" id="sync_story_carter"]
+[ext_resource type="Resource" path="res://data/items/fe8/elfire.tres" id="sync_elfire"]
+[ext_resource type="PackedScene" uid="uid://46oesb7h475c" path="res://scene/character/units/enemy/fighter_m.tscn" id="sync_fighter_m"]
+[ext_resource type="PackedScene" uid="uid://87qoqendsj6s" path="res://scene/character/units/enemy/general_m.tscn" id="sync_general_m"]
+[ext_resource type="Resource" path="res://data/items/fe8/hand_axe.tres" id="sync_hand_axe"]
 [ext_resource type="Resource" path="res://data/items/fe8/iron_lance.tres" id="sync_iron_lance"]
+[ext_resource type="PackedScene" uid="uid://bf6qs4f42l1db" path="res://scene/character/units/player_team/isar/isar.tscn" id="sync_isar"]
+[ext_resource type="Script" uid="uid://ki2tfb5awnwe" path="res://scripts/item.gd" id="sync_item"]
+[ext_resource type="PackedScene" uid="uid://df3yov0dluy70" path="res://scene/character/units/enemy/knight_m.tscn" id="sync_knight_m"]
+[ext_resource type="Resource" path="res://data/items/fe8/longbow.tres" id="sync_longbow"]
+[ext_resource type="PackedScene" uid="uid://bxubvovodq0nb" path="res://scene/character/units/enemy/mage_m.tscn" id="sync_mage_m"]
+[ext_resource type="PackedScene" uid="uid://cyti0qnxisn7h" path="res://scene/character/units/enemy/mercenary_m.tscn" id="sync_mercenary_m"]
+[ext_resource type="PackedScene" uid="uid://cmjj06afvumjj" path="res://scene/character/units/player_team/miko/miko.tscn" id="sync_miko"]
+[ext_resource type="Resource" uid="uid://dyis60w8gmt55" path="res://data/class_data/quartermaster.tres" id="sync_quartermaster"]
+[ext_resource type="PackedScene" uid="uid://cpppxvkyv26hm" path="res://scene/character/units/player_team/reyn/reyn.tscn" id="sync_reyn"]
+[ext_resource type="Resource" path="res://data/items/fe8/short_spear.tres" id="sync_short_spear"]
+[ext_resource type="PackedScene" uid="uid://cbggt24vhv3qj" path="res://scene/character/units/enemy/soldier_m.tscn" id="sync_soldier_m"]
+[ext_resource type="Resource" path="res://data/items/fe8/steel_axe.tres" id="sync_steel_axe"]
+[ext_resource type="Resource" path="res://data/items/fe8/steel_bow.tres" id="sync_steel_bow"]
+[ext_resource type="Resource" path="res://data/items/fe8/steel_lance.tres" id="sync_steel_lance"]
+[ext_resource type="Resource" path="res://data/items/fe8/steel_sword.tres" id="sync_steel_sword"]
+[ext_resource type="Resource" uid="uid://djydesh0w15nk" path="res://data/class_data/story_boss_11.tres" id="sync_story_boss_11"]
+[ext_resource type="Resource" uid="uid://desvi0ppupwdj" path="res://data/class_data/story_carter.tres" id="sync_story_carter"]
+[ext_resource type="PackedScene" uid="uid://cxj0kcl55613h" path="res://scene/character/units/player_team/te/te.tscn" id="sync_te"]
+[ext_resource type="PackedScene" uid="uid://hs5ycs8p88vu" path="res://scene/character/units/player_team/vera/vera.tscn" id="sync_vera"]
+[ext_resource type="PackedScene" uid="uid://cmvqjrxoqwvql" path="res://scene/character/units/npc/villager.tscn" id="sync_villager"]
+[ext_resource type="PackedScene" uid="uid://cgb7mhd3pr2ee" path="res://scene/character/units/enemy/wyvern_rider_m.tscn" id="sync_wyvern_rider_m"]
 
 [sub_resource type="TileSetAtlasSource" id="HighlightAtlas"]
 texture = ExtResource("highlight")
@@ -49,24 +49,24 @@ texture = ExtResource("highlight")
 [sub_resource type="TileSet" id="HighlightTileset"]
 sources/0 = SubResource("HighlightAtlas")
 
-[node name="Level11" type="Node2D"]
+[node name="Level11" type="Node2D" unique_id=574364293]
 script = ExtResource("1")
 chapter = 11
 
-[node name="Camera" parent="." instance=ExtResource("cam")]
+[node name="Camera" parent="." unique_id=2141135606 instance=ExtResource("cam")]
 
-[node name="TileMapLayer" type="TileMapLayer" parent="."]
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1862951945]
 tile_map_data = PackedByteArray("AAAAAAAAAAACAAYAAAABAAAAAAACAAYAAAACAAAAAAACAAYAAAADAAAAAAACAAYAAAAEAAAAAAACAAIAAAAFAAAAAAACAAMAAAAGAAAAAAARAAoAAAAHAAAAAAARAAoAAAAIAAAAAAARAAoAAAAJAAAAAAARAAoAAAAKAAAAAAARAAoAAAALAAAAAAAHAAIAAAAMAAAAAAACAAIAAAANAAAAAAARAAoAAAAOAAAAAAARAAoAAAAPAAAAAAARAAoAAAAQAAAAAAARAAoAAAARAAAAAAARAAoAAAASAAAAAAAGAAIAAAATAAAAAAACAAYAAAAUAAAAAAACAAYAAAAVAAAAAAACAAYAAAAWAAAAAAACAAYAAAAXAAAAAAACAAYAAAAAAAEAAAAAAAcAAAABAAEAAAAAAAcAAAACAAEAAAAAAAcAAAADAAEAAAAGAAIAAAAEAAEAAAAHAAIAAAAFAAEAAAACAAIAAAAGAAEAAAARAAoAAAAHAAEAAAARAAoAAAAIAAEAAAARAAoAAAAJAAEAAAARAAoAAAAKAAEAAAARAAoAAAALAAEAAAARAAoAAAAMAAEAAAARAAoAAAANAAEAAAARAAoAAAAOAAEAAAARAAoAAAAPAAEAAAARAAoAAAAQAAEAAAARAAoAAAARAAEAAAARAAoAAAASAAEAAAACAAMAAAATAAEAAAAGAAIAAAAUAAEAAAAHAAIAAAAVAAEAAAAAAAcAAAAWAAEAAAAAAAcAAAAXAAEAAAAAAAcAAAAAAAIAAAADAAYAAAABAAIAAAADAAYAAAACAAIAAAACAAIAAAADAAIAAAACAAMAAAAEAAIAAAAGAAIAAAAFAAIAAAAHAAIAAAAGAAIAAAARAAoAAAAHAAIAAAACAAMAAAAIAAIAAAAGAAIAAAAJAAIAAAAHAAIAAAAKAAIAAAACAAIAAAALAAIAAAACAAMAAAAMAAIAAAAGAAIAAAANAAIAAAAHAAIAAAAOAAIAAAACAAIAAAAPAAIAAAACAAMAAAAQAAIAAAAGAAIAAAARAAIAAAARAAoAAAASAAIAAAACAAIAAAATAAIAAAACAAMAAAAUAAIAAAAGAAIAAAAVAAIAAAADAAYAAAAWAAIAAAADAAYAAAAXAAIAAAADAAYAAAAAAAMAAAACAAMAAAABAAMAAAACAAYAAAACAAMAAAAHAAIAAAADAAMAAAACAAIAAAAEAAMAAAACAAMAAAAFAAMAAAAGAAIAAAAGAAMAAAARAAoAAAAHAAMAAAACAAIAAAAIAAMAAAACAAMAAAAJAAMAAAACAAYAAAAKAAMAAAACAAYAAAALAAMAAAACAAIAAAAMAAMAAAACAAMAAAANAAMAAAAGAAIAAAAOAAMAAAAHAAIAAAAPAAMAAAACAAIAAAAQAAMAAAACAAMAAAARAAMAAAARAAoAAAASAAMAAAAHAAIAAAATAAMAAAACAAIAAAAUAAMAAAACAAMAAAAVAAMAAAAGAAIAAAAWAAMAAAACAAYAAAAXAAMAAAACAAYAAAAAAAQAAAACAAIAAAABAAQAAAAAAAcAAAACAAQAAAAGAAIAAAADAAQAAAAHAAIAAAAEAAQAAAACAAIAAAAFAAQAAAACAAMAAAAGAAQAAAARAAoAAAAHAAQAAAAHAAIAAAAIAAQAAAACAAIAAAAJAAQAAAAAAAcAAAAKAAQAAAAAAAcAAAALAAQAAAAHAAIAAAAMAAQAAAACAAIAAAANAAQAAAACAAMAAAAOAAQAAAAGAAIAAAAPAAQAAAAHAAIAAAAQAAQAAAACAAIAAAARAAQAAAARAAoAAAASAAQAAAAGAAIAAAATAAQAAAAHAAIAAAAUAAQAAAACAAIAAAAVAAQAAAACAAMAAAAWAAQAAAAGAAIAAAAXAAQAAAAAAAcAAAAAAAUAAAAKAA0AAAABAAUAAAABABMAAAACAAUAAAAAABMAAAADAAUAAAABABMAAAAEAAUAAAAAABMAAAAFAAUAAAAQAA8AAAAGAAUAAAAKAA0AAAAHAAUAAAABABMAAAAIAAUAAAAAABMAAAAJAAUAAAABABMAAAAKAAUAAAAAABMAAAALAAUAAAABABMAAAAMAAUAAAAAABMAAAANAAUAAAABABMAAAAOAAUAAAAAABMAAAAPAAUAAAABABMAAAAQAAUAAAAAABMAAAARAAUAAAAIAA0AAAASAAUAAAAAAA0AAAATAAUAAAABABMAAAAUAAUAAAAAABMAAAAVAAUAAAABABMAAAAWAAUAAAAAABMAAAAXAAUAAAAIAA0AAAAAAAYAAAALAA4AAAABAAYAAAATABgAAAACAAYAAAASABgAAAADAAYAAAASABgAAAAEAAYAAAASABgAAAAFAAYAAAASABYAAAAGAAYAAAALAA4AAAAHAAYAAAASABYAAAAIAAYAAAASABYAAAAJAAYAAAASABYAAAAKAAYAAAASABYAAAALAAYAAAASABYAAAAMAAYAAAASABYAAAANAAYAAAASABYAAAAOAAYAAAASABYAAAAPAAYAAAASABYAAAAQAAYAAAASABYAAAARAAYAAAALAA4AAAASAAYAAAASABYAAAATAAYAAAAPABYAAAAUAAYAAAASABYAAAAVAAYAAAASABYAAAAWAAYAAAASABYAAAAXAAYAAAAMAA4AAAAAAAcAAAALAA4AAAABAAcAAAAQABgAAAACAAcAAAARABgAAAADAAcAAAARABgAAAAEAAcAAAARABgAAAAFAAcAAAARABYAAAAGAAcAAAALAA4AAAAHAAcAAAAQABYAAAAIAAcAAAARABYAAAAJAAcAAAAPABYAAAAKAAcAAAARABYAAAALAAcAAAARABYAAAAMAAcAAAARABYAAAANAAcAAAARABYAAAAOAAcAAAARABYAAAAPAAcAAAARABYAAAAQAAcAAAARABYAAAARAAcAAAALAA4AAAASAAcAAAAQABYAAAATAAcAAAARABYAAAAUAAcAAAAPABYAAAAVAAcAAAARABYAAAAWAAcAAAARABYAAAAXAAcAAAAMAA4AAAAAAAgAAAALAA4AAAABAAgAAAAQABgAAAACAAgAAAAcABwAAAADAAgAAAARABgAAAAEAAgAAAARABgAAAAFAAgAAAARABYAAAAGAAgAAAALAA4AAAAHAAgAAAAQABYAAAAIAAgAAAARABYAAAAJAAgAAAARABYAAAAKAAgAAAARABYAAAALAAgAAAARABYAAAAMAAgAAAARABYAAAANAAgAAAARABYAAAAOAAgAAAARABYAAAAPAAgAAAARABYAAAAQAAgAAAARABYAAAARAAgAAAALAA4AAAASAAgAAAAQABYAAAATAAgAAAARABYAAAAUAAgAAAARABYAAAAVAAgAAAARABYAAAAWAAgAAAARABYAAAAXAAgAAAAMAA4AAAAAAAkAAAALAA4AAAABAAkAAAAQABgAAAACAAkAAAARABgAAAADAAkAAAARABgAAAAEAAkAAAARABgAAAAFAAkAAAARABYAAAAGAAkAAAAAABMAAAAHAAkAAAAQABYAAAAIAAkAAAARABYAAAAJAAkAAAAPABYAAAAKAAkAAAARABYAAAALAAkAAAARABYAAAAMAAkAAAARABYAAAANAAkAAAARABYAAAAOAAkAAAARABYAAAAPAAkAAAARABYAAAAQAAkAAAARABYAAAARAAkAAAALAA4AAAASAAkAAAAQABYAAAATAAkAAAARABYAAAAUAAkAAAAPABYAAAAVAAkAAAARABYAAAAWAAkAAAARABYAAAAXAAkAAAAMAA4AAAAAAAoAAAALAA4AAAABAAoAAAAQABgAAAACAAoAAAARABgAAAADAAoAAAARABgAAAAEAAoAAAARABgAAAAFAAoAAAARABYAAAAGAAoAAAAEAA4AAAAHAAoAAAARABYAAAAIAAoAAAARABYAAAAJAAoAAAARABYAAAAKAAoAAAARABYAAAALAAoAAAARABYAAAAMAAoAAAARABYAAAANAAoAAAARABYAAAAOAAoAAAARABYAAAAPAAoAAAARABYAAAAQAAoAAAARABYAAAARAAoAAAALAA4AAAASAAoAAAAQABYAAAATAAoAAAARABYAAAAUAAoAAAARABYAAAAVAAoAAAARABYAAAAWAAoAAAARABYAAAAXAAoAAAAMAA4AAAAAAAsAAAALAA4AAAABAAsAAAAQABYAAAACAAsAAAARABYAAAADAAsAAAAMAA4AAAAEAAsAAAAAABMAAAAFAAsAAAABABMAAAAGAAsAAAAAABMAAAAHAAsAAAAQABYAAAAIAAsAAAARABYAAAAJAAsAAAALAA4AAAAKAAsAAAAQABYAAAALAAsAAAARABYAAAAMAAsAAAARABYAAAANAAsAAAARABYAAAAOAAsAAAARABYAAAAPAAsAAAARABYAAAAQAAsAAAARABYAAAARAAsAAAABABMAAAASAAsAAAAAABMAAAATAAsAAAAQABYAAAAUAAsAAAAAABMAAAAVAAsAAAABABMAAAAWAAsAAAAAABMAAAAXAAsAAAAIAA0AAAAAAAwAAAALAA4AAAABAAwAAAAQABYAAAACAAwAAAARABYAAAADAAwAAAABABMAAAAEAAwAAAASABYAAAAFAAwAAAASABYAAAAGAAwAAAASABYAAAAHAAwAAAARABYAAAAIAAwAAAARABYAAAAJAAwAAAALAA4AAAAKAAwAAAAQABYAAAALAAwAAAARABYAAAAMAAwAAAARABYAAAANAAwAAAARABYAAAAOAAwAAAARABYAAAAPAAwAAAARABYAAAAQAAwAAAARABYAAAARAAwAAAASABYAAAASAAwAAAASABYAAAATAAwAAAARABYAAAAUAAwAAAASABYAAAAVAAwAAAASABYAAAAWAAwAAAASABYAAAAXAAwAAAAMAA4AAAAAAA0AAAALAA4AAAABAA0AAAAQABYAAAACAA0AAAARABYAAAADAA0AAAASABYAAAAEAA0AAAARABYAAAAFAA0AAAALAA4AAAAGAA0AAAAQABYAAAAHAA0AAAARABYAAAAIAA0AAAARABYAAAAJAA0AAAABABMAAAAKAA0AAAAQABYAAAALAA0AAAARABYAAAAMAA0AAAARABYAAAANAA0AAAAPABYAAAAOAA0AAAARABYAAAAPAA0AAAARABYAAAAQAA0AAAARABYAAAARAA0AAAARABYAAAASAA0AAAARABYAAAATAA0AAAARABYAAAAUAA0AAAARABYAAAAVAA0AAAARABYAAAAWAA0AAAARABYAAAAXAA0AAAAMAA4AAAAAAA4AAAALAA4AAAABAA4AAAAQABYAAAACAA4AAAARABYAAAADAA4AAAARABYAAAAEAA4AAAARABYAAAAFAA4AAAABABMAAAAGAA4AAAAQABYAAAAHAA4AAAARABYAAAAIAA4AAAARABYAAAAJAA4AAAASABYAAAAKAA4AAAARABYAAAALAA4AAAARABYAAAAMAA4AAAARABYAAAANAA4AAAARABYAAAAOAA4AAAARABYAAAAPAA4AAAARABYAAAAQAA4AAAARABYAAAARAA4AAAARABYAAAASAA4AAAARABYAAAATAA4AAAARABYAAAAUAA4AAAARABYAAAAVAA4AAAARABYAAAAWAA4AAAARABYAAAAXAA4AAAAMAA4AAAAAAA8AAAALAA4AAAABAA8AAAAQABYAAAACAA8AAAARABYAAAADAA8AAAARABYAAAAEAA8AAAARABYAAAAFAA8AAAASABYAAAAGAA8AAAARABYAAAAHAA8AAAARABYAAAAIAA8AAAARABYAAAAJAA8AAAALAA4AAAAKAA8AAAAQABYAAAALAA8AAAARABYAAAAMAA8AAAARABYAAAANAA8AAAARABYAAAAOAA8AAAARABYAAAAPAA8AAAARABYAAAAQAA8AAAARABYAAAARAA8AAAARABYAAAASAA8AAAARABYAAAATAA8AAAARABYAAAAUAA8AAAARABYAAAAVAA8AAAARABYAAAAWAA8AAAARABYAAAAXAA8AAAAMAA4AAAAAABAAAAALAA4AAAABABAAAAAQABYAAAACABAAAAARABYAAAADABAAAAARABYAAAAEABAAAAAPABYAAAAFABAAAAARABYAAAAGABAAAAARABYAAAAHABAAAAARABYAAAAIABAAAAARABYAAAAJABAAAAALAA4AAAAKABAAAAAQABYAAAALABAAAAARABYAAAAMABAAAAARABYAAAANABAAAAARABYAAAAOABAAAAARABYAAAAPABAAAAARABYAAAAQABAAAAARABYAAAARABAAAAARABYAAAASABAAAAAPABYAAAATABAAAAARABYAAAAUABAAAAARABYAAAAVABAAAAARABYAAAAWABAAAAARABYAAAAXABAAAAAMAA4AAAAAABEAAAALAA4AAAABABEAAAAQABYAAAACABEAAAARABYAAAADABEAAAARABYAAAAEABEAAAARABYAAAAFABEAAAARABYAAAAGABEAAAARABYAAAAHABEAAAARABYAAAAIABEAAAARABYAAAAJABEAAAABABMAAAAKABEAAAAQABYAAAALABEAAAARABYAAAAMABEAAAARABYAAAANABEAAAARABYAAAAOABEAAAARABYAAAAPABEAAAARABYAAAAQABEAAAARABYAAAARABEAAAARABYAAAASABEAAAARABYAAAATABEAAAARABYAAAAUABEAAAARABYAAAAVABEAAAARABYAAAAWABEAAAARABYAAAAXABEAAAAMAA4AAAAAABIAAAAAABcAAAABABIAAAABABcAAAACABIAAAAAABcAAAADABIAAAABABcAAAAEABIAAAAAABcAAAAFABIAAAABABcAAAAGABIAAAAAABcAAAAHABIAAAABABcAAAAIABIAAAAAABcAAAAJABIAAAASABYAAAAKABIAAAARABYAAAALABIAAAARABYAAAAMABIAAAARABYAAAANABIAAAABABcAAAAOABIAAAAAABcAAAAPABIAAAABABcAAAAQABIAAAAAABcAAAARABIAAAABABcAAAASABIAAAAAABcAAAATABIAAAABABcAAAAUABIAAAAAABcAAAAVABIAAAABABcAAAAWABIAAAAAABcAAAAXABIAAAABABcAAAAAABMAAAAAAAcAAAABABMAAAAAAAcAAAACABMAAAAAAAcAAAADABMAAAAAAAcAAAAEABMAAAAAAAcAAAAFABMAAAAAAAcAAAAGABMAAAAAAAcAAAAHABMAAAAAAAcAAAAIABMAAAAAAAcAAAAJABMAAAARAAoAAAAKABMAAAARAAoAAAALABMAAAARAAoAAAAMABMAAAARAAoAAAANABMAAAAAAAcAAAAOABMAAAAAAAcAAAAPABMAAAAAAAcAAAAQABMAAAAAAAcAAAARABMAAAAAAAcAAAASABMAAAAAAAcAAAATABMAAAAAAAcAAAAUABMAAAAAAAcAAAAVABMAAAAAAAcAAAAWABMAAAAAAAcAAAAXABMAAAAAAAcAAAA=")
 tile_set = ExtResource("2")
 
-[node name="HighLightMapLayer" type="TileMapLayer" parent="."]
+[node name="HighLightMapLayer" type="TileMapLayer" parent="." unique_id=1787162461]
 tile_set = SubResource("HighlightTileset")
 
-[node name="Units" type="Node2D" parent="."]
+[node name="Units" type="Node2D" parent="." unique_id=1363064500]
 
-[node name="Enemy" type="Node2D" parent="Units"]
+[node name="Enemy" type="Node2D" parent="Units" unique_id=406386919]
 
-[node name="Chief" parent="Units/Enemy" instance=ExtResource("sync_general_m")]
+[node name="Chief" parent="Units/Enemy" unique_id=510811762 instance=ExtResource("sync_general_m")]
 position = Vector2(192, 64)
 unit_name = "押解队长"
 unit_id = &"chief"
@@ -74,28 +74,28 @@ info = "看守冷杉堡外院并封锁坡口归路的重甲队长。"
 is_boss = true
 class_data = ExtResource("sync_story_boss_11")
 lv = 6
+move = 0
 max_hp = 48
 hp = 48
 str = 16
-mag = 0
 skl = 12
 spd = 9
 def_h = 16
 res = 8
 luk = 5
-move = 0
 con = 14
 inventory = Array[ExtResource("sync_item")]([ExtResource("sync_short_spear"), ExtResource("sync_steel_axe"), ExtResource("sync_blue_gem")])
 current_weapon = ExtResource("sync_short_spear")
+drop_last_item = true
 rank_lance = 2
 rank_axe = 0
 weapon_xp = {
-1: 71, 2: 1
+1: 71,
+2: 1
 }
-drop_last_item = true
 ai_mode = 1
 
-[node name="OldGuardA" parent="Units/Enemy" instance=ExtResource("sync_soldier_m")]
+[node name="OldGuardA" parent="Units/Enemy" unique_id=852124973 instance=ExtResource("sync_soldier_m")]
 position = Vector2(304, 96)
 unit_name = "旧班哨兵"
 unit_id = &"old_guard_a"
@@ -103,14 +103,10 @@ lv = 10
 max_hp = 28
 hp = 28
 str = 10
-mag = 0
 skl = 10
 spd = 9
 def_h = 8
-res = 2
 luk = 3
-move = 5
-con = 8
 inventory = Array[ExtResource("sync_item")]([ExtResource("sync_steel_lance")])
 current_weapon = ExtResource("sync_steel_lance")
 rank_lance = 1
@@ -119,7 +115,7 @@ weapon_xp = {
 }
 ai_mode = 1
 
-[node name="OldGuardB" parent="Units/Enemy" instance=ExtResource("sync_archer_m")]
+[node name="OldGuardB" parent="Units/Enemy" unique_id=753029368 instance=ExtResource("sync_archer_m")]
 position = Vector2(336, 112)
 unit_name = "旧班哨兵"
 unit_id = &"old_guard_b"
@@ -127,14 +123,10 @@ lv = 10
 max_hp = 27
 hp = 27
 str = 9
-mag = 0
 skl = 11
 spd = 10
 def_h = 6
-res = 2
 luk = 3
-move = 5
-con = 7
 inventory = Array[ExtResource("sync_item")]([ExtResource("sync_steel_bow")])
 current_weapon = ExtResource("sync_steel_bow")
 rank_bow = 1
@@ -143,86 +135,66 @@ weapon_xp = {
 }
 ai_mode = 1
 
-[node name="WardKnight" parent="Units/Enemy" instance=ExtResource("sync_knight_m")]
+[node name="WardKnight" parent="Units/Enemy" unique_id=1008354503 instance=ExtResource("sync_knight_m")]
 position = Vector2(64, 240)
-unit_name = "重甲骑士"
 unit_id = &"ward_knight"
 lv = 10
 max_hp = 32
 hp = 32
 str = 11
-mag = 0
 skl = 9
 spd = 4
 def_h = 14
-res = 2
 luk = 3
-move = 4
-con = 13
 inventory = Array[ExtResource("sync_item")]([ExtResource("sync_steel_lance"), ExtResource("sync_chest_key")])
 current_weapon = ExtResource("sync_steel_lance")
+drop_last_item = true
 rank_lance = 1
 weapon_xp = {
 1: 31
 }
-drop_last_item = true
 ai_mode = 2
-ai_alert_range = 4
 
-[node name="VaultGuard" parent="Units/Enemy" instance=ExtResource("sync_fighter_m")]
+[node name="VaultGuard" parent="Units/Enemy" unique_id=127316616 instance=ExtResource("sync_fighter_m")]
 position = Vector2(48, 144)
-unit_name = "战士"
 unit_id = &"vault_guard"
 lv = 11
 max_hp = 34
 hp = 34
 str = 13
-mag = 0
 skl = 10
 spd = 9
 def_h = 7
-res = 2
 luk = 3
-move = 5
-con = 11
 inventory = Array[ExtResource("sync_item")]([ExtResource("sync_steel_axe"), ExtResource("sync_hand_axe")])
 current_weapon = ExtResource("sync_steel_axe")
-rank_axe = 0
 weapon_xp = {
 2: 1
 }
 ai_mode = 2
-ai_alert_range = 4
 
-[node name="ShedMercenary" parent="Units/Enemy" instance=ExtResource("sync_mercenary_m")]
+[node name="ShedMercenary" parent="Units/Enemy" unique_id=642046455 instance=ExtResource("sync_mercenary_m")]
 position = Vector2(304, 224)
-unit_name = "佣兵"
 unit_id = &"shed_mercenary"
 lv = 11
 max_hp = 30
 hp = 30
 str = 9
-mag = 0
 skl = 13
 spd = 14
 def_h = 8
-res = 2
 luk = 5
-move = 5
-con = 9
 inventory = Array[ExtResource("sync_item")]([ExtResource("sync_steel_sword"), ExtResource("sync_door_key")])
 current_weapon = ExtResource("sync_steel_sword")
+drop_last_item = true
 rank_sword = 1
 weapon_xp = {
 0: 31
 }
-drop_last_item = true
 ai_mode = 2
-ai_alert_range = 4
 
-[node name="HallMage" parent="Units/Enemy" instance=ExtResource("sync_mage_m")]
+[node name="HallMage" parent="Units/Enemy" unique_id=1204989740 instance=ExtResource("sync_mage_m")]
 position = Vector2(208, 160)
-unit_name = "魔道士"
 unit_id = &"hall_mage"
 lv = 11
 max_hp = 26
@@ -234,7 +206,6 @@ spd = 11
 def_h = 3
 res = 10
 luk = 4
-move = 5
 con = 5
 inventory = Array[ExtResource("sync_item")]([ExtResource("sync_elfire")])
 current_weapon = ExtResource("sync_elfire")
@@ -243,23 +214,19 @@ weapon_xp = {
 4: 71
 }
 ai_mode = 2
-ai_alert_range = 4
 
-[node name="HallCav" parent="Units/Enemy" instance=ExtResource("sync_cavalier_m")]
+[node name="HallCav" parent="Units/Enemy" unique_id=346024487 instance=ExtResource("sync_cavalier_m")]
 position = Vector2(240, 128)
-unit_name = "轻骑士"
 unit_id = &"hall_cav"
 lv = 11
 max_hp = 31
 hp = 31
 str = 11
-mag = 0
 skl = 10
 spd = 12
 def_h = 9
 res = 4
 luk = 5
-move = 7
 con = 9
 inventory = Array[ExtResource("sync_item")]([ExtResource("sync_steel_lance")])
 current_weapon = ExtResource("sync_steel_lance")
@@ -268,24 +235,18 @@ weapon_xp = {
 1: 31
 }
 ai_mode = 2
-ai_alert_range = 4
 
-[node name="WestGateArcher" parent="Units/Enemy" instance=ExtResource("sync_archer_m")]
+[node name="WestGateArcher" parent="Units/Enemy" unique_id=1431641639 instance=ExtResource("sync_archer_m")]
 position = Vector2(80, 112)
-unit_name = "弓箭手"
 unit_id = &"west_gate_archer"
 lv = 10
 max_hp = 27
 hp = 27
 str = 9
-mag = 0
 skl = 11
 spd = 10
 def_h = 6
-res = 2
 luk = 3
-move = 5
-con = 7
 inventory = Array[ExtResource("sync_item")]([ExtResource("sync_longbow")])
 current_weapon = ExtResource("sync_longbow")
 rank_bow = 1
@@ -294,22 +255,16 @@ weapon_xp = {
 }
 ai_mode = 1
 
-[node name="HallKnight" parent="Units/Enemy" instance=ExtResource("sync_knight_m")]
+[node name="HallKnight" parent="Units/Enemy" unique_id=244598330 instance=ExtResource("sync_knight_m")]
 position = Vector2(160, 144)
-unit_name = "重甲骑士"
 unit_id = &"hall_knight"
 lv = 11
 max_hp = 34
 hp = 34
 str = 12
-mag = 0
 skl = 10
-spd = 5
 def_h = 15
-res = 2
 luk = 3
-move = 4
-con = 13
 inventory = Array[ExtResource("sync_item")]([ExtResource("sync_short_spear")])
 current_weapon = ExtResource("sync_short_spear")
 rank_lance = 2
@@ -317,23 +272,19 @@ weapon_xp = {
 1: 71
 }
 ai_mode = 2
-ai_alert_range = 4
 
-[node name="CourtWyvern" parent="Units/Enemy" instance=ExtResource("sync_wyvern_rider_m")]
+[node name="CourtWyvern" parent="Units/Enemy" unique_id=1696489374 instance=ExtResource("sync_wyvern_rider_m")]
 position = Vector2(256, 32)
-unit_name = "龙骑士"
 unit_id = &"court_wyvern"
 lv = 11
 max_hp = 35
 hp = 35
 str = 13
-mag = 0
 skl = 10
 spd = 10
 def_h = 12
 res = 3
 luk = 3
-move = 7
 con = 10
 inventory = Array[ExtResource("sync_item")]([ExtResource("sync_steel_lance")])
 current_weapon = ExtResource("sync_steel_lance")
@@ -344,69 +295,66 @@ weapon_xp = {
 ai_mode = 2
 ai_alert_range = 5
 
-[node name="Te" parent="Units" instance=ExtResource("sync_te")]
+[node name="Te" parent="Units" unique_id=992118965 instance=ExtResource("sync_te")]
 position = Vector2(192, 272)
 
-[node name="Miko" parent="Units" instance=ExtResource("sync_miko")]
+[node name="Miko" parent="Units" unique_id=1643154504 instance=ExtResource("sync_miko")]
 position = Vector2(176, 272)
 
-[node name="Cade" parent="Units" instance=ExtResource("sync_cade")]
+[node name="Cade" parent="Units" unique_id=1726303534 instance=ExtResource("sync_cade")]
 position = Vector2(208, 272)
 
-[node name="Isar" parent="Units" instance=ExtResource("sync_isar")]
+[node name="Isar" parent="Units" unique_id=428432516 instance=ExtResource("sync_isar")]
 position = Vector2(176, 256)
 
-[node name="Vera" parent="Units" instance=ExtResource("sync_vera")]
+[node name="Vera" parent="Units" unique_id=1759471151 instance=ExtResource("sync_vera")]
 position = Vector2(208, 256)
 team = 0
 
-[node name="Reyn" parent="Units" instance=ExtResource("sync_reyn")]
+[node name="Reyn" parent="Units" unique_id=1400282991 instance=ExtResource("sync_reyn")]
 position = Vector2(192, 256)
 team = 0
 
-[node name="Elaine" parent="Units" instance=ExtResource("sync_elaine")]
+[node name="Elaine" parent="Units" unique_id=1404365558 instance=ExtResource("sync_elaine")]
 position = Vector2(224, 272)
 
-[node name="Adaella" parent="Units" instance=ExtResource("sync_adaella")]
+[node name="Adaella" parent="Units" unique_id=1062649832 instance=ExtResource("sync_adaella")]
 position = Vector2(240, 272)
 
-[node name="Quartermaster" parent="Units" instance=ExtResource("sync_villager")]
+[node name="Quartermaster" parent="Units" unique_id=700892414 instance=ExtResource("sync_villager")]
 position = Vector2(48, 208)
 unit_name = "军需官"
 unit_id = &"quartermaster"
 info = "当年替冷杉堡粮车盖印的军需官，随身收着对账存根。"
-team = 2
+class_data = ExtResource("sync_quartermaster")
 lv = 6
 max_hp = 26
 hp = 26
 def_h = 6
 res = 4
-move = 5
-class_data = ExtResource("sync_quartermaster")
 ai_mode = 1
 
-[node name="Carter" parent="Units" instance=ExtResource("sync_villager")]
+[node name="Carter" parent="Units" unique_id=1022725360 instance=ExtResource("sync_villager")]
 position = Vector2(336, 208)
 unit_name = "车夫"
 unit_id = &"carter"
 info = "经手冷杉堡粮车出入库签收的老车夫。"
-team = 2
+class_data = ExtResource("sync_story_carter")
 lv = 6
 max_hp = 26
 hp = 26
 def_h = 6
 res = 3
-move = 5
-class_data = ExtResource("sync_story_carter")
 ai_mode = 1
 
-[node name="Sergeant" parent="Units" instance=ExtResource("sync_knight_m")]
+[node name="Sergeant" parent="Units" unique_id=156983577 instance=ExtResource("sync_knight_m")]
 position = Vector2(304, 112)
 unit_name = "旧班军士"
 unit_id = &"sergeant"
 info = "认得凯德所携盾牌的堡门旧班军士，守在换班哨口内侧。"
 team = 2
 lv = 10
+move = 0
 max_hp = 34
 hp = 34
 str = 12
@@ -414,20 +362,18 @@ skl = 9
 spd = 6
 def_h = 14
 res = 4
-move = 0
 inventory = Array[ExtResource("sync_item")]([ExtResource("sync_iron_lance")])
 current_weapon = ExtResource("sync_iron_lance")
-rank_lance = 0
 weapon_xp = {
 1: 1
 }
 ai_mode = 1
 
-[node name="Cursor" parent="." instance=ExtResource("cursor")]
+[node name="Cursor" parent="." unique_id=995325056 instance=ExtResource("cursor")]
 position = Vector2(192, 272)
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=419512157]
 
-[node name="Phase Switch" type="TextureRect" parent="CanvasLayer"]
+[node name="Phase Switch" type="TextureRect" parent="CanvasLayer" unique_id=2054228284]
 visible = false
 mouse_filter = 2

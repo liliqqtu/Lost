@@ -1,34 +1,33 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://w70b58hjnv6h"]
 
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_000.png" id="1_refresh_Refresh_000_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_001.png" id="2_refresh_Refresh_001_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_002.png" id="3_refresh_Refresh_002_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_003.png" id="4_refresh_Refresh_003_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_004.png" id="5_refresh_Refresh_004_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_005.png" id="6_refresh_Refresh_005_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_006.png" id="7_refresh_Refresh_006_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_007.png" id="8_refresh_Refresh_007_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_008.png" id="9_refresh_Refresh_008_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_009.png" id="10_refresh_Refresh_009_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_010.png" id="11_refresh_Refresh_010_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_011.png" id="12_refresh_Refresh_011_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_012.png" id="13_refresh_Refresh_012_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_013.png" id="14_refresh_Refresh_013_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_014.png" id="15_refresh_Refresh_014_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_015.png" id="16_refresh_Refresh_015_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_016.png" id="17_refresh_Refresh_016_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_017.png" id="18_refresh_Refresh_017_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_018.png" id="19_refresh_Refresh_018_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_019.png" id="20_refresh_Refresh_019_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_020.png" id="21_refresh_Refresh_020_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_021.png" id="22_refresh_Refresh_021_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_022.png" id="23_refresh_Refresh_022_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_023.png" id="24_refresh_Refresh_023_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_024.png" id="25_refresh_Refresh_024_png"]
+[ext_resource type="Texture2D" uid="uid://b00hs1othmu8g" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_000.png" id="1_refresh_Refresh_000_png"]
+[ext_resource type="Texture2D" uid="uid://c4onne6rkeouw" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_001.png" id="2_refresh_Refresh_001_png"]
+[ext_resource type="Texture2D" uid="uid://2m7ybgmuyjve" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_002.png" id="3_refresh_Refresh_002_png"]
+[ext_resource type="Texture2D" uid="uid://dl47gtrpj73u2" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_003.png" id="4_refresh_Refresh_003_png"]
+[ext_resource type="Texture2D" uid="uid://dtbk0ygv4ddne" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_004.png" id="5_refresh_Refresh_004_png"]
+[ext_resource type="Texture2D" uid="uid://mtd3ibvvlqcg" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_005.png" id="6_refresh_Refresh_005_png"]
+[ext_resource type="Texture2D" uid="uid://cl7bu03n1fifn" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_006.png" id="7_refresh_Refresh_006_png"]
+[ext_resource type="Texture2D" uid="uid://t3gkdci0x7s3" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_007.png" id="8_refresh_Refresh_007_png"]
+[ext_resource type="Texture2D" uid="uid://dr8pj01031r4r" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_008.png" id="9_refresh_Refresh_008_png"]
+[ext_resource type="Texture2D" uid="uid://gb75cbcj0jne" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_009.png" id="10_refresh_Refresh_009_png"]
+[ext_resource type="Texture2D" uid="uid://qdi1frah32g8" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_010.png" id="11_refresh_Refresh_010_png"]
+[ext_resource type="Texture2D" uid="uid://c8bw1lwc6mefe" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_011.png" id="12_refresh_Refresh_011_png"]
+[ext_resource type="Texture2D" uid="uid://cmv17vtbdae16" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_012.png" id="13_refresh_Refresh_012_png"]
+[ext_resource type="Texture2D" uid="uid://bcyfqbrf8aoro" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_013.png" id="14_refresh_Refresh_013_png"]
+[ext_resource type="Texture2D" uid="uid://bcgcflttukhn8" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_014.png" id="15_refresh_Refresh_014_png"]
+[ext_resource type="Texture2D" uid="uid://c1fqjaqd8wf0u" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_015.png" id="16_refresh_Refresh_015_png"]
+[ext_resource type="Texture2D" uid="uid://cf7dqrab334dv" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_016.png" id="17_refresh_Refresh_016_png"]
+[ext_resource type="Texture2D" uid="uid://cs8qrwo4eeeq3" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_017.png" id="18_refresh_Refresh_017_png"]
+[ext_resource type="Texture2D" uid="uid://d8kxmmbmbhsl" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_018.png" id="19_refresh_Refresh_018_png"]
+[ext_resource type="Texture2D" uid="uid://bpalatuqw1rrw" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_019.png" id="20_refresh_Refresh_019_png"]
+[ext_resource type="Texture2D" uid="uid://osvw8lfb8nmv" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_020.png" id="21_refresh_Refresh_020_png"]
+[ext_resource type="Texture2D" uid="uid://ccfaqh1vnyrup" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_021.png" id="22_refresh_Refresh_021_png"]
+[ext_resource type="Texture2D" uid="uid://bkcutgk287bd4" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_022.png" id="23_refresh_Refresh_022_png"]
+[ext_resource type="Texture2D" uid="uid://xodaec1vmcju" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_023.png" id="24_refresh_Refresh_023_png"]
+[ext_resource type="Texture2D" uid="uid://ciks58e2v28lp" path="res://assets/battle_animations/Dancer-Base[F]/Refresh/Refresh_024.png" id="25_refresh_Refresh_024_png"]
 
 [resource]
-animations = [
-{
+animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_refresh_Refresh_000_png")
@@ -102,11 +101,10 @@ animations = [
 "duration": 40.0,
 "texture": ExtResource("23_refresh_Refresh_022_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"refresh",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_refresh_Refresh_000_png")
@@ -180,11 +178,10 @@ animations = [
 "duration": 40.0,
 "texture": ExtResource("23_refresh_Refresh_022_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"refresh_crit",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_refresh_Refresh_000_png")
@@ -201,38 +198,18 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("25_refresh_Refresh_024_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"refresh_dodge",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_refresh_Refresh_000_png")
 }],
-"loop": true,
+"loop": 1,
 "name": &"refresh_idle",
 "speed": 60.0
-},
-{
-"frames": [{
-"duration": 4.0,
-"texture": ExtResource("1_refresh_Refresh_000_png")
-}],
-"loop": false,
-"name": &"refresh_ranged",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 4.0,
-"texture": ExtResource("1_refresh_Refresh_000_png")
-}],
-"loop": false,
-"name": &"refresh_ranged_crit",
-"speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_refresh_Refresh_000_png")
@@ -306,11 +283,38 @@ animations = [
 "duration": 40.0,
 "texture": ExtResource("23_refresh_Refresh_022_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"refresh_miss",
 "speed": 60.0
-}
-]
+}, {
+"frames": [{
+"duration": 4.0,
+"texture": ExtResource("1_refresh_Refresh_000_png")
+}],
+"loop": 0,
+"name": &"refresh_ranged",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 4.0,
+"texture": ExtResource("1_refresh_Refresh_000_png")
+}],
+"loop": 0,
+"name": &"refresh_ranged_crit",
+"speed": 60.0
+}]
 metadata/battle_animation_version = 1
-metadata/battle_animation_aliases = {"refresh_stand": "refresh_idle", "refresh_mode_11": "refresh_idle", "refresh_mode_5": "refresh_ranged", "refresh_mode_6": "refresh_ranged_crit", "refresh_mode_8": "refresh_dodge", "refresh_mode_12": "refresh_miss", "refresh_idle_ranged": "refresh_idle", "dance": "refresh", "play": "refresh", "dance_dodge": "refresh_dodge", "refresh_dodge_ranged": "refresh_dodge"}
+metadata/battle_animation_aliases = {
+"dance": "refresh",
+"dance_dodge": "refresh_dodge",
+"play": "refresh",
+"refresh_dodge_ranged": "refresh_dodge",
+"refresh_idle_ranged": "refresh_idle",
+"refresh_mode_11": "refresh_idle",
+"refresh_mode_12": "refresh_miss",
+"refresh_mode_5": "refresh_ranged",
+"refresh_mode_6": "refresh_ranged_crit",
+"refresh_mode_8": "refresh_dodge",
+"refresh_stand": "refresh_idle"
+}
 metadata/battle_animation_impacts = {}

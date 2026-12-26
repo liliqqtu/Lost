@@ -1,11 +1,11 @@
 # 城堡外庭（`fort`）战斗背景模板
 
-`scene/battle/fort/` 存放正式打包的城堡外庭网格（`terrain.res`）与地表着色器（`fort.gdshader`），由 [stage_templates.gd](../../scene/battle/stage_templates.gd) 按目标格地形名（`要塞`、`城墙`）确定性选用，复用 `scene/battle/valley/valley_stage.tscn` 的舞台、天空和转场管线；`城堡`、`地板`、`柱子`、`宝座` 等仍属室内二维回退。
+`scene/battle/fort/` 存放正式打包的城堡外庭网格（`terrain.res`）与地表着色器（`fort.gdshader`），由 [stage_templates.gd](../../scene/battle/stage_templates.gd) 按目标格地形名（`要塞`、`城墙`）以及室外地图或城堡外露天广场的 `地板`/`柱子`/`楼梯` 确定性选用，复用 `scene/battle/valley/valley_stage.tscn` 的舞台、天空和转场管线；围合城堡内厅与神殿图集则分别由 `indoor` 与 `temple` 模板承担。
 
 ## 独立预览与自动校验
 
 ```powershell
-$godot = 'E:/Godot/Godot_v4.7-stable_mono_win64/Godot_v4.7-stable_mono_win64_console.exe'
+$godot = 'E:/Godot/Godot_v4.8-stable_win64/Godot_v4.8-stable_win64_console.exe'
 $scene = 'res://tests/fort/fort_preview.tscn'
 
 # 六组动作与城堡外庭资源路径校验
@@ -21,7 +21,7 @@ $scene = 'res://tests/fort/fort_preview.tscn'
 
 ```powershell
 $source = 'tests/fort/source'
-$godot = 'E:/Godot/Godot_v4.7-stable_mono_win64/Godot_v4.7-stable_mono_win64_console.exe'
+$godot = 'E:/Godot/Godot_v4.8-stable_win64/Godot_v4.8-stable_win64_console.exe'
 
 # 仅导出在 fort.blend 中调整后的模型（执行防穿墙与无遮挡检查）
 & 'E:/Blender/blender.exe' -b "$source/fort.blend" --python-exit-code 1 --python "$source/build_fort.py" -- --export-only

@@ -128,6 +128,12 @@ func _run() -> void:
 	AudioManager._last_se_sec.erase(exp_path)
 	await scene.show_exp(33, 38)
 	assert(AudioManager._last_se_sec.has(exp_path))
+	assert(scene.fx._exp_box.z_index > scene.magic_anim.z_index, "经验条图层应高于战斗特效节点")
+	var old_scale := Engine.time_scale
+	Engine.time_scale = 16.0
+	await scene.show_level_up(player, {"hp": 1})
+	Engine.time_scale = old_scale
+	assert(scene.fx._grade_up.z_index > scene.magic_anim.z_index and scene.fx._grade_up.z_index > 1, "升级面板图层应高于战斗角色与特效")
 	await scene.close()
 	assert(scene.visible == false)
 	print("收尾隐藏 OK")

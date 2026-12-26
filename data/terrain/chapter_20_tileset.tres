@@ -1,5 +1,6 @@
-[gd_resource type="TileSet" format=3]
-[ext_resource type="Texture2D" path="res://assets/graphics/Tilesets/FE6 - Snow - 66006768.png" id="tex0"]
+[gd_resource type="TileSet" format=3 uid="uid://yw2mppgeuv3v"]
+
+[ext_resource type="Texture2D" uid="uid://djkcrrpi4pxlg" path="res://assets/graphics/Tilesets/FE6 - Snow - 66006768.png" id="tex0"]
 
 [sub_resource type="TileSetAtlasSource" id="Atlas0"]
 texture = ExtResource("tex0")
@@ -224,7 +225,6 @@ texture = ExtResource("tex0")
 5:22/0/custom_data_1 = "wall"
 5:22/0/custom_data_2 = "snow_quarry_05_22"
 5:22/0/custom_data_5 = "禁止"
-5:22/0/custom_data_6 = false
 15:22/0 = 0
 15:22/0/custom_data_0 = "森林"
 15:22/0/custom_data_1 = "forest"
@@ -242,7 +242,6 @@ texture = ExtResource("tex0")
 10:23/0/custom_data_1 = "wall"
 10:23/0/custom_data_2 = "snow_quarry_10_23"
 10:23/0/custom_data_5 = "禁止"
-10:23/0/custom_data_6 = false
 15:23/0 = 0
 15:23/0/custom_data_0 = "森林"
 15:23/0/custom_data_1 = "forest"
@@ -254,19 +253,16 @@ texture = ExtResource("tex0")
 7:24/0/custom_data_1 = "wall"
 7:24/0/custom_data_2 = "snow_quarry_07_24"
 7:24/0/custom_data_5 = "禁止"
-7:24/0/custom_data_6 = false
 8:24/0 = 0
 8:24/0/custom_data_0 = "墙壁"
 8:24/0/custom_data_1 = "wall"
 8:24/0/custom_data_2 = "snow_quarry_08_24"
 8:24/0/custom_data_5 = "禁止"
-8:24/0/custom_data_6 = false
 9:24/0 = 0
 9:24/0/custom_data_0 = "墙壁"
 9:24/0/custom_data_1 = "wall"
 9:24/0/custom_data_2 = "snow_quarry_09_24"
 9:24/0/custom_data_5 = "禁止"
-9:24/0/custom_data_6 = false
 11:24/0 = 0
 11:24/0/custom_data_0 = "地板"
 11:24/0/custom_data_1 = "floor"
@@ -278,31 +274,26 @@ texture = ExtResource("tex0")
 12:24/0/custom_data_1 = "wall"
 12:24/0/custom_data_2 = "snow_quarry_12_24"
 12:24/0/custom_data_5 = "禁止"
-12:24/0/custom_data_6 = false
 14:24/0 = 0
 14:24/0/custom_data_0 = "墙壁"
 14:24/0/custom_data_1 = "wall"
 14:24/0/custom_data_2 = "snow_quarry_14_24"
 14:24/0/custom_data_5 = "禁止"
-14:24/0/custom_data_6 = false
 7:25/0 = 0
 7:25/0/custom_data_0 = "墙壁"
 7:25/0/custom_data_1 = "wall"
 7:25/0/custom_data_2 = "snow_quarry_07_25"
 7:25/0/custom_data_5 = "禁止"
-7:25/0/custom_data_6 = false
 8:25/0 = 0
 8:25/0/custom_data_0 = "墙壁"
 8:25/0/custom_data_1 = "wall"
 8:25/0/custom_data_2 = "snow_quarry_08_25"
 8:25/0/custom_data_5 = "禁止"
-8:25/0/custom_data_6 = false
 9:25/0 = 0
 9:25/0/custom_data_0 = "墙壁"
 9:25/0/custom_data_1 = "wall"
 9:25/0/custom_data_2 = "snow_quarry_09_25"
 9:25/0/custom_data_5 = "禁止"
-9:25/0/custom_data_6 = false
 
 [resource]
 custom_data_layer_0/name = "Name"

@@ -68,24 +68,25 @@ func await_template(template_id: String, tree: SceneTree, keep_going: Callable) 
 	return _collect_template(id, spec, true)
 
 
-## 以交锋方向为轴采样周边地形，按目标地形确定性切换模板并更新地貌参数。
+## 以交锋方向为轴采样周边地形，按目标地形、图集语境与围合度确定性切换模板并更新地貌参数。
 func compose(map: TileMapLayer, enemy_cell: Vector2i, hero_cell: Vector2i,
-		target_terrain := "", template_override := "") -> void:
+		target_terrain := "", template_override := "", target_cell: Vector2i = TEMPLATES.INVALID_CELL) -> void:
 	site = HABITAT.sample(map, enemy_cell, hero_cell)
 	var effective_terrain := target_terrain
+	var resolve_cell := target_cell if target_cell != TEMPLATES.INVALID_CELL else enemy_cell
 	if effective_terrain.is_empty() and map != null:
-		effective_terrain = Pathfinder.get_terrain_name(map, enemy_cell)
-	var indoor := TEMPLATES.is_indoor(effective_terrain)
+		effective_terrain = Pathfinder.get_terrain_name(map, resolve_cell)
+	var requested := template_override if not template_override.is_empty() else TEMPLATES.select_template(effective_terrain, map, resolve_cell)
+	var resolved := _apply_template(requested)
+	var indoor := resolved == "indoor" if not template_override.is_empty() else TEMPLATES.is_indoor(effective_terrain, map, resolve_cell)
 	site["indoor"] = indoor
 	site["terrain"] = effective_terrain
-	var requested := template_override if not template_override.is_empty() else TEMPLATES.select_template(effective_terrain)
-	var resolved := _apply_template(requested)
 	site["template"] = resolved
 	site["mesh_path"] = active_mesh_path
 	view.surface.set_shader_parameter("west", site.left)
 	view.surface.set_shader_parameter("east", site.right)
 	angle = float(int(site.seed) % 101 - 50) * 0.0013
-	view.visible = not indoor
+	view.visible = true
 
 
 ## 由俯视轨道落到第一阶段的侧视构图。俯角与相机高度联动，战场原点保持在屏幕中线附近。

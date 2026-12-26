@@ -1,113 +1,112 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://2q4lt4af5np4"]
 
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_000.png" id="1_axe_Axe_000_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_001.png" id="2_axe_Axe_001_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_002.png" id="3_axe_Axe_002_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_003.png" id="4_axe_Axe_003_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_004.png" id="5_axe_Axe_004_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_005.png" id="6_axe_Axe_005_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_006.png" id="7_axe_Axe_006_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_007.png" id="8_axe_Axe_007_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_008.png" id="9_axe_Axe_008_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_009.png" id="10_axe_Axe_009_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_010.png" id="11_axe_Axe_010_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_011.png" id="12_axe_Axe_011_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_012.png" id="13_axe_Axe_012_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_013.png" id="14_axe_Axe_013_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_014.png" id="15_axe_Axe_014_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_015.png" id="16_axe_Axe_015_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_016.png" id="17_axe_Axe_016_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_017.png" id="18_axe_Axe_017_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_018.png" id="19_axe_Axe_018_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_019.png" id="20_axe_Axe_019_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_020.png" id="21_axe_Axe_020_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_021.png" id="22_axe_Axe_021_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_022.png" id="23_axe_Axe_022_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_023.png" id="24_axe_Axe_023_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_024.png" id="25_axe_Axe_024_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_025.png" id="26_axe_Axe_025_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_026.png" id="27_axe_Axe_026_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_027.png" id="28_axe_Axe_027_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_028.png" id="29_axe_Axe_028_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_029.png" id="30_axe_Axe_029_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_030.png" id="31_axe_Axe_030_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_031.png" id="32_axe_Axe_031_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_032.png" id="33_axe_Axe_032_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_033.png" id="34_axe_Axe_033_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_034.png" id="35_axe_Axe_034_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_035.png" id="36_axe_Axe_035_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_036.png" id="37_axe_Axe_036_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_037.png" id="38_axe_Axe_037_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_038.png" id="39_axe_Axe_038_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_039.png" id="40_axe_Axe_039_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_040.png" id="41_axe_Axe_040_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_041.png" id="42_axe_Axe_041_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_042.png" id="43_axe_Axe_042_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_043.png" id="44_axe_Axe_043_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_044.png" id="45_axe_Axe_044_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_045.png" id="46_axe_Axe_045_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_046.png" id="47_axe_Axe_046_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_047.png" id="48_axe_Axe_047_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_048.png" id="49_axe_Axe_048_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_049.png" id="50_axe_Axe_049_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_050.png" id="51_axe_Axe_050_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_051.png" id="52_axe_Axe_051_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_052.png" id="53_axe_Axe_052_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_053.png" id="54_axe_Axe_053_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_054.png" id="55_axe_Axe_054_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_055.png" id="56_axe_Axe_055_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_056.png" id="57_axe_Axe_056_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_057.png" id="58_axe_Axe_057_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_058.png" id="59_axe_Axe_058_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_059.png" id="60_axe_Axe_059_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_060.png" id="61_axe_Axe_060_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_061.png" id="62_axe_Axe_061_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_062.png" id="63_axe_Axe_062_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_063.png" id="64_axe_Axe_063_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_064.png" id="65_axe_Axe_064_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_065.png" id="66_axe_Axe_065_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_066.png" id="67_axe_Axe_066_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_067.png" id="68_axe_Axe_067_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_068.png" id="69_axe_Axe_068_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_069.png" id="70_axe_Axe_069_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_070.png" id="71_axe_Axe_070_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_000.png" id="72_bow_Bow_000_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_001.png" id="73_bow_Bow_001_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_002.png" id="74_bow_Bow_002_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_003.png" id="75_bow_Bow_003_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_004.png" id="76_bow_Bow_004_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_005.png" id="77_bow_Bow_005_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_006.png" id="78_bow_Bow_006_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_007.png" id="79_bow_Bow_007_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_008.png" id="80_bow_Bow_008_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_009.png" id="81_bow_Bow_009_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_010.png" id="82_bow_Bow_010_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_011.png" id="83_bow_Bow_011_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_012.png" id="84_bow_Bow_012_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_013.png" id="85_bow_Bow_013_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_014.png" id="86_bow_Bow_014_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_015.png" id="87_bow_Bow_015_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_016.png" id="88_bow_Bow_016_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_017.png" id="89_bow_Bow_017_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_018.png" id="90_bow_Bow_018_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_019.png" id="91_bow_Bow_019_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_020.png" id="92_bow_Bow_020_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_021.png" id="93_bow_Bow_021_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_022.png" id="94_bow_Bow_022_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_023.png" id="95_bow_Bow_023_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_024.png" id="96_bow_Bow_024_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_025.png" id="97_bow_Bow_025_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_026.png" id="98_bow_Bow_026_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_027.png" id="99_bow_Bow_027_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_028.png" id="100_bow_Bow_028_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_029.png" id="101_bow_Bow_029_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_030.png" id="102_bow_Bow_030_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_031.png" id="103_bow_Bow_031_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_032.png" id="104_bow_Bow_032_png"]
+[ext_resource type="Texture2D" uid="uid://cyjtwk2331sgt" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_000.png" id="1_axe_Axe_000_png"]
+[ext_resource type="Texture2D" uid="uid://c4klnvoe3ayh1" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_001.png" id="2_axe_Axe_001_png"]
+[ext_resource type="Texture2D" uid="uid://rt7pofc72477" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_002.png" id="3_axe_Axe_002_png"]
+[ext_resource type="Texture2D" uid="uid://dd0vcusjjs8ju" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_003.png" id="4_axe_Axe_003_png"]
+[ext_resource type="Texture2D" uid="uid://bxc5s63h4yd5f" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_004.png" id="5_axe_Axe_004_png"]
+[ext_resource type="Texture2D" uid="uid://bjgiacm7uulyq" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_005.png" id="6_axe_Axe_005_png"]
+[ext_resource type="Texture2D" uid="uid://da3n12oc8bsyb" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_006.png" id="7_axe_Axe_006_png"]
+[ext_resource type="Texture2D" uid="uid://bfv88a1uyb755" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_007.png" id="8_axe_Axe_007_png"]
+[ext_resource type="Texture2D" uid="uid://bg8cj16mjyxg0" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_008.png" id="9_axe_Axe_008_png"]
+[ext_resource type="Texture2D" uid="uid://ci7h65xcb43ha" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_009.png" id="10_axe_Axe_009_png"]
+[ext_resource type="Texture2D" uid="uid://i28m5tfbpeqh" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_010.png" id="11_axe_Axe_010_png"]
+[ext_resource type="Texture2D" uid="uid://blt0tu6ujrjxv" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_011.png" id="12_axe_Axe_011_png"]
+[ext_resource type="Texture2D" uid="uid://dsjx3omsr6glk" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_012.png" id="13_axe_Axe_012_png"]
+[ext_resource type="Texture2D" uid="uid://dfwv7timlbnu" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_013.png" id="14_axe_Axe_013_png"]
+[ext_resource type="Texture2D" uid="uid://d0jctivl0s3xe" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_014.png" id="15_axe_Axe_014_png"]
+[ext_resource type="Texture2D" uid="uid://c1uqh7ngas1px" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_015.png" id="16_axe_Axe_015_png"]
+[ext_resource type="Texture2D" uid="uid://doc52dc21g8of" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_016.png" id="17_axe_Axe_016_png"]
+[ext_resource type="Texture2D" uid="uid://c5m8j2acop4do" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_017.png" id="18_axe_Axe_017_png"]
+[ext_resource type="Texture2D" uid="uid://cesn4gdflda5t" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_018.png" id="19_axe_Axe_018_png"]
+[ext_resource type="Texture2D" uid="uid://ym35tbjfhkk" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_019.png" id="20_axe_Axe_019_png"]
+[ext_resource type="Texture2D" uid="uid://bsoglx41vfodh" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_020.png" id="21_axe_Axe_020_png"]
+[ext_resource type="Texture2D" uid="uid://da31arleixwwi" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_021.png" id="22_axe_Axe_021_png"]
+[ext_resource type="Texture2D" uid="uid://dmq535nhifmuw" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_022.png" id="23_axe_Axe_022_png"]
+[ext_resource type="Texture2D" uid="uid://ekhydnpafyph" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_023.png" id="24_axe_Axe_023_png"]
+[ext_resource type="Texture2D" uid="uid://dxc5iljt7qcpf" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_024.png" id="25_axe_Axe_024_png"]
+[ext_resource type="Texture2D" uid="uid://wowl2f07hrqi" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_025.png" id="26_axe_Axe_025_png"]
+[ext_resource type="Texture2D" uid="uid://dphqs4wskpjl8" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_026.png" id="27_axe_Axe_026_png"]
+[ext_resource type="Texture2D" uid="uid://qf6lmflqufdf" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_027.png" id="28_axe_Axe_027_png"]
+[ext_resource type="Texture2D" uid="uid://cxwcs1hn4wsd3" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_028.png" id="29_axe_Axe_028_png"]
+[ext_resource type="Texture2D" uid="uid://v5ewabr1uurb" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_029.png" id="30_axe_Axe_029_png"]
+[ext_resource type="Texture2D" uid="uid://uwltwq5gxeu8" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_030.png" id="31_axe_Axe_030_png"]
+[ext_resource type="Texture2D" uid="uid://b1ehep8j1ol8l" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_031.png" id="32_axe_Axe_031_png"]
+[ext_resource type="Texture2D" uid="uid://disefaht8n4gy" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_032.png" id="33_axe_Axe_032_png"]
+[ext_resource type="Texture2D" uid="uid://bo08sdud7n5rt" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_033.png" id="34_axe_Axe_033_png"]
+[ext_resource type="Texture2D" uid="uid://bgv3iavmata6a" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_034.png" id="35_axe_Axe_034_png"]
+[ext_resource type="Texture2D" uid="uid://dj1fk6ijp2du4" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_035.png" id="36_axe_Axe_035_png"]
+[ext_resource type="Texture2D" uid="uid://28lfrslnim5a" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_036.png" id="37_axe_Axe_036_png"]
+[ext_resource type="Texture2D" uid="uid://cw0fpxd6a1t0e" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_037.png" id="38_axe_Axe_037_png"]
+[ext_resource type="Texture2D" uid="uid://cown0bn0dp33d" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_038.png" id="39_axe_Axe_038_png"]
+[ext_resource type="Texture2D" uid="uid://cbn36fkss884p" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_039.png" id="40_axe_Axe_039_png"]
+[ext_resource type="Texture2D" uid="uid://hik8p3e15btc" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_040.png" id="41_axe_Axe_040_png"]
+[ext_resource type="Texture2D" uid="uid://04pr4mjxvlup" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_041.png" id="42_axe_Axe_041_png"]
+[ext_resource type="Texture2D" uid="uid://cuwv4nqvqr8xv" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_042.png" id="43_axe_Axe_042_png"]
+[ext_resource type="Texture2D" uid="uid://bs7xxc6d8hb3i" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_043.png" id="44_axe_Axe_043_png"]
+[ext_resource type="Texture2D" uid="uid://chbv61fqkw8ba" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_044.png" id="45_axe_Axe_044_png"]
+[ext_resource type="Texture2D" uid="uid://b1rbka00tklh2" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_045.png" id="46_axe_Axe_045_png"]
+[ext_resource type="Texture2D" uid="uid://boxxebq6qdick" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_046.png" id="47_axe_Axe_046_png"]
+[ext_resource type="Texture2D" uid="uid://c1svbj052auwt" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_047.png" id="48_axe_Axe_047_png"]
+[ext_resource type="Texture2D" uid="uid://cmtgbe3t1fkqd" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_048.png" id="49_axe_Axe_048_png"]
+[ext_resource type="Texture2D" uid="uid://cls5mu7jxppv8" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_049.png" id="50_axe_Axe_049_png"]
+[ext_resource type="Texture2D" uid="uid://ssvtuikn2jjj" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_050.png" id="51_axe_Axe_050_png"]
+[ext_resource type="Texture2D" uid="uid://dtv7smg7dfbkj" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_051.png" id="52_axe_Axe_051_png"]
+[ext_resource type="Texture2D" uid="uid://foe5xkjnhjv0" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_052.png" id="53_axe_Axe_052_png"]
+[ext_resource type="Texture2D" uid="uid://dj8yfjtxkrdej" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_053.png" id="54_axe_Axe_053_png"]
+[ext_resource type="Texture2D" uid="uid://3robajdx0rml" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_054.png" id="55_axe_Axe_054_png"]
+[ext_resource type="Texture2D" uid="uid://csg7ytitve2t7" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_055.png" id="56_axe_Axe_055_png"]
+[ext_resource type="Texture2D" uid="uid://by4qpgdmch7it" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_056.png" id="57_axe_Axe_056_png"]
+[ext_resource type="Texture2D" uid="uid://hieqca2xw0sp" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_057.png" id="58_axe_Axe_057_png"]
+[ext_resource type="Texture2D" uid="uid://dncbpu20hlyxg" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_058.png" id="59_axe_Axe_058_png"]
+[ext_resource type="Texture2D" uid="uid://b6hudp62k6opr" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_059.png" id="60_axe_Axe_059_png"]
+[ext_resource type="Texture2D" uid="uid://c0y5j241llab0" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_060.png" id="61_axe_Axe_060_png"]
+[ext_resource type="Texture2D" uid="uid://cel8oucreeioo" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_061.png" id="62_axe_Axe_061_png"]
+[ext_resource type="Texture2D" uid="uid://bi4tmlvmf7y8t" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_062.png" id="63_axe_Axe_062_png"]
+[ext_resource type="Texture2D" uid="uid://c3vyxo2i36wd2" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_063.png" id="64_axe_Axe_063_png"]
+[ext_resource type="Texture2D" uid="uid://cpmhlwu8b2lxm" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_064.png" id="65_axe_Axe_064_png"]
+[ext_resource type="Texture2D" uid="uid://cx54efb5o10j5" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_065.png" id="66_axe_Axe_065_png"]
+[ext_resource type="Texture2D" uid="uid://desghqgbvjpqw" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_066.png" id="67_axe_Axe_066_png"]
+[ext_resource type="Texture2D" uid="uid://wwsayvrj4q6n" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_067.png" id="68_axe_Axe_067_png"]
+[ext_resource type="Texture2D" uid="uid://c407ql83duq1w" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_068.png" id="69_axe_Axe_068_png"]
+[ext_resource type="Texture2D" uid="uid://bot2y2cgeuitw" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_069.png" id="70_axe_Axe_069_png"]
+[ext_resource type="Texture2D" uid="uid://bgnudiqoldunf" path="res://assets/battle_animations/Warrior-Base[F]/Axe/Axe_070.png" id="71_axe_Axe_070_png"]
+[ext_resource type="Texture2D" uid="uid://bpn0jkirh1fpn" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_000.png" id="72_bow_Bow_000_png"]
+[ext_resource type="Texture2D" uid="uid://bkjd1swnfhef8" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_001.png" id="73_bow_Bow_001_png"]
+[ext_resource type="Texture2D" uid="uid://d2amu1vfkopys" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_002.png" id="74_bow_Bow_002_png"]
+[ext_resource type="Texture2D" uid="uid://cdrdjv3tk17iv" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_003.png" id="75_bow_Bow_003_png"]
+[ext_resource type="Texture2D" uid="uid://c25b457b3uoy3" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_004.png" id="76_bow_Bow_004_png"]
+[ext_resource type="Texture2D" uid="uid://cxkks51gietkv" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_005.png" id="77_bow_Bow_005_png"]
+[ext_resource type="Texture2D" uid="uid://c42v2duu2h1kr" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_006.png" id="78_bow_Bow_006_png"]
+[ext_resource type="Texture2D" uid="uid://bpu8jmdadc2em" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_007.png" id="79_bow_Bow_007_png"]
+[ext_resource type="Texture2D" uid="uid://bbnq1mfeqf52x" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_008.png" id="80_bow_Bow_008_png"]
+[ext_resource type="Texture2D" uid="uid://dt4p3fr3q27vv" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_009.png" id="81_bow_Bow_009_png"]
+[ext_resource type="Texture2D" uid="uid://bvru5yft1wwx8" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_010.png" id="82_bow_Bow_010_png"]
+[ext_resource type="Texture2D" uid="uid://bxhnlpgwnomhf" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_011.png" id="83_bow_Bow_011_png"]
+[ext_resource type="Texture2D" uid="uid://c88lwq1x2om0d" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_012.png" id="84_bow_Bow_012_png"]
+[ext_resource type="Texture2D" uid="uid://bmhe3diqju7il" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_013.png" id="85_bow_Bow_013_png"]
+[ext_resource type="Texture2D" uid="uid://cf2dqalkx27qs" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_014.png" id="86_bow_Bow_014_png"]
+[ext_resource type="Texture2D" uid="uid://cruaoyus3lmxr" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_015.png" id="87_bow_Bow_015_png"]
+[ext_resource type="Texture2D" uid="uid://voslydtyn15d" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_016.png" id="88_bow_Bow_016_png"]
+[ext_resource type="Texture2D" uid="uid://c0ubho3348u8w" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_017.png" id="89_bow_Bow_017_png"]
+[ext_resource type="Texture2D" uid="uid://ce0pxhwbtp6gv" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_018.png" id="90_bow_Bow_018_png"]
+[ext_resource type="Texture2D" uid="uid://b3v6w2el3580o" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_019.png" id="91_bow_Bow_019_png"]
+[ext_resource type="Texture2D" uid="uid://bi5wudrvkx1ad" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_020.png" id="92_bow_Bow_020_png"]
+[ext_resource type="Texture2D" uid="uid://cjjnhf8yjkvnk" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_021.png" id="93_bow_Bow_021_png"]
+[ext_resource type="Texture2D" uid="uid://br2akg02bgfax" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_022.png" id="94_bow_Bow_022_png"]
+[ext_resource type="Texture2D" uid="uid://eb0slo8uqsup" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_023.png" id="95_bow_Bow_023_png"]
+[ext_resource type="Texture2D" uid="uid://vj3w83vcptnj" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_024.png" id="96_bow_Bow_024_png"]
+[ext_resource type="Texture2D" uid="uid://ch61t8xk3fk7s" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_025.png" id="97_bow_Bow_025_png"]
+[ext_resource type="Texture2D" uid="uid://dptducijqgeaq" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_026.png" id="98_bow_Bow_026_png"]
+[ext_resource type="Texture2D" uid="uid://bch4f13lbwd60" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_027.png" id="99_bow_Bow_027_png"]
+[ext_resource type="Texture2D" uid="uid://u8g48gef0hfa" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_028.png" id="100_bow_Bow_028_png"]
+[ext_resource type="Texture2D" uid="uid://bengw7hseyr8t" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_029.png" id="101_bow_Bow_029_png"]
+[ext_resource type="Texture2D" uid="uid://dwfeb2wvqk46" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_030.png" id="102_bow_Bow_030_png"]
+[ext_resource type="Texture2D" uid="uid://beguao3fyq75u" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_031.png" id="103_bow_Bow_031_png"]
+[ext_resource type="Texture2D" uid="uid://cd2pp838nossf" path="res://assets/battle_animations/Warrior-Base[F]/Bow/Bow_032.png" id="104_bow_Bow_032_png"]
 
 [resource]
-animations = [
-{
+animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_axe_Axe_000_png")
@@ -172,11 +171,10 @@ animations = [
 "duration": 6.0,
 "texture": ExtResource("21_axe_Axe_020_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"axe",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_axe_Axe_000_png")
@@ -394,113 +392,10 @@ animations = [
 "duration": 6.0,
 "texture": ExtResource("21_axe_Axe_020_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"axe_crit",
 "speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_axe_Axe_000_png")
 }, {
-"duration": 2.0,
-"texture": ExtResource("2_axe_Axe_001_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("3_axe_Axe_002_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("4_axe_Axe_003_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("5_axe_Axe_004_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("6_axe_Axe_005_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("7_axe_Axe_006_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("6_axe_Axe_005_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("5_axe_Axe_004_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("4_axe_Axe_003_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("3_axe_Axe_002_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("1_axe_Axe_000_png")
-}],
-"loop": false,
-"name": &"axe_ranged",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_axe_Axe_000_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("2_axe_Axe_001_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("3_axe_Axe_002_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("4_axe_Axe_003_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("5_axe_Axe_004_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("6_axe_Axe_005_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("7_axe_Axe_006_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("63_axe_Axe_062_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("7_axe_Axe_006_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("63_axe_Axe_062_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("7_axe_Axe_006_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("63_axe_Axe_062_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("7_axe_Axe_006_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("6_axe_Axe_005_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("5_axe_Axe_004_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("4_axe_Axe_003_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("3_axe_Axe_002_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("1_axe_Axe_000_png")
-}],
-"loop": false,
-"name": &"axe_ranged_crit",
-"speed": 60.0
-},
-{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_axe_Axe_000_png")
@@ -517,20 +412,18 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("65_axe_Axe_064_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"axe_dodge",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_axe_Axe_000_png")
 }],
-"loop": true,
+"loop": 1,
 "name": &"axe_idle",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_axe_Axe_000_png")
@@ -598,11 +491,110 @@ animations = [
 "duration": 6.0,
 "texture": ExtResource("21_axe_Axe_020_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"axe_miss",
 "speed": 60.0
-},
-{
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_axe_Axe_000_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("2_axe_Axe_001_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_axe_Axe_002_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_axe_Axe_003_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("5_axe_Axe_004_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("6_axe_Axe_005_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_axe_Axe_006_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("6_axe_Axe_005_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("5_axe_Axe_004_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_axe_Axe_003_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_axe_Axe_002_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_axe_Axe_000_png")
+}],
+"loop": 0,
+"name": &"axe_ranged",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_axe_Axe_000_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("2_axe_Axe_001_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_axe_Axe_002_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_axe_Axe_003_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("5_axe_Axe_004_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("6_axe_Axe_005_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("7_axe_Axe_006_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("63_axe_Axe_062_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("7_axe_Axe_006_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("63_axe_Axe_062_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("7_axe_Axe_006_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("63_axe_Axe_062_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_axe_Axe_006_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("6_axe_Axe_005_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("5_axe_Axe_004_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_axe_Axe_003_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_axe_Axe_002_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_axe_Axe_000_png")
+}],
+"loop": 0,
+"name": &"axe_ranged_crit",
+"speed": 60.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("72_bow_Bow_000_png")
@@ -637,11 +629,10 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("82_bow_Bow_010_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"bow",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("72_bow_Bow_000_png")
@@ -706,119 +697,10 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("82_bow_Bow_010_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"bow_crit",
 "speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("72_bow_Bow_000_png")
 }, {
-"duration": 3.0,
-"texture": ExtResource("73_bow_Bow_001_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("74_bow_Bow_002_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("75_bow_Bow_003_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("76_bow_Bow_004_png")
-}, {
-"duration": 8.0,
-"texture": ExtResource("77_bow_Bow_005_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("78_bow_Bow_006_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("79_bow_Bow_007_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("80_bow_Bow_008_png")
-}, {
-"duration": 15.0,
-"texture": ExtResource("81_bow_Bow_009_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("82_bow_Bow_010_png")
-}],
-"loop": false,
-"name": &"bow_ranged",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("72_bow_Bow_000_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("83_bow_Bow_011_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("84_bow_Bow_012_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("85_bow_Bow_013_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("86_bow_Bow_014_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("87_bow_Bow_015_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("88_bow_Bow_016_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("89_bow_Bow_017_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("90_bow_Bow_018_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("91_bow_Bow_019_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("92_bow_Bow_020_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("93_bow_Bow_021_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("94_bow_Bow_022_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("95_bow_Bow_023_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("96_bow_Bow_024_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("97_bow_Bow_025_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("98_bow_Bow_026_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("99_bow_Bow_027_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("100_bow_Bow_028_png")
-}, {
-"duration": 25.0,
-"texture": ExtResource("101_bow_Bow_029_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("82_bow_Bow_010_png")
-}],
-"loop": false,
-"name": &"bow_ranged_crit",
-"speed": 60.0
-},
-{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("72_bow_Bow_000_png")
@@ -835,20 +717,18 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("103_bow_Bow_031_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"bow_dodge",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("72_bow_Bow_000_png")
 }],
-"loop": true,
+"loop": 1,
 "name": &"bow_idle",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("72_bow_Bow_000_png")
@@ -883,11 +763,132 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("82_bow_Bow_010_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"bow_miss",
 "speed": 60.0
-}
-]
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("72_bow_Bow_000_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("73_bow_Bow_001_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("74_bow_Bow_002_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("75_bow_Bow_003_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("76_bow_Bow_004_png")
+}, {
+"duration": 8.0,
+"texture": ExtResource("77_bow_Bow_005_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("78_bow_Bow_006_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("79_bow_Bow_007_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("80_bow_Bow_008_png")
+}, {
+"duration": 15.0,
+"texture": ExtResource("81_bow_Bow_009_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("82_bow_Bow_010_png")
+}],
+"loop": 0,
+"name": &"bow_ranged",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("72_bow_Bow_000_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("83_bow_Bow_011_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("84_bow_Bow_012_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("85_bow_Bow_013_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("86_bow_Bow_014_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("87_bow_Bow_015_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("88_bow_Bow_016_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("89_bow_Bow_017_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("90_bow_Bow_018_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("91_bow_Bow_019_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("92_bow_Bow_020_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("93_bow_Bow_021_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("94_bow_Bow_022_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("95_bow_Bow_023_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("96_bow_Bow_024_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("97_bow_Bow_025_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("98_bow_Bow_026_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("99_bow_Bow_027_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("100_bow_Bow_028_png")
+}, {
+"duration": 25.0,
+"texture": ExtResource("101_bow_Bow_029_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("82_bow_Bow_010_png")
+}],
+"loop": 0,
+"name": &"bow_ranged_crit",
+"speed": 60.0
+}]
 metadata/battle_animation_version = 1
-metadata/battle_animation_aliases = {"axe_critical": "axe_crit", "axe_stand": "axe_idle", "axe_mode_11": "axe_idle", "axe_idle_ranged": "axe_idle", "bow_critical": "bow_crit", "bow_stand": "bow_idle", "bow_mode_11": "bow_idle", "bow_idle_ranged": "bow_idle", "axe_dodge_ranged": "axe_dodge", "bow_dodge_ranged": "bow_dodge"}
-metadata/battle_animation_impacts = {"axe": 0.35, "axe_crit": 0.9666666666666667, "axe_idle": 0.016666666666666666, "axe_miss": 0.31666666666666665}
+metadata/battle_animation_aliases = {
+"axe_critical": "axe_crit",
+"axe_dodge_ranged": "axe_dodge",
+"axe_idle_ranged": "axe_idle",
+"axe_mode_11": "axe_idle",
+"axe_stand": "axe_idle",
+"bow_critical": "bow_crit",
+"bow_dodge_ranged": "bow_dodge",
+"bow_idle_ranged": "bow_idle",
+"bow_mode_11": "bow_idle",
+"bow_stand": "bow_idle"
+}
+metadata/battle_animation_impacts = {
+"axe": 0.35,
+"axe_crit": 0.9666666666666668,
+"axe_idle": 0.01666666666666666,
+"axe_miss": 0.31666666666666665
+}

@@ -6,9 +6,9 @@
 [ext_resource type="Resource" uid="uid://b8f1potion001" path="res://data/items/consumable_potion.tres" id="4_potion"]
 [ext_resource type="Resource" path="res://data/class_data/mercenary.tres" id="5_class"]
 [ext_resource type="Script" uid="uid://ya11tcahbnio" path="res://scripts/skill.gd" id="6_skill"]
-[ext_resource type="Resource" path="res://data/skills/surge.tres" id="7_surge"]
-[ext_resource type="Resource" path="res://data/skills/blood_boil.tres" id="8_blood"]
-[ext_resource type="SpriteFrames" path="res://data/battle_animation_tres/Mercenary_M_frames.tres" id="9_a8x56"]
+[ext_resource type="Resource" uid="uid://dg133hsyci0ei" path="res://data/skills/surge.tres" id="7_surge"]
+[ext_resource type="Resource" uid="uid://ct2pl3fyb5tt4" path="res://data/skills/blood_boil.tres" id="8_blood"]
+[ext_resource type="SpriteFrames" uid="uid://bxgm4po8omj1k" path="res://data/battle_animation_tres/Mercenary_M_frames.tres" id="9_a8x56"]
 [ext_resource type="SpriteFrames" uid="uid://dl85oryubaged" path="res://data/map_sprite_frames/Mercenary_map_sprite.tres" id="9_anim"]
 [ext_resource type="Shader" uid="uid://ki7745dtojgg" path="res://data/shader/UnitShader.gdshader" id="10_shader"]
 
@@ -21,18 +21,12 @@ shader_parameter/remove_background = true
 
 [node name="Reyn" type="Node2D" unique_id=607681095]
 script = ExtResource("1_reyn")
-inventory = Array[ExtResource("2_item")]([ExtResource("3_sword"), ExtResource("4_potion")])
-class_data = ExtResource("5_class")
-personal_skills = Array[ExtResource("6_skill")]([ExtResource("7_surge"), ExtResource("8_blood")])
 unit_name = "雷恩"
 unit_id = &"reyn"
 info = "满脑子英雄童话的热血少年佣兵"
 team = 2
+class_data = ExtResource("5_class")
 lv = 2
-rank_sword = 3
-weapon_xp = {
-0: 31
-}
 max_hp = 23
 hp = 12
 str = 6
@@ -42,6 +36,12 @@ def_h = 6
 res = 1
 luk = 6
 con = 9
+inventory = Array[ExtResource("2_item")]([ExtResource("3_sword"), ExtResource("4_potion")])
+personal_skills = Array[ExtResource("6_skill")]([ExtResource("7_surge"), ExtResource("8_blood")])
+rank_sword = 3
+weapon_xp = {
+0: 31
+}
 talk = "忒"
 battle_frames = ExtResource("9_a8x56")
 

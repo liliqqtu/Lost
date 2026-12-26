@@ -1,38 +1,146 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://dil3hpfqy14lu"]
 
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_000.png" id="1_magic_Magic_000_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_001.png" id="2_magic_Magic_001_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_002.png" id="3_magic_Magic_002_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_003.png" id="4_magic_Magic_003_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_004.png" id="5_magic_Magic_004_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_005.png" id="6_magic_Magic_005_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_006.png" id="7_magic_Magic_006_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_007.png" id="8_magic_Magic_007_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_008.png" id="9_magic_Magic_008_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_009.png" id="10_magic_Magic_009_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_010.png" id="11_magic_Magic_010_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_011.png" id="12_magic_Magic_011_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_012.png" id="13_magic_Magic_012_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_013.png" id="14_magic_Magic_013_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_014.png" id="15_magic_Magic_014_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_015.png" id="16_magic_Magic_015_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_016.png" id="17_magic_Magic_016_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_017.png" id="18_magic_Magic_017_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_018.png" id="19_magic_Magic_018_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_019.png" id="20_magic_Magic_019_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_020.png" id="21_magic_Magic_020_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_021.png" id="22_magic_Magic_021_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_022.png" id="23_magic_Magic_022_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_023.png" id="24_magic_Magic_023_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bishop-Base[M]/Staff/Staff_000.png" id="25_staff_Staff_000_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bishop-Base[M]/Staff/Staff_001.png" id="26_staff_Staff_001_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bishop-Base[M]/Staff/Staff_002.png" id="27_staff_Staff_002_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bishop-Base[M]/Staff/Staff_003.png" id="28_staff_Staff_003_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Bishop-Base[M]/Staff/Staff_004.png" id="29_staff_Staff_004_png"]
+[ext_resource type="Texture2D" uid="uid://dyenw3hrillpf" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_000.png" id="1_magic_Magic_000_png"]
+[ext_resource type="Texture2D" uid="uid://ptn508ob5pww" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_001.png" id="2_magic_Magic_001_png"]
+[ext_resource type="Texture2D" uid="uid://d4ltx61go41o8" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_002.png" id="3_magic_Magic_002_png"]
+[ext_resource type="Texture2D" uid="uid://b045get6axe40" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_003.png" id="4_magic_Magic_003_png"]
+[ext_resource type="Texture2D" uid="uid://b58us5hyo2pi4" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_004.png" id="5_magic_Magic_004_png"]
+[ext_resource type="Texture2D" uid="uid://mmvqnqmuavfg" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_005.png" id="6_magic_Magic_005_png"]
+[ext_resource type="Texture2D" uid="uid://bsosolshs1oue" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_006.png" id="7_magic_Magic_006_png"]
+[ext_resource type="Texture2D" uid="uid://bq3d1pimck311" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_007.png" id="8_magic_Magic_007_png"]
+[ext_resource type="Texture2D" uid="uid://d2nb4u1yfjhkn" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_008.png" id="9_magic_Magic_008_png"]
+[ext_resource type="Texture2D" uid="uid://dyt156idp4rqs" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_009.png" id="10_magic_Magic_009_png"]
+[ext_resource type="Texture2D" uid="uid://do01jqqlstale" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_010.png" id="11_magic_Magic_010_png"]
+[ext_resource type="Texture2D" uid="uid://4w0h14dfdyko" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_011.png" id="12_magic_Magic_011_png"]
+[ext_resource type="Texture2D" uid="uid://c5oecmap66c8h" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_012.png" id="13_magic_Magic_012_png"]
+[ext_resource type="Texture2D" uid="uid://dgpunh13mdcr1" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_013.png" id="14_magic_Magic_013_png"]
+[ext_resource type="Texture2D" uid="uid://dlswbwmsdqoso" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_014.png" id="15_magic_Magic_014_png"]
+[ext_resource type="Texture2D" uid="uid://c6asdp8k8oqth" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_015.png" id="16_magic_Magic_015_png"]
+[ext_resource type="Texture2D" uid="uid://m4qrfoj3qmkf" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_016.png" id="17_magic_Magic_016_png"]
+[ext_resource type="Texture2D" uid="uid://5n63tn8pgtbg" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_017.png" id="18_magic_Magic_017_png"]
+[ext_resource type="Texture2D" uid="uid://bibfvov5iie40" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_018.png" id="19_magic_Magic_018_png"]
+[ext_resource type="Texture2D" uid="uid://dacltt0nrythj" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_019.png" id="20_magic_Magic_019_png"]
+[ext_resource type="Texture2D" uid="uid://chjuensnda73c" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_020.png" id="21_magic_Magic_020_png"]
+[ext_resource type="Texture2D" uid="uid://b3nhuef5n2806" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_021.png" id="22_magic_Magic_021_png"]
+[ext_resource type="Texture2D" uid="uid://cj37eeusedf0q" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_022.png" id="23_magic_Magic_022_png"]
+[ext_resource type="Texture2D" uid="uid://rv0as1xla68m" path="res://assets/battle_animations/Bishop-Base[M]/Magic/Magic_023.png" id="24_magic_Magic_023_png"]
+[ext_resource type="Texture2D" uid="uid://bd4h6bkpkhkt" path="res://assets/battle_animations/Bishop-Base[M]/Staff/Staff_000.png" id="25_staff_Staff_000_png"]
+[ext_resource type="Texture2D" uid="uid://mh4jq675brc0" path="res://assets/battle_animations/Bishop-Base[M]/Staff/Staff_001.png" id="26_staff_Staff_001_png"]
+[ext_resource type="Texture2D" uid="uid://chr01nupsxjhp" path="res://assets/battle_animations/Bishop-Base[M]/Staff/Staff_002.png" id="27_staff_Staff_002_png"]
+[ext_resource type="Texture2D" uid="uid://6rs2wpntcvt4" path="res://assets/battle_animations/Bishop-Base[M]/Staff/Staff_003.png" id="28_staff_Staff_003_png"]
+[ext_resource type="Texture2D" uid="uid://dakw2kl7u1p8u" path="res://assets/battle_animations/Bishop-Base[M]/Staff/Staff_004.png" id="29_staff_Staff_004_png"]
 
 [resource]
-animations = [
-{
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_magic_Magic_000_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("23_magic_Magic_022_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_magic_Magic_023_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("23_magic_Magic_022_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_magic_Magic_023_png")
+}],
+"loop": 0,
+"name": &"magic_dodge",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("13_magic_Magic_012_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("14_magic_Magic_013_png")
+}],
+"loop": 0,
+"name": &"magic_end",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_magic_Magic_000_png")
+}],
+"loop": 1,
+"name": &"magic_idle",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_magic_Magic_011_png")
+}],
+"loop": 1,
+"name": &"magic_loop",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_magic_Magic_000_png")
+}, {
+"duration": 7.0,
+"texture": ExtResource("2_magic_Magic_001_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_magic_Magic_002_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_magic_Magic_003_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_magic_Magic_002_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_magic_Magic_003_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_magic_Magic_002_png")
+}, {
+"duration": 7.0,
+"texture": ExtResource("5_magic_Magic_004_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("6_magic_Magic_005_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_magic_Magic_006_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_magic_Magic_005_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_magic_Magic_007_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_magic_Magic_005_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_magic_Magic_008_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("10_magic_Magic_009_png")
+}, {
+"duration": 6.0,
+"texture": ExtResource("11_magic_Magic_010_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_magic_Magic_011_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("13_magic_Magic_012_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("16_magic_Magic_015_png")
+}],
+"loop": 0,
+"name": &"magic_ranged",
+"speed": 60.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_magic_Magic_000_png")
@@ -82,11 +190,10 @@ animations = [
 "duration": 6.0,
 "texture": ExtResource("11_magic_Magic_010_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"magic_start",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_magic_Magic_000_png")
@@ -211,104 +318,10 @@ animations = [
 "duration": 5.0,
 "texture": ExtResource("11_magic_Magic_010_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"magic_start_crit",
 "speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_magic_Magic_000_png")
 }, {
-"duration": 7.0,
-"texture": ExtResource("2_magic_Magic_001_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("3_magic_Magic_002_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("4_magic_Magic_003_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("3_magic_Magic_002_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("4_magic_Magic_003_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("3_magic_Magic_002_png")
-}, {
-"duration": 7.0,
-"texture": ExtResource("5_magic_Magic_004_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("6_magic_Magic_005_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("7_magic_Magic_006_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("6_magic_Magic_005_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("8_magic_Magic_007_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("6_magic_Magic_005_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("9_magic_Magic_008_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("10_magic_Magic_009_png")
-}, {
-"duration": 6.0,
-"texture": ExtResource("11_magic_Magic_010_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("12_magic_Magic_011_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("13_magic_Magic_012_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("16_magic_Magic_015_png")
-}],
-"loop": false,
-"name": &"magic_ranged",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_magic_Magic_000_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("23_magic_Magic_022_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("24_magic_Magic_023_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("23_magic_Magic_022_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("24_magic_Magic_023_png")
-}],
-"loop": false,
-"name": &"magic_dodge",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_magic_Magic_000_png")
-}],
-"loop": true,
-"name": &"magic_idle",
-"speed": 60.0
-},
-{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("25_staff_Staff_000_png")
@@ -322,11 +335,10 @@ animations = [
 "duration": 4.0,
 "texture": ExtResource("26_staff_Staff_001_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"staff",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("25_staff_Staff_000_png")
@@ -340,11 +352,10 @@ animations = [
 "duration": 4.0,
 "texture": ExtResource("26_staff_Staff_001_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"staff_crit",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("25_staff_Staff_000_png")
@@ -361,20 +372,18 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("29_staff_Staff_004_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"staff_dodge",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("25_staff_Staff_000_png")
 }],
-"loop": true,
+"loop": 1,
 "name": &"staff_idle",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("25_staff_Staff_000_png")
@@ -388,11 +397,10 @@ animations = [
 "duration": 4.0,
 "texture": ExtResource("26_staff_Staff_001_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"staff_miss",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("25_staff_Staff_000_png")
@@ -406,11 +414,10 @@ animations = [
 "duration": 4.0,
 "texture": ExtResource("26_staff_Staff_001_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"staff_ranged",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("25_staff_Staff_000_png")
@@ -424,32 +431,39 @@ animations = [
 "duration": 4.0,
 "texture": ExtResource("26_staff_Staff_001_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"staff_ranged_crit",
 "speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("12_magic_Magic_011_png")
-}],
-"loop": true,
-"name": &"magic_loop",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 2.0,
-"texture": ExtResource("13_magic_Magic_012_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("14_magic_Magic_013_png")
-}],
-"loop": false,
-"name": &"magic_end",
-"speed": 60.0
-}
-]
+}]
 metadata/battle_animation_version = 1
-metadata/battle_animation_aliases = {"magic_critical": "magic_start_crit", "magic_stand": "magic_idle", "magic_mode_11": "magic_idle", "magic_idle_ranged": "magic_idle", "staff_critical": "staff_crit", "staff_stand": "staff_idle", "staff_mode_11": "staff_idle", "staff_mode_5": "staff_ranged", "staff_mode_6": "staff_ranged_crit", "staff_idle_ranged": "staff_idle", "magic": "magic_start", "anima": "magic_start", "dark": "magic_start", "light": "magic_start", "magic_miss": "magic_start", "magic_crit": "magic_start_crit", "magic_ranged_crit": "magic_start_crit", "magic_loop_crit": "magic_loop", "magic_end_crit": "magic_end", "staff_start": "staff", "magic_dodge_ranged": "magic_dodge", "staff_dodge_ranged": "staff_dodge"}
-metadata/battle_animation_impacts = {"staff": 0.0, "staff_crit": 0.0, "staff_miss": 0.0, "staff_ranged": 0.0, "staff_ranged_crit": 0.0}
+metadata/battle_animation_aliases = {
+"anima": "magic_start",
+"dark": "magic_start",
+"light": "magic_start",
+"magic": "magic_start",
+"magic_crit": "magic_start_crit",
+"magic_critical": "magic_start_crit",
+"magic_dodge_ranged": "magic_dodge",
+"magic_end_crit": "magic_end",
+"magic_idle_ranged": "magic_idle",
+"magic_loop_crit": "magic_loop",
+"magic_miss": "magic_start",
+"magic_mode_11": "magic_idle",
+"magic_ranged_crit": "magic_start_crit",
+"magic_stand": "magic_idle",
+"staff_critical": "staff_crit",
+"staff_dodge_ranged": "staff_dodge",
+"staff_idle_ranged": "staff_idle",
+"staff_mode_11": "staff_idle",
+"staff_mode_5": "staff_ranged",
+"staff_mode_6": "staff_ranged_crit",
+"staff_stand": "staff_idle",
+"staff_start": "staff"
+}
+metadata/battle_animation_impacts = {
+"staff": 0.0,
+"staff_crit": 0.0,
+"staff_miss": 0.0,
+"staff_ranged": 0.0,
+"staff_ranged_crit": 0.0
+}

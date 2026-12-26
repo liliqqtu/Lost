@@ -74,7 +74,7 @@ func _run() -> void:
 	assert(bm5.selected_unit == u5, "[场景五] 重新进入选中状态")
 	assert(bm5.state == BattleManager.State.UNIT_SELECTED, "[场景五] 状态 = UNIT_SELECTED")
 	assert(not bm5.move_range.is_empty(), "[场景五] 移动范围已重算")
-	assert(bm5.cursor.restrict_to == bm5.move_range, "[场景五] 光标限制 = 新移动范围")
+	assert(bm5.cursor.restrict_to.is_empty(), "[场景五] 选中移动允许光标自由移动")
 	assert(not bm5.is_action_spent(), "[场景五] 子行动标记被重置为 false")
 	print("场景五 通过：undo_move 还原并重新选中")
 

@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b8gagnj8el4on"]
 
-[ext_resource type="Script" path="res://scene/ui/preparations/prep_item_list.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://cdg4d6ysfc471" path="res://scene/ui/preparations/prep_item_list.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://pnhe6gwc8isv" path="res://scene/ui/itemsbox.tscn" id="2_box"]
 [ext_resource type="PackedScene" uid="uid://cxeysdmy7sp7k" path="res://scene/ui/itemrow.tscn" id="3_itemrow"]
 [ext_resource type="PackedScene" uid="uid://hkvgn16en2gw" path="res://scene/ui/cursorhand.tscn" id="4_cursor"]
@@ -21,13 +21,6 @@ font_color = Color(1, 0.94, 0.45, 1)
 outline_size = 3
 outline_color = Color(0.08, 0.08, 0.14, 1)
 
-[sub_resource type="LabelSettings" id="LS_Gold8"]
-line_spacing = 0.0
-font_size = 8
-font_color = Color(1, 0.94, 0.45, 1)
-outline_size = 3
-outline_color = Color(0.08, 0.08, 0.14, 1)
-
 [sub_resource type="LabelSettings" id="LS_White8"]
 line_spacing = 0.0
 font_size = 8
@@ -42,21 +35,28 @@ font_color = Color(1, 0.94, 0.45, 1)
 outline_size = 4
 outline_color = Color(0.08, 0.08, 0.14, 1)
 
-[node name="PrepItemList" type="Control"]
+[sub_resource type="LabelSettings" id="LS_Gold8"]
+line_spacing = 0.0
+font_size = 8
+font_color = Color(1, 0.94, 0.45, 1)
+outline_size = 3
+outline_color = Color(0.08, 0.08, 0.14, 1)
+
+[node name="PrepItemList" type="Control" unique_id=1951202158]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 240.0
 offset_bottom = 160.0
 script = ExtResource("1_script")
 
-[node name="Header" parent="." instance=ExtResource("2_box")]
+[node name="Header" parent="." unique_id=1381041510 instance=ExtResource("2_box")]
 layout_mode = 0
 offset_left = 4.0
 offset_top = 2.0
 offset_right = 236.0
 offset_bottom = 44.0
 
-[node name="TitleLabel" type="Label" parent="Header"]
+[node name="TitleLabel" type="Label" parent="Header" unique_id=738918544]
 layout_mode = 0
 offset_left = 14.0
 offset_top = 6.0
@@ -66,7 +66,7 @@ text = "所持物列表"
 label_settings = SubResource("LS_Gold9")
 vertical_alignment = 1
 
-[node name="HelpLabel" type="Label" parent="Header"]
+[node name="HelpLabel" type="Label" parent="Header" unique_id=1482880535]
 layout_mode = 0
 offset_left = 128.0
 offset_top = 6.0
@@ -77,14 +77,14 @@ label_settings = SubResource("LS_White8")
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="CatBox" type="Control" parent="Header"]
+[node name="CatBox" type="Control" parent="Header" unique_id=1692904548]
 anchors_preset = 0
 offset_left = 10.0
 offset_top = 20.0
 offset_right = 224.0
 offset_bottom = 36.0
 
-[node name="CatAll" type="Label" parent="Header/CatBox"]
+[node name="CatAll" type="Label" parent="Header/CatBox" unique_id=883235039]
 layout_mode = 0
 offset_right = 18.0
 offset_bottom = 15.0
@@ -93,7 +93,7 @@ label_settings = SubResource("LS_Gold9")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CatSword" type="TextureRect" parent="Header/CatBox"]
+[node name="CatSword" type="TextureRect" parent="Header/CatBox" unique_id=759468091]
 texture_filter = 1
 layout_mode = 0
 offset_left = 20.0
@@ -102,7 +102,7 @@ offset_bottom = 15.0
 texture = ExtResource("5_sword")
 stretch_mode = 3
 
-[node name="CatLance" type="TextureRect" parent="Header/CatBox"]
+[node name="CatLance" type="TextureRect" parent="Header/CatBox" unique_id=986499320]
 texture_filter = 1
 layout_mode = 0
 offset_left = 41.0
@@ -111,7 +111,7 @@ offset_bottom = 15.0
 texture = ExtResource("6_lance")
 stretch_mode = 3
 
-[node name="CatAxe" type="TextureRect" parent="Header/CatBox"]
+[node name="CatAxe" type="TextureRect" parent="Header/CatBox" unique_id=2133193298]
 texture_filter = 1
 layout_mode = 0
 offset_left = 62.0
@@ -120,7 +120,7 @@ offset_bottom = 15.0
 texture = ExtResource("7_axe")
 stretch_mode = 3
 
-[node name="CatBow" type="TextureRect" parent="Header/CatBox"]
+[node name="CatBow" type="TextureRect" parent="Header/CatBox" unique_id=49802548]
 texture_filter = 1
 layout_mode = 0
 offset_left = 83.0
@@ -129,7 +129,7 @@ offset_bottom = 15.0
 texture = ExtResource("8_bow")
 stretch_mode = 3
 
-[node name="CatStaff" type="TextureRect" parent="Header/CatBox"]
+[node name="CatStaff" type="TextureRect" parent="Header/CatBox" unique_id=1048464141]
 texture_filter = 1
 layout_mode = 0
 offset_left = 104.0
@@ -138,7 +138,7 @@ offset_bottom = 15.0
 texture = ExtResource("9_staff")
 stretch_mode = 3
 
-[node name="CatAnima" type="TextureRect" parent="Header/CatBox"]
+[node name="CatAnima" type="TextureRect" parent="Header/CatBox" unique_id=1581456468]
 texture_filter = 1
 layout_mode = 0
 offset_left = 125.0
@@ -147,7 +147,7 @@ offset_bottom = 15.0
 texture = ExtResource("10_anima")
 stretch_mode = 3
 
-[node name="CatLight" type="TextureRect" parent="Header/CatBox"]
+[node name="CatLight" type="TextureRect" parent="Header/CatBox" unique_id=526945636]
 texture_filter = 1
 layout_mode = 0
 offset_left = 146.0
@@ -156,7 +156,7 @@ offset_bottom = 15.0
 texture = ExtResource("11_light")
 stretch_mode = 3
 
-[node name="CatDark" type="TextureRect" parent="Header/CatBox"]
+[node name="CatDark" type="TextureRect" parent="Header/CatBox" unique_id=344991869]
 texture_filter = 1
 layout_mode = 0
 offset_left = 167.0
@@ -165,7 +165,7 @@ offset_bottom = 15.0
 texture = ExtResource("12_dark")
 stretch_mode = 3
 
-[node name="CatItem" type="TextureRect" parent="Header/CatBox"]
+[node name="CatItem" type="TextureRect" parent="Header/CatBox" unique_id=1697322659]
 texture_filter = 1
 layout_mode = 0
 offset_left = 188.0
@@ -174,31 +174,31 @@ offset_bottom = 15.0
 texture = ExtResource("13_item")
 stretch_mode = 3
 
-[node name="Body" parent="." instance=ExtResource("2_box")]
+[node name="Body" parent="." unique_id=868986931 instance=ExtResource("2_box")]
 layout_mode = 0
 offset_left = 4.0
 offset_top = 41.0
 offset_right = 236.0
 offset_bottom = 159.0
 
-[node name="Rows" type="Control" parent="Body"]
+[node name="Rows" type="Control" parent="Body" unique_id=1920641445]
 anchors_preset = 0
 offset_right = 232.0
 offset_bottom = 116.0
 
-[node name="Row0" type="Control" parent="Body/Rows"]
+[node name="Row0" type="Control" parent="Body/Rows" unique_id=851280054]
 anchors_preset = 0
 offset_top = 8.0
 offset_right = 232.0
 offset_bottom = 23.0
 
-[node name="ItemRow" parent="Body/Rows/Row0" instance=ExtResource("3_itemrow")]
+[node name="ItemRow" parent="Body/Rows/Row0" unique_id=1185442041 instance=ExtResource("3_itemrow")]
 layout_mode = 0
 offset_left = 20.0
 offset_right = 146.0
 offset_bottom = 15.0
 
-[node name="OwnerLabel" type="Label" parent="Body/Rows/Row0"]
+[node name="OwnerLabel" type="Label" parent="Body/Rows/Row0" unique_id=1405015087]
 layout_mode = 0
 offset_left = 150.0
 offset_top = -1.0
@@ -208,19 +208,19 @@ label_settings = SubResource("LS_White8")
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Row1" type="Control" parent="Body/Rows"]
+[node name="Row1" type="Control" parent="Body/Rows" unique_id=1601870019]
 anchors_preset = 0
 offset_top = 22.0
 offset_right = 232.0
 offset_bottom = 37.0
 
-[node name="ItemRow" parent="Body/Rows/Row1" instance=ExtResource("3_itemrow")]
+[node name="ItemRow" parent="Body/Rows/Row1" unique_id=7224583 instance=ExtResource("3_itemrow")]
 layout_mode = 0
 offset_left = 20.0
 offset_right = 146.0
 offset_bottom = 15.0
 
-[node name="OwnerLabel" type="Label" parent="Body/Rows/Row1"]
+[node name="OwnerLabel" type="Label" parent="Body/Rows/Row1" unique_id=2093114169]
 layout_mode = 0
 offset_left = 150.0
 offset_top = -1.0
@@ -230,19 +230,19 @@ label_settings = SubResource("LS_White8")
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Row2" type="Control" parent="Body/Rows"]
+[node name="Row2" type="Control" parent="Body/Rows" unique_id=1096625703]
 anchors_preset = 0
 offset_top = 36.0
 offset_right = 232.0
 offset_bottom = 51.0
 
-[node name="ItemRow" parent="Body/Rows/Row2" instance=ExtResource("3_itemrow")]
+[node name="ItemRow" parent="Body/Rows/Row2" unique_id=1114993857 instance=ExtResource("3_itemrow")]
 layout_mode = 0
 offset_left = 20.0
 offset_right = 146.0
 offset_bottom = 15.0
 
-[node name="OwnerLabel" type="Label" parent="Body/Rows/Row2"]
+[node name="OwnerLabel" type="Label" parent="Body/Rows/Row2" unique_id=427681999]
 layout_mode = 0
 offset_left = 150.0
 offset_top = -1.0
@@ -252,19 +252,19 @@ label_settings = SubResource("LS_White8")
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Row3" type="Control" parent="Body/Rows"]
+[node name="Row3" type="Control" parent="Body/Rows" unique_id=2022715091]
 anchors_preset = 0
 offset_top = 50.0
 offset_right = 232.0
 offset_bottom = 65.0
 
-[node name="ItemRow" parent="Body/Rows/Row3" instance=ExtResource("3_itemrow")]
+[node name="ItemRow" parent="Body/Rows/Row3" unique_id=1036847435 instance=ExtResource("3_itemrow")]
 layout_mode = 0
 offset_left = 20.0
 offset_right = 146.0
 offset_bottom = 15.0
 
-[node name="OwnerLabel" type="Label" parent="Body/Rows/Row3"]
+[node name="OwnerLabel" type="Label" parent="Body/Rows/Row3" unique_id=690211869]
 layout_mode = 0
 offset_left = 150.0
 offset_top = -1.0
@@ -274,19 +274,19 @@ label_settings = SubResource("LS_White8")
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Row4" type="Control" parent="Body/Rows"]
+[node name="Row4" type="Control" parent="Body/Rows" unique_id=1152988246]
 anchors_preset = 0
 offset_top = 64.0
 offset_right = 232.0
 offset_bottom = 79.0
 
-[node name="ItemRow" parent="Body/Rows/Row4" instance=ExtResource("3_itemrow")]
+[node name="ItemRow" parent="Body/Rows/Row4" unique_id=1662551551 instance=ExtResource("3_itemrow")]
 layout_mode = 0
 offset_left = 20.0
 offset_right = 146.0
 offset_bottom = 15.0
 
-[node name="OwnerLabel" type="Label" parent="Body/Rows/Row4"]
+[node name="OwnerLabel" type="Label" parent="Body/Rows/Row4" unique_id=1948564016]
 layout_mode = 0
 offset_left = 150.0
 offset_top = -1.0
@@ -296,19 +296,19 @@ label_settings = SubResource("LS_White8")
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Row5" type="Control" parent="Body/Rows"]
+[node name="Row5" type="Control" parent="Body/Rows" unique_id=1079799551]
 anchors_preset = 0
 offset_top = 78.0
 offset_right = 232.0
 offset_bottom = 93.0
 
-[node name="ItemRow" parent="Body/Rows/Row5" instance=ExtResource("3_itemrow")]
+[node name="ItemRow" parent="Body/Rows/Row5" unique_id=573364088 instance=ExtResource("3_itemrow")]
 layout_mode = 0
 offset_left = 20.0
 offset_right = 146.0
 offset_bottom = 15.0
 
-[node name="OwnerLabel" type="Label" parent="Body/Rows/Row5"]
+[node name="OwnerLabel" type="Label" parent="Body/Rows/Row5" unique_id=762686052]
 layout_mode = 0
 offset_left = 150.0
 offset_top = -1.0
@@ -318,19 +318,19 @@ label_settings = SubResource("LS_White8")
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Row6" type="Control" parent="Body/Rows"]
+[node name="Row6" type="Control" parent="Body/Rows" unique_id=376649389]
 anchors_preset = 0
 offset_top = 92.0
 offset_right = 232.0
 offset_bottom = 107.0
 
-[node name="ItemRow" parent="Body/Rows/Row6" instance=ExtResource("3_itemrow")]
+[node name="ItemRow" parent="Body/Rows/Row6" unique_id=806010724 instance=ExtResource("3_itemrow")]
 layout_mode = 0
 offset_left = 20.0
 offset_right = 146.0
 offset_bottom = 15.0
 
-[node name="OwnerLabel" type="Label" parent="Body/Rows/Row6"]
+[node name="OwnerLabel" type="Label" parent="Body/Rows/Row6" unique_id=1730039477]
 layout_mode = 0
 offset_left = 150.0
 offset_top = -1.0
@@ -340,7 +340,7 @@ label_settings = SubResource("LS_White8")
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Cursor" parent="Body" instance=ExtResource("4_cursor")]
+[node name="Cursor" parent="Body" unique_id=503768504 instance=ExtResource("4_cursor")]
 layout_mode = 0
 offset_left = 4.0
 offset_top = 8.0
@@ -348,7 +348,7 @@ offset_right = 20.0
 offset_bottom = 24.0
 mouse_filter = 2
 
-[node name="MsgLabel" type="Label" parent="Body"]
+[node name="MsgLabel" type="Label" parent="Body" unique_id=1853988163]
 visible = false
 layout_mode = 0
 offset_left = 14.0
@@ -359,7 +359,7 @@ label_settings = SubResource("LS_Msg")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SwapPanel" parent="." instance=ExtResource("2_box")]
+[node name="SwapPanel" parent="." unique_id=827691451 instance=ExtResource("2_box")]
 visible = false
 layout_mode = 0
 offset_left = 52.0
@@ -367,7 +367,7 @@ offset_top = 42.0
 offset_right = 188.0
 offset_bottom = 144.0
 
-[node name="SwapTitle" type="Label" parent="SwapPanel"]
+[node name="SwapTitle" type="Label" parent="SwapPanel" unique_id=838761590]
 layout_mode = 0
 offset_left = 12.0
 offset_top = 6.0
@@ -378,47 +378,47 @@ label_settings = SubResource("LS_Gold8")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SwapRows" type="Control" parent="SwapPanel"]
+[node name="SwapRows" type="Control" parent="SwapPanel" unique_id=166852963]
 anchors_preset = 0
 offset_right = 136.0
 offset_bottom = 102.0
 
-[node name="SwapRow0" parent="SwapPanel/SwapRows" instance=ExtResource("3_itemrow")]
+[node name="SwapRow0" parent="SwapPanel/SwapRows" unique_id=987495289 instance=ExtResource("3_itemrow")]
 layout_mode = 0
 offset_left = 20.0
 offset_top = 22.0
 offset_right = 124.0
 offset_bottom = 37.0
 
-[node name="SwapRow1" parent="SwapPanel/SwapRows" instance=ExtResource("3_itemrow")]
+[node name="SwapRow1" parent="SwapPanel/SwapRows" unique_id=676860234 instance=ExtResource("3_itemrow")]
 layout_mode = 0
 offset_left = 20.0
 offset_top = 36.0
 offset_right = 124.0
 offset_bottom = 51.0
 
-[node name="SwapRow2" parent="SwapPanel/SwapRows" instance=ExtResource("3_itemrow")]
+[node name="SwapRow2" parent="SwapPanel/SwapRows" unique_id=2016052050 instance=ExtResource("3_itemrow")]
 layout_mode = 0
 offset_left = 20.0
 offset_top = 50.0
 offset_right = 124.0
 offset_bottom = 65.0
 
-[node name="SwapRow3" parent="SwapPanel/SwapRows" instance=ExtResource("3_itemrow")]
+[node name="SwapRow3" parent="SwapPanel/SwapRows" unique_id=745597462 instance=ExtResource("3_itemrow")]
 layout_mode = 0
 offset_left = 20.0
 offset_top = 64.0
 offset_right = 124.0
 offset_bottom = 79.0
 
-[node name="SwapRow4" parent="SwapPanel/SwapRows" instance=ExtResource("3_itemrow")]
+[node name="SwapRow4" parent="SwapPanel/SwapRows" unique_id=1998960850 instance=ExtResource("3_itemrow")]
 layout_mode = 0
 offset_left = 20.0
 offset_top = 78.0
 offset_right = 124.0
 offset_bottom = 93.0
 
-[node name="SwapCursor" parent="SwapPanel" instance=ExtResource("4_cursor")]
+[node name="SwapCursor" parent="SwapPanel" unique_id=737820813 instance=ExtResource("4_cursor")]
 layout_mode = 0
 offset_left = 4.0
 offset_top = 22.0
@@ -426,5 +426,5 @@ offset_right = 20.0
 offset_bottom = 38.0
 mouse_filter = 2
 
-[node name="MsgTimer" type="Timer" parent="."]
+[node name="MsgTimer" type="Timer" parent="." unique_id=1474182389]
 one_shot = true

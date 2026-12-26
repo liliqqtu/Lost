@@ -1,9 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://be80c40rqs2oe"]
 
-[ext_resource type="Script" path="res://scene/character/units/unit.gd" id="1_unit"]
+[ext_resource type="Script" uid="uid://b8uk3167wau5l" path="res://scene/character/units/unit.gd" id="1_unit"]
 [ext_resource type="SpriteFrames" path="res://data/battle_animation_tres/Ranger_F_frames.tres" id="2_battle"]
-[ext_resource type="Shader" path="res://data/shader/UnitShader.gdshader" id="3_shader"]
-[ext_resource type="SpriteFrames" path="res://data/map_sprite_frames/Ranger_F_map_sprite.tres" id="4_map"]
+[ext_resource type="Shader" uid="uid://ki7745dtojgg" path="res://data/shader/UnitShader.gdshader" id="3_shader"]
+[ext_resource type="SpriteFrames" uid="uid://b0lm5dbn0xq86" path="res://data/map_sprite_frames/Ranger_F_map_sprite.tres" id="4_map"]
 [ext_resource type="Resource" path="res://data/class_data/ranger_f.tres" id="5_class"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_unit"]
@@ -13,25 +13,25 @@ shader_parameter/grayscale = false
 shader_parameter/red_tint = false
 shader_parameter/remove_background = true
 
-[node name="Ranger" type="Node2D"]
+[node name="Ranger" type="Node2D" unique_id=2054559577]
 script = ExtResource("1_unit")
-class_data = ExtResource("5_class")
 unit_name = "丛林骑士"
 info = "熟悉山林野地、精擅骑射的女游侠"
 team = 1
-rank_bow = 0
-con = 8
+class_data = ExtResource("5_class")
 move = 7
+con = 8
+rank_bow = 0
 battle_frames = ExtResource("2_battle")
 
-[node name="MapSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="MapSprite2D" type="AnimatedSprite2D" parent="." unique_id=1488415648]
 material = SubResource("ShaderMaterial_unit")
 position = Vector2(8, 0)
 sprite_frames = ExtResource("4_map")
 animation = &"idle"
 autoplay = "idle"
 
-[node name="hp" type="ProgressBar" parent="."]
+[node name="hp" type="ProgressBar" parent="." unique_id=197963432]
 custom_maximum_size = Vector2(-1, 2)
 offset_top = 14.0
 offset_right = 16.0

@@ -1,7 +1,7 @@
 extends SceneTree
 
 ## 将 Blender 的分层三角网格打包为单个运行时资源。支持按受限模板 ID 分离输出路径。
-const ALLOWED_TEMPLATES := ["valley", "forest", "fort", "desert"]
+const ALLOWED_TEMPLATES := ["valley", "forest", "fort", "desert", "temple", "indoor"]
 
 
 ## 解析命令行 --template 参数并执行打包；无参数时默认打包山谷以兼容旧命令。

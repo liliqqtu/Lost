@@ -1,6 +1,8 @@
 class_name ChapterTitle
 extends CanvasLayer
 
+const UI := preload("res://scene/ui/skin/pixel_ui.gd")
+
 ## GBA 火焰纹章风格章节标题开场演出（原生 240x160）：
 ## 0.0~1.48s 双色光球螺旋聚拢 -> 1.48~1.98s 像素化冲击波光爆揭示 -> 视差石碑/符文/云雾/标题定格 -> 6.3~7.5s 淡出。
 
@@ -53,6 +55,13 @@ var _replay_hint: Label
 
 
 func _ready() -> void:
+	UI.PACK.apply_art(self)
+	if UI.PACK.id != "classic":
+		var lettering := _chapter_label.material.duplicate() as ShaderMaterial
+		lettering.set_shader_parameter("main_color", UI.PAPER)
+		lettering.set_shader_parameter("shadow_color", UI.INK)
+		_chapter_label.material = lettering
+		_title_label.material = lettering
 	_setup_trails()
 	_setup_sparkles()
 	_apply_labels()
@@ -302,6 +311,6 @@ func _show_replay_hint() -> void:
 		_replay_hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		_replay_hint.set_anchors_preset(Control.PRESET_FULL_RECT)
 		_replay_hint.add_theme_font_size_override("font_size", 9)
-		_replay_hint.add_theme_color_override("font_color", Color(0.82, 0.80, 0.76, 0.85))
+		_replay_hint.add_theme_color_override("font_color", UI.PACK.colors.hint)
 		_root.add_child(_replay_hint)
 	_replay_hint.visible = true

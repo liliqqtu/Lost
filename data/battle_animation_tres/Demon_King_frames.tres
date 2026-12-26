@@ -1,42 +1,257 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://bk47ms5ewx3jp"]
 
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_000.png" id="1_Monster_000"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_001.png" id="2_Monster_001"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_002.png" id="3_Monster_002"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_003.png" id="4_Monster_003"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_004.png" id="5_Monster_004"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_005.png" id="6_Monster_005"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_006.png" id="7_Monster_006"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_007.png" id="8_Monster_007"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_008.png" id="9_Monster_008"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_009.png" id="10_Monster_009"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_010.png" id="11_Monster_010"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_011.png" id="12_Monster_011"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_012.png" id="13_Monster_012"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_013.png" id="14_Monster_013"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_014.png" id="15_Monster_014"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_015.png" id="16_Monster_015"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_016.png" id="17_Monster_016"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_017.png" id="18_Monster_017"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_018.png" id="19_Monster_018"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_019.png" id="20_Monster_019"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_020.png" id="21_Monster_020"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Demon_King-Base[U]/Magic/Magic_000.png" id="22_Magic_000"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Demon_King-Base[U]/Magic/Magic_001.png" id="23_Magic_001"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Demon_King-Base[U]/Magic/Magic_002.png" id="24_Magic_002"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Demon_King-Base[U]/Magic/Magic_003.png" id="25_Magic_003"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Demon_King-Base[U]/Magic/Magic_004.png" id="26_Magic_004"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Demon_King-Base[U]/Magic/Magic_005.png" id="27_Magic_005"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Demon_King-Base[U]/Magic/Magic_006.png" id="28_Magic_006"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Demon_King-Base[U]/Magic/Magic_007.png" id="29_Magic_007"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Demon_King-Base[U]/Magic/Magic_008.png" id="30_Magic_008"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Demon_King-Base[U]/Magic/Magic_009.png" id="31_Magic_009"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Demon_King-Base[U]/Magic/Magic_010.png" id="32_Magic_010"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Demon_King-Base[U]/Magic/Magic_011.png" id="33_Magic_011"]
+[ext_resource type="Texture2D" uid="uid://c0onugbuybh47" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_000.png" id="1_Monster_000"]
+[ext_resource type="Texture2D" uid="uid://dh38m87j6fhhb" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_001.png" id="2_Monster_001"]
+[ext_resource type="Texture2D" uid="uid://bvgplbsuhc16a" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_002.png" id="3_Monster_002"]
+[ext_resource type="Texture2D" uid="uid://pck2kh048nfp" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_003.png" id="4_Monster_003"]
+[ext_resource type="Texture2D" uid="uid://bjfft0fqp08v8" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_004.png" id="5_Monster_004"]
+[ext_resource type="Texture2D" uid="uid://b4uqivmsjysjw" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_005.png" id="6_Monster_005"]
+[ext_resource type="Texture2D" uid="uid://x0a107oo7c3" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_006.png" id="7_Monster_006"]
+[ext_resource type="Texture2D" uid="uid://bbmlpy062wa14" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_007.png" id="8_Monster_007"]
+[ext_resource type="Texture2D" uid="uid://bvo0ovjkm1jdx" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_008.png" id="9_Monster_008"]
+[ext_resource type="Texture2D" uid="uid://tf83bwi08gu3" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_009.png" id="10_Monster_009"]
+[ext_resource type="Texture2D" uid="uid://3fujofw3yjsc" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_010.png" id="11_Monster_010"]
+[ext_resource type="Texture2D" uid="uid://cee41jcw4mjhd" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_011.png" id="12_Monster_011"]
+[ext_resource type="Texture2D" uid="uid://cju2urrp0vl6v" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_012.png" id="13_Monster_012"]
+[ext_resource type="Texture2D" uid="uid://cfej5wwg4irdi" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_013.png" id="14_Monster_013"]
+[ext_resource type="Texture2D" uid="uid://4tt3vdehyuyf" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_014.png" id="15_Monster_014"]
+[ext_resource type="Texture2D" uid="uid://dwmpedytjru3k" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_015.png" id="16_Monster_015"]
+[ext_resource type="Texture2D" uid="uid://df7m0c20patk0" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_016.png" id="17_Monster_016"]
+[ext_resource type="Texture2D" uid="uid://bmytqykmwyln6" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_017.png" id="18_Monster_017"]
+[ext_resource type="Texture2D" uid="uid://bvexxtigxl2cp" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_018.png" id="19_Monster_018"]
+[ext_resource type="Texture2D" uid="uid://c56eg445vb0ys" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_019.png" id="20_Monster_019"]
+[ext_resource type="Texture2D" uid="uid://b5784egtyiwem" path="res://assets/battle_animations/Demon_King-Base[U]/Monster/Monster_020.png" id="21_Monster_020"]
+[ext_resource type="Texture2D" uid="uid://b7mbtgp08n3vc" path="res://assets/battle_animations/Demon_King-Base[U]/Magic/Magic_000.png" id="22_Magic_000"]
+[ext_resource type="Texture2D" uid="uid://kn3dp00haq7j" path="res://assets/battle_animations/Demon_King-Base[U]/Magic/Magic_001.png" id="23_Magic_001"]
+[ext_resource type="Texture2D" uid="uid://be7i10e3t7fwd" path="res://assets/battle_animations/Demon_King-Base[U]/Magic/Magic_002.png" id="24_Magic_002"]
+[ext_resource type="Texture2D" uid="uid://dboclrbxhfv8v" path="res://assets/battle_animations/Demon_King-Base[U]/Magic/Magic_003.png" id="25_Magic_003"]
+[ext_resource type="Texture2D" uid="uid://bbok3hlnym4xf" path="res://assets/battle_animations/Demon_King-Base[U]/Magic/Magic_004.png" id="26_Magic_004"]
+[ext_resource type="Texture2D" uid="uid://tacpnx1xr17v" path="res://assets/battle_animations/Demon_King-Base[U]/Magic/Magic_005.png" id="27_Magic_005"]
+[ext_resource type="Texture2D" uid="uid://b2kwy2o23mgwt" path="res://assets/battle_animations/Demon_King-Base[U]/Magic/Magic_006.png" id="28_Magic_006"]
+[ext_resource type="Texture2D" uid="uid://fnktao23n4wh" path="res://assets/battle_animations/Demon_King-Base[U]/Magic/Magic_007.png" id="29_Magic_007"]
+[ext_resource type="Texture2D" uid="uid://rqx6hf6bcl7q" path="res://assets/battle_animations/Demon_King-Base[U]/Magic/Magic_008.png" id="30_Magic_008"]
+[ext_resource type="Texture2D" uid="uid://djip5oncar86y" path="res://assets/battle_animations/Demon_King-Base[U]/Magic/Magic_009.png" id="31_Magic_009"]
+[ext_resource type="Texture2D" uid="uid://cumpcds2vv3qd" path="res://assets/battle_animations/Demon_King-Base[U]/Magic/Magic_010.png" id="32_Magic_010"]
+[ext_resource type="Texture2D" uid="uid://dwigmnmo5ufk7" path="res://assets/battle_animations/Demon_King-Base[U]/Magic/Magic_011.png" id="33_Magic_011"]
 
 [resource]
-animations = [
-{
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("22_Magic_000")
+}, {
+"duration": 2.0,
+"texture": ExtResource("23_Magic_001")
+}, {
+"duration": 2.0,
+"texture": ExtResource("24_Magic_002")
+}, {
+"duration": 2.0,
+"texture": ExtResource("25_Magic_003")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_Magic_004")
+}, {
+"duration": 3.0,
+"texture": ExtResource("25_Magic_003")
+}, {
+"duration": 3.0,
+"texture": ExtResource("24_Magic_002")
+}, {
+"duration": 3.0,
+"texture": ExtResource("23_Magic_001")
+}, {
+"duration": 3.0,
+"texture": ExtResource("22_Magic_000")
+}],
+"loop": 0,
+"name": &"magic_dodge",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 3.0,
+"texture": ExtResource("25_Magic_003")
+}, {
+"duration": 3.0,
+"texture": ExtResource("24_Magic_002")
+}, {
+"duration": 3.0,
+"texture": ExtResource("23_Magic_001")
+}, {
+"duration": 3.0,
+"texture": ExtResource("22_Magic_000")
+}],
+"loop": 0,
+"name": &"magic_end",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 3.0,
+"texture": ExtResource("25_Magic_003")
+}, {
+"duration": 3.0,
+"texture": ExtResource("24_Magic_002")
+}, {
+"duration": 3.0,
+"texture": ExtResource("23_Magic_001")
+}, {
+"duration": 3.0,
+"texture": ExtResource("22_Magic_000")
+}],
+"loop": 0,
+"name": &"magic_end_crit",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("22_Magic_000")
+}],
+"loop": 1,
+"name": &"magic_idle",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 248.0,
+"texture": ExtResource("22_Magic_000")
+}, {
+"duration": 2.0,
+"texture": ExtResource("23_Magic_001")
+}, {
+"duration": 2.0,
+"texture": ExtResource("24_Magic_002")
+}, {
+"duration": 2.0,
+"texture": ExtResource("25_Magic_003")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_Magic_004")
+}],
+"loop": 1,
+"name": &"magic_loop",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 248.0,
+"texture": ExtResource("22_Magic_000")
+}, {
+"duration": 2.0,
+"texture": ExtResource("23_Magic_001")
+}, {
+"duration": 2.0,
+"texture": ExtResource("24_Magic_002")
+}, {
+"duration": 2.0,
+"texture": ExtResource("25_Magic_003")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_Magic_004")
+}],
+"loop": 1,
+"name": &"magic_loop_crit",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("22_Magic_000")
+}, {
+"duration": 248.0,
+"texture": ExtResource("22_Magic_000")
+}, {
+"duration": 2.0,
+"texture": ExtResource("23_Magic_001")
+}, {
+"duration": 2.0,
+"texture": ExtResource("24_Magic_002")
+}, {
+"duration": 2.0,
+"texture": ExtResource("25_Magic_003")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_Magic_004")
+}, {
+"duration": 3.0,
+"texture": ExtResource("25_Magic_003")
+}, {
+"duration": 3.0,
+"texture": ExtResource("24_Magic_002")
+}, {
+"duration": 3.0,
+"texture": ExtResource("23_Magic_001")
+}, {
+"duration": 3.0,
+"texture": ExtResource("22_Magic_000")
+}],
+"loop": 0,
+"name": &"magic_miss",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("22_Magic_000")
+}],
+"loop": 0,
+"name": &"magic_start",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 6.0,
+"texture": ExtResource("27_Magic_005")
+}, {
+"duration": 6.0,
+"texture": ExtResource("28_Magic_006")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_Magic_007")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_Magic_007")
+}, {
+"duration": 2.0,
+"texture": ExtResource("28_Magic_006")
+}, {
+"duration": 2.0,
+"texture": ExtResource("27_Magic_005")
+}, {
+"duration": 2.0,
+"texture": ExtResource("30_Magic_008")
+}, {
+"duration": 2.0,
+"texture": ExtResource("31_Magic_009")
+}, {
+"duration": 2.0,
+"texture": ExtResource("32_Magic_010")
+}, {
+"duration": 2.0,
+"texture": ExtResource("31_Magic_009")
+}, {
+"duration": 2.0,
+"texture": ExtResource("32_Magic_010")
+}, {
+"duration": 2.0,
+"texture": ExtResource("31_Magic_009")
+}, {
+"duration": 2.0,
+"texture": ExtResource("32_Magic_010")
+}, {
+"duration": 2.0,
+"texture": ExtResource("31_Magic_009")
+}, {
+"duration": 20.0,
+"texture": ExtResource("32_Magic_010")
+}, {
+"duration": 4.0,
+"texture": ExtResource("31_Magic_009")
+}, {
+"duration": 3.0,
+"texture": ExtResource("30_Magic_008")
+}, {
+"duration": 3.0,
+"texture": ExtResource("33_Magic_011")
+}],
+"loop": 0,
+"name": &"magic_start_crit",
+"speed": 60.0
+}, {
 "frames": [{
 "duration": 56.0,
 "texture": ExtResource("1_Monster_000")
@@ -80,11 +295,10 @@ animations = [
 "duration": 6.0,
 "texture": ExtResource("1_Monster_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"monster",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 6.0,
 "texture": ExtResource("9_Monster_008")
@@ -179,101 +393,26 @@ animations = [
 "duration": 6.0,
 "texture": ExtResource("1_Monster_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"monster_crit",
 "speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("16_Monster_015")
 }, {
-"duration": 216.0,
-"texture": ExtResource("16_Monster_015")
-}, {
-"duration": 2.0,
-"texture": ExtResource("17_Monster_016")
-}, {
-"duration": 2.0,
-"texture": ExtResource("18_Monster_017")
-}, {
-"duration": 2.0,
-"texture": ExtResource("19_Monster_018")
-}, {
-"duration": 1.0,
-"texture": ExtResource("20_Monster_019")
-}, {
-"duration": 3.0,
-"texture": ExtResource("19_Monster_018")
-}, {
-"duration": 3.0,
-"texture": ExtResource("18_Monster_017")
-}, {
-"duration": 3.0,
-"texture": ExtResource("17_Monster_016")
-}, {
-"duration": 3.0,
-"texture": ExtResource("16_Monster_015")
-}],
-"loop": false,
-"name": &"monster_ranged",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 93.0,
-"texture": ExtResource("16_Monster_015")
-}, {
-"duration": 216.0,
-"texture": ExtResource("16_Monster_015")
-}, {
-"duration": 2.0,
-"texture": ExtResource("17_Monster_016")
-}, {
-"duration": 2.0,
-"texture": ExtResource("18_Monster_017")
-}, {
-"duration": 2.0,
-"texture": ExtResource("19_Monster_018")
-}, {
-"duration": 1.0,
-"texture": ExtResource("20_Monster_019")
-}, {
-"duration": 3.0,
-"texture": ExtResource("19_Monster_018")
-}, {
-"duration": 3.0,
-"texture": ExtResource("18_Monster_017")
-}, {
-"duration": 3.0,
-"texture": ExtResource("17_Monster_016")
-}, {
-"duration": 3.0,
-"texture": ExtResource("16_Monster_015")
-}],
-"loop": false,
-"name": &"monster_ranged_crit",
-"speed": 60.0
-},
-{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_Monster_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"monster_dodge",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("21_Monster_020")
 }],
-"loop": true,
+"loop": 1,
 "name": &"monster_idle",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 56.0,
 "texture": ExtResource("1_Monster_000")
@@ -314,236 +453,90 @@ animations = [
 "duration": 6.0,
 "texture": ExtResource("1_Monster_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"monster_miss",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("22_Magic_000")
+"texture": ExtResource("16_Monster_015")
+}, {
+"duration": 216.0,
+"texture": ExtResource("16_Monster_015")
+}, {
+"duration": 2.0,
+"texture": ExtResource("17_Monster_016")
+}, {
+"duration": 2.0,
+"texture": ExtResource("18_Monster_017")
+}, {
+"duration": 2.0,
+"texture": ExtResource("19_Monster_018")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_Monster_019")
+}, {
+"duration": 3.0,
+"texture": ExtResource("19_Monster_018")
+}, {
+"duration": 3.0,
+"texture": ExtResource("18_Monster_017")
+}, {
+"duration": 3.0,
+"texture": ExtResource("17_Monster_016")
+}, {
+"duration": 3.0,
+"texture": ExtResource("16_Monster_015")
 }],
-"loop": false,
-"name": &"magic_start",
+"loop": 0,
+"name": &"monster_ranged",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
-"duration": 248.0,
-"texture": ExtResource("22_Magic_000")
+"duration": 93.0,
+"texture": ExtResource("16_Monster_015")
+}, {
+"duration": 216.0,
+"texture": ExtResource("16_Monster_015")
 }, {
 "duration": 2.0,
-"texture": ExtResource("23_Magic_001")
+"texture": ExtResource("17_Monster_016")
 }, {
 "duration": 2.0,
-"texture": ExtResource("24_Magic_002")
+"texture": ExtResource("18_Monster_017")
 }, {
 "duration": 2.0,
-"texture": ExtResource("25_Magic_003")
+"texture": ExtResource("19_Monster_018")
 }, {
 "duration": 1.0,
-"texture": ExtResource("26_Magic_004")
+"texture": ExtResource("20_Monster_019")
+}, {
+"duration": 3.0,
+"texture": ExtResource("19_Monster_018")
+}, {
+"duration": 3.0,
+"texture": ExtResource("18_Monster_017")
+}, {
+"duration": 3.0,
+"texture": ExtResource("17_Monster_016")
+}, {
+"duration": 3.0,
+"texture": ExtResource("16_Monster_015")
 }],
-"loop": true,
-"name": &"magic_loop",
+"loop": 0,
+"name": &"monster_ranged_crit",
 "speed": 60.0
-},
-{
-"frames": [{
-"duration": 3.0,
-"texture": ExtResource("25_Magic_003")
-}, {
-"duration": 3.0,
-"texture": ExtResource("24_Magic_002")
-}, {
-"duration": 3.0,
-"texture": ExtResource("23_Magic_001")
-}, {
-"duration": 3.0,
-"texture": ExtResource("22_Magic_000")
-}],
-"loop": false,
-"name": &"magic_end",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 6.0,
-"texture": ExtResource("27_Magic_005")
-}, {
-"duration": 6.0,
-"texture": ExtResource("28_Magic_006")
-}, {
-"duration": 1.0,
-"texture": ExtResource("29_Magic_007")
-}, {
-"duration": 1.0,
-"texture": ExtResource("29_Magic_007")
-}, {
-"duration": 2.0,
-"texture": ExtResource("28_Magic_006")
-}, {
-"duration": 2.0,
-"texture": ExtResource("27_Magic_005")
-}, {
-"duration": 2.0,
-"texture": ExtResource("30_Magic_008")
-}, {
-"duration": 2.0,
-"texture": ExtResource("31_Magic_009")
-}, {
-"duration": 2.0,
-"texture": ExtResource("32_Magic_010")
-}, {
-"duration": 2.0,
-"texture": ExtResource("31_Magic_009")
-}, {
-"duration": 2.0,
-"texture": ExtResource("32_Magic_010")
-}, {
-"duration": 2.0,
-"texture": ExtResource("31_Magic_009")
-}, {
-"duration": 2.0,
-"texture": ExtResource("32_Magic_010")
-}, {
-"duration": 2.0,
-"texture": ExtResource("31_Magic_009")
-}, {
-"duration": 20.0,
-"texture": ExtResource("32_Magic_010")
-}, {
-"duration": 4.0,
-"texture": ExtResource("31_Magic_009")
-}, {
-"duration": 3.0,
-"texture": ExtResource("30_Magic_008")
-}, {
-"duration": 3.0,
-"texture": ExtResource("33_Magic_011")
-}],
-"loop": false,
-"name": &"magic_start_crit",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 248.0,
-"texture": ExtResource("22_Magic_000")
-}, {
-"duration": 2.0,
-"texture": ExtResource("23_Magic_001")
-}, {
-"duration": 2.0,
-"texture": ExtResource("24_Magic_002")
-}, {
-"duration": 2.0,
-"texture": ExtResource("25_Magic_003")
-}, {
-"duration": 1.0,
-"texture": ExtResource("26_Magic_004")
-}],
-"loop": true,
-"name": &"magic_loop_crit",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 3.0,
-"texture": ExtResource("25_Magic_003")
-}, {
-"duration": 3.0,
-"texture": ExtResource("24_Magic_002")
-}, {
-"duration": 3.0,
-"texture": ExtResource("23_Magic_001")
-}, {
-"duration": 3.0,
-"texture": ExtResource("22_Magic_000")
-}],
-"loop": false,
-"name": &"magic_end_crit",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("22_Magic_000")
-}, {
-"duration": 2.0,
-"texture": ExtResource("23_Magic_001")
-}, {
-"duration": 2.0,
-"texture": ExtResource("24_Magic_002")
-}, {
-"duration": 2.0,
-"texture": ExtResource("25_Magic_003")
-}, {
-"duration": 1.0,
-"texture": ExtResource("26_Magic_004")
-}, {
-"duration": 3.0,
-"texture": ExtResource("25_Magic_003")
-}, {
-"duration": 3.0,
-"texture": ExtResource("24_Magic_002")
-}, {
-"duration": 3.0,
-"texture": ExtResource("23_Magic_001")
-}, {
-"duration": 3.0,
-"texture": ExtResource("22_Magic_000")
-}],
-"loop": false,
-"name": &"magic_dodge",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("22_Magic_000")
-}],
-"loop": true,
-"name": &"magic_idle",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("22_Magic_000")
-}, {
-"duration": 248.0,
-"texture": ExtResource("22_Magic_000")
-}, {
-"duration": 2.0,
-"texture": ExtResource("23_Magic_001")
-}, {
-"duration": 2.0,
-"texture": ExtResource("24_Magic_002")
-}, {
-"duration": 2.0,
-"texture": ExtResource("25_Magic_003")
-}, {
-"duration": 1.0,
-"texture": ExtResource("26_Magic_004")
-}, {
-"duration": 3.0,
-"texture": ExtResource("25_Magic_003")
-}, {
-"duration": 3.0,
-"texture": ExtResource("24_Magic_002")
-}, {
-"duration": 3.0,
-"texture": ExtResource("23_Magic_001")
-}, {
-"duration": 3.0,
-"texture": ExtResource("22_Magic_000")
-}],
-"loop": false,
-"name": &"magic_miss",
-"speed": 60.0
-}
-]
+}]
 metadata/battle_animation_version = 1
-metadata/battle_animation_aliases = {"magic_stand": "magic_idle", "magic_dodge_ranged": "magic_dodge", "monster_critical": "monster_crit", "monster_stand": "monster_idle", "monster_dodge_ranged": "monster_dodge"}
-metadata/battle_animation_impacts = {"monster": 1.1833333333333333, "monster_crit": 2.716666666666667, "monster_miss": 1.0}
+metadata/battle_animation_aliases = {
+"magic_dodge_ranged": "magic_dodge",
+"magic_stand": "magic_idle",
+"monster_critical": "monster_crit",
+"monster_dodge_ranged": "monster_dodge",
+"monster_stand": "monster_idle"
+}
+metadata/battle_animation_impacts = {
+"monster": 1.1833333333333331,
+"monster_crit": 2.716666666666667,
+"monster_miss": 1.0
+}

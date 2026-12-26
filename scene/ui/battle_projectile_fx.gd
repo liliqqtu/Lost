@@ -29,7 +29,7 @@ const PROFILES := {
 	&"arrow": {"scale": 0.55, "lead": 26.0, "height": -7.0, "arc": 0.0, "flight": 0.14,
 		"exit": Vector2(8, 1), "exit_time": 0.04, "tilt": 2.0, "trail_spacing": 12.0},
 	&"hand_axe": {"scale": 1.0, "lead": 22.0, "height": -18.0, "arc": 10.0, "flight": 0.20,
-		"exit": Vector2.ZERO, "exit_time": 0.15, "tilt": 0.0, "trail_spacing": 128.0},
+		"exit": Vector2.ZERO, "exit_time": 0.15, "tilt": 0.0, "trail_spacing": 48.0},
 	&"javelin": {"scale": 0.7, "lead": 36.0, "height": -15.0, "arc": 4.0, "flight": 0.18,
 		"exit": Vector2(26, 12), "exit_time": 0.09, "tilt": 5.0, "trail_spacing": 12.0},
 }

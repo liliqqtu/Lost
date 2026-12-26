@@ -1,6 +1,6 @@
-# Lost (FE8 战棋复刻工程)
+# Lost
 
-本项目使用 **Godot 4.7 Mono (C# / GDScript)** 深度复刻 GBA《火焰纹章》（圣魔之光石）的核心战棋玩法与底层交互体系。项目以长期可维护性为第一准则，严格保持模块解耦与数据计算/表现层分离。
+Lost 是一款使用 **Godot 4.8 和 GDScript** 开发的像素战棋。战斗以《圣魔之光石》（FE8）的回合制规则为基础，角色、章节、关卡目标与故事由项目独立设计。玩家将在战场上营救同伴、分配有限的行动，并承担选择的后果。
 
 ---
 
@@ -17,8 +17,8 @@
   - **交换系统（Trade）**：经典双列背包换装与物品整理。
   - **支援系统（Support）**：按章节出战积累、主动升级对话、3 格内属性贡献制加成。
   - **统一技能与武器特技**：勇者武器连击（普攻 2 击 / 追击 4 击）、S 级神器属性增益与战后重动（笃行）、范围光环（公在）。
-- **像素级 UI 复刻**：
-  - GBA $240 \times 160$ 像素视口。
+- **像素界面与操作**：
+  - 240×160 逻辑视口，保持 3∶2 画面，支持横屏触控。
   - 人物信息面板（三页循环：角色信息/背包/武器与支援等级）。
   - 运输队面板（仓库取出与背包寄存）。
   - 武器选择菜单与微动属性升降指示箭头（▲ / ▼）。
@@ -29,7 +29,7 @@
 ## 二、运行环境与快捷键操作
 
 ### 1. 开发环境
-- **引擎版本**：Godot Engine v4.7.stable.mono (64-bit)
+- **引擎版本**：Godot Engine 4.8 stable（Windows x86-64）
 - **主场景**：`res://scene/ui/title_screen.tscn`
 
 ### 2. 默认键盘键位映射
@@ -38,9 +38,11 @@
 | **方向键 (↑ ↓ ← →)** | 光标移动 / 菜单选择 | 目标选择时在敌人间循环跳转 |
 | **Z** | 确认 (Yes) | 选定单位、确认移动、选定菜单项 |
 | **X** | 取消 (No) | 撤回移动、关闭各级菜单与面板 |
-| **S / R** | 信息查看 (Info) | 在单位或条目上按下进入 R 键帮助说明 |
-| **Shift** | 状态 / 加速 | 加速演出或辅助切换 |
-| **Space / Enter** | 开始键 (Start) | 查看全图敌人威胁范围并集 |
+| **S** | 查看（游戏内 R） | 查看单位、物品或当前条目的说明 |
+| **Enter** | 开始（Start） | 地图光标状态唤出系统菜单，对话时跳过 |
+| **Z（敌人上）** | 威胁范围 | 显示或取消该敌人的威胁范围 |
+
+键盘映射见 [project.godot](project.godot)。触控布局与 Android 导出见[移动端说明](docs/ui_and_interaction.md#手机横屏与虚拟按键)。
 
 ---
 
@@ -56,7 +58,7 @@ Lost/
 │   └── level/         # 关卡基类、章节场景与事件规则
 ├── tests/             # Headless 自动化测试集
 ├── docs/              # 详细架构与领域设计文档（战斗、单位、UI交互）
-├── AGENTS.md          # 开发约束与当前任务看板
+├── AGENTS.md          # 创作权限、工程约束与验收原则
 └── README.md          # 项目门面文档（本文件）
 ```
 
@@ -64,11 +66,10 @@ Lost/
 
 ## 四、文档导航
 
-- 玩家流程、架构与交接、玩法确定，以及 UI、资源和关卡的修改入口。 [项目总览与改动定位](./docs/project_overview.md)
-- [项目规则与开发规范](./AGENTS.md)
-- **战斗公式与计算流**：参见 [`docs/combat_system.md`](./docs/combat_system.md)
-- **单位模型与背包生命周期**：参见 [`docs/unit_and_items.md`](./docs/unit_and_items.md)
-- **UI 焦点与排版规范**：参见 [`docs/ui_and_interaction.md`](./docs/ui_and_interaction.md)
+[制作自己的界面主题](docs/ui_themes.md) · 复制 `themes/ember/`，修改配置和图片即可预览。
 
-- **审查修复与存档格式**：参见 [docs/fixes_and_save_format.md](./docs/fixes_and_save_format.md)。
-- **完整测试入口**：参见 [tests/README.md](./tests/README.md)。
+- [项目总览与改动定位](docs/project_overview.md) · [协作约定](AGENTS.md) · [工作看板](docs/issue.md)
+- [战斗规则](docs/combat_system.md) · [单位与物品](docs/unit_and_items.md) · [存档与继承](docs/fixes_and_save_format.md)
+- [界面与交互](docs/ui_and_interaction.md) · [美术资源](docs/assets.md) · [关卡场景](docs/level_scene_spec.md)
+- [剧情总纲](docs/story/worldstory.md) · [人物卡](docs/story/character/) · [对白迁移与新旧章号](docs/story/worldstory.md#对白迁移)
+- [自动化与手动测试](tests/README.md) · [开发工具与发布](tools/README.md)

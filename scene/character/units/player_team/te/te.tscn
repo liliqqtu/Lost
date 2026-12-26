@@ -5,8 +5,7 @@
 [ext_resource type="Script" uid="uid://ki2tfb5awnwe" path="res://scripts/item.gd" id="2_t1lsn"]
 [ext_resource type="Shader" uid="uid://ki7745dtojgg" path="res://data/shader/UnitShader.gdshader" id="2_wff78"]
 [ext_resource type="SpriteFrames" uid="uid://kaxa75drxet5" path="res://data/map_sprite_frames/Nomad_map_sprite.tres" id="3_fusbd"]
-[ext_resource type="Texture2D" uid="uid://c4o2gbtitd5ig" path="res://assets/graphics/Character Portrait/忒.png" id="4_gkwco"]
-[ext_resource type="Texture2D" uid="uid://cpgiprf8hee02" path="res://assets/graphics/Class Card/忒_v1.png" id="5_3bg2x"]
+[ext_resource type="Texture2D" uid="uid://bkibogt734w7l" path="res://assets/graphics/Character Portrait/te_study_b.png" id="4_gkwco"]
 [ext_resource type="Script" uid="uid://ya11tcahbnio" path="res://scripts/skill.gd" id="6_i81gk"]
 [ext_resource type="Resource" uid="uid://b8f1lost00001" path="res://data/skills/lost.tres" id="6_lost"]
 [ext_resource type="Resource" uid="uid://b8f1nomad0001" path="res://data/class_data/te.tres" id="6_nomad"]
@@ -19,6 +18,10 @@ shader_parameter/team = 0
 shader_parameter/grayscale = false
 shader_parameter/red_tint = false
 shader_parameter/remove_background = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_te"]
+atlas = ExtResource("4_gkwco")
+region = Rect2(0, 0, 96, 80)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gkwco"]
 atlas = ExtResource("4_gkwco")
@@ -113,11 +116,11 @@ show_percentage = false
 visible = false
 offset_right = 40.0
 offset_bottom = 40.0
-texture = ExtResource("5_3bg2x")
+texture = SubResource("AtlasTexture_te")
 
 [node name="SpeakingSprite2D" type="AnimatedSprite2D" parent="." unique_id=1942974532]
 visible = false
-position = Vector2(22, 44)
+position = Vector2(40, 48)
 sprite_frames = SubResource("SpriteFrames_ja6hk")
 animation = &"De"
 frame_progress = 0.9043792

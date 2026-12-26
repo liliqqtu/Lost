@@ -1,12 +1,38 @@
 [gd_scene format=3 uid="uid://bdrqq84a5qvp4"]
 
+[ext_resource type="Script" path="res://scene/ui/exp_box.gd" id="exp_style"]
+
 [ext_resource type="Texture2D" uid="uid://j46g07gcmcl0" path="res://assets/graphics/UI/Exp.png" id="1_tukqa"]
 [ext_resource type="Texture2D" uid="uid://dp2r153q0yhr" path="res://assets/graphics/UI/空经验条.png" id="2_7mm3t"]
 [ext_resource type="Texture2D" uid="uid://yxufjgqs17fl" path="res://assets/graphics/UI/满经验条.png" id="3_ytbtx"]
 
 [sub_resource type="FontFile" id="FontFile_text"]
+subpixel_positioning = 0
+msdf_pixel_range = 14
+msdf_size = 128
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/12/0/ascent = 0.0
+cache/0/12/0/descent = 0.0
+cache/0/12/0/underline_position = 0.0
+cache/0/12/0/underline_thickness = 0.0
+cache/0/12/0/scale = 1.0
 
 [node name="ExpBox" type="Control" unique_id=167156579]
+script = ExtResource("exp_style")
+z_index = 10
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

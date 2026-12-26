@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scene/ui/mobile_pad.gd" id="1_pad"]
+
+[node name="MobilePad" type="SubViewport"]
+disable_3d = true
+gui_disable_input = true
+render_target_update_mode = 4
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.039, 0.047, 0.09, 1)
+
+[node name="Pad" type="Control" parent="."]
+layout_mode = 0
+mouse_filter = 2
+script = ExtResource("1_pad")

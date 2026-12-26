@@ -1,426 +1,86 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://t0wnprrjm8y5"]
 
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_000.png" id="1_sword_Sword_000_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_001.png" id="2_sword_Sword_001_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_002.png" id="3_sword_Sword_002_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_003.png" id="4_sword_Sword_003_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_004.png" id="5_sword_Sword_004_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_005.png" id="6_sword_Sword_005_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_006.png" id="7_sword_Sword_006_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_007.png" id="8_sword_Sword_007_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_008.png" id="9_sword_Sword_008_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_009.png" id="10_sword_Sword_009_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_010.png" id="11_sword_Sword_010_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_011.png" id="12_sword_Sword_011_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_012.png" id="13_sword_Sword_012_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_013.png" id="14_sword_Sword_013_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_014.png" id="15_sword_Sword_014_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_015.png" id="16_sword_Sword_015_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_016.png" id="17_sword_Sword_016_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_017.png" id="18_sword_Sword_017_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_018.png" id="19_sword_Sword_018_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_019.png" id="20_sword_Sword_019_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_020.png" id="21_sword_Sword_020_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_021.png" id="22_sword_Sword_021_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_022.png" id="23_sword_Sword_022_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_023.png" id="24_sword_Sword_023_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_024.png" id="25_sword_Sword_024_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_025.png" id="26_sword_Sword_025_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_026.png" id="27_sword_Sword_026_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_027.png" id="28_sword_Sword_027_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_028.png" id="29_sword_Sword_028_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_029.png" id="30_sword_Sword_029_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_030.png" id="31_sword_Sword_030_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_031.png" id="32_sword_Sword_031_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_032.png" id="33_sword_Sword_032_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_033.png" id="34_sword_Sword_033_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_034.png" id="35_sword_Sword_034_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_035.png" id="36_sword_Sword_035_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_000.png" id="37_lance_Lance_000_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_001.png" id="38_lance_Lance_001_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_002.png" id="39_lance_Lance_002_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_003.png" id="40_lance_Lance_003_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_004.png" id="41_lance_Lance_004_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_005.png" id="42_lance_Lance_005_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_006.png" id="43_lance_Lance_006_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_007.png" id="44_lance_Lance_007_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_008.png" id="45_lance_Lance_008_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_009.png" id="46_lance_Lance_009_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_010.png" id="47_lance_Lance_010_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_011.png" id="48_lance_Lance_011_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_012.png" id="49_lance_Lance_012_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_013.png" id="50_lance_Lance_013_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_014.png" id="51_lance_Lance_014_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_015.png" id="52_lance_Lance_015_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_016.png" id="53_lance_Lance_016_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_017.png" id="54_lance_Lance_017_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_018.png" id="55_lance_Lance_018_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_019.png" id="56_lance_Lance_019_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_020.png" id="57_lance_Lance_020_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_021.png" id="58_lance_Lance_021_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_022.png" id="59_lance_Lance_022_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_023.png" id="60_lance_Lance_023_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_024.png" id="61_lance_Lance_024_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_025.png" id="62_lance_Lance_025_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_026.png" id="63_lance_Lance_026_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_027.png" id="64_lance_Lance_027_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_028.png" id="65_lance_Lance_028_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_029.png" id="66_lance_Lance_029_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_030.png" id="67_lance_Lance_030_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_031.png" id="68_lance_Lance_031_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_032.png" id="69_lance_Lance_032_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_033.png" id="70_lance_Lance_033_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_034.png" id="71_lance_Lance_034_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_035.png" id="72_lance_Lance_035_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_036.png" id="73_lance_Lance_036_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_037.png" id="74_lance_Lance_037_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_038.png" id="75_lance_Lance_038_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_039.png" id="76_lance_Lance_039_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_040.png" id="77_lance_Lance_040_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_041.png" id="78_lance_Lance_041_png"]
+[ext_resource type="Texture2D" uid="uid://bj2uoda35p1m4" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_000.png" id="1_sword_Sword_000_png"]
+[ext_resource type="Texture2D" uid="uid://8gfqkirit34e" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_001.png" id="2_sword_Sword_001_png"]
+[ext_resource type="Texture2D" uid="uid://cbjdjr2u42apj" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_002.png" id="3_sword_Sword_002_png"]
+[ext_resource type="Texture2D" uid="uid://6s8ohuv0ghey" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_003.png" id="4_sword_Sword_003_png"]
+[ext_resource type="Texture2D" uid="uid://d1mffnokojptx" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_004.png" id="5_sword_Sword_004_png"]
+[ext_resource type="Texture2D" uid="uid://bgh8c3tnds4pk" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_005.png" id="6_sword_Sword_005_png"]
+[ext_resource type="Texture2D" uid="uid://c00rjdif7j3hj" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_006.png" id="7_sword_Sword_006_png"]
+[ext_resource type="Texture2D" uid="uid://cwk0dpmaed51i" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_007.png" id="8_sword_Sword_007_png"]
+[ext_resource type="Texture2D" uid="uid://h5m00w7bkt1p" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_008.png" id="9_sword_Sword_008_png"]
+[ext_resource type="Texture2D" uid="uid://cgvsbl5u5myew" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_009.png" id="10_sword_Sword_009_png"]
+[ext_resource type="Texture2D" uid="uid://ba5xaiobkdt3m" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_010.png" id="11_sword_Sword_010_png"]
+[ext_resource type="Texture2D" uid="uid://x8k4w7x3l4oq" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_011.png" id="12_sword_Sword_011_png"]
+[ext_resource type="Texture2D" uid="uid://bm46ri642iu27" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_012.png" id="13_sword_Sword_012_png"]
+[ext_resource type="Texture2D" uid="uid://b363xc64y5cbl" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_013.png" id="14_sword_Sword_013_png"]
+[ext_resource type="Texture2D" uid="uid://b03sncsnpxib" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_014.png" id="15_sword_Sword_014_png"]
+[ext_resource type="Texture2D" uid="uid://bvf7t83331oi2" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_015.png" id="16_sword_Sword_015_png"]
+[ext_resource type="Texture2D" uid="uid://d32kirlqp1y75" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_016.png" id="17_sword_Sword_016_png"]
+[ext_resource type="Texture2D" uid="uid://cw67oe8w7yvaw" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_017.png" id="18_sword_Sword_017_png"]
+[ext_resource type="Texture2D" uid="uid://cxdwhfbt00s3v" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_018.png" id="19_sword_Sword_018_png"]
+[ext_resource type="Texture2D" uid="uid://c12xvsldkk0yg" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_019.png" id="20_sword_Sword_019_png"]
+[ext_resource type="Texture2D" uid="uid://dgrfyxarobwkc" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_020.png" id="21_sword_Sword_020_png"]
+[ext_resource type="Texture2D" uid="uid://bx6fjjjuf66fy" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_021.png" id="22_sword_Sword_021_png"]
+[ext_resource type="Texture2D" uid="uid://eadnrm2morrw" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_022.png" id="23_sword_Sword_022_png"]
+[ext_resource type="Texture2D" uid="uid://c2jno5o32q4wx" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_023.png" id="24_sword_Sword_023_png"]
+[ext_resource type="Texture2D" uid="uid://b78xbcrbvajo6" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_024.png" id="25_sword_Sword_024_png"]
+[ext_resource type="Texture2D" uid="uid://cuf5xw0jw4rdh" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_025.png" id="26_sword_Sword_025_png"]
+[ext_resource type="Texture2D" uid="uid://ca0sxvldtmsx6" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_026.png" id="27_sword_Sword_026_png"]
+[ext_resource type="Texture2D" uid="uid://b38dw055khw3n" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_027.png" id="28_sword_Sword_027_png"]
+[ext_resource type="Texture2D" uid="uid://ctalhuve0llnq" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_028.png" id="29_sword_Sword_028_png"]
+[ext_resource type="Texture2D" uid="uid://biqfs80ro8gp" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_029.png" id="30_sword_Sword_029_png"]
+[ext_resource type="Texture2D" uid="uid://dwipj6wei6crs" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_030.png" id="31_sword_Sword_030_png"]
+[ext_resource type="Texture2D" uid="uid://cxd25mdhu4cbn" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_031.png" id="32_sword_Sword_031_png"]
+[ext_resource type="Texture2D" uid="uid://c57y74t5me2q0" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_032.png" id="33_sword_Sword_032_png"]
+[ext_resource type="Texture2D" uid="uid://b37tlfue2tnbr" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_033.png" id="34_sword_Sword_033_png"]
+[ext_resource type="Texture2D" uid="uid://s4pyjqn64rgk" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_034.png" id="35_sword_Sword_034_png"]
+[ext_resource type="Texture2D" uid="uid://bogpymdjyu4au" path="res://assets/battle_animations/Cavalier-Base[F]/Sword/Sword_035.png" id="36_sword_Sword_035_png"]
+[ext_resource type="Texture2D" uid="uid://bwe7afiyla87n" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_000.png" id="37_lance_Lance_000_png"]
+[ext_resource type="Texture2D" uid="uid://dwggdeuqj5rd" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_001.png" id="38_lance_Lance_001_png"]
+[ext_resource type="Texture2D" uid="uid://6actrqrs6jtc" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_002.png" id="39_lance_Lance_002_png"]
+[ext_resource type="Texture2D" uid="uid://te1hkdp6iysd" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_003.png" id="40_lance_Lance_003_png"]
+[ext_resource type="Texture2D" uid="uid://beofaj886mnkf" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_004.png" id="41_lance_Lance_004_png"]
+[ext_resource type="Texture2D" uid="uid://drv5r3urf0thh" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_005.png" id="42_lance_Lance_005_png"]
+[ext_resource type="Texture2D" uid="uid://baolirrx2put4" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_006.png" id="43_lance_Lance_006_png"]
+[ext_resource type="Texture2D" uid="uid://2u0ohfvrupqe" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_007.png" id="44_lance_Lance_007_png"]
+[ext_resource type="Texture2D" uid="uid://bc88c43ek6wb0" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_008.png" id="45_lance_Lance_008_png"]
+[ext_resource type="Texture2D" uid="uid://brwrb23qjnjqh" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_009.png" id="46_lance_Lance_009_png"]
+[ext_resource type="Texture2D" uid="uid://jfpty3svt4ih" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_010.png" id="47_lance_Lance_010_png"]
+[ext_resource type="Texture2D" uid="uid://4bg2xd5bwko" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_011.png" id="48_lance_Lance_011_png"]
+[ext_resource type="Texture2D" uid="uid://cjydhiwomye2q" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_012.png" id="49_lance_Lance_012_png"]
+[ext_resource type="Texture2D" uid="uid://neo2cs1tu2gx" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_013.png" id="50_lance_Lance_013_png"]
+[ext_resource type="Texture2D" uid="uid://y0wvlouce6up" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_014.png" id="51_lance_Lance_014_png"]
+[ext_resource type="Texture2D" uid="uid://brhlcup7056e8" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_015.png" id="52_lance_Lance_015_png"]
+[ext_resource type="Texture2D" uid="uid://xlgmkww8q2i6" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_016.png" id="53_lance_Lance_016_png"]
+[ext_resource type="Texture2D" uid="uid://dshbde1x73jvt" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_017.png" id="54_lance_Lance_017_png"]
+[ext_resource type="Texture2D" uid="uid://v1hlpr5eh8xi" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_018.png" id="55_lance_Lance_018_png"]
+[ext_resource type="Texture2D" uid="uid://cx8t2jl00g05r" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_019.png" id="56_lance_Lance_019_png"]
+[ext_resource type="Texture2D" uid="uid://coa0g4pyynyv7" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_020.png" id="57_lance_Lance_020_png"]
+[ext_resource type="Texture2D" uid="uid://b4fr4l7g0bb2u" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_021.png" id="58_lance_Lance_021_png"]
+[ext_resource type="Texture2D" uid="uid://dx5nnmfnvtiub" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_022.png" id="59_lance_Lance_022_png"]
+[ext_resource type="Texture2D" uid="uid://cthu0sm2gfp43" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_023.png" id="60_lance_Lance_023_png"]
+[ext_resource type="Texture2D" uid="uid://cu3t6j5rwbkev" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_024.png" id="61_lance_Lance_024_png"]
+[ext_resource type="Texture2D" uid="uid://umi5wso8eek" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_025.png" id="62_lance_Lance_025_png"]
+[ext_resource type="Texture2D" uid="uid://bj061l4pf7sc8" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_026.png" id="63_lance_Lance_026_png"]
+[ext_resource type="Texture2D" uid="uid://bbenj28it775l" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_027.png" id="64_lance_Lance_027_png"]
+[ext_resource type="Texture2D" uid="uid://bjresrbroi0l8" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_028.png" id="65_lance_Lance_028_png"]
+[ext_resource type="Texture2D" uid="uid://wegr6vnfvfyg" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_029.png" id="66_lance_Lance_029_png"]
+[ext_resource type="Texture2D" uid="uid://dr61o2okwdxj6" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_030.png" id="67_lance_Lance_030_png"]
+[ext_resource type="Texture2D" uid="uid://ch1ilx5ujsb4n" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_031.png" id="68_lance_Lance_031_png"]
+[ext_resource type="Texture2D" uid="uid://6cy4jcswpk2x" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_032.png" id="69_lance_Lance_032_png"]
+[ext_resource type="Texture2D" uid="uid://bwrkfd85lg8v6" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_033.png" id="70_lance_Lance_033_png"]
+[ext_resource type="Texture2D" uid="uid://beidvec1gr44g" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_034.png" id="71_lance_Lance_034_png"]
+[ext_resource type="Texture2D" uid="uid://brfkubci2teuh" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_035.png" id="72_lance_Lance_035_png"]
+[ext_resource type="Texture2D" uid="uid://c1o51ijth280m" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_036.png" id="73_lance_Lance_036_png"]
+[ext_resource type="Texture2D" uid="uid://cbcy1ap2ifbqb" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_037.png" id="74_lance_Lance_037_png"]
+[ext_resource type="Texture2D" uid="uid://cyppx6itqga3c" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_038.png" id="75_lance_Lance_038_png"]
+[ext_resource type="Texture2D" uid="uid://bos0pf3kiarg3" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_039.png" id="76_lance_Lance_039_png"]
+[ext_resource type="Texture2D" uid="uid://8hfk7tt480ht" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_040.png" id="77_lance_Lance_040_png"]
+[ext_resource type="Texture2D" uid="uid://cqyh3gvniw4qx" path="res://assets/battle_animations/Cavalier-Base[F]/Lance/Lance_041.png" id="78_lance_Lance_041_png"]
 
 [resource]
-animations = [
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_sword_Sword_000_png")
-}, {
-"duration": 20.0,
-"texture": ExtResource("2_sword_Sword_001_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("3_sword_Sword_002_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("3_sword_Sword_002_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("4_sword_Sword_003_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("5_sword_Sword_004_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("6_sword_Sword_005_png")
-}, {
-"duration": 5.0,
-"texture": ExtResource("7_sword_Sword_006_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("8_sword_Sword_007_png")
-}, {
-"duration": 13.0,
-"texture": ExtResource("9_sword_Sword_008_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("10_sword_Sword_009_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("11_sword_Sword_010_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("12_sword_Sword_011_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("13_sword_Sword_012_png")
-}, {
-"duration": 20.0,
-"texture": ExtResource("14_sword_Sword_013_png")
-}, {
-"duration": 7.0,
-"texture": ExtResource("15_sword_Sword_014_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("16_sword_Sword_015_png")
-}, {
-"duration": 7.0,
-"texture": ExtResource("17_sword_Sword_016_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("17_sword_Sword_016_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("18_sword_Sword_017_png")
-}],
-"loop": false,
-"name": &"sword",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_sword_Sword_000_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("19_sword_Sword_018_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("20_sword_Sword_019_png")
-}, {
-"duration": 10.0,
-"texture": ExtResource("21_sword_Sword_020_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("22_sword_Sword_021_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("23_sword_Sword_022_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("24_sword_Sword_023_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("25_sword_Sword_024_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("26_sword_Sword_025_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("27_sword_Sword_026_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("28_sword_Sword_027_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("29_sword_Sword_028_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("30_sword_Sword_029_png")
-}, {
-"duration": 10.0,
-"texture": ExtResource("31_sword_Sword_030_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("32_sword_Sword_031_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("1_sword_Sword_000_png")
-}, {
-"duration": 20.0,
-"texture": ExtResource("2_sword_Sword_001_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("3_sword_Sword_002_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("3_sword_Sword_002_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("4_sword_Sword_003_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("5_sword_Sword_004_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("6_sword_Sword_005_png")
-}, {
-"duration": 5.0,
-"texture": ExtResource("7_sword_Sword_006_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("8_sword_Sword_007_png")
-}, {
-"duration": 13.0,
-"texture": ExtResource("9_sword_Sword_008_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("10_sword_Sword_009_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("11_sword_Sword_010_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("12_sword_Sword_011_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("13_sword_Sword_012_png")
-}, {
-"duration": 20.0,
-"texture": ExtResource("14_sword_Sword_013_png")
-}, {
-"duration": 7.0,
-"texture": ExtResource("15_sword_Sword_014_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("16_sword_Sword_015_png")
-}, {
-"duration": 7.0,
-"texture": ExtResource("17_sword_Sword_016_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("17_sword_Sword_016_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("18_sword_Sword_017_png")
-}],
-"loop": false,
-"name": &"sword_crit",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_sword_Sword_000_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("19_sword_Sword_018_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("20_sword_Sword_019_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("31_sword_Sword_030_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("20_sword_Sword_019_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("19_sword_Sword_018_png")
-}],
-"loop": false,
-"name": &"sword_ranged",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_sword_Sword_000_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("19_sword_Sword_018_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("20_sword_Sword_019_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("31_sword_Sword_030_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("33_sword_Sword_032_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("31_sword_Sword_030_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("33_sword_Sword_032_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("31_sword_Sword_030_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("33_sword_Sword_032_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("31_sword_Sword_030_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("20_sword_Sword_019_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("19_sword_Sword_018_png")
-}],
-"loop": false,
-"name": &"sword_ranged_crit",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_sword_Sword_000_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("34_sword_Sword_033_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("35_sword_Sword_034_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("34_sword_Sword_033_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("35_sword_Sword_034_png")
-}],
-"loop": false,
-"name": &"sword_dodge",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_sword_Sword_000_png")
-}],
-"loop": true,
-"name": &"sword_idle",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_sword_Sword_000_png")
-}, {
-"duration": 20.0,
-"texture": ExtResource("2_sword_Sword_001_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("3_sword_Sword_002_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("3_sword_Sword_002_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("36_sword_Sword_035_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("5_sword_Sword_004_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("6_sword_Sword_005_png")
-}, {
-"duration": 5.0,
-"texture": ExtResource("7_sword_Sword_006_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("8_sword_Sword_007_png")
-}, {
-"duration": 13.0,
-"texture": ExtResource("9_sword_Sword_008_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("10_sword_Sword_009_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("11_sword_Sword_010_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("12_sword_Sword_011_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("13_sword_Sword_012_png")
-}, {
-"duration": 20.0,
-"texture": ExtResource("14_sword_Sword_013_png")
-}, {
-"duration": 7.0,
-"texture": ExtResource("15_sword_Sword_014_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("16_sword_Sword_015_png")
-}, {
-"duration": 7.0,
-"texture": ExtResource("17_sword_Sword_016_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("17_sword_Sword_016_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("18_sword_Sword_017_png")
-}],
-"loop": false,
-"name": &"sword_miss",
-"speed": 60.0
-},
-{
+animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("37_lance_Lance_000_png")
@@ -482,11 +142,10 @@ animations = [
 "duration": 3.0,
 "texture": ExtResource("54_lance_Lance_017_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"lance",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("37_lance_Lance_000_png")
@@ -593,104 +252,10 @@ animations = [
 "duration": 3.0,
 "texture": ExtResource("54_lance_Lance_017_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"lance_crit",
 "speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("37_lance_Lance_000_png")
 }, {
-"duration": 3.0,
-"texture": ExtResource("69_lance_Lance_032_png")
-}, {
-"duration": 8.0,
-"texture": ExtResource("70_lance_Lance_033_png")
-}, {
-"duration": 6.0,
-"texture": ExtResource("71_lance_Lance_034_png")
-}, {
-"duration": 13.0,
-"texture": ExtResource("72_lance_Lance_035_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("73_lance_Lance_036_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("74_lance_Lance_037_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("75_lance_Lance_038_png")
-}],
-"loop": false,
-"name": &"lance_ranged",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("37_lance_Lance_000_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("55_lance_Lance_018_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("56_lance_Lance_019_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("57_lance_Lance_020_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("58_lance_Lance_021_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("59_lance_Lance_022_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("60_lance_Lance_023_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("61_lance_Lance_024_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("62_lance_Lance_025_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("63_lance_Lance_026_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("64_lance_Lance_027_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("65_lance_Lance_028_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("66_lance_Lance_029_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("67_lance_Lance_030_png")
-}, {
-"duration": 6.0,
-"texture": ExtResource("71_lance_Lance_034_png")
-}, {
-"duration": 13.0,
-"texture": ExtResource("72_lance_Lance_035_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("73_lance_Lance_036_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("74_lance_Lance_037_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("75_lance_Lance_038_png")
-}],
-"loop": false,
-"name": &"lance_ranged_crit",
-"speed": 60.0
-},
-{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("37_lance_Lance_000_png")
@@ -707,20 +272,18 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("77_lance_Lance_040_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"lance_dodge",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("37_lance_Lance_000_png")
 }],
-"loop": true,
+"loop": 1,
 "name": &"lance_idle",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("37_lance_Lance_000_png")
@@ -782,11 +345,451 @@ animations = [
 "duration": 3.0,
 "texture": ExtResource("54_lance_Lance_017_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"lance_miss",
 "speed": 60.0
-}
-]
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("37_lance_Lance_000_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("69_lance_Lance_032_png")
+}, {
+"duration": 8.0,
+"texture": ExtResource("70_lance_Lance_033_png")
+}, {
+"duration": 6.0,
+"texture": ExtResource("71_lance_Lance_034_png")
+}, {
+"duration": 13.0,
+"texture": ExtResource("72_lance_Lance_035_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("73_lance_Lance_036_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("74_lance_Lance_037_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("75_lance_Lance_038_png")
+}],
+"loop": 0,
+"name": &"lance_ranged",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("37_lance_Lance_000_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("55_lance_Lance_018_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("56_lance_Lance_019_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("57_lance_Lance_020_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("58_lance_Lance_021_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("59_lance_Lance_022_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("60_lance_Lance_023_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("61_lance_Lance_024_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("62_lance_Lance_025_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("63_lance_Lance_026_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("64_lance_Lance_027_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("65_lance_Lance_028_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("66_lance_Lance_029_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("67_lance_Lance_030_png")
+}, {
+"duration": 6.0,
+"texture": ExtResource("71_lance_Lance_034_png")
+}, {
+"duration": 13.0,
+"texture": ExtResource("72_lance_Lance_035_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("73_lance_Lance_036_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("74_lance_Lance_037_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("75_lance_Lance_038_png")
+}],
+"loop": 0,
+"name": &"lance_ranged_crit",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_sword_Sword_000_png")
+}, {
+"duration": 20.0,
+"texture": ExtResource("2_sword_Sword_001_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("3_sword_Sword_002_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_sword_Sword_002_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_sword_Sword_003_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("5_sword_Sword_004_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("6_sword_Sword_005_png")
+}, {
+"duration": 5.0,
+"texture": ExtResource("7_sword_Sword_006_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("8_sword_Sword_007_png")
+}, {
+"duration": 13.0,
+"texture": ExtResource("9_sword_Sword_008_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("10_sword_Sword_009_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("11_sword_Sword_010_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_sword_Sword_011_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_sword_Sword_012_png")
+}, {
+"duration": 20.0,
+"texture": ExtResource("14_sword_Sword_013_png")
+}, {
+"duration": 7.0,
+"texture": ExtResource("15_sword_Sword_014_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("16_sword_Sword_015_png")
+}, {
+"duration": 7.0,
+"texture": ExtResource("17_sword_Sword_016_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("17_sword_Sword_016_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("18_sword_Sword_017_png")
+}],
+"loop": 0,
+"name": &"sword",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_sword_Sword_000_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_sword_Sword_018_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("20_sword_Sword_019_png")
+}, {
+"duration": 10.0,
+"texture": ExtResource("21_sword_Sword_020_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("22_sword_Sword_021_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("23_sword_Sword_022_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("24_sword_Sword_023_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("25_sword_Sword_024_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("26_sword_Sword_025_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("27_sword_Sword_026_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("28_sword_Sword_027_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("29_sword_Sword_028_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("30_sword_Sword_029_png")
+}, {
+"duration": 10.0,
+"texture": ExtResource("31_sword_Sword_030_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("32_sword_Sword_031_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("1_sword_Sword_000_png")
+}, {
+"duration": 20.0,
+"texture": ExtResource("2_sword_Sword_001_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("3_sword_Sword_002_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_sword_Sword_002_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_sword_Sword_003_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("5_sword_Sword_004_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("6_sword_Sword_005_png")
+}, {
+"duration": 5.0,
+"texture": ExtResource("7_sword_Sword_006_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("8_sword_Sword_007_png")
+}, {
+"duration": 13.0,
+"texture": ExtResource("9_sword_Sword_008_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("10_sword_Sword_009_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("11_sword_Sword_010_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_sword_Sword_011_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_sword_Sword_012_png")
+}, {
+"duration": 20.0,
+"texture": ExtResource("14_sword_Sword_013_png")
+}, {
+"duration": 7.0,
+"texture": ExtResource("15_sword_Sword_014_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("16_sword_Sword_015_png")
+}, {
+"duration": 7.0,
+"texture": ExtResource("17_sword_Sword_016_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("17_sword_Sword_016_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("18_sword_Sword_017_png")
+}],
+"loop": 0,
+"name": &"sword_crit",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_sword_Sword_000_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("34_sword_Sword_033_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_sword_Sword_034_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("34_sword_Sword_033_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_sword_Sword_034_png")
+}],
+"loop": 0,
+"name": &"sword_dodge",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_sword_Sword_000_png")
+}],
+"loop": 1,
+"name": &"sword_idle",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_sword_Sword_000_png")
+}, {
+"duration": 20.0,
+"texture": ExtResource("2_sword_Sword_001_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("3_sword_Sword_002_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_sword_Sword_002_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_sword_Sword_035_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("5_sword_Sword_004_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("6_sword_Sword_005_png")
+}, {
+"duration": 5.0,
+"texture": ExtResource("7_sword_Sword_006_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("8_sword_Sword_007_png")
+}, {
+"duration": 13.0,
+"texture": ExtResource("9_sword_Sword_008_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("10_sword_Sword_009_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("11_sword_Sword_010_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_sword_Sword_011_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_sword_Sword_012_png")
+}, {
+"duration": 20.0,
+"texture": ExtResource("14_sword_Sword_013_png")
+}, {
+"duration": 7.0,
+"texture": ExtResource("15_sword_Sword_014_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("16_sword_Sword_015_png")
+}, {
+"duration": 7.0,
+"texture": ExtResource("17_sword_Sword_016_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("17_sword_Sword_016_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("18_sword_Sword_017_png")
+}],
+"loop": 0,
+"name": &"sword_miss",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_sword_Sword_000_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("19_sword_Sword_018_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("20_sword_Sword_019_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_sword_Sword_030_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("20_sword_Sword_019_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("19_sword_Sword_018_png")
+}],
+"loop": 0,
+"name": &"sword_ranged",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_sword_Sword_000_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("19_sword_Sword_018_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("20_sword_Sword_019_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("31_sword_Sword_030_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("33_sword_Sword_032_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("31_sword_Sword_030_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("33_sword_Sword_032_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("31_sword_Sword_030_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("33_sword_Sword_032_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_sword_Sword_030_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("20_sword_Sword_019_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("19_sword_Sword_018_png")
+}],
+"loop": 0,
+"name": &"sword_ranged_crit",
+"speed": 60.0
+}]
 metadata/battle_animation_version = 1
-metadata/battle_animation_aliases = {"sword_critical": "sword_crit", "sword_stand": "sword_idle", "sword_mode_11": "sword_idle", "sword_idle_ranged": "sword_idle", "lance_critical": "lance_crit", "lance_stand": "lance_idle", "lance_mode_11": "lance_idle", "lance_idle_ranged": "lance_idle", "sword_dodge_ranged": "sword_dodge", "lance_dodge_ranged": "lance_dodge"}
-metadata/battle_animation_impacts = {"sword": 0.4166666666666667, "sword_crit": 1.3666666666666667, "lance": 0.4166666666666667, "lance_crit": 1.3666666666666667, "sword_miss": 0.4, "lance_miss": 0.4}
+metadata/battle_animation_aliases = {
+"lance_critical": "lance_crit",
+"lance_dodge_ranged": "lance_dodge",
+"lance_idle_ranged": "lance_idle",
+"lance_mode_11": "lance_idle",
+"lance_stand": "lance_idle",
+"sword_critical": "sword_crit",
+"sword_dodge_ranged": "sword_dodge",
+"sword_idle_ranged": "sword_idle",
+"sword_mode_11": "sword_idle",
+"sword_stand": "sword_idle"
+}
+metadata/battle_animation_impacts = {
+"lance": 0.4166666666666667,
+"lance_crit": 1.3666666666666667,
+"lance_miss": 0.4,
+"sword": 0.4166666666666667,
+"sword_crit": 1.3666666666666667,
+"sword_miss": 0.4
+}

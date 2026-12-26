@@ -64,7 +64,7 @@
 ## 重复检查
 
 ```powershell
-./tests/run_tests.ps1 -Godot 'E:/Godot/Godot_v4.7-stable_mono_win64/Godot_v4.7-stable_mono_win64_console.exe' -Cases tileset_resources
+./tests/run_tests.ps1 -Godot 'E:/Godot/Godot_v4.8-stable_win64/Godot_v4.8-stable_win64_console.exe' -Cases tileset_resources
 ```
 
 测试通过 Godot 的 `SceneState` 读取场景地形层 `TileMapLayer.tile_set` 的实际引用，兼容外部资源与内嵌资源。测试无需实例化关卡。每个场景的地形层都会检查，共用的 TileSet 只校验一次。校验覆盖字段类型、地形名称、英文 ID、通行标记与宝箱双向配对。

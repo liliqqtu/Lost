@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://d32albns11s6l"]
 
-[ext_resource type="Script" path="res://scene/character/units/unit.gd" id="1_unit"]
+[ext_resource type="Script" uid="uid://b8uk3167wau5l" path="res://scene/character/units/unit.gd" id="1_unit"]
 [ext_resource type="SpriteFrames" path="res://data/battle_animation_tres/Demon_King_frames.tres" id="2_battle"]
-[ext_resource type="Shader" path="res://data/shader/UnitShader.gdshader" id="3_shader"]
+[ext_resource type="Shader" uid="uid://ki7745dtojgg" path="res://data/shader/UnitShader.gdshader" id="3_shader"]
 [ext_resource type="SpriteFrames" path="res://data/map_sprite_frames/Demon_King_map_sprite.tres" id="4_map"]
 [ext_resource type="Resource" path="res://data/class_data/demon_king.tres" id="5_class"]
 
@@ -13,25 +13,25 @@ shader_parameter/grayscale = false
 shader_parameter/red_tint = false
 shader_parameter/remove_background = true
 
-[node name="DemonKing" type="Node2D"]
+[node name="DemonKing" type="Node2D" unique_id=1079616033]
 script = ExtResource("1_unit")
-class_data = ExtResource("5_class")
 unit_name = "魔王"
 info = "统御一切魔物的灾厄化身弗莫提斯"
 team = 1
-rank_dark = 0
-con = 20
+class_data = ExtResource("5_class")
 move = 0
+con = 20
+rank_dark = 0
 battle_frames = ExtResource("2_battle")
 
-[node name="MapSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="MapSprite2D" type="AnimatedSprite2D" parent="." unique_id=179017275]
 material = SubResource("ShaderMaterial_unit")
 position = Vector2(8, 0)
 sprite_frames = ExtResource("4_map")
 animation = &"idle"
 autoplay = "idle"
 
-[node name="hp" type="ProgressBar" parent="."]
+[node name="hp" type="ProgressBar" parent="." unique_id=1859915889]
 custom_maximum_size = Vector2(-1, 2)
 offset_top = 14.0
 offset_right = 16.0

@@ -186,14 +186,17 @@ func play_staff_heal(ba: Node2D, caster: Unit, target: Unit, staff: Weapon, heal
 	ba._setup_palette(ba.player_anim, caster.team)
 	ba._setup_palette(ba.enemy_anim, target.team)
 
+	var bg_t := target_terrain if not target_terrain.is_empty() else caster_terrain
+	var bg_cell := target.cell if not target_terrain.is_empty() else caster.cell
+	var pres: Node = ba.get("presentation")
+	var stage_template: String = pres.resolve_template(bg_t, bg_cell) if (is_instance_valid(pres) and pres.can_enter(bg_t, bg_cell)) else ""
 	if ba.has_method("prepare_weather_stage"):
-		var bg_t := target_terrain if not target_terrain.is_empty() else caster_terrain
-		ba.prepare_weather_stage(bg_t, caster_terrain, target_terrain)
+		ba.prepare_weather_stage(bg_t, caster_terrain, target_terrain, stage_template)
 	else:
 		ba.back_ground.texture = ba.DEFAULT_BG
 		ba.player_terrain.texture = ba.DEFAULT_TERRAIN
 		ba.enemy_terrain.texture = ba.DEFAULT_TERRAIN
-	await ba.enter_stage(target_terrain if not target_terrain.is_empty() else caster_terrain)
+	await ba.enter_stage(bg_t, bg_cell)
 
 	# 1. 播放举杖动作及对应的准备音效。
 	var action := Actions.resolve(ba.player_anim.sprite_frames, "staff")
@@ -248,14 +251,17 @@ func play_dance_refresh(ba: Node2D, dancer: Unit, target: Unit, _action_label: S
 	ba._setup_palette(ba.player_anim, dancer.team)
 	ba._setup_palette(ba.enemy_anim, target.team)
 
+	var bg_t := target_terrain if not target_terrain.is_empty() else dancer_terrain
+	var bg_cell := target.cell if not target_terrain.is_empty() else dancer.cell
+	var pres: Node = ba.get("presentation")
+	var stage_template: String = pres.resolve_template(bg_t, bg_cell) if (is_instance_valid(pres) and pres.can_enter(bg_t, bg_cell)) else ""
 	if ba.has_method("prepare_weather_stage"):
-		var bg_t := target_terrain if not target_terrain.is_empty() else dancer_terrain
-		ba.prepare_weather_stage(bg_t, dancer_terrain, target_terrain)
+		ba.prepare_weather_stage(bg_t, dancer_terrain, target_terrain, stage_template)
 	else:
 		ba.back_ground.texture = ba.DEFAULT_BG
 		ba.player_terrain.texture = ba.DEFAULT_TERRAIN
 		ba.enemy_terrain.texture = ba.DEFAULT_TERRAIN
-	await ba.enter_stage(target_terrain if not target_terrain.is_empty() else dancer_terrain)
+	await ba.enter_stage(bg_t, bg_cell)
 
 	var frames: SpriteFrames = ba.player_anim.sprite_frames
 	var action := Actions.resolve(frames, "refresh")

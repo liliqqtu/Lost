@@ -1,5 +1,7 @@
 extends Node2D
 
+const UI := preload("res://scene/ui/skin/pixel_ui.gd")
+
 var cell := Vector2i(0, 0)
 ## 移动限制：非空时只能在字典包含的格子中移动
 var restrict_to: Dictionary = {}
@@ -16,6 +18,7 @@ var timer := 0.0
 
 
 func _ready() -> void:
+	UI.PACK.apply_art(self)
 	cell = Vector2i(round(position.x / Global.TILE_SIZE), round(position.y / Global.TILE_SIZE))
 
 

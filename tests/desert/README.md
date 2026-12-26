@@ -5,7 +5,7 @@
 ## 独立预览与自动校验
 
 ```powershell
-$godot = 'E:/Godot/Godot_v4.7-stable_mono_win64/Godot_v4.7-stable_mono_win64_console.exe'
+$godot = 'E:/Godot/Godot_v4.8-stable_win64/Godot_v4.8-stable_win64_console.exe'
 $scene = 'res://tests/desert/desert_preview.tscn'
 
 # 六组动作与荒漠资源路径校验
@@ -21,7 +21,7 @@ $scene = 'res://tests/desert/desert_preview.tscn'
 
 ```powershell
 $source = 'tests/desert/source'
-$godot = 'E:/Godot/Godot_v4.7-stable_mono_win64/Godot_v4.7-stable_mono_win64_console.exe'
+$godot = 'E:/Godot/Godot_v4.8-stable_win64/Godot_v4.8-stable_win64_console.exe'
 
 # 仅导出在 desert.blend 中调整后的模型（执行无遮挡检查）
 & 'E:/Blender/blender.exe' -b "$source/desert.blend" --python-exit-code 1 --python "$source/build_desert.py" -- --export-only

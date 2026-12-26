@@ -1,11 +1,11 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b37gkjba1ihve"]
 
-[ext_resource type="PackedScene" path="res://scene/character/units/npc/villager.tscn" id="1_unit"]
-[ext_resource type="SpriteFrames" path="res://data/map_sprite_frames/Villager_F_map_sprite.tres" id="2_map"]
+[ext_resource type="PackedScene" uid="uid://cmvqjrxoqwvql" path="res://scene/character/units/npc/villager.tscn" id="1_unit"]
+[ext_resource type="SpriteFrames" uid="uid://2oqve1fwqbe8" path="res://data/map_sprite_frames/Villager_F_map_sprite.tres" id="2_map"]
 [ext_resource type="SpriteFrames" path="res://data/battle_animation_tres/Villager_F_frames.tres" id="3_battle"]
 
-[node name="VillagerF" instance=ExtResource("1_unit")]
+[node name="VillagerF" unique_id=414572379 instance=ExtResource("1_unit")]
 battle_frames = ExtResource("3_battle")
 
-[node name="MapSprite2D" parent="." index="0"]
+[node name="MapSprite2D" parent="." index="0" unique_id=1848687586]
 sprite_frames = ExtResource("2_map")

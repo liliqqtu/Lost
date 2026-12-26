@@ -1,6 +1,8 @@
 class_name PromotionSelectPanel
 extends Control
 
+const UI := preload("res://scene/ui/skin/pixel_ui.gd")
+
 ## 分支转职选择界面（240×160 原生 GBA 布局）
 ## 支持左右切换分支、实时预览职业卡/地图精灵/武器/属性加成/技能变化，并带二次确认弹窗。
 
@@ -39,6 +41,7 @@ var _confirming := false
 var _confirm_idx := 1  ## 默认停在"取消"防止误按确认
 var _active := false
 
+var _frames: Array[NinePatchRect] = []
 var _title_label: Label
 var _card_slots: Array[Dictionary] = []
 var _card_cursor: Control
@@ -59,12 +62,18 @@ func _init() -> void:
 	_build_ui()
 
 
-func _make_label(pos: Vector2, sz: Vector2, font_size: int = 8, color: Color = Color.WHITE, align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_LEFT) -> Label:
+func _make_label(pos: Vector2, sz: Vector2, font_size: int = 8, color: Color = UI.PAPER, align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_LEFT) -> Label:
 	var lbl := Label.new()
 	lbl.position = pos
-	lbl.size = sz
 	lbl.horizontal_alignment = align
 	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	if UI.PACK.id != "classic":
+		UI.type_label(lbl, 10 if font_size >= 9 else 8, color)
+		# 初次测量前先应用字阶，避免继承默认字体的最小行高。
+		lbl.custom_minimum_size = sz
+		lbl.reset_size.call_deferred()
+		return lbl
+	lbl.size = sz
 	var ls := LABEL_SETTING_TRES.duplicate() as LabelSettings
 	ls.font_size = font_size
 	ls.font_color = color
@@ -76,12 +85,19 @@ func _make_label(pos: Vector2, sz: Vector2, font_size: int = 8, color: Color = C
 
 func _build_ui() -> void:
 	var bg := TextureRect.new()
-	bg.texture = BG_TEX
+	bg.texture = UI.PACK.artwork(BG_TEX)
 	bg.size = Vector2(240, 160)
 	bg.stretch_mode = TextureRect.STRETCH_SCALE
 	add_child(bg)
+	if UI.PACK.id != "classic" and bg.texture == BG_TEX:
+		bg.texture = preload("res://scene/ui/skin/skyline.gd").texture()
+		UI.panel(bg, Rect2i(44, 2, 152, 20), UI.PANEL, UI.BRASS)
+		for x in [3, 123]:
+			_frames.append(UI.panel(bg, Rect2i(x, 27, 114, 75)))
+			UI.fill(bg, Rect2i(x + 9, 36, 58, 54), UI.PACK.colors.portrait)
+		UI.panel(bg, Rect2i(3, 106, 234, 52), UI.PANEL, UI.BRASS)
 
-	_title_label = _make_label(Vector2(48, 5), Vector2(144, 14), 9, Color(1.0, 0.96, 0.65), HORIZONTAL_ALIGNMENT_CENTER)
+	_title_label = _make_label(Vector2(48, 5), Vector2(144, 14), 9, UI.PACK.colors.promote_title, HORIZONTAL_ALIGNMENT_CENTER)
 	_title_label.text = "转职抉择"
 	add_child(_title_label)
 
@@ -94,11 +110,11 @@ func _build_ui() -> void:
 		card.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		add_child(card)
 
-		var job_lbl := _make_label(Vector2(ox + 52.0, 31.0), Vector2(44.0, 14), 8, Color(1.0, 0.95, 0.55), HORIZONTAL_ALIGNMENT_CENTER)
+		var job_lbl := _make_label(Vector2(ox + 52.0, 31.0), Vector2(44.0, 14), 8, UI.PACK.colors.promote_job, HORIZONTAL_ALIGNMENT_CENTER)
 		add_child(job_lbl)
 
 		var sprite := AnimatedSprite2D.new()
-		sprite.position = Vector2(ox + 76.0, 62.0)
+		sprite.position = Vector2(ox + 76.0, 62.0 if UI.PACK.id == "classic" else 57.0)
 		var mat := ShaderMaterial.new()
 		mat.shader = UNIT_SHADER
 		mat.set_shader_parameter("team", 0)
@@ -108,7 +124,7 @@ func _build_ui() -> void:
 		sprite.material = mat
 		add_child(sprite)
 
-		var tag_color := Color(0.55, 0.96, 0.85) if i == 0 else Color(1.0, 0.72, 0.48)
+		var tag_color := UI.PACK.colors.promote_a if i == 0 else UI.PACK.colors.promote_b
 		var tag_lbl := _make_label(Vector2(ox + 52.0, 68.0), Vector2(44.0, 12), 7, tag_color, HORIZONTAL_ALIGNMENT_CENTER)
 		add_child(tag_lbl)
 
@@ -130,11 +146,11 @@ func _build_ui() -> void:
 	_card_cursor = CURSOR_HAND_SCENE.instantiate()
 	add_child(_card_cursor)
 
-	_weapons_row = _make_label(Vector2(14, 115), Vector2(212, 11), 7, Color(0.95, 0.97, 1.0))
+	_weapons_row = _make_label(Vector2(14, 115), Vector2(212, 11), 7, UI.PACK.colors.promote_text)
 	add_child(_weapons_row)
-	_stats_row = _make_label(Vector2(14, 127), Vector2(212, 11), 7, Color(0.62, 0.96, 1.0))
+	_stats_row = _make_label(Vector2(14, 127), Vector2(212, 11), 7, UI.PACK.colors.promote_stat)
 	add_child(_stats_row)
-	_skill_row = _make_label(Vector2(14, 139), Vector2(212, 11), 7, Color(1.0, 0.9, 0.55))
+	_skill_row = _make_label(Vector2(14, 139), Vector2(212, 11), 7, UI.PACK.colors.promote_skill)
 	add_child(_skill_row)
 
 	_build_confirm_box()
@@ -142,19 +158,20 @@ func _build_ui() -> void:
 
 func _build_confirm_box() -> void:
 	_confirm_box = ITEMSBOX_SCENE.instantiate()
+	UI.frame(_confirm_box, UI.PANEL, UI.BRASS)
 	_confirm_box.size = Vector2(204, 66)
 	_confirm_box.position = Vector2(18, 46)
 	_confirm_box.visible = false
 
-	_confirm_text = _make_label(Vector2(14, 10), Vector2(176, 30), 8, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
+	_confirm_text = _make_label(Vector2(14, 10), Vector2(176, 30), 8, UI.PAPER, HORIZONTAL_ALIGNMENT_CENTER)
 	_confirm_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_confirm_box.add_child(_confirm_text)
 
-	_confirm_yes = _make_label(Vector2(54, 44), Vector2(32, 14), 8, Color(1.0, 0.95, 0.55), HORIZONTAL_ALIGNMENT_CENTER)
+	_confirm_yes = _make_label(Vector2(54, 44), Vector2(32, 14), 8, UI.PACK.colors.promote_job, HORIZONTAL_ALIGNMENT_CENTER)
 	_confirm_yes.text = "确定"
 	_confirm_box.add_child(_confirm_yes)
 
-	_confirm_no = _make_label(Vector2(126, 44), Vector2(32, 14), 8, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
+	_confirm_no = _make_label(Vector2(126, 44), Vector2(32, 14), 8, UI.PAPER, HORIZONTAL_ALIGNMENT_CENTER)
 	_confirm_no.text = "取消"
 	_confirm_box.add_child(_confirm_no)
 
@@ -221,7 +238,7 @@ func _populate_cards() -> void:
 				icon.custom_minimum_size = Vector2(10, 10)
 				icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 				icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-				icon.texture = WEAPON_ICONS[wt]
+				icon.texture = UI.PACK.artwork(WEAPON_ICONS[wt])
 				icon_row.add_child(icon)
 
 
@@ -241,12 +258,14 @@ func _refresh_selection() -> void:
 			continue
 		var sprite: AnimatedSprite2D = _card_slots[slot_idx]["sprite"]
 		var is_sel := (branch_idx == _selected)
+		if not _frames.is_empty():
+			UI.frame(_frames[slot_idx], UI.PANEL, UI.LIGHT if is_sel else UI.RIM)
 		if sprite.sprite_frames != null:
 			var anim := &"idle_selected" if (is_sel and sprite.sprite_frames.has_animation(&"idle_selected")) else &"idle"
 			if sprite.sprite_frames.has_animation(anim):
 				sprite.play(anim)
 		var job_lbl: Label = _card_slots[slot_idx]["job"]
-		(job_lbl.label_settings as LabelSettings).font_color = Color(1.0, 0.96, 0.45) if is_sel else Color(0.82, 0.85, 0.92)
+		(job_lbl.label_settings as LabelSettings).font_color = UI.PACK.colors.category if is_sel else UI.PACK.colors.promote_dim
 	var local_slot := _selected - _window_start
 	_card_cursor.position = Vector2(3.0 + local_slot * 120.0, 42.0)
 
@@ -277,8 +296,8 @@ func _open_confirm() -> void:
 
 func _refresh_confirm_cursor() -> void:
 	_confirm_cursor.position = Vector2(38.0 if _confirm_idx == 0 else 110.0, 44.0)
-	(_confirm_yes.label_settings as LabelSettings).font_color = Color(1.0, 0.95, 0.45) if _confirm_idx == 0 else Color.WHITE
-	(_confirm_no.label_settings as LabelSettings).font_color = Color(1.0, 0.95, 0.45) if _confirm_idx == 1 else Color.WHITE
+	(_confirm_yes.label_settings as LabelSettings).font_color = UI.PACK.colors.category if _confirm_idx == 0 else UI.PAPER
+	(_confirm_no.label_settings as LabelSettings).font_color = UI.PACK.colors.category if _confirm_idx == 1 else UI.PAPER
 
 
 func handle_input(event: InputEvent) -> void:

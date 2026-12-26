@@ -6,6 +6,8 @@ extends Node
 ##HP 与 PowerAccuracyCriticalHit 是固定文字（HP 威力 命中 必杀），无需脚本更新
 
 ##换位时与屏幕左右边缘保留的间距
+const UI := preload("res://scene/ui/skin/pixel_ui.gd")
+var _weapon_title: Label
 const PANEL_MARGIN := 2.0
 
 ##玩家方节点
@@ -22,6 +24,40 @@ const PANEL_MARGIN := 2.0
 ##追击指示节点（Chase/TextureRect）
 @onready var _chase: Control = get_node_or_null("Chase")
 @onready var _chase_sprite = get_node_or_null("Chase/TextureRect")
+
+
+## 保持双方原有数值顺序，固定四行基线，连击标识置于各自的武器栏。
+func _ready() -> void:
+	if not has_node("PowerAccuracyCriticalHit"):
+		return
+	var root := _player_name.get_parent() as TextureRect
+	root.texture = null
+	UI.place(root, 2, 12, 84, 136)
+	var paper := UI.panel(root, Rect2i(0, 0, 84, 136), UI.PANEL, UI.BRASS)
+	root.move_child(paper, 0)
+	UI.fill(paper, Rect2i(4, 4, 76, 32), UI.PACK.colors.ally)
+	UI.fill(paper, Rect2i(4, 100, 76, 32), UI.PACK.colors.enemy)
+	for i in [0, 2]:
+		UI.fill(paper, Rect2i(4, 38 + i * 15, 76, 15), UI.PACK.colors.stripe)
+	var middle: Label = $PowerAccuracyCriticalHit
+	middle.text = "HP\n威力\n命中\n必杀"
+	$HP.hide()
+	for label: Label in [_enemy_dph, middle, _player_dph]:
+		UI.type_label(label, 10, UI.LIGHT if label == middle else (UI.RED if label == _enemy_dph else UI.ICE))
+		UI.line_height(label, 15)
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+		UI.place(label, 5 if label == _enemy_dph else (55 if label == _player_dph else 30), 38, 24, 60)
+	_weapon_title = UI.caption(root, "", Rect2i(7, 21, 51, 13))
+	for label: Label in [_player_name, _enemy_name, _weapon_title, _enemy_weapon_name]:
+		var ally := label == _player_name or label == _weapon_title
+		var name_row := label == _player_name or label == _enemy_name
+		UI.type_label(label, 10, (UI.ICE if ally else UI.RED) if name_row else UI.PAPER)
+		label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if ally else HORIZONTAL_ALIGNMENT_RIGHT
+		UI.place(label, (25 if ally else 6) if name_row else (7 if ally else 26), (6 if ally else 116) if name_row else (22 if ally else 101), 53, 14)
+	UI.place(_player_weapon, 6, 5, 16, 16)
+	UI.place(_enemy_weapon, 62, 115, 16, 16)
 
 
 ##由外部传入面板根节点，按名称绑定子节点
@@ -108,6 +144,8 @@ func set_player_dph(strike: Dictionary, unit: Unit, doubles: bool) -> void:
 ##玩家方武器物品图片
 func set_player_weapon(unit: Unit) -> void:
 	_player_weapon.texture = _weapon_icon(unit.current_weapon)
+	if _weapon_title != null:
+		_weapon_title.text = _weapon_name(unit.current_weapon)
 
 
 ##敌方名字
@@ -135,12 +173,12 @@ func _dph_text(strike: Dictionary, unit: Unit, _doubles: bool) -> String:
 	return "%s\n%s\n%d\n%d" % [hp_line, power_line, strike["hit"], strike["crit"]]
 
 
-##更新追击指示图标（Chase/TextureRect）：我方追击在右侧(64,48)，敌方追击在左侧(21,48)
+##更新追击指示图标（Chase/TextureRect）：我方在上方武器栏，敌方在下方武器栏
 func _update_chase(player_strikes: int, enemy_strikes: int) -> void:
 	if _chase == null or _chase_sprite == null:
 		return
 	if player_strikes >= 2:
-		_chase.position = Vector2(64, 48)
+		_chase.position = Vector2(59, 28)
 		_chase.visible = true
 		var times := 4 if player_strikes >= 4 else 2
 		if _chase_sprite.has_method("set_chase"):
@@ -148,7 +186,7 @@ func _update_chase(player_strikes: int, enemy_strikes: int) -> void:
 		else:
 			_chase_sprite.visible = true
 	elif enemy_strikes >= 2:
-		_chase.position = Vector2(21, 48)
+		_chase.position = Vector2(5, 108)
 		_chase.visible = true
 		var times := 4 if enemy_strikes >= 4 else 2
 		if _chase_sprite.has_method("set_chase"):

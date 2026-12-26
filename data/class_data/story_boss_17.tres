@@ -1,9 +1,9 @@
-[gd_resource type="Resource" script_class="ClassData" format=3]
+[gd_resource type="Resource" script_class="ClassData" format=3 uid="uid://bt3dg7086saxu"]
 
-[ext_resource type="Script" path="res://scripts/class_data.gd" id="1_class"]
-[ext_resource type="Texture2D" path="res://assets/graphics/Character Portrait/gray_marquis.png" id="2_portrait"]
-[ext_resource type="Script" path="res://scripts/skill.gd" id="3_skill"]
-[ext_resource type="Resource" path="res://data/skills/blood_boil.tres" id="4_blood_boil"]
+[ext_resource type="Script" uid="uid://b7tgj14glu46f" path="res://scripts/class_data.gd" id="1_class"]
+[ext_resource type="Texture2D" uid="uid://cgeld7ghohlee" path="res://assets/graphics/Character Portrait/gray_marquis.png" id="2_portrait"]
+[ext_resource type="Script" uid="uid://ya11tcahbnio" path="res://scripts/skill.gd" id="3_skill"]
+[ext_resource type="Resource" uid="uid://ct2pl3fyb5tt4" path="res://data/skills/blood_boil.tres" id="4_blood_boil"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_portrait"]
 atlas = ExtResource("2_portrait")
@@ -17,5 +17,5 @@ job_info = "守在旧长堤中央石栏的魔将，破甲前普通武器极难�
 class_card = SubResource("AtlasTexture_portrait")
 is_promoted = true
 cap_hp = 64
-class_traits = Array[StringName]([&"monster", &"armor"])
 skills = Array[ExtResource("3_skill")]([ExtResource("4_blood_boil")])
+class_traits = Array[StringName]([&"monster", &"armor"])

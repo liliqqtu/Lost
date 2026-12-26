@@ -1,10 +1,14 @@
 /android/
+/game/*.apk
+/game/*.apk.idsig
 .vscode/
 .workbuddy/
 .godot/
 tests/.runtime_saves/
 *.md
+!/AGENTS.md
 !/.agents/skills/lost-character-portrait/SKILL.md
+!/.agents/skills/lost-character-portrait/references/*.md
 !README.md
 !gemini.md
 !docs/**

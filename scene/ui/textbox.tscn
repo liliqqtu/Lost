@@ -5,6 +5,9 @@
 [ext_resource type="Script" uid="uid://c3ytvvpx0aumf" path="res://scene/ui/textbox.gd" id="3_script"]
 
 [sub_resource type="FontFile" id="FontFile_l1lng"]
+subpixel_positioning = 0
+msdf_pixel_range = 14
+msdf_size = 128
 cache/0/variation_coordinates = {}
 cache/0/face_index = 0
 cache/0/embolden = 0.0
@@ -58,7 +61,6 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
-grow_vertical = 1
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 7
 theme_override_constants/margin_right = 8

@@ -1,56 +1,55 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://dp46gqryjjrfy"]
 
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_000.png" id="1_Monster_000"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_001.png" id="2_Monster_001"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_002.png" id="3_Monster_002"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_003.png" id="4_Monster_003"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_004.png" id="5_Monster_004"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_005.png" id="6_Monster_005"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_006.png" id="7_Monster_006"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_007.png" id="8_Monster_007"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_008.png" id="9_Monster_008"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_009.png" id="10_Monster_009"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_010.png" id="11_Monster_010"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_011.png" id="12_Monster_011"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_012.png" id="13_Monster_012"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_013.png" id="14_Monster_013"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_014.png" id="15_Monster_014"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_015.png" id="16_Monster_015"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_016.png" id="17_Monster_016"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_017.png" id="18_Monster_017"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_018.png" id="19_Monster_018"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_019.png" id="20_Monster_019"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_020.png" id="21_Monster_020"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_021.png" id="22_Monster_021"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_022.png" id="23_Monster_022"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_023.png" id="24_Monster_023"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_024.png" id="25_Monster_024"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_025.png" id="26_Monster_025"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_026.png" id="27_Monster_026"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_027.png" id="28_Monster_027"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_028.png" id="29_Monster_028"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_029.png" id="30_Monster_029"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_030.png" id="31_Monster_030"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_031.png" id="32_Monster_031"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_032.png" id="33_Monster_032"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_033.png" id="34_Monster_033"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_034.png" id="35_Monster_034"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_035.png" id="36_Monster_035"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_036.png" id="37_Monster_036"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_037.png" id="38_Monster_037"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_038.png" id="39_Monster_038"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_039.png" id="40_Monster_039"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_040.png" id="41_Monster_040"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_041.png" id="42_Monster_041"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_042.png" id="43_Monster_042"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_043.png" id="44_Monster_043"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_044.png" id="45_Monster_044"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_045.png" id="46_Monster_045"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_046.png" id="47_Monster_046"]
+[ext_resource type="Texture2D" uid="uid://booqx4apdbr4a" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_000.png" id="1_Monster_000"]
+[ext_resource type="Texture2D" uid="uid://bfn5gkm6l122j" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_001.png" id="2_Monster_001"]
+[ext_resource type="Texture2D" uid="uid://d1dvy7v0rg1ep" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_002.png" id="3_Monster_002"]
+[ext_resource type="Texture2D" uid="uid://d3awwgdo64me4" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_003.png" id="4_Monster_003"]
+[ext_resource type="Texture2D" uid="uid://ctr21hh7hrdtu" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_004.png" id="5_Monster_004"]
+[ext_resource type="Texture2D" uid="uid://b84f3yhe0lpaw" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_005.png" id="6_Monster_005"]
+[ext_resource type="Texture2D" uid="uid://cr8dclaqg3m1" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_006.png" id="7_Monster_006"]
+[ext_resource type="Texture2D" uid="uid://bj4ysrh813se2" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_007.png" id="8_Monster_007"]
+[ext_resource type="Texture2D" uid="uid://c2lmywykl7bbn" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_008.png" id="9_Monster_008"]
+[ext_resource type="Texture2D" uid="uid://cqh6jxmbmiw7l" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_009.png" id="10_Monster_009"]
+[ext_resource type="Texture2D" uid="uid://cr8n5xuuuvdxd" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_010.png" id="11_Monster_010"]
+[ext_resource type="Texture2D" uid="uid://fx13momj5tqf" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_011.png" id="12_Monster_011"]
+[ext_resource type="Texture2D" uid="uid://xpgmwm6k6emi" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_012.png" id="13_Monster_012"]
+[ext_resource type="Texture2D" uid="uid://dcthm8yutgv0o" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_013.png" id="14_Monster_013"]
+[ext_resource type="Texture2D" uid="uid://3xr1v016v3iv" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_014.png" id="15_Monster_014"]
+[ext_resource type="Texture2D" uid="uid://dn2jlinw7ceoc" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_015.png" id="16_Monster_015"]
+[ext_resource type="Texture2D" uid="uid://bh7loh7iiop2o" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_016.png" id="17_Monster_016"]
+[ext_resource type="Texture2D" uid="uid://bqitq8ip3540c" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_017.png" id="18_Monster_017"]
+[ext_resource type="Texture2D" uid="uid://bgrt810w5a6f8" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_018.png" id="19_Monster_018"]
+[ext_resource type="Texture2D" uid="uid://bwb0ww23yv5an" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_019.png" id="20_Monster_019"]
+[ext_resource type="Texture2D" uid="uid://covqx3irh5npv" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_020.png" id="21_Monster_020"]
+[ext_resource type="Texture2D" uid="uid://m45suricn8k5" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_021.png" id="22_Monster_021"]
+[ext_resource type="Texture2D" uid="uid://by6rh0713i5cg" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_022.png" id="23_Monster_022"]
+[ext_resource type="Texture2D" uid="uid://bbwumq6mp4ssf" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_023.png" id="24_Monster_023"]
+[ext_resource type="Texture2D" uid="uid://bv7exe08mu6qa" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_024.png" id="25_Monster_024"]
+[ext_resource type="Texture2D" uid="uid://c4yhdu3bgnvti" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_025.png" id="26_Monster_025"]
+[ext_resource type="Texture2D" uid="uid://qnxp4ov8a7kw" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_026.png" id="27_Monster_026"]
+[ext_resource type="Texture2D" uid="uid://dv4vyhm06t0kp" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_027.png" id="28_Monster_027"]
+[ext_resource type="Texture2D" uid="uid://by0xic427ihvi" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_028.png" id="29_Monster_028"]
+[ext_resource type="Texture2D" uid="uid://cyja3h1omrjln" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_029.png" id="30_Monster_029"]
+[ext_resource type="Texture2D" uid="uid://p7mex44ofexa" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_030.png" id="31_Monster_030"]
+[ext_resource type="Texture2D" uid="uid://ck54a4lr4j2ad" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_031.png" id="32_Monster_031"]
+[ext_resource type="Texture2D" uid="uid://bjqupk3nxo351" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_032.png" id="33_Monster_032"]
+[ext_resource type="Texture2D" uid="uid://bqnflx4ravq5w" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_033.png" id="34_Monster_033"]
+[ext_resource type="Texture2D" uid="uid://curuvygydahii" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_034.png" id="35_Monster_034"]
+[ext_resource type="Texture2D" uid="uid://dippubgvxfjwm" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_035.png" id="36_Monster_035"]
+[ext_resource type="Texture2D" uid="uid://d317pmqtqi47k" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_036.png" id="37_Monster_036"]
+[ext_resource type="Texture2D" uid="uid://lmec15itklh5" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_037.png" id="38_Monster_037"]
+[ext_resource type="Texture2D" uid="uid://cfdng1uxogj87" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_038.png" id="39_Monster_038"]
+[ext_resource type="Texture2D" uid="uid://ct7qp1o72qypm" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_039.png" id="40_Monster_039"]
+[ext_resource type="Texture2D" uid="uid://c3n3lm6hqvukj" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_040.png" id="41_Monster_040"]
+[ext_resource type="Texture2D" uid="uid://wr11jslq6mk3" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_041.png" id="42_Monster_041"]
+[ext_resource type="Texture2D" uid="uid://cfplq6bp3omj2" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_042.png" id="43_Monster_042"]
+[ext_resource type="Texture2D" uid="uid://bwt57g1vuansj" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_043.png" id="44_Monster_043"]
+[ext_resource type="Texture2D" uid="uid://yjra43s18my6" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_044.png" id="45_Monster_044"]
+[ext_resource type="Texture2D" uid="uid://buu6tit0yxesm" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_045.png" id="46_Monster_045"]
+[ext_resource type="Texture2D" uid="uid://mou8e4ixemit" path="res://assets/battle_animations/Revenant-Base[U]/Monster/Monster_046.png" id="47_Monster_046"]
 
 [resource]
-animations = [
-{
+animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_Monster_000")
@@ -181,11 +180,10 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("1_Monster_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"monster",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_Monster_000")
@@ -361,29 +359,10 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("1_Monster_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"monster_crit",
 "speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_Monster_000")
-}],
-"loop": false,
-"name": &"monster_ranged",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_Monster_000")
-}],
-"loop": false,
-"name": &"monster_ranged_crit",
-"speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_Monster_000")
@@ -400,20 +379,18 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("47_Monster_046")
 }],
-"loop": false,
+"loop": 0,
 "name": &"monster_dodge",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_Monster_000")
 }],
-"loop": true,
+"loop": 1,
 "name": &"monster_idle",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_Monster_000")
@@ -544,11 +521,34 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("1_Monster_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"monster_miss",
 "speed": 60.0
-}
-]
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_Monster_000")
+}],
+"loop": 0,
+"name": &"monster_ranged",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_Monster_000")
+}],
+"loop": 0,
+"name": &"monster_ranged_crit",
+"speed": 60.0
+}]
 metadata/battle_animation_version = 1
-metadata/battle_animation_aliases = {"monster_critical": "monster_crit", "monster_stand": "monster_idle", "monster_dodge_ranged": "monster_dodge"}
-metadata/battle_animation_impacts = {"monster": 2.3, "monster_crit": 3.5166666666666666, "monster_miss": 2.2666666666666666}
+metadata/battle_animation_aliases = {
+"monster_critical": "monster_crit",
+"monster_dodge_ranged": "monster_dodge",
+"monster_stand": "monster_idle"
+}
+metadata/battle_animation_impacts = {
+"monster": 2.3,
+"monster_crit": 3.5166666666666666,
+"monster_miss": 2.2666666666666666
+}

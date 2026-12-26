@@ -1,54 +1,129 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://cmq6qct6b8xre"]
 
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_000.png" id="1_magic_Magic_000_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_001.png" id="2_magic_Magic_001_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_002.png" id="3_magic_Magic_002_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_003.png" id="4_magic_Magic_003_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_004.png" id="5_magic_Magic_004_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_005.png" id="6_magic_Magic_005_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_006.png" id="7_magic_Magic_006_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_007.png" id="8_magic_Magic_007_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_008.png" id="9_magic_Magic_008_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_009.png" id="10_magic_Magic_009_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_010.png" id="11_magic_Magic_010_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_011.png" id="12_magic_Magic_011_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_012.png" id="13_magic_Magic_012_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_013.png" id="14_magic_Magic_013_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_014.png" id="15_magic_Magic_014_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_015.png" id="16_magic_Magic_015_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_016.png" id="17_magic_Magic_016_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_017.png" id="18_magic_Magic_017_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_018.png" id="19_magic_Magic_018_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_019.png" id="20_magic_Magic_019_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_020.png" id="21_magic_Magic_020_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_021.png" id="22_magic_Magic_021_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_022.png" id="23_magic_Magic_022_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_023.png" id="24_magic_Magic_023_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_024.png" id="25_magic_Magic_024_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_025.png" id="26_magic_Magic_025_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_026.png" id="27_magic_Magic_026_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_027.png" id="28_magic_Magic_027_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_028.png" id="29_magic_Magic_028_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_029.png" id="30_magic_Magic_029_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_030.png" id="31_magic_Magic_030_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_031.png" id="32_magic_Magic_031_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_032.png" id="33_magic_Magic_032_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_033.png" id="34_magic_Magic_033_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_034.png" id="35_magic_Magic_034_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_035.png" id="36_magic_Magic_035_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_036.png" id="37_magic_Magic_036_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_037.png" id="38_magic_Magic_037_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_038.png" id="39_magic_Magic_038_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_039.png" id="40_magic_Magic_039_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_040.png" id="41_magic_Magic_040_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_041.png" id="42_magic_Magic_041_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_042.png" id="43_magic_Magic_042_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_043.png" id="44_magic_Magic_043_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_044.png" id="45_magic_Magic_044_png"]
+[ext_resource type="Texture2D" uid="uid://c72mygqjk5ptt" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_000.png" id="1_magic_Magic_000_png"]
+[ext_resource type="Texture2D" uid="uid://csdso5rwdmxg4" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_001.png" id="2_magic_Magic_001_png"]
+[ext_resource type="Texture2D" uid="uid://b6smbbdnjfkof" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_002.png" id="3_magic_Magic_002_png"]
+[ext_resource type="Texture2D" uid="uid://dt646x2f74mqd" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_003.png" id="4_magic_Magic_003_png"]
+[ext_resource type="Texture2D" uid="uid://cjyyfb0wvtexy" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_004.png" id="5_magic_Magic_004_png"]
+[ext_resource type="Texture2D" uid="uid://d26ojdsdjog8v" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_005.png" id="6_magic_Magic_005_png"]
+[ext_resource type="Texture2D" uid="uid://bbj0xtdfmjlpw" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_006.png" id="7_magic_Magic_006_png"]
+[ext_resource type="Texture2D" uid="uid://d2aoc0vefnrw" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_007.png" id="8_magic_Magic_007_png"]
+[ext_resource type="Texture2D" uid="uid://dgenkd6foyn14" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_008.png" id="9_magic_Magic_008_png"]
+[ext_resource type="Texture2D" uid="uid://c0t6vb8ql7is5" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_009.png" id="10_magic_Magic_009_png"]
+[ext_resource type="Texture2D" uid="uid://8ehgpmd4dmn" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_010.png" id="11_magic_Magic_010_png"]
+[ext_resource type="Texture2D" uid="uid://bvicnlbmsyrfa" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_011.png" id="12_magic_Magic_011_png"]
+[ext_resource type="Texture2D" uid="uid://wxovj3tp0i76" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_012.png" id="13_magic_Magic_012_png"]
+[ext_resource type="Texture2D" uid="uid://dmn10hsuxb07j" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_013.png" id="14_magic_Magic_013_png"]
+[ext_resource type="Texture2D" uid="uid://cue1gh0jcq4v2" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_014.png" id="15_magic_Magic_014_png"]
+[ext_resource type="Texture2D" uid="uid://bl6odg6xrv1rl" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_015.png" id="16_magic_Magic_015_png"]
+[ext_resource type="Texture2D" uid="uid://b74gw78n0g10b" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_016.png" id="17_magic_Magic_016_png"]
+[ext_resource type="Texture2D" uid="uid://6yvkkv4xs5kq" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_017.png" id="18_magic_Magic_017_png"]
+[ext_resource type="Texture2D" uid="uid://4j7qw624d54g" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_018.png" id="19_magic_Magic_018_png"]
+[ext_resource type="Texture2D" uid="uid://dpdq5ix2f18yx" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_019.png" id="20_magic_Magic_019_png"]
+[ext_resource type="Texture2D" uid="uid://g7ew4vk0wctb" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_020.png" id="21_magic_Magic_020_png"]
+[ext_resource type="Texture2D" uid="uid://c1s2l3u3yuh7u" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_021.png" id="22_magic_Magic_021_png"]
+[ext_resource type="Texture2D" uid="uid://dat084b5o30s2" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_022.png" id="23_magic_Magic_022_png"]
+[ext_resource type="Texture2D" uid="uid://cxvvgawkwslto" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_023.png" id="24_magic_Magic_023_png"]
+[ext_resource type="Texture2D" uid="uid://cbkhn3uokymxv" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_024.png" id="25_magic_Magic_024_png"]
+[ext_resource type="Texture2D" uid="uid://bflg0445rb8fk" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_025.png" id="26_magic_Magic_025_png"]
+[ext_resource type="Texture2D" uid="uid://dqa6x14i85s44" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_026.png" id="27_magic_Magic_026_png"]
+[ext_resource type="Texture2D" uid="uid://cl48x58urnh7s" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_027.png" id="28_magic_Magic_027_png"]
+[ext_resource type="Texture2D" uid="uid://dhomq1vvypx6b" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_028.png" id="29_magic_Magic_028_png"]
+[ext_resource type="Texture2D" uid="uid://4or40xd76tr5" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_029.png" id="30_magic_Magic_029_png"]
+[ext_resource type="Texture2D" uid="uid://8258uauxxx41" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_030.png" id="31_magic_Magic_030_png"]
+[ext_resource type="Texture2D" uid="uid://b2p4h4iydav44" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_031.png" id="32_magic_Magic_031_png"]
+[ext_resource type="Texture2D" uid="uid://dbkdtm660ga7p" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_032.png" id="33_magic_Magic_032_png"]
+[ext_resource type="Texture2D" uid="uid://dvhq866mtw7a3" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_033.png" id="34_magic_Magic_033_png"]
+[ext_resource type="Texture2D" uid="uid://cgfp8akjpegbl" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_034.png" id="35_magic_Magic_034_png"]
+[ext_resource type="Texture2D" uid="uid://ccapba5o5k14a" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_035.png" id="36_magic_Magic_035_png"]
+[ext_resource type="Texture2D" uid="uid://dvpavp75c3u13" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_036.png" id="37_magic_Magic_036_png"]
+[ext_resource type="Texture2D" uid="uid://cudftpn11ivli" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_037.png" id="38_magic_Magic_037_png"]
+[ext_resource type="Texture2D" uid="uid://lqv8nl6svp5q" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_038.png" id="39_magic_Magic_038_png"]
+[ext_resource type="Texture2D" uid="uid://cam0ohg4ynwt4" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_039.png" id="40_magic_Magic_039_png"]
+[ext_resource type="Texture2D" uid="uid://4byo7bpr0uu3" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_040.png" id="41_magic_Magic_040_png"]
+[ext_resource type="Texture2D" uid="uid://bbbqp2uw3ov1o" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_041.png" id="42_magic_Magic_041_png"]
+[ext_resource type="Texture2D" uid="uid://n2jjh4hdlgxt" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_042.png" id="43_magic_Magic_042_png"]
+[ext_resource type="Texture2D" uid="uid://dr020skllenke" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_043.png" id="44_magic_Magic_043_png"]
+[ext_resource type="Texture2D" uid="uid://bg4ep3leknppw" path="res://assets/battle_animations/Monk-Base[M]/Magic/Magic_044.png" id="45_magic_Magic_044_png"]
 
 [resource]
-animations = [
-{
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_magic_Magic_000_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("44_magic_Magic_043_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_magic_Magic_044_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("45_magic_Magic_044_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_magic_Magic_044_png")
+}],
+"loop": 0,
+"name": &"magic_dodge",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("23_magic_Magic_022_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("23_magic_Magic_022_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("24_magic_Magic_023_png")
+}],
+"loop": 0,
+"name": &"magic_end",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_magic_Magic_000_png")
+}],
+"loop": 1,
+"name": &"magic_idle",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 6.0,
+"texture": ExtResource("19_magic_Magic_018_png")
+}, {
+"duration": 5.0,
+"texture": ExtResource("20_magic_Magic_019_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("21_magic_Magic_020_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_magic_Magic_021_png")
+}],
+"loop": 1,
+"name": &"magic_loop",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 6.0,
+"texture": ExtResource("19_magic_Magic_018_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("20_magic_Magic_019_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("21_magic_Magic_020_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_magic_Magic_021_png")
+}],
+"loop": 1,
+"name": &"magic_loop_crit",
+"speed": 60.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_magic_Magic_000_png")
@@ -119,11 +194,10 @@ animations = [
 "duration": 3.0,
 "texture": ExtResource("18_magic_Magic_017_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"magic_start",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_magic_Magic_000_png")
@@ -266,92 +340,25 @@ animations = [
 "duration": 3.0,
 "texture": ExtResource("18_magic_Magic_017_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"magic_start_crit",
 "speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_magic_Magic_000_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("44_magic_Magic_043_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("45_magic_Magic_044_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("45_magic_Magic_044_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("45_magic_Magic_044_png")
-}],
-"loop": false,
-"name": &"magic_dodge",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_magic_Magic_000_png")
-}],
-"loop": true,
-"name": &"magic_idle",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 6.0,
-"texture": ExtResource("19_magic_Magic_018_png")
-}, {
-"duration": 5.0,
-"texture": ExtResource("20_magic_Magic_019_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("21_magic_Magic_020_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("22_magic_Magic_021_png")
-}],
-"loop": true,
-"name": &"magic_loop",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("23_magic_Magic_022_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("23_magic_Magic_022_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("24_magic_Magic_023_png")
-}],
-"loop": false,
-"name": &"magic_end",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 6.0,
-"texture": ExtResource("19_magic_Magic_018_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("20_magic_Magic_019_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("21_magic_Magic_020_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("22_magic_Magic_021_png")
-}],
-"loop": true,
-"name": &"magic_loop_crit",
-"speed": 60.0
-}
-]
+}]
 metadata/battle_animation_version = 1
-metadata/battle_animation_aliases = {"magic_critical": "magic_start_crit", "magic_stand": "magic_idle", "magic_mode_11": "magic_idle", "magic_idle_ranged": "magic_idle", "magic": "magic_start", "anima": "magic_start", "dark": "magic_start", "light": "magic_start", "magic_ranged": "magic_start", "magic_miss": "magic_start", "magic_crit": "magic_start_crit", "magic_ranged_crit": "magic_start_crit", "magic_end_crit": "magic_end", "magic_dodge_ranged": "magic_dodge"}
+metadata/battle_animation_aliases = {
+"anima": "magic_start",
+"dark": "magic_start",
+"light": "magic_start",
+"magic": "magic_start",
+"magic_crit": "magic_start_crit",
+"magic_critical": "magic_start_crit",
+"magic_dodge_ranged": "magic_dodge",
+"magic_end_crit": "magic_end",
+"magic_idle_ranged": "magic_idle",
+"magic_miss": "magic_start",
+"magic_mode_11": "magic_idle",
+"magic_ranged": "magic_start",
+"magic_ranged_crit": "magic_start_crit",
+"magic_stand": "magic_idle"
+}
 metadata/battle_animation_impacts = {}

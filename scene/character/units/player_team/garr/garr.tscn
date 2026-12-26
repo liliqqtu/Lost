@@ -1,14 +1,14 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cu3xlxxikbgj5"]
 
-[ext_resource type="Script" path="res://scene/character/units/player_team/garr/garr.gd" id="1_garr"]
-[ext_resource type="Script" path="res://scripts/item.gd" id="2_item"]
+[ext_resource type="Script" uid="uid://brunbrnxasx2f" path="res://scene/character/units/player_team/garr/garr.gd" id="1_garr"]
+[ext_resource type="Script" uid="uid://ki2tfb5awnwe" path="res://scripts/item.gd" id="2_item"]
 [ext_resource type="Resource" path="res://data/items/fe8/iron_axe.tres" id="3_iron_axe"]
 [ext_resource type="Resource" path="res://data/items/fe8/hand_axe.tres" id="4_hand_axe"]
-[ext_resource type="Resource" path="res://data/items/fe8/vulnerary.tres" id="5_vul"]
-[ext_resource type="Resource" path="res://data/class_data/garr.tres" id="6_class"]
-[ext_resource type="SpriteFrames" path="res://data/battle_animation_tres/Garr_frames.tres" id="7_battle"]
-[ext_resource type="SpriteFrames" path="res://data/map_sprite_frames/Brigand_map_sprite.tres" id="8_map"]
-[ext_resource type="Shader" path="res://data/shader/UnitShader.gdshader" id="9_shader"]
+[ext_resource type="Resource" uid="uid://d1dvhals2hcah" path="res://data/items/fe8/vulnerary.tres" id="5_vul"]
+[ext_resource type="Resource" uid="uid://ba3jtsow724t5" path="res://data/class_data/garr.tres" id="6_class"]
+[ext_resource type="SpriteFrames" uid="uid://ci6ap6nujryj2" path="res://data/battle_animation_tres/Garr_frames.tres" id="7_battle"]
+[ext_resource type="SpriteFrames" uid="uid://gr6b4o81ph31" path="res://data/map_sprite_frames/Brigand_map_sprite.tres" id="8_map"]
+[ext_resource type="Shader" uid="uid://ki7745dtojgg" path="res://data/shader/UnitShader.gdshader" id="9_shader"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_garr"]
 shader = ExtResource("9_shader")
@@ -17,7 +17,7 @@ shader_parameter/grayscale = false
 shader_parameter/red_tint = false
 shader_parameter/remove_background = true
 
-[node name="Garr" type="Node2D"]
+[node name="Garr" type="Node2D" unique_id=1319198499]
 script = ExtResource("1_garr")
 unit_name = "加尔"
 unit_id = &"garr"
@@ -25,13 +25,11 @@ info = "洗心革面的前山贼，带领商队护卫小队守住断风隘口"
 team = 2
 class_data = ExtResource("6_class")
 lv = 3
-move = 5
 max_hp = 24
 hp = 24
 str = 9
 skl = 7
 spd = 8
-def_h = 5
 res = 1
 luk = 3
 con = 12
@@ -43,14 +41,14 @@ weapon_xp = {
 talk = "忒"
 battle_frames = ExtResource("7_battle")
 
-[node name="MapSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="MapSprite2D" type="AnimatedSprite2D" parent="." unique_id=1122169510]
 material = SubResource("ShaderMaterial_garr")
 position = Vector2(8, 0)
 sprite_frames = ExtResource("8_map")
 animation = &"idle"
 autoplay = "idle"
 
-[node name="hp" type="ProgressBar" parent="."]
+[node name="hp" type="ProgressBar" parent="." unique_id=250344126]
 custom_maximum_size = Vector2(-1, 2)
 offset_top = 14.0
 offset_right = 16.0

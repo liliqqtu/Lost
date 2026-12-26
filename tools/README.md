@@ -2,13 +2,21 @@
 
 本目录用于存放游戏外部辅助工具、Python 自动化处理脚本及待处理素材，**不参与 Godot 引擎内的游戏构建与运行时打包**。
 
+## 工程入口
+
+- 测试脚本和预览场景放在 [tests/](../tests/README.md)。地图、素材和资源转换脚本放在本目录。运行下列命令时以项目根目录为工作目录。
+- [关卡检查与单章同步](../docs/level_scene_spec.md)区分只读检查和会写回场景的命令。
+- [剧情对白](../docs/story/worldstory.md#对白迁移)处于章号迁移期。先做只读比较，确认章名、事件和对白键对应，再单独生成目标章节。
+- 本机另有 `tools/local_environment.md` 时，可查离线 API 资料、参考素材目录和网络设置。该文件不随仓库分发。
+
 ## 导出 Windows 发布包
 
-使用与项目匹配的 Godot 4.7 和 Windows x86-64 发布模板。在项目根目录运行以下 PowerShell 命令，生成的 `Lost.exe` 与 `Lost.pck` 需放在同一目录。
+使用与项目匹配的 Godot 4.8 和 Windows x86-64 发布模板。在项目根目录运行以下 PowerShell 命令，生成的 `Lost.exe` 与 `Lost.pck` 需放在同一目录。
 
 ```powershell
 New-Item -ItemType Directory -Force .godot/windows-release | Out-Null
-godot --headless --path . --export-release "Windows Release" .godot/windows-release/Lost.exe
+$godot = 'E:/Godot/Godot_v4.8-stable_win64/Godot_v4.8-stable_win64_console.exe'
+& $godot --headless --path . --export-release "Windows Release" .godot/windows-release/Lost.exe
 ```
 
 预设保留按路径读取的章节、对白和音频资源，并排除测试及素材处理目录。

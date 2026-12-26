@@ -1,7 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bw5evadrr7sgd"]
 
-[ext_resource type="PackedScene" path="res://scene/level/level_1/level_1.tscn" id="1"]
-[ext_resource type="Script" path="res://tests/valley/crossing.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://dcyliabiq3i5n" path="res://scene/level/level_1/level_1.tscn" id="1"]
+[ext_resource type="Script" uid="uid://bk5sn7rlfgtba" path="res://tests/valley/crossing.gd" id="2"]
 
-[node name="ValleyCrossing" instance=ExtResource("1")]
+[node name="ValleyCrossing" unique_id=671594681 instance=ExtResource("1")]
 script = ExtResource("2")
+method = 0
+speed = 1.0

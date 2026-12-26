@@ -1,731 +1,1383 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://y0bhqolok4ke"]
 
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_001.png" id="1_fire_Spell_b_001_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_002.png" id="2_fire_Spell_b_002_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_003.png" id="3_fire_Spell_b_003_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_004.png" id="4_fire_Spell_b_004_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_005.png" id="5_fire_Spell_b_005_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_006.png" id="6_fire_Spell_b_006_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_007.png" id="7_fire_Spell_b_007_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_008.png" id="8_fire_Spell_b_008_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_009.png" id="9_fire_Spell_b_009_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_010.png" id="10_fire_Spell_b_010_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_011.png" id="11_fire_Spell_b_011_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_012.png" id="12_fire_Spell_b_012_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_013.png" id="13_fire_Spell_b_013_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_014.png" id="14_fire_Spell_b_014_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_015.png" id="15_fire_Spell_b_015_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_016.png" id="16_fire_Spell_b_016_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_017.png" id="17_fire_Spell_b_017_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_018.png" id="18_fire_Spell_b_018_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_019.png" id="19_fire_Spell_b_019_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_020.png" id="20_fire_Spell_b_020_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_021.png" id="21_fire_Spell_b_021_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_022.png" id="22_fire_Spell_b_022_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_023.png" id="23_fire_Spell_b_023_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_024.png" id="24_fire_Spell_b_024_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Thunder/Spell_b_001.png" id="25_thunder_Spell_b_001_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Thunder/Spell_b_002.png" id="26_thunder_Spell_b_002_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Thunder/Spell_b_003.png" id="27_thunder_Spell_b_003_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Thunder/Spell_b_004.png" id="28_thunder_Spell_b_004_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Thunder/Spell_b_005.png" id="29_thunder_Spell_b_005_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Thunder/Spell_b_006.png" id="30_thunder_Spell_b_006_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Thunder/Spell_b_007.png" id="31_thunder_Spell_b_007_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Thunder/Spell_b_008.png" id="32_thunder_Spell_b_008_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Thunder/Spell_b_009.png" id="33_thunder_Spell_b_009_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Thunder/Spell_b_010.png" id="34_thunder_Spell_b_010_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Thunder/Spell_b_011.png" id="35_thunder_Spell_b_011_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Thunder/Spell_b_012.png" id="36_thunder_Spell_b_012_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Thunder/Spell_b_013.png" id="37_thunder_Spell_b_013_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Thunder/Spell_b_014.png" id="38_thunder_Spell_b_014_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Thunder/Spell_b_015.png" id="39_thunder_Spell_b_015_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Thunder/Spell_b_016.png" id="40_thunder_Spell_b_016_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Thunder/Spell_b_017.png" id="41_thunder_Spell_b_017_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Thunder/Spell_b_018.png" id="42_thunder_Spell_b_018_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Thunder/Spell_b_019.png" id="43_thunder_Spell_b_019_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Thunder/Spell_b_020.png" id="44_thunder_Spell_b_020_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Thunder/Spell_b_021.png" id="45_thunder_Spell_b_021_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Thunder/Spell_b_022.png" id="46_thunder_Spell_b_022_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Thunder/Spell_b_023.png" id="47_thunder_Spell_b_023_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Thunder/Spell_b_024.png" id="48_thunder_Spell_b_024_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Thunder/Spell_b_025.png" id="49_thunder_Spell_b_025_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Thunder/Spell_b_026.png" id="50_thunder_Spell_b_026_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Thunder/Spell_b_027.png" id="51_thunder_Spell_b_027_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Thunder/Spell_b_028.png" id="52_thunder_Spell_b_028_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Thunder/Spell_b_029.png" id="53_thunder_Spell_b_029_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Thunder/Spell_b_030.png" id="54_thunder_Spell_b_030_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Thunder/Spell_b_031.png" id="55_thunder_Spell_b_031_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Thunder/Spell_b_032.png" id="56_thunder_Spell_b_032_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Thunder/Spell_b_033.png" id="57_thunder_Spell_b_033_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Thunder/Spell_b_034.png" id="58_thunder_Spell_b_034_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Thunder/Spell_b_035.png" id="59_thunder_Spell_b_035_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Thunder/Spell_b_036.png" id="60_thunder_Spell_b_036_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Thunder/Spell_b_037.png" id="61_thunder_Spell_b_037_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Wind/Spell_b_001.png" id="62_wind_Spell_b_001_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Wind/Spell_b_002.png" id="63_wind_Spell_b_002_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Wind/Spell_b_003.png" id="64_wind_Spell_b_003_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Wind/Spell_b_004.png" id="65_wind_Spell_b_004_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Wind/Spell_b_005.png" id="66_wind_Spell_b_005_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Wind/Spell_b_006.png" id="67_wind_Spell_b_006_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Wind/Spell_b_007.png" id="68_wind_Spell_b_007_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Wind/Spell_b_008.png" id="69_wind_Spell_b_008_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Wind/Spell_b_009.png" id="70_wind_Spell_b_009_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Wind/Spell_b_010.png" id="71_wind_Spell_b_010_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Wind/Spell_b_011.png" id="72_wind_Spell_b_011_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Wind/Spell_b_012.png" id="73_wind_Spell_b_012_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Wind/Spell_b_013.png" id="74_wind_Spell_b_013_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Wind/Spell_b_014.png" id="75_wind_Spell_b_014_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Wind/Spell_b_015.png" id="76_wind_Spell_b_015_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Wind/Spell_b_016.png" id="77_wind_Spell_b_016_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Wind/Spell_b_017.png" id="78_wind_Spell_b_017_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Wind/Spell_b_018.png" id="79_wind_Spell_b_018_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Wind/Spell_b_019.png" id="80_wind_Spell_b_019_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Wind/Spell_b_020.png" id="81_wind_Spell_b_020_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Wind/Spell_b_021.png" id="82_wind_Spell_b_021_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Wind/Spell_b_022.png" id="83_wind_Spell_b_022_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Wind/Spell_b_023.png" id="84_wind_Spell_b_023_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Wind/Spell_b_024.png" id="85_wind_Spell_b_024_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Wind/Spell_b_025.png" id="86_wind_Spell_b_025_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Wind/Spell_b_026.png" id="87_wind_Spell_b_026_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Wind/Spell_b_027.png" id="88_wind_Spell_b_027_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Elfire/Spell_b_001.png" id="89_elfire_Spell_b_001_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Elfire/Spell_b_002.png" id="90_elfire_Spell_b_002_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Elfire/Spell_b_003.png" id="91_elfire_Spell_b_003_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Elfire/Spell_b_004.png" id="92_elfire_Spell_b_004_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Elfire/Spell_b_005.png" id="93_elfire_Spell_b_005_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Elfire/Spell_b_006.png" id="94_elfire_Spell_b_006_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Elfire/Spell_b_007.png" id="95_elfire_Spell_b_007_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Elfire/Spell_b_008.png" id="96_elfire_Spell_b_008_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Elfire/Spell_b_009.png" id="97_elfire_Spell_b_009_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Elfire/Spell_b_010.png" id="98_elfire_Spell_b_010_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Elfire/Spell_b_011.png" id="99_elfire_Spell_b_011_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Elfire/Spell_b_012.png" id="100_elfire_Spell_b_012_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Elfire/Spell_b_013.png" id="101_elfire_Spell_b_013_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Elfire/Spell_b_014.png" id="102_elfire_Spell_b_014_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Elfire/Spell_b_015.png" id="103_elfire_Spell_b_015_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Elfire/Spell_b_016.png" id="104_elfire_Spell_b_016_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Elfire/Spell_b_017.png" id="105_elfire_Spell_b_017_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Elfire/Spell_b_018.png" id="106_elfire_Spell_b_018_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Elfire/Spell_b_019.png" id="107_elfire_Spell_b_019_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Elfire/Spell_b_020.png" id="108_elfire_Spell_b_020_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Elfire/Spell_b_021.png" id="109_elfire_Spell_b_021_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Elfire/Spell_b_022.png" id="110_elfire_Spell_b_022_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Elfire/Spell_b_023.png" id="111_elfire_Spell_b_023_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Elfire/Spell_b_024.png" id="112_elfire_Spell_b_024_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Elfire/Spell_b_025.png" id="113_elfire_Spell_b_025_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Elfire/Spell_b_026.png" id="114_elfire_Spell_b_026_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Elfire/Spell_b_027.png" id="115_elfire_Spell_b_027_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Elfire/Spell_b_028.png" id="116_elfire_Spell_b_028_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Elfire/Spell_b_029.png" id="117_elfire_Spell_b_029_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Elfire/Spell_b_030.png" id="118_elfire_Spell_b_030_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Anima/Elfire/Spell_b_031.png" id="119_elfire_Spell_b_031_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dark/Flux/Spell_b_001.png" id="120_flux_Spell_b_001_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dark/Flux/Spell_b_002.png" id="121_flux_Spell_b_002_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dark/Flux/Spell_b_003.png" id="122_flux_Spell_b_003_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dark/Flux/Spell_b_004.png" id="123_flux_Spell_b_004_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dark/Flux/Spell_b_005.png" id="124_flux_Spell_b_005_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dark/Flux/Spell_b_006.png" id="125_flux_Spell_b_006_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dark/Flux/Spell_b_007.png" id="126_flux_Spell_b_007_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dark/Flux/Spell_b_008.png" id="127_flux_Spell_b_008_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dark/Flux/Spell_b_009.png" id="128_flux_Spell_b_009_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dark/Flux/Spell_b_010.png" id="129_flux_Spell_b_010_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dark/Flux/Spell_b_011.png" id="130_flux_Spell_b_011_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dark/Flux/Spell_b_012.png" id="131_flux_Spell_b_012_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dark/Flux/Spell_b_013.png" id="132_flux_Spell_b_013_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dark/Flux/Spell_b_014.png" id="133_flux_Spell_b_014_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dark/Flux/Spell_b_015.png" id="134_flux_Spell_b_015_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dark/Flux/Spell_b_016.png" id="135_flux_Spell_b_016_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dark/Flux/Spell_b_017.png" id="136_flux_Spell_b_017_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dark/Flux/Spell_b_018.png" id="137_flux_Spell_b_018_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dark/Flux/Spell_b_019.png" id="138_flux_Spell_b_019_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dark/Flux/Spell_b_020.png" id="139_flux_Spell_b_020_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dark/Flux/Spell_b_021.png" id="140_flux_Spell_b_021_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Dark/Flux/Spell_b_022.png" id="141_flux_Spell_b_022_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_001.png" id="142_lightning_Spell_b_001_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_001.png" id="143_lightning_Spell_b_001_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_002.png" id="144_lightning_Spell_b_002_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_002.png" id="145_lightning_Spell_b_002_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_003.png" id="146_lightning_Spell_b_003_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_003.png" id="147_lightning_Spell_b_003_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_004.png" id="148_lightning_Spell_b_004_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_004.png" id="149_lightning_Spell_b_004_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_005.png" id="150_lightning_Spell_b_005_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_005.png" id="151_lightning_Spell_b_005_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_006.png" id="152_lightning_Spell_b_006_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_006.png" id="153_lightning_Spell_b_006_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_007.png" id="154_lightning_Spell_b_007_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_007.png" id="155_lightning_Spell_b_007_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_008.png" id="156_lightning_Spell_b_008_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_008.png" id="157_lightning_Spell_b_008_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_009.png" id="158_lightning_Spell_b_009_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_009.png" id="159_lightning_Spell_b_009_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_010.png" id="160_lightning_Spell_b_010_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_010.png" id="161_lightning_Spell_b_010_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_011.png" id="162_lightning_Spell_b_011_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_011.png" id="163_lightning_Spell_b_011_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_012.png" id="164_lightning_Spell_b_012_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_012.png" id="165_lightning_Spell_b_012_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_013.png" id="166_lightning_Spell_b_013_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_013.png" id="167_lightning_Spell_b_013_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_014.png" id="168_lightning_Spell_b_014_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_014.png" id="169_lightning_Spell_b_014_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_015.png" id="170_lightning_Spell_b_015_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_015.png" id="171_lightning_Spell_b_015_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_016.png" id="172_lightning_Spell_b_016_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_016.png" id="173_lightning_Spell_b_016_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_017.png" id="174_lightning_Spell_b_017_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_017.png" id="175_lightning_Spell_b_017_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_018.png" id="176_lightning_Spell_b_018_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_018.png" id="177_lightning_Spell_b_018_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_019.png" id="178_lightning_Spell_b_019_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_019.png" id="179_lightning_Spell_b_019_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_020.png" id="180_lightning_Spell_b_020_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_020.png" id="181_lightning_Spell_b_020_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_021.png" id="182_lightning_Spell_b_021_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_021.png" id="183_lightning_Spell_b_021_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_022.png" id="184_lightning_Spell_b_022_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_022.png" id="185_lightning_Spell_b_022_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_023.png" id="186_lightning_Spell_b_023_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_023.png" id="187_lightning_Spell_b_023_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_024.png" id="188_lightning_Spell_b_024_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_024.png" id="189_lightning_Spell_b_024_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_025.png" id="190_lightning_Spell_b_025_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_025.png" id="191_lightning_Spell_b_025_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_026.png" id="192_lightning_Spell_b_026_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_026.png" id="193_lightning_Spell_b_026_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_027.png" id="194_lightning_Spell_b_027_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_027.png" id="195_lightning_Spell_b_027_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_028.png" id="196_lightning_Spell_b_028_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_028.png" id="197_lightning_Spell_b_028_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_036.png" id="198_lightning_Spell_b_036_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_036.png" id="199_lightning_Spell_b_036_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_038.png" id="200_lightning_Spell_b_038_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_038.png" id="201_lightning_Spell_b_038_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_040.png" id="202_lightning_Spell_b_040_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_040.png" id="203_lightning_Spell_b_040_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_042.png" id="204_lightning_Spell_b_042_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_042.png" id="205_lightning_Spell_b_042_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_044.png" id="206_lightning_Spell_b_044_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_044.png" id="207_lightning_Spell_b_044_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_046.png" id="208_lightning_Spell_b_046_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_046.png" id="209_lightning_Spell_b_046_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_047.png" id="210_lightning_Spell_b_047_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_047.png" id="211_lightning_Spell_b_047_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_049.png" id="212_lightning_Spell_b_049_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_049.png" id="213_lightning_Spell_b_049_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_050.png" id="214_lightning_Spell_b_050_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_050.png" id="215_lightning_Spell_b_050_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_051.png" id="216_lightning_Spell_b_051_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_051.png" id="217_lightning_Spell_b_051_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_052.png" id="218_lightning_Spell_b_052_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_052.png" id="219_lightning_Spell_b_052_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_053.png" id="220_lightning_Spell_b_053_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_053.png" id="221_lightning_Spell_b_053_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_054.png" id="222_lightning_Spell_b_054_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_054.png" id="223_lightning_Spell_b_054_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_055.png" id="224_lightning_Spell_b_055_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_055.png" id="225_lightning_Spell_b_055_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_056.png" id="226_lightning_Spell_b_056_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Light/Luce/Spell_b_056.png" id="227_lightning_Spell_b_056_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_001.png" id="228_heal_Spell_b_001_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_002.png" id="229_heal_Spell_b_002_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_003.png" id="230_heal_Spell_b_003_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_004.png" id="231_heal_Spell_b_004_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_005.png" id="232_heal_Spell_b_005_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_006.png" id="233_heal_Spell_b_006_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_007.png" id="234_heal_Spell_b_007_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_008.png" id="235_heal_Spell_b_008_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_009.png" id="236_heal_Spell_b_009_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_010.png" id="237_heal_Spell_b_010_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_011.png" id="238_heal_Spell_b_011_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_012.png" id="239_heal_Spell_b_012_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_013.png" id="240_heal_Spell_b_013_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_014.png" id="241_heal_Spell_b_014_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_015.png" id="242_heal_Spell_b_015_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_016.png" id="243_heal_Spell_b_016_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_017.png" id="244_heal_Spell_b_017_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_018.png" id="245_heal_Spell_b_018_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_019.png" id="246_heal_Spell_b_019_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_020.png" id="247_heal_Spell_b_020_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_021.png" id="248_heal_Spell_b_021_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_022.png" id="249_heal_Spell_b_022_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_023.png" id="250_heal_Spell_b_023_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_024.png" id="251_heal_Spell_b_024_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_025.png" id="252_heal_Spell_b_025_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_026.png" id="253_heal_Spell_b_026_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_027.png" id="254_heal_Spell_b_027_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_028.png" id="255_heal_Spell_b_028_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_029.png" id="256_heal_Spell_b_029_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_030.png" id="257_heal_Spell_b_030_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_031.png" id="258_heal_Spell_b_031_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_032.png" id="259_heal_Spell_b_032_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_033.png" id="260_heal_Spell_b_033_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_034.png" id="261_heal_Spell_b_034_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_035.png" id="262_heal_Spell_b_035_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_036.png" id="263_heal_Spell_b_036_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_037.png" id="264_heal_Spell_b_037_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_038.png" id="265_heal_Spell_b_038_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_039.png" id="266_heal_Spell_b_039_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_040.png" id="267_heal_Spell_b_040_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_041.png" id="268_heal_Spell_b_041_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_042.png" id="269_heal_Spell_b_042_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_043.png" id="270_heal_Spell_b_043_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Staff/Heal/Spell_b_044.png" id="271_heal_Spell_b_044_png"]
-[ext_resource type="Texture2D" path="res://assets/graphics/projectiles/javelin.png" id="272_proj_javelin_png"]
-[ext_resource type="Texture2D" path="res://assets/graphics/projectiles/arrow.png" id="273_proj_arrow_png"]
-[ext_resource type="Texture2D" path="res://assets/graphics/projectiles/hand_axe_0.png" id="274_proj_hand_axe_0_png"]
-[ext_resource type="Texture2D" path="res://assets/graphics/projectiles/hand_axe_1.png" id="275_proj_hand_axe_1_png"]
-[ext_resource type="Texture2D" path="res://assets/graphics/projectiles/hand_axe_2.png" id="276_proj_hand_axe_2_png"]
-[ext_resource type="Texture2D" path="res://assets/graphics/projectiles/hand_axe_3.png" id="277_proj_hand_axe_3_png"]
+[ext_resource type="Texture2D" uid="uid://lsqylmsthuye" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_001.png" id="1_fire_Spell_b_001_png"]
+[ext_resource type="Texture2D" uid="uid://dg6c7j7je4bl6" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_002.png" id="2_fire_Spell_b_002_png"]
+[ext_resource type="Texture2D" uid="uid://bgajnxvr5rcti" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_003.png" id="3_fire_Spell_b_003_png"]
+[ext_resource type="Texture2D" uid="uid://cqv2w7qnkxefy" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_004.png" id="4_fire_Spell_b_004_png"]
+[ext_resource type="Texture2D" uid="uid://d4jtek2n8uovj" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_005.png" id="5_fire_Spell_b_005_png"]
+[ext_resource type="Texture2D" uid="uid://dn8ttn8aj46gk" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_006.png" id="6_fire_Spell_b_006_png"]
+[ext_resource type="Texture2D" uid="uid://dya5lg1vs3ll4" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_007.png" id="7_fire_Spell_b_007_png"]
+[ext_resource type="Texture2D" uid="uid://jxaaix0rh4de" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_008.png" id="8_fire_Spell_b_008_png"]
+[ext_resource type="Texture2D" uid="uid://bo00mlflgdjd7" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_009.png" id="9_fire_Spell_b_009_png"]
+[ext_resource type="Texture2D" uid="uid://db5ahat3n64rf" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_010.png" id="10_fire_Spell_b_010_png"]
+[ext_resource type="Texture2D" uid="uid://ckj8po3fxbdjs" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_011.png" id="11_fire_Spell_b_011_png"]
+[ext_resource type="Texture2D" uid="uid://bg5jm3k2ted8c" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_012.png" id="12_fire_Spell_b_012_png"]
+[ext_resource type="Texture2D" uid="uid://ca6s5legp45gg" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_013.png" id="13_fire_Spell_b_013_png"]
+[ext_resource type="Texture2D" uid="uid://dpfraomwfwfk8" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_014.png" id="14_fire_Spell_b_014_png"]
+[ext_resource type="Texture2D" uid="uid://c13lvcn0eg25s" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_015.png" id="15_fire_Spell_b_015_png"]
+[ext_resource type="Texture2D" uid="uid://vemvsi0qnjvg" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_016.png" id="16_fire_Spell_b_016_png"]
+[ext_resource type="Texture2D" uid="uid://cdd8xmohjedif" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_017.png" id="17_fire_Spell_b_017_png"]
+[ext_resource type="Texture2D" uid="uid://bek637ftqb7sg" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_018.png" id="18_fire_Spell_b_018_png"]
+[ext_resource type="Texture2D" uid="uid://qsrta4r871fw" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_019.png" id="19_fire_Spell_b_019_png"]
+[ext_resource type="Texture2D" uid="uid://cgnubu42covut" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_020.png" id="20_fire_Spell_b_020_png"]
+[ext_resource type="Texture2D" uid="uid://kl6ba37uo7cy" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_021.png" id="21_fire_Spell_b_021_png"]
+[ext_resource type="Texture2D" uid="uid://chto03wpvytt4" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_022.png" id="22_fire_Spell_b_022_png"]
+[ext_resource type="Texture2D" uid="uid://5rvxm4k4g8xa" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_023.png" id="23_fire_Spell_b_023_png"]
+[ext_resource type="Texture2D" uid="uid://dh1jppjsmxnhg" path="res://assets/battle_animations/Anima/[Fire] Fire {SkidMarc25, Alice}/Spell_b_024.png" id="24_fire_Spell_b_024_png"]
+[ext_resource type="Texture2D" uid="uid://bfcjmndppyu8n" path="res://assets/battle_animations/Anima/Thunder/Spell_b_001.png" id="25_thunder_Spell_b_001_png"]
+[ext_resource type="Texture2D" uid="uid://ve3a4onf27or" path="res://assets/battle_animations/Anima/Thunder/Spell_b_002.png" id="26_thunder_Spell_b_002_png"]
+[ext_resource type="Texture2D" uid="uid://b0bwynbv77kx7" path="res://assets/battle_animations/Anima/Thunder/Spell_b_003.png" id="27_thunder_Spell_b_003_png"]
+[ext_resource type="Texture2D" uid="uid://ckfyoew1ufrak" path="res://assets/battle_animations/Anima/Thunder/Spell_b_004.png" id="28_thunder_Spell_b_004_png"]
+[ext_resource type="Texture2D" uid="uid://1mfecyqotmgj" path="res://assets/battle_animations/Anima/Thunder/Spell_b_005.png" id="29_thunder_Spell_b_005_png"]
+[ext_resource type="Texture2D" uid="uid://d0k46drjeinrd" path="res://assets/battle_animations/Anima/Thunder/Spell_b_006.png" id="30_thunder_Spell_b_006_png"]
+[ext_resource type="Texture2D" uid="uid://lapik4ft8h3t" path="res://assets/battle_animations/Anima/Thunder/Spell_b_007.png" id="31_thunder_Spell_b_007_png"]
+[ext_resource type="Texture2D" uid="uid://d2wn8x3hnr68k" path="res://assets/battle_animations/Anima/Thunder/Spell_b_008.png" id="32_thunder_Spell_b_008_png"]
+[ext_resource type="Texture2D" uid="uid://dq1ph71yfys7h" path="res://assets/battle_animations/Anima/Thunder/Spell_b_009.png" id="33_thunder_Spell_b_009_png"]
+[ext_resource type="Texture2D" uid="uid://bx63h44aopchk" path="res://assets/battle_animations/Anima/Thunder/Spell_b_010.png" id="34_thunder_Spell_b_010_png"]
+[ext_resource type="Texture2D" uid="uid://dwsh2s83uiugy" path="res://assets/battle_animations/Anima/Thunder/Spell_b_011.png" id="35_thunder_Spell_b_011_png"]
+[ext_resource type="Texture2D" uid="uid://ctx5qgrngfgjr" path="res://assets/battle_animations/Anima/Thunder/Spell_b_012.png" id="36_thunder_Spell_b_012_png"]
+[ext_resource type="Texture2D" uid="uid://cildaap7npu2" path="res://assets/battle_animations/Anima/Thunder/Spell_b_013.png" id="37_thunder_Spell_b_013_png"]
+[ext_resource type="Texture2D" uid="uid://b3lawl7dkx2gs" path="res://assets/battle_animations/Anima/Thunder/Spell_b_014.png" id="38_thunder_Spell_b_014_png"]
+[ext_resource type="Texture2D" uid="uid://cotbi7m8lv6p" path="res://assets/battle_animations/Anima/Thunder/Spell_b_015.png" id="39_thunder_Spell_b_015_png"]
+[ext_resource type="Texture2D" uid="uid://14u3qeeorov3" path="res://assets/battle_animations/Anima/Thunder/Spell_b_016.png" id="40_thunder_Spell_b_016_png"]
+[ext_resource type="Texture2D" uid="uid://4rtx5uqntlg1" path="res://assets/battle_animations/Anima/Thunder/Spell_b_017.png" id="41_thunder_Spell_b_017_png"]
+[ext_resource type="Texture2D" uid="uid://cw1w62hxj0mgl" path="res://assets/battle_animations/Anima/Thunder/Spell_b_018.png" id="42_thunder_Spell_b_018_png"]
+[ext_resource type="Texture2D" uid="uid://btebw7hqde22y" path="res://assets/battle_animations/Anima/Thunder/Spell_b_019.png" id="43_thunder_Spell_b_019_png"]
+[ext_resource type="Texture2D" uid="uid://bjyq8h6egxnwb" path="res://assets/battle_animations/Anima/Thunder/Spell_b_020.png" id="44_thunder_Spell_b_020_png"]
+[ext_resource type="Texture2D" uid="uid://v8pgh26so7hj" path="res://assets/battle_animations/Anima/Thunder/Spell_b_021.png" id="45_thunder_Spell_b_021_png"]
+[ext_resource type="Texture2D" uid="uid://b3evd254nck4r" path="res://assets/battle_animations/Anima/Thunder/Spell_b_022.png" id="46_thunder_Spell_b_022_png"]
+[ext_resource type="Texture2D" uid="uid://2o84weqp2daj" path="res://assets/battle_animations/Anima/Thunder/Spell_b_023.png" id="47_thunder_Spell_b_023_png"]
+[ext_resource type="Texture2D" uid="uid://c18otxfwhhrle" path="res://assets/battle_animations/Anima/Thunder/Spell_b_024.png" id="48_thunder_Spell_b_024_png"]
+[ext_resource type="Texture2D" uid="uid://c8c25y6qi6y3w" path="res://assets/battle_animations/Anima/Thunder/Spell_b_025.png" id="49_thunder_Spell_b_025_png"]
+[ext_resource type="Texture2D" uid="uid://dyhteqq62063b" path="res://assets/battle_animations/Anima/Thunder/Spell_b_026.png" id="50_thunder_Spell_b_026_png"]
+[ext_resource type="Texture2D" uid="uid://coio7r7lm8viu" path="res://assets/battle_animations/Anima/Thunder/Spell_b_027.png" id="51_thunder_Spell_b_027_png"]
+[ext_resource type="Texture2D" uid="uid://b3ygrbn03tymg" path="res://assets/battle_animations/Anima/Thunder/Spell_b_028.png" id="52_thunder_Spell_b_028_png"]
+[ext_resource type="Texture2D" uid="uid://be1fx0aaoy7yc" path="res://assets/battle_animations/Anima/Thunder/Spell_b_029.png" id="53_thunder_Spell_b_029_png"]
+[ext_resource type="Texture2D" uid="uid://drt2i8r43etjn" path="res://assets/battle_animations/Anima/Thunder/Spell_b_030.png" id="54_thunder_Spell_b_030_png"]
+[ext_resource type="Texture2D" uid="uid://d35jfy5njsdrm" path="res://assets/battle_animations/Anima/Thunder/Spell_b_031.png" id="55_thunder_Spell_b_031_png"]
+[ext_resource type="Texture2D" uid="uid://b8h8mbhtpmoq7" path="res://assets/battle_animations/Anima/Thunder/Spell_b_032.png" id="56_thunder_Spell_b_032_png"]
+[ext_resource type="Texture2D" uid="uid://dvs2s4h74ckht" path="res://assets/battle_animations/Anima/Thunder/Spell_b_033.png" id="57_thunder_Spell_b_033_png"]
+[ext_resource type="Texture2D" uid="uid://cxcx6fa2w83qp" path="res://assets/battle_animations/Anima/Thunder/Spell_b_034.png" id="58_thunder_Spell_b_034_png"]
+[ext_resource type="Texture2D" uid="uid://cs4xj25qw0fqg" path="res://assets/battle_animations/Anima/Thunder/Spell_b_035.png" id="59_thunder_Spell_b_035_png"]
+[ext_resource type="Texture2D" uid="uid://c0li6shruv0cr" path="res://assets/battle_animations/Anima/Thunder/Spell_b_036.png" id="60_thunder_Spell_b_036_png"]
+[ext_resource type="Texture2D" uid="uid://dd60ke3av72rc" path="res://assets/battle_animations/Anima/Thunder/Spell_b_037.png" id="61_thunder_Spell_b_037_png"]
+[ext_resource type="Texture2D" uid="uid://cc3y8f00hdfj1" path="res://assets/battle_animations/Anima/Wind/Spell_b_001.png" id="62_wind_Spell_b_001_png"]
+[ext_resource type="Texture2D" uid="uid://offjgu4pdrhw" path="res://assets/battle_animations/Anima/Wind/Spell_b_002.png" id="63_wind_Spell_b_002_png"]
+[ext_resource type="Texture2D" uid="uid://bbehdhx06apxo" path="res://assets/battle_animations/Anima/Wind/Spell_b_003.png" id="64_wind_Spell_b_003_png"]
+[ext_resource type="Texture2D" uid="uid://csm2ll6rjka68" path="res://assets/battle_animations/Anima/Wind/Spell_b_004.png" id="65_wind_Spell_b_004_png"]
+[ext_resource type="Texture2D" uid="uid://v6thxi263g0a" path="res://assets/battle_animations/Anima/Wind/Spell_b_005.png" id="66_wind_Spell_b_005_png"]
+[ext_resource type="Texture2D" uid="uid://cjavqknv2bytv" path="res://assets/battle_animations/Anima/Wind/Spell_b_006.png" id="67_wind_Spell_b_006_png"]
+[ext_resource type="Texture2D" uid="uid://bjr1u6kc0yds7" path="res://assets/battle_animations/Anima/Wind/Spell_b_007.png" id="68_wind_Spell_b_007_png"]
+[ext_resource type="Texture2D" uid="uid://dfvsybtvh23qr" path="res://assets/battle_animations/Anima/Wind/Spell_b_008.png" id="69_wind_Spell_b_008_png"]
+[ext_resource type="Texture2D" uid="uid://drreuteqyj2g6" path="res://assets/battle_animations/Anima/Wind/Spell_b_009.png" id="70_wind_Spell_b_009_png"]
+[ext_resource type="Texture2D" uid="uid://debulaaqc5768" path="res://assets/battle_animations/Anima/Wind/Spell_b_010.png" id="71_wind_Spell_b_010_png"]
+[ext_resource type="Texture2D" uid="uid://c2jx65ui487ij" path="res://assets/battle_animations/Anima/Wind/Spell_b_011.png" id="72_wind_Spell_b_011_png"]
+[ext_resource type="Texture2D" uid="uid://dmgqq1x76qb27" path="res://assets/battle_animations/Anima/Wind/Spell_b_012.png" id="73_wind_Spell_b_012_png"]
+[ext_resource type="Texture2D" uid="uid://cxyknkwcol67e" path="res://assets/battle_animations/Anima/Wind/Spell_b_013.png" id="74_wind_Spell_b_013_png"]
+[ext_resource type="Texture2D" uid="uid://diulsh7ryhd0d" path="res://assets/battle_animations/Anima/Wind/Spell_b_014.png" id="75_wind_Spell_b_014_png"]
+[ext_resource type="Texture2D" uid="uid://blmr0emws314a" path="res://assets/battle_animations/Anima/Wind/Spell_b_015.png" id="76_wind_Spell_b_015_png"]
+[ext_resource type="Texture2D" uid="uid://bu1irvg1lhkbn" path="res://assets/battle_animations/Anima/Wind/Spell_b_016.png" id="77_wind_Spell_b_016_png"]
+[ext_resource type="Texture2D" uid="uid://bojit7chmiqkg" path="res://assets/battle_animations/Anima/Wind/Spell_b_017.png" id="78_wind_Spell_b_017_png"]
+[ext_resource type="Texture2D" uid="uid://dulpwymyi5kq3" path="res://assets/battle_animations/Anima/Wind/Spell_b_018.png" id="79_wind_Spell_b_018_png"]
+[ext_resource type="Texture2D" uid="uid://drj73d6y5484p" path="res://assets/battle_animations/Anima/Wind/Spell_b_019.png" id="80_wind_Spell_b_019_png"]
+[ext_resource type="Texture2D" uid="uid://cmlc6rnv4ut3r" path="res://assets/battle_animations/Anima/Wind/Spell_b_020.png" id="81_wind_Spell_b_020_png"]
+[ext_resource type="Texture2D" uid="uid://ceidv6t3ec7x1" path="res://assets/battle_animations/Anima/Wind/Spell_b_021.png" id="82_wind_Spell_b_021_png"]
+[ext_resource type="Texture2D" uid="uid://cefqhi0g8tbak" path="res://assets/battle_animations/Anima/Wind/Spell_b_022.png" id="83_wind_Spell_b_022_png"]
+[ext_resource type="Texture2D" uid="uid://bjnugh0eyyrqt" path="res://assets/battle_animations/Anima/Wind/Spell_b_023.png" id="84_wind_Spell_b_023_png"]
+[ext_resource type="Texture2D" uid="uid://bx1be7qowynsj" path="res://assets/battle_animations/Anima/Wind/Spell_b_024.png" id="85_wind_Spell_b_024_png"]
+[ext_resource type="Texture2D" uid="uid://dvydvacthg3cc" path="res://assets/battle_animations/Anima/Wind/Spell_b_025.png" id="86_wind_Spell_b_025_png"]
+[ext_resource type="Texture2D" uid="uid://c0ngtlf3auwiy" path="res://assets/battle_animations/Anima/Wind/Spell_b_026.png" id="87_wind_Spell_b_026_png"]
+[ext_resource type="Texture2D" uid="uid://cgsx27neudg6w" path="res://assets/battle_animations/Anima/Wind/Spell_b_027.png" id="88_wind_Spell_b_027_png"]
+[ext_resource type="Texture2D" uid="uid://bqxkislxassyf" path="res://assets/battle_animations/Anima/Elfire/Spell_b_001.png" id="89_elfire_Spell_b_001_png"]
+[ext_resource type="Texture2D" uid="uid://b6xfqbuj3e4sq" path="res://assets/battle_animations/Anima/Elfire/Spell_b_002.png" id="90_elfire_Spell_b_002_png"]
+[ext_resource type="Texture2D" uid="uid://kpaodwlq7g60" path="res://assets/battle_animations/Anima/Elfire/Spell_b_003.png" id="91_elfire_Spell_b_003_png"]
+[ext_resource type="Texture2D" uid="uid://ci8fklrmali38" path="res://assets/battle_animations/Anima/Elfire/Spell_b_004.png" id="92_elfire_Spell_b_004_png"]
+[ext_resource type="Texture2D" uid="uid://dbr1i0drw0jt3" path="res://assets/battle_animations/Anima/Elfire/Spell_b_005.png" id="93_elfire_Spell_b_005_png"]
+[ext_resource type="Texture2D" uid="uid://bgknvwxa28qhj" path="res://assets/battle_animations/Anima/Elfire/Spell_b_006.png" id="94_elfire_Spell_b_006_png"]
+[ext_resource type="Texture2D" uid="uid://bcos1f34d3t8c" path="res://assets/battle_animations/Anima/Elfire/Spell_b_007.png" id="95_elfire_Spell_b_007_png"]
+[ext_resource type="Texture2D" uid="uid://qotg7q0qy4i1" path="res://assets/battle_animations/Anima/Elfire/Spell_b_008.png" id="96_elfire_Spell_b_008_png"]
+[ext_resource type="Texture2D" uid="uid://cgxw8axc84na2" path="res://assets/battle_animations/Anima/Elfire/Spell_b_009.png" id="97_elfire_Spell_b_009_png"]
+[ext_resource type="Texture2D" uid="uid://c7uytgts31qgk" path="res://assets/battle_animations/Anima/Elfire/Spell_b_010.png" id="98_elfire_Spell_b_010_png"]
+[ext_resource type="Texture2D" uid="uid://bx4e6kjld4cit" path="res://assets/battle_animations/Anima/Elfire/Spell_b_011.png" id="99_elfire_Spell_b_011_png"]
+[ext_resource type="Texture2D" uid="uid://ncc2yn1flwnw" path="res://assets/battle_animations/Anima/Elfire/Spell_b_012.png" id="100_elfire_Spell_b_012_png"]
+[ext_resource type="Texture2D" uid="uid://80fcjuduj1rb" path="res://assets/battle_animations/Anima/Elfire/Spell_b_013.png" id="101_elfire_Spell_b_013_png"]
+[ext_resource type="Texture2D" uid="uid://cl3rkq3y45m6x" path="res://assets/battle_animations/Anima/Elfire/Spell_b_014.png" id="102_elfire_Spell_b_014_png"]
+[ext_resource type="Texture2D" uid="uid://dp12bq8w4oslc" path="res://assets/battle_animations/Anima/Elfire/Spell_b_015.png" id="103_elfire_Spell_b_015_png"]
+[ext_resource type="Texture2D" uid="uid://dti630uusqu7o" path="res://assets/battle_animations/Anima/Elfire/Spell_b_016.png" id="104_elfire_Spell_b_016_png"]
+[ext_resource type="Texture2D" uid="uid://cb8qfhd3mm0yr" path="res://assets/battle_animations/Anima/Elfire/Spell_b_017.png" id="105_elfire_Spell_b_017_png"]
+[ext_resource type="Texture2D" uid="uid://cf6kfxoh48d12" path="res://assets/battle_animations/Anima/Elfire/Spell_b_018.png" id="106_elfire_Spell_b_018_png"]
+[ext_resource type="Texture2D" uid="uid://bj0uaieee1f6" path="res://assets/battle_animations/Anima/Elfire/Spell_b_019.png" id="107_elfire_Spell_b_019_png"]
+[ext_resource type="Texture2D" uid="uid://q3kefc0spebk" path="res://assets/battle_animations/Anima/Elfire/Spell_b_020.png" id="108_elfire_Spell_b_020_png"]
+[ext_resource type="Texture2D" uid="uid://nkisubqwdqp4" path="res://assets/battle_animations/Anima/Elfire/Spell_b_021.png" id="109_elfire_Spell_b_021_png"]
+[ext_resource type="Texture2D" uid="uid://bwfdsj4foxykd" path="res://assets/battle_animations/Anima/Elfire/Spell_b_022.png" id="110_elfire_Spell_b_022_png"]
+[ext_resource type="Texture2D" uid="uid://co14aya5sk832" path="res://assets/battle_animations/Anima/Elfire/Spell_b_023.png" id="111_elfire_Spell_b_023_png"]
+[ext_resource type="Texture2D" uid="uid://d24r7xt3pce2l" path="res://assets/battle_animations/Anima/Elfire/Spell_b_024.png" id="112_elfire_Spell_b_024_png"]
+[ext_resource type="Texture2D" uid="uid://bomtrdv82jw6" path="res://assets/battle_animations/Anima/Elfire/Spell_b_025.png" id="113_elfire_Spell_b_025_png"]
+[ext_resource type="Texture2D" uid="uid://j8o0kkp38m4j" path="res://assets/battle_animations/Anima/Elfire/Spell_b_026.png" id="114_elfire_Spell_b_026_png"]
+[ext_resource type="Texture2D" uid="uid://vyhsgptqvans" path="res://assets/battle_animations/Anima/Elfire/Spell_b_027.png" id="115_elfire_Spell_b_027_png"]
+[ext_resource type="Texture2D" uid="uid://ckc3a2dfswnmf" path="res://assets/battle_animations/Anima/Elfire/Spell_b_028.png" id="116_elfire_Spell_b_028_png"]
+[ext_resource type="Texture2D" uid="uid://c1otm2bujpyaa" path="res://assets/battle_animations/Anima/Elfire/Spell_b_029.png" id="117_elfire_Spell_b_029_png"]
+[ext_resource type="Texture2D" uid="uid://b3vp4xbk8ohny" path="res://assets/battle_animations/Anima/Elfire/Spell_b_030.png" id="118_elfire_Spell_b_030_png"]
+[ext_resource type="Texture2D" uid="uid://cws7k5fc1yu13" path="res://assets/battle_animations/Anima/Elfire/Spell_b_031.png" id="119_elfire_Spell_b_031_png"]
+[ext_resource type="Texture2D" uid="uid://6hery1c2iaaf" path="res://assets/battle_animations/Dark/Flux/Spell_b_001.png" id="120_flux_Spell_b_001_png"]
+[ext_resource type="Texture2D" uid="uid://bj0p2ittuld0q" path="res://assets/battle_animations/Dark/Flux/Spell_b_002.png" id="121_flux_Spell_b_002_png"]
+[ext_resource type="Texture2D" uid="uid://c1klnc71gls58" path="res://assets/battle_animations/Dark/Flux/Spell_b_003.png" id="122_flux_Spell_b_003_png"]
+[ext_resource type="Texture2D" uid="uid://cm3x5amh7fi2m" path="res://assets/battle_animations/Dark/Flux/Spell_b_004.png" id="123_flux_Spell_b_004_png"]
+[ext_resource type="Texture2D" uid="uid://bxnxi0uil7ook" path="res://assets/battle_animations/Dark/Flux/Spell_b_005.png" id="124_flux_Spell_b_005_png"]
+[ext_resource type="Texture2D" uid="uid://8x4as52tjeof" path="res://assets/battle_animations/Dark/Flux/Spell_b_006.png" id="125_flux_Spell_b_006_png"]
+[ext_resource type="Texture2D" uid="uid://chueg7h2i43f4" path="res://assets/battle_animations/Dark/Flux/Spell_b_007.png" id="126_flux_Spell_b_007_png"]
+[ext_resource type="Texture2D" uid="uid://cxiqwd8nro8hx" path="res://assets/battle_animations/Dark/Flux/Spell_b_008.png" id="127_flux_Spell_b_008_png"]
+[ext_resource type="Texture2D" uid="uid://cryn6nvhsx216" path="res://assets/battle_animations/Dark/Flux/Spell_b_009.png" id="128_flux_Spell_b_009_png"]
+[ext_resource type="Texture2D" uid="uid://e0i2cwxplb11" path="res://assets/battle_animations/Dark/Flux/Spell_b_010.png" id="129_flux_Spell_b_010_png"]
+[ext_resource type="Texture2D" uid="uid://ddoipwky5ky6d" path="res://assets/battle_animations/Dark/Flux/Spell_b_011.png" id="130_flux_Spell_b_011_png"]
+[ext_resource type="Texture2D" uid="uid://c0ov4lecctcsp" path="res://assets/battle_animations/Dark/Flux/Spell_b_012.png" id="131_flux_Spell_b_012_png"]
+[ext_resource type="Texture2D" uid="uid://hrihqyywl6me" path="res://assets/battle_animations/Dark/Flux/Spell_b_013.png" id="132_flux_Spell_b_013_png"]
+[ext_resource type="Texture2D" uid="uid://d0awks1w2gvcs" path="res://assets/battle_animations/Dark/Flux/Spell_b_014.png" id="133_flux_Spell_b_014_png"]
+[ext_resource type="Texture2D" uid="uid://rc4tym5ippwm" path="res://assets/battle_animations/Dark/Flux/Spell_b_015.png" id="134_flux_Spell_b_015_png"]
+[ext_resource type="Texture2D" uid="uid://clb7p7li257px" path="res://assets/battle_animations/Dark/Flux/Spell_b_016.png" id="135_flux_Spell_b_016_png"]
+[ext_resource type="Texture2D" uid="uid://bj5i5bttnf0eg" path="res://assets/battle_animations/Dark/Flux/Spell_b_017.png" id="136_flux_Spell_b_017_png"]
+[ext_resource type="Texture2D" uid="uid://brewq50g7ki1n" path="res://assets/battle_animations/Dark/Flux/Spell_b_018.png" id="137_flux_Spell_b_018_png"]
+[ext_resource type="Texture2D" uid="uid://bc84tkn8pymuf" path="res://assets/battle_animations/Dark/Flux/Spell_b_019.png" id="138_flux_Spell_b_019_png"]
+[ext_resource type="Texture2D" uid="uid://db5jgmmta5i8q" path="res://assets/battle_animations/Dark/Flux/Spell_b_020.png" id="139_flux_Spell_b_020_png"]
+[ext_resource type="Texture2D" uid="uid://bg4yjct7xe3s7" path="res://assets/battle_animations/Dark/Flux/Spell_b_021.png" id="140_flux_Spell_b_021_png"]
+[ext_resource type="Texture2D" uid="uid://c1ktsrgnp271w" path="res://assets/battle_animations/Dark/Flux/Spell_b_022.png" id="141_flux_Spell_b_022_png"]
+[ext_resource type="Texture2D" uid="uid://cttqo3fqqr3m5" path="res://assets/battle_animations/Light/Luce/Spell_b_001.png" id="143_lightning_Spell_b_001_png"]
+[ext_resource type="Texture2D" uid="uid://jfmc4iixkvkt" path="res://assets/battle_animations/Light/Luce/Spell_b_002.png" id="145_lightning_Spell_b_002_png"]
+[ext_resource type="Texture2D" uid="uid://hqa8ka3amrwv" path="res://assets/battle_animations/Light/Luce/Spell_b_003.png" id="147_lightning_Spell_b_003_png"]
+[ext_resource type="Texture2D" uid="uid://rf6le5j1f27l" path="res://assets/battle_animations/Light/Luce/Spell_b_004.png" id="149_lightning_Spell_b_004_png"]
+[ext_resource type="Texture2D" uid="uid://h4ovd2scwvp" path="res://assets/battle_animations/Light/Luce/Spell_b_005.png" id="151_lightning_Spell_b_005_png"]
+[ext_resource type="Texture2D" uid="uid://st00gfnja8qg" path="res://assets/battle_animations/Light/Luce/Spell_b_006.png" id="153_lightning_Spell_b_006_png"]
+[ext_resource type="Texture2D" uid="uid://brd0bqycgm65e" path="res://assets/battle_animations/Light/Luce/Spell_b_007.png" id="155_lightning_Spell_b_007_png"]
+[ext_resource type="Texture2D" uid="uid://d21qmp2nyj5pd" path="res://assets/battle_animations/Light/Luce/Spell_b_008.png" id="157_lightning_Spell_b_008_png"]
+[ext_resource type="Texture2D" uid="uid://cjkombl1dtnll" path="res://assets/battle_animations/Light/Luce/Spell_b_009.png" id="159_lightning_Spell_b_009_png"]
+[ext_resource type="Texture2D" uid="uid://dnlrrxxmwbvg2" path="res://assets/battle_animations/Light/Luce/Spell_b_010.png" id="161_lightning_Spell_b_010_png"]
+[ext_resource type="Texture2D" uid="uid://bj28hmm6eoqt" path="res://assets/battle_animations/Light/Luce/Spell_b_011.png" id="163_lightning_Spell_b_011_png"]
+[ext_resource type="Texture2D" uid="uid://dvaql5nu5dl8n" path="res://assets/battle_animations/Light/Luce/Spell_b_012.png" id="165_lightning_Spell_b_012_png"]
+[ext_resource type="Texture2D" uid="uid://bx6s0dpv0q5al" path="res://assets/battle_animations/Light/Luce/Spell_b_013.png" id="167_lightning_Spell_b_013_png"]
+[ext_resource type="Texture2D" uid="uid://r0teekh20i3e" path="res://assets/battle_animations/Light/Luce/Spell_b_014.png" id="169_lightning_Spell_b_014_png"]
+[ext_resource type="Texture2D" uid="uid://ne60ch1wyflp" path="res://assets/battle_animations/Light/Luce/Spell_b_015.png" id="171_lightning_Spell_b_015_png"]
+[ext_resource type="Texture2D" uid="uid://di15oy7kf102o" path="res://assets/battle_animations/Light/Luce/Spell_b_016.png" id="173_lightning_Spell_b_016_png"]
+[ext_resource type="Texture2D" uid="uid://darf2xnu7f6pj" path="res://assets/battle_animations/Light/Luce/Spell_b_017.png" id="175_lightning_Spell_b_017_png"]
+[ext_resource type="Texture2D" uid="uid://dh7op7c3vgsir" path="res://assets/battle_animations/Light/Luce/Spell_b_018.png" id="177_lightning_Spell_b_018_png"]
+[ext_resource type="Texture2D" uid="uid://c8gi4rx5a4utx" path="res://assets/battle_animations/Light/Luce/Spell_b_019.png" id="179_lightning_Spell_b_019_png"]
+[ext_resource type="Texture2D" uid="uid://cwtfssb4wdrbo" path="res://assets/battle_animations/Light/Luce/Spell_b_020.png" id="181_lightning_Spell_b_020_png"]
+[ext_resource type="Texture2D" uid="uid://d0i4b6cdn2g5w" path="res://assets/battle_animations/Light/Luce/Spell_b_021.png" id="183_lightning_Spell_b_021_png"]
+[ext_resource type="Texture2D" uid="uid://tfi2c23n1qv2" path="res://assets/battle_animations/Light/Luce/Spell_b_022.png" id="185_lightning_Spell_b_022_png"]
+[ext_resource type="Texture2D" uid="uid://cgrv724y1n230" path="res://assets/battle_animations/Light/Luce/Spell_b_023.png" id="187_lightning_Spell_b_023_png"]
+[ext_resource type="Texture2D" uid="uid://cplgg5excu68h" path="res://assets/battle_animations/Light/Luce/Spell_b_024.png" id="189_lightning_Spell_b_024_png"]
+[ext_resource type="Texture2D" uid="uid://co5cy06seno7r" path="res://assets/battle_animations/Light/Luce/Spell_b_025.png" id="191_lightning_Spell_b_025_png"]
+[ext_resource type="Texture2D" uid="uid://bc35vvt8gp8gx" path="res://assets/battle_animations/Light/Luce/Spell_b_026.png" id="193_lightning_Spell_b_026_png"]
+[ext_resource type="Texture2D" uid="uid://cer1jvdlos8mh" path="res://assets/battle_animations/Light/Luce/Spell_b_027.png" id="195_lightning_Spell_b_027_png"]
+[ext_resource type="Texture2D" uid="uid://d33hr283a44ub" path="res://assets/battle_animations/Light/Luce/Spell_b_028.png" id="197_lightning_Spell_b_028_png"]
+[ext_resource type="Texture2D" uid="uid://df0eww726cbx1" path="res://assets/battle_animations/Light/Luce/Spell_b_036.png" id="199_lightning_Spell_b_036_png"]
+[ext_resource type="Texture2D" uid="uid://cvsrc8v5oin2g" path="res://assets/battle_animations/Light/Luce/Spell_b_038.png" id="201_lightning_Spell_b_038_png"]
+[ext_resource type="Texture2D" uid="uid://c6v0vxcmkg4t8" path="res://assets/battle_animations/Light/Luce/Spell_b_040.png" id="203_lightning_Spell_b_040_png"]
+[ext_resource type="Texture2D" uid="uid://culoqpwpmd64n" path="res://assets/battle_animations/Light/Luce/Spell_b_042.png" id="205_lightning_Spell_b_042_png"]
+[ext_resource type="Texture2D" uid="uid://bxlnkfwx21yik" path="res://assets/battle_animations/Light/Luce/Spell_b_044.png" id="207_lightning_Spell_b_044_png"]
+[ext_resource type="Texture2D" uid="uid://cmqvgaw636ure" path="res://assets/battle_animations/Light/Luce/Spell_b_046.png" id="209_lightning_Spell_b_046_png"]
+[ext_resource type="Texture2D" uid="uid://b07qmf0lfgmtb" path="res://assets/battle_animations/Light/Luce/Spell_b_047.png" id="211_lightning_Spell_b_047_png"]
+[ext_resource type="Texture2D" uid="uid://y40o24l64qml" path="res://assets/battle_animations/Light/Luce/Spell_b_049.png" id="213_lightning_Spell_b_049_png"]
+[ext_resource type="Texture2D" uid="uid://qyfo05mv36r6" path="res://assets/battle_animations/Light/Luce/Spell_b_050.png" id="215_lightning_Spell_b_050_png"]
+[ext_resource type="Texture2D" uid="uid://hbhq4sutmj43" path="res://assets/battle_animations/Light/Luce/Spell_b_051.png" id="217_lightning_Spell_b_051_png"]
+[ext_resource type="Texture2D" uid="uid://dne3yxvu075qe" path="res://assets/battle_animations/Light/Luce/Spell_b_052.png" id="219_lightning_Spell_b_052_png"]
+[ext_resource type="Texture2D" uid="uid://c82erkw6r1di2" path="res://assets/battle_animations/Light/Luce/Spell_b_053.png" id="221_lightning_Spell_b_053_png"]
+[ext_resource type="Texture2D" uid="uid://b6rx0445v2jso" path="res://assets/battle_animations/Light/Luce/Spell_b_054.png" id="223_lightning_Spell_b_054_png"]
+[ext_resource type="Texture2D" uid="uid://by6sup1lstwgr" path="res://assets/battle_animations/Light/Luce/Spell_b_055.png" id="225_lightning_Spell_b_055_png"]
+[ext_resource type="Texture2D" uid="uid://bh18tu36ejcm5" path="res://assets/battle_animations/Light/Luce/Spell_b_056.png" id="227_lightning_Spell_b_056_png"]
+[ext_resource type="Texture2D" uid="uid://cm5vigbwe21hb" path="res://assets/battle_animations/Staff/Heal/Spell_b_001.png" id="228_heal_Spell_b_001_png"]
+[ext_resource type="Texture2D" uid="uid://cxip0wuhxtevp" path="res://assets/battle_animations/Staff/Heal/Spell_b_002.png" id="229_heal_Spell_b_002_png"]
+[ext_resource type="Texture2D" uid="uid://b0oaaede18ji6" path="res://assets/battle_animations/Staff/Heal/Spell_b_003.png" id="230_heal_Spell_b_003_png"]
+[ext_resource type="Texture2D" uid="uid://dmx1nq4a01ot0" path="res://assets/battle_animations/Staff/Heal/Spell_b_004.png" id="231_heal_Spell_b_004_png"]
+[ext_resource type="Texture2D" uid="uid://bxfv2lfgb44ds" path="res://assets/battle_animations/Staff/Heal/Spell_b_005.png" id="232_heal_Spell_b_005_png"]
+[ext_resource type="Texture2D" uid="uid://b5vc8t5y5jcud" path="res://assets/battle_animations/Staff/Heal/Spell_b_006.png" id="233_heal_Spell_b_006_png"]
+[ext_resource type="Texture2D" uid="uid://b243coo7al0cn" path="res://assets/battle_animations/Staff/Heal/Spell_b_007.png" id="234_heal_Spell_b_007_png"]
+[ext_resource type="Texture2D" uid="uid://bs07pgbrrd8gn" path="res://assets/battle_animations/Staff/Heal/Spell_b_008.png" id="235_heal_Spell_b_008_png"]
+[ext_resource type="Texture2D" uid="uid://b2s0qlypreekc" path="res://assets/battle_animations/Staff/Heal/Spell_b_009.png" id="236_heal_Spell_b_009_png"]
+[ext_resource type="Texture2D" uid="uid://bojo0vrb7cqwp" path="res://assets/battle_animations/Staff/Heal/Spell_b_010.png" id="237_heal_Spell_b_010_png"]
+[ext_resource type="Texture2D" uid="uid://cvi32lpkho4ws" path="res://assets/battle_animations/Staff/Heal/Spell_b_011.png" id="238_heal_Spell_b_011_png"]
+[ext_resource type="Texture2D" uid="uid://df4klq2muulir" path="res://assets/battle_animations/Staff/Heal/Spell_b_012.png" id="239_heal_Spell_b_012_png"]
+[ext_resource type="Texture2D" uid="uid://du0jv5j7kwfj5" path="res://assets/battle_animations/Staff/Heal/Spell_b_013.png" id="240_heal_Spell_b_013_png"]
+[ext_resource type="Texture2D" uid="uid://c6fijx1ajdaug" path="res://assets/battle_animations/Staff/Heal/Spell_b_014.png" id="241_heal_Spell_b_014_png"]
+[ext_resource type="Texture2D" uid="uid://dltx5vwsky6m3" path="res://assets/battle_animations/Staff/Heal/Spell_b_015.png" id="242_heal_Spell_b_015_png"]
+[ext_resource type="Texture2D" uid="uid://jfah1tjetk6l" path="res://assets/battle_animations/Staff/Heal/Spell_b_016.png" id="243_heal_Spell_b_016_png"]
+[ext_resource type="Texture2D" uid="uid://60mvkauucrh" path="res://assets/battle_animations/Staff/Heal/Spell_b_017.png" id="244_heal_Spell_b_017_png"]
+[ext_resource type="Texture2D" uid="uid://cjys3t0ts8umm" path="res://assets/battle_animations/Staff/Heal/Spell_b_018.png" id="245_heal_Spell_b_018_png"]
+[ext_resource type="Texture2D" uid="uid://cl0my5adwnit3" path="res://assets/battle_animations/Staff/Heal/Spell_b_019.png" id="246_heal_Spell_b_019_png"]
+[ext_resource type="Texture2D" uid="uid://docpq57m8up0y" path="res://assets/battle_animations/Staff/Heal/Spell_b_020.png" id="247_heal_Spell_b_020_png"]
+[ext_resource type="Texture2D" uid="uid://bsj4dwkjxujhh" path="res://assets/battle_animations/Staff/Heal/Spell_b_021.png" id="248_heal_Spell_b_021_png"]
+[ext_resource type="Texture2D" uid="uid://b21oe1w1cl7i1" path="res://assets/battle_animations/Staff/Heal/Spell_b_022.png" id="249_heal_Spell_b_022_png"]
+[ext_resource type="Texture2D" uid="uid://bdxqtrxiefn2b" path="res://assets/battle_animations/Staff/Heal/Spell_b_023.png" id="250_heal_Spell_b_023_png"]
+[ext_resource type="Texture2D" uid="uid://b8q7irqmxbur7" path="res://assets/battle_animations/Staff/Heal/Spell_b_024.png" id="251_heal_Spell_b_024_png"]
+[ext_resource type="Texture2D" uid="uid://dgj2b86l6efpq" path="res://assets/battle_animations/Staff/Heal/Spell_b_025.png" id="252_heal_Spell_b_025_png"]
+[ext_resource type="Texture2D" uid="uid://cabvk2x3nqsyd" path="res://assets/battle_animations/Staff/Heal/Spell_b_026.png" id="253_heal_Spell_b_026_png"]
+[ext_resource type="Texture2D" uid="uid://bw0u02j1nmqtf" path="res://assets/battle_animations/Staff/Heal/Spell_b_027.png" id="254_heal_Spell_b_027_png"]
+[ext_resource type="Texture2D" uid="uid://cjqm36sfvj8cp" path="res://assets/battle_animations/Staff/Heal/Spell_b_028.png" id="255_heal_Spell_b_028_png"]
+[ext_resource type="Texture2D" uid="uid://sxtdjwdb0tgx" path="res://assets/battle_animations/Staff/Heal/Spell_b_029.png" id="256_heal_Spell_b_029_png"]
+[ext_resource type="Texture2D" uid="uid://c7u302wb43i81" path="res://assets/battle_animations/Staff/Heal/Spell_b_030.png" id="257_heal_Spell_b_030_png"]
+[ext_resource type="Texture2D" uid="uid://b7etks27xikgl" path="res://assets/battle_animations/Staff/Heal/Spell_b_031.png" id="258_heal_Spell_b_031_png"]
+[ext_resource type="Texture2D" uid="uid://1sldagq2rkc7" path="res://assets/battle_animations/Staff/Heal/Spell_b_032.png" id="259_heal_Spell_b_032_png"]
+[ext_resource type="Texture2D" uid="uid://fgn8vx751rsg" path="res://assets/battle_animations/Staff/Heal/Spell_b_033.png" id="260_heal_Spell_b_033_png"]
+[ext_resource type="Texture2D" uid="uid://chkvrc7n6b1iu" path="res://assets/battle_animations/Staff/Heal/Spell_b_034.png" id="261_heal_Spell_b_034_png"]
+[ext_resource type="Texture2D" uid="uid://bxb0m4xrdcxpe" path="res://assets/battle_animations/Staff/Heal/Spell_b_035.png" id="262_heal_Spell_b_035_png"]
+[ext_resource type="Texture2D" uid="uid://biyv3qrwiauqs" path="res://assets/battle_animations/Staff/Heal/Spell_b_036.png" id="263_heal_Spell_b_036_png"]
+[ext_resource type="Texture2D" uid="uid://cac7mxjhirt2t" path="res://assets/battle_animations/Staff/Heal/Spell_b_037.png" id="264_heal_Spell_b_037_png"]
+[ext_resource type="Texture2D" uid="uid://7e2wspruqaqh" path="res://assets/battle_animations/Staff/Heal/Spell_b_038.png" id="265_heal_Spell_b_038_png"]
+[ext_resource type="Texture2D" uid="uid://dkm4gdk52ok1x" path="res://assets/battle_animations/Staff/Heal/Spell_b_039.png" id="266_heal_Spell_b_039_png"]
+[ext_resource type="Texture2D" uid="uid://4lutkmwwkhut" path="res://assets/battle_animations/Staff/Heal/Spell_b_040.png" id="267_heal_Spell_b_040_png"]
+[ext_resource type="Texture2D" uid="uid://b4v1xlrj1ne5a" path="res://assets/battle_animations/Staff/Heal/Spell_b_041.png" id="268_heal_Spell_b_041_png"]
+[ext_resource type="Texture2D" uid="uid://dfmk3tbff44t6" path="res://assets/battle_animations/Staff/Heal/Spell_b_042.png" id="269_heal_Spell_b_042_png"]
+[ext_resource type="Texture2D" uid="uid://8jc5dqxx18ua" path="res://assets/battle_animations/Staff/Heal/Spell_b_043.png" id="270_heal_Spell_b_043_png"]
+[ext_resource type="Texture2D" uid="uid://djg61uc87yodl" path="res://assets/battle_animations/Staff/Heal/Spell_b_044.png" id="271_heal_Spell_b_044_png"]
+[ext_resource type="Texture2D" uid="uid://dsawasea0xfgd" path="res://assets/graphics/projectiles/javelin.png" id="272_proj_javelin_png"]
+[ext_resource type="Texture2D" uid="uid://p8urbe4nlqmt" path="res://assets/graphics/projectiles/arrow.png" id="273_proj_arrow_png"]
+[ext_resource type="Texture2D" uid="uid://6348mr632kmo" path="res://assets/graphics/projectiles/hand_axe_0.png" id="274_proj_hand_axe_0_png"]
+[ext_resource type="Texture2D" uid="uid://b2tu7p8dsghhp" path="res://assets/graphics/projectiles/hand_axe_1.png" id="275_proj_hand_axe_1_png"]
+[ext_resource type="Texture2D" uid="uid://divfrjxcecami" path="res://assets/graphics/projectiles/hand_axe_2.png" id="276_proj_hand_axe_2_png"]
+[ext_resource type="Texture2D" uid="uid://ccrrmy0x3xhlo" path="res://assets/graphics/projectiles/hand_axe_3.png" id="277_proj_hand_axe_3_png"]
 
 [resource]
-animations = [
-{
-"frames": [
-{"duration": 2.0, "texture": ExtResource("1_fire_Spell_b_001_png")},
-{"duration": 2.0, "texture": ExtResource("2_fire_Spell_b_002_png")},
-{"duration": 2.0, "texture": ExtResource("3_fire_Spell_b_003_png")},
-{"duration": 2.0, "texture": ExtResource("4_fire_Spell_b_004_png")},
-{"duration": 2.0, "texture": ExtResource("5_fire_Spell_b_005_png")},
-{"duration": 2.0, "texture": ExtResource("6_fire_Spell_b_006_png")},
-{"duration": 2.0, "texture": ExtResource("7_fire_Spell_b_007_png")},
-{"duration": 2.0, "texture": ExtResource("8_fire_Spell_b_008_png")},
-{"duration": 2.0, "texture": ExtResource("9_fire_Spell_b_009_png")},
-{"duration": 2.0, "texture": ExtResource("10_fire_Spell_b_010_png")},
-{"duration": 2.0, "texture": ExtResource("11_fire_Spell_b_011_png")},
-{"duration": 2.0, "texture": ExtResource("12_fire_Spell_b_012_png")},
-{"duration": 2.0, "texture": ExtResource("13_fire_Spell_b_013_png")},
-{"duration": 2.0, "texture": ExtResource("14_fire_Spell_b_014_png")},
-{"duration": 2.0, "texture": ExtResource("15_fire_Spell_b_015_png")},
-{"duration": 2.0, "texture": ExtResource("16_fire_Spell_b_016_png")},
-{"duration": 2.0, "texture": ExtResource("17_fire_Spell_b_017_png")},
-{"duration": 2.0, "texture": ExtResource("18_fire_Spell_b_018_png")},
-{"duration": 2.0, "texture": ExtResource("19_fire_Spell_b_019_png")},
-{"duration": 2.0, "texture": ExtResource("20_fire_Spell_b_020_png")},
-{"duration": 2.0, "texture": ExtResource("21_fire_Spell_b_021_png")},
-{"duration": 2.0, "texture": ExtResource("22_fire_Spell_b_022_png")},
-{"duration": 2.0, "texture": ExtResource("23_fire_Spell_b_023_png")},
-{"duration": 2.0, "texture": ExtResource("24_fire_Spell_b_024_png")}
-],
-"loop": false,
-"name": &"fire",
-"speed": 60.0
-},
-
-{
-"frames": [
-{"duration": 1.0, "texture": ExtResource("25_thunder_Spell_b_001_png")},
-{"duration": 1.0, "texture": ExtResource("26_thunder_Spell_b_002_png")},
-{"duration": 1.0, "texture": ExtResource("27_thunder_Spell_b_003_png")},
-{"duration": 1.0, "texture": ExtResource("28_thunder_Spell_b_004_png")},
-{"duration": 1.0, "texture": ExtResource("29_thunder_Spell_b_005_png")},
-{"duration": 1.0, "texture": ExtResource("30_thunder_Spell_b_006_png")},
-{"duration": 1.0, "texture": ExtResource("31_thunder_Spell_b_007_png")},
-{"duration": 1.0, "texture": ExtResource("32_thunder_Spell_b_008_png")},
-{"duration": 1.0, "texture": ExtResource("33_thunder_Spell_b_009_png")},
-{"duration": 1.0, "texture": ExtResource("34_thunder_Spell_b_010_png")},
-{"duration": 1.0, "texture": ExtResource("35_thunder_Spell_b_011_png")},
-{"duration": 1.0, "texture": ExtResource("36_thunder_Spell_b_012_png")},
-{"duration": 1.0, "texture": ExtResource("37_thunder_Spell_b_013_png")},
-{"duration": 1.0, "texture": ExtResource("38_thunder_Spell_b_014_png")},
-{"duration": 5.0, "texture": ExtResource("39_thunder_Spell_b_015_png")},
-{"duration": 1.0, "texture": ExtResource("40_thunder_Spell_b_016_png")},
-{"duration": 1.0, "texture": ExtResource("41_thunder_Spell_b_017_png")},
-{"duration": 1.0, "texture": ExtResource("42_thunder_Spell_b_018_png")},
-{"duration": 1.0, "texture": ExtResource("43_thunder_Spell_b_019_png")},
-{"duration": 1.0, "texture": ExtResource("44_thunder_Spell_b_020_png")},
-{"duration": 1.0, "texture": ExtResource("45_thunder_Spell_b_021_png")},
-{"duration": 1.0, "texture": ExtResource("46_thunder_Spell_b_022_png")},
-{"duration": 1.0, "texture": ExtResource("47_thunder_Spell_b_023_png")},
-{"duration": 1.0, "texture": ExtResource("48_thunder_Spell_b_024_png")},
-{"duration": 1.0, "texture": ExtResource("49_thunder_Spell_b_025_png")},
-{"duration": 1.0, "texture": ExtResource("50_thunder_Spell_b_026_png")},
-{"duration": 1.0, "texture": ExtResource("51_thunder_Spell_b_027_png")},
-{"duration": 1.0, "texture": ExtResource("52_thunder_Spell_b_028_png")},
-{"duration": 1.0, "texture": ExtResource("53_thunder_Spell_b_029_png")},
-{"duration": 1.0, "texture": ExtResource("54_thunder_Spell_b_030_png")},
-{"duration": 1.0, "texture": ExtResource("55_thunder_Spell_b_031_png")},
-{"duration": 1.0, "texture": ExtResource("56_thunder_Spell_b_032_png")},
-{"duration": 1.0, "texture": ExtResource("57_thunder_Spell_b_033_png")},
-{"duration": 1.0, "texture": ExtResource("58_thunder_Spell_b_034_png")},
-{"duration": 1.0, "texture": ExtResource("59_thunder_Spell_b_035_png")},
-{"duration": 1.0, "texture": ExtResource("60_thunder_Spell_b_036_png")},
-{"duration": 1.0, "texture": ExtResource("61_thunder_Spell_b_037_png")}
-],
-"loop": false,
-"name": &"thunder",
-"speed": 60.0
-},
-
-{
-"frames": [
-{"duration": 3.0, "texture": ExtResource("62_wind_Spell_b_001_png")},
-{"duration": 2.0, "texture": ExtResource("63_wind_Spell_b_002_png")},
-{"duration": 2.0, "texture": ExtResource("64_wind_Spell_b_003_png")},
-{"duration": 2.0, "texture": ExtResource("65_wind_Spell_b_004_png")},
-{"duration": 2.0, "texture": ExtResource("66_wind_Spell_b_005_png")},
-{"duration": 2.0, "texture": ExtResource("67_wind_Spell_b_006_png")},
-{"duration": 2.0, "texture": ExtResource("68_wind_Spell_b_007_png")},
-{"duration": 2.0, "texture": ExtResource("69_wind_Spell_b_008_png")},
-{"duration": 2.0, "texture": ExtResource("70_wind_Spell_b_009_png")},
-{"duration": 2.0, "texture": ExtResource("71_wind_Spell_b_010_png")},
-{"duration": 2.0, "texture": ExtResource("72_wind_Spell_b_011_png")},
-{"duration": 2.0, "texture": ExtResource("73_wind_Spell_b_012_png")},
-{"duration": 2.0, "texture": ExtResource("74_wind_Spell_b_013_png")},
-{"duration": 2.0, "texture": ExtResource("75_wind_Spell_b_014_png")},
-{"duration": 2.0, "texture": ExtResource("76_wind_Spell_b_015_png")},
-{"duration": 2.0, "texture": ExtResource("77_wind_Spell_b_016_png")},
-{"duration": 2.0, "texture": ExtResource("78_wind_Spell_b_017_png")},
-{"duration": 1.0, "texture": ExtResource("79_wind_Spell_b_018_png")},
-{"duration": 1.0, "texture": ExtResource("80_wind_Spell_b_019_png")},
-{"duration": 2.0, "texture": ExtResource("81_wind_Spell_b_020_png")},
-{"duration": 2.0, "texture": ExtResource("82_wind_Spell_b_021_png")},
-{"duration": 2.0, "texture": ExtResource("83_wind_Spell_b_022_png")},
-{"duration": 2.0, "texture": ExtResource("84_wind_Spell_b_023_png")},
-{"duration": 2.0, "texture": ExtResource("85_wind_Spell_b_024_png")},
-{"duration": 2.0, "texture": ExtResource("86_wind_Spell_b_025_png")},
-{"duration": 2.0, "texture": ExtResource("87_wind_Spell_b_026_png")},
-{"duration": 2.0, "texture": ExtResource("88_wind_Spell_b_027_png")}
-],
-"loop": false,
-"name": &"wind",
-"speed": 60.0
-},
-
-{
-"frames": [
-{"duration": 6.0, "texture": ExtResource("89_elfire_Spell_b_001_png")},
-{"duration": 3.0, "texture": ExtResource("90_elfire_Spell_b_002_png")},
-{"duration": 3.0, "texture": ExtResource("91_elfire_Spell_b_003_png")},
-{"duration": 3.0, "texture": ExtResource("92_elfire_Spell_b_004_png")},
-{"duration": 3.0, "texture": ExtResource("93_elfire_Spell_b_005_png")},
-{"duration": 3.0, "texture": ExtResource("94_elfire_Spell_b_006_png")},
-{"duration": 3.0, "texture": ExtResource("95_elfire_Spell_b_007_png")},
-{"duration": 3.0, "texture": ExtResource("96_elfire_Spell_b_008_png")},
-{"duration": 3.0, "texture": ExtResource("97_elfire_Spell_b_009_png")},
-{"duration": 3.0, "texture": ExtResource("98_elfire_Spell_b_010_png")},
-{"duration": 3.0, "texture": ExtResource("99_elfire_Spell_b_011_png")},
-{"duration": 3.0, "texture": ExtResource("100_elfire_Spell_b_012_png")},
-{"duration": 3.0, "texture": ExtResource("101_elfire_Spell_b_013_png")},
-{"duration": 2.0, "texture": ExtResource("102_elfire_Spell_b_014_png")},
-{"duration": 2.0, "texture": ExtResource("103_elfire_Spell_b_015_png")},
-{"duration": 2.0, "texture": ExtResource("104_elfire_Spell_b_016_png")},
-{"duration": 2.0, "texture": ExtResource("105_elfire_Spell_b_017_png")},
-{"duration": 2.0, "texture": ExtResource("106_elfire_Spell_b_018_png")},
-{"duration": 2.0, "texture": ExtResource("107_elfire_Spell_b_019_png")},
-{"duration": 2.0, "texture": ExtResource("108_elfire_Spell_b_020_png")},
-{"duration": 3.0, "texture": ExtResource("109_elfire_Spell_b_021_png")},
-{"duration": 3.0, "texture": ExtResource("110_elfire_Spell_b_022_png")},
-{"duration": 3.0, "texture": ExtResource("111_elfire_Spell_b_023_png")},
-{"duration": 3.0, "texture": ExtResource("112_elfire_Spell_b_024_png")},
-{"duration": 3.0, "texture": ExtResource("113_elfire_Spell_b_025_png")},
-{"duration": 3.0, "texture": ExtResource("114_elfire_Spell_b_026_png")},
-{"duration": 3.0, "texture": ExtResource("115_elfire_Spell_b_027_png")},
-{"duration": 3.0, "texture": ExtResource("116_elfire_Spell_b_028_png")},
-{"duration": 3.0, "texture": ExtResource("117_elfire_Spell_b_029_png")},
-{"duration": 3.0, "texture": ExtResource("118_elfire_Spell_b_030_png")},
-{"duration": 3.0, "texture": ExtResource("119_elfire_Spell_b_031_png")}
-],
-"loop": false,
-"name": &"elfire",
-"speed": 60.0
-},
-
-{
-"frames": [
-{"duration": 24.0, "texture": ExtResource("120_flux_Spell_b_001_png")},
-{"duration": 3.0, "texture": ExtResource("121_flux_Spell_b_002_png")},
-{"duration": 3.0, "texture": ExtResource("122_flux_Spell_b_003_png")},
-{"duration": 3.0, "texture": ExtResource("123_flux_Spell_b_004_png")},
-{"duration": 3.0, "texture": ExtResource("124_flux_Spell_b_005_png")},
-{"duration": 3.0, "texture": ExtResource("125_flux_Spell_b_006_png")},
-{"duration": 3.0, "texture": ExtResource("126_flux_Spell_b_007_png")},
-{"duration": 3.0, "texture": ExtResource("127_flux_Spell_b_008_png")},
-{"duration": 3.0, "texture": ExtResource("128_flux_Spell_b_009_png")},
-{"duration": 3.0, "texture": ExtResource("129_flux_Spell_b_010_png")},
-{"duration": 3.0, "texture": ExtResource("130_flux_Spell_b_011_png")},
-{"duration": 3.0, "texture": ExtResource("131_flux_Spell_b_012_png")},
-{"duration": 3.0, "texture": ExtResource("132_flux_Spell_b_013_png")},
-{"duration": 3.0, "texture": ExtResource("133_flux_Spell_b_014_png")},
-{"duration": 3.0, "texture": ExtResource("134_flux_Spell_b_015_png")},
-{"duration": 3.0, "texture": ExtResource("135_flux_Spell_b_016_png")},
-{"duration": 3.0, "texture": ExtResource("136_flux_Spell_b_017_png")},
-{"duration": 3.0, "texture": ExtResource("137_flux_Spell_b_018_png")},
-{"duration": 3.0, "texture": ExtResource("138_flux_Spell_b_019_png")},
-{"duration": 3.0, "texture": ExtResource("139_flux_Spell_b_020_png")},
-{"duration": 3.0, "texture": ExtResource("140_flux_Spell_b_021_png")},
-{"duration": 3.0, "texture": ExtResource("141_flux_Spell_b_022_png")}
-],
-"loop": false,
-"name": &"flux",
-"speed": 60.0
-},
-
-{
-"frames": [
-{"duration": 1.0, "texture": ExtResource("142_lightning_Spell_b_001_png")},
-{"duration": 2.0, "texture": ExtResource("143_lightning_Spell_b_001_png")},
-{"duration": 1.0, "texture": ExtResource("144_lightning_Spell_b_002_png")},
-{"duration": 2.0, "texture": ExtResource("145_lightning_Spell_b_002_png")},
-{"duration": 1.0, "texture": ExtResource("146_lightning_Spell_b_003_png")},
-{"duration": 2.0, "texture": ExtResource("147_lightning_Spell_b_003_png")},
-{"duration": 1.0, "texture": ExtResource("148_lightning_Spell_b_004_png")},
-{"duration": 2.0, "texture": ExtResource("149_lightning_Spell_b_004_png")},
-{"duration": 1.0, "texture": ExtResource("150_lightning_Spell_b_005_png")},
-{"duration": 2.0, "texture": ExtResource("151_lightning_Spell_b_005_png")},
-{"duration": 1.0, "texture": ExtResource("152_lightning_Spell_b_006_png")},
-{"duration": 2.0, "texture": ExtResource("153_lightning_Spell_b_006_png")},
-{"duration": 1.0, "texture": ExtResource("154_lightning_Spell_b_007_png")},
-{"duration": 2.0, "texture": ExtResource("155_lightning_Spell_b_007_png")},
-{"duration": 1.0, "texture": ExtResource("156_lightning_Spell_b_008_png")},
-{"duration": 2.0, "texture": ExtResource("157_lightning_Spell_b_008_png")},
-{"duration": 1.0, "texture": ExtResource("158_lightning_Spell_b_009_png")},
-{"duration": 2.0, "texture": ExtResource("159_lightning_Spell_b_009_png")},
-{"duration": 1.0, "texture": ExtResource("160_lightning_Spell_b_010_png")},
-{"duration": 2.0, "texture": ExtResource("161_lightning_Spell_b_010_png")},
-{"duration": 1.0, "texture": ExtResource("162_lightning_Spell_b_011_png")},
-{"duration": 2.0, "texture": ExtResource("163_lightning_Spell_b_011_png")},
-{"duration": 1.0, "texture": ExtResource("164_lightning_Spell_b_012_png")},
-{"duration": 2.0, "texture": ExtResource("165_lightning_Spell_b_012_png")},
-{"duration": 1.0, "texture": ExtResource("166_lightning_Spell_b_013_png")},
-{"duration": 2.0, "texture": ExtResource("167_lightning_Spell_b_013_png")},
-{"duration": 1.0, "texture": ExtResource("168_lightning_Spell_b_014_png")},
-{"duration": 2.0, "texture": ExtResource("169_lightning_Spell_b_014_png")},
-{"duration": 1.0, "texture": ExtResource("170_lightning_Spell_b_015_png")},
-{"duration": 2.0, "texture": ExtResource("171_lightning_Spell_b_015_png")},
-{"duration": 1.0, "texture": ExtResource("172_lightning_Spell_b_016_png")},
-{"duration": 2.0, "texture": ExtResource("173_lightning_Spell_b_016_png")},
-{"duration": 1.0, "texture": ExtResource("174_lightning_Spell_b_017_png")},
-{"duration": 2.0, "texture": ExtResource("175_lightning_Spell_b_017_png")},
-{"duration": 1.0, "texture": ExtResource("176_lightning_Spell_b_018_png")},
-{"duration": 2.0, "texture": ExtResource("177_lightning_Spell_b_018_png")},
-{"duration": 1.0, "texture": ExtResource("178_lightning_Spell_b_019_png")},
-{"duration": 2.0, "texture": ExtResource("179_lightning_Spell_b_019_png")},
-{"duration": 1.0, "texture": ExtResource("180_lightning_Spell_b_020_png")},
-{"duration": 2.0, "texture": ExtResource("181_lightning_Spell_b_020_png")},
-{"duration": 1.0, "texture": ExtResource("182_lightning_Spell_b_021_png")},
-{"duration": 2.0, "texture": ExtResource("183_lightning_Spell_b_021_png")},
-{"duration": 1.0, "texture": ExtResource("184_lightning_Spell_b_022_png")},
-{"duration": 2.0, "texture": ExtResource("185_lightning_Spell_b_022_png")},
-{"duration": 1.0, "texture": ExtResource("186_lightning_Spell_b_023_png")},
-{"duration": 2.0, "texture": ExtResource("187_lightning_Spell_b_023_png")},
-{"duration": 1.0, "texture": ExtResource("188_lightning_Spell_b_024_png")},
-{"duration": 2.0, "texture": ExtResource("189_lightning_Spell_b_024_png")},
-{"duration": 1.0, "texture": ExtResource("190_lightning_Spell_b_025_png")},
-{"duration": 2.0, "texture": ExtResource("191_lightning_Spell_b_025_png")},
-{"duration": 1.0, "texture": ExtResource("192_lightning_Spell_b_026_png")},
-{"duration": 2.0, "texture": ExtResource("193_lightning_Spell_b_026_png")},
-{"duration": 1.0, "texture": ExtResource("194_lightning_Spell_b_027_png")},
-{"duration": 2.0, "texture": ExtResource("195_lightning_Spell_b_027_png")},
-{"duration": 1.0, "texture": ExtResource("196_lightning_Spell_b_028_png")},
-{"duration": 2.0, "texture": ExtResource("197_lightning_Spell_b_028_png")},
-{"duration": 1.0, "texture": ExtResource("198_lightning_Spell_b_036_png")},
-{"duration": 2.0, "texture": ExtResource("199_lightning_Spell_b_036_png")},
-{"duration": 1.0, "texture": ExtResource("200_lightning_Spell_b_038_png")},
-{"duration": 2.0, "texture": ExtResource("201_lightning_Spell_b_038_png")},
-{"duration": 1.0, "texture": ExtResource("202_lightning_Spell_b_040_png")},
-{"duration": 2.0, "texture": ExtResource("203_lightning_Spell_b_040_png")},
-{"duration": 1.0, "texture": ExtResource("204_lightning_Spell_b_042_png")},
-{"duration": 2.0, "texture": ExtResource("205_lightning_Spell_b_042_png")},
-{"duration": 1.0, "texture": ExtResource("206_lightning_Spell_b_044_png")},
-{"duration": 2.0, "texture": ExtResource("207_lightning_Spell_b_044_png")},
-{"duration": 1.0, "texture": ExtResource("208_lightning_Spell_b_046_png")},
-{"duration": 2.0, "texture": ExtResource("209_lightning_Spell_b_046_png")},
-{"duration": 1.0, "texture": ExtResource("210_lightning_Spell_b_047_png")},
-{"duration": 2.0, "texture": ExtResource("211_lightning_Spell_b_047_png")},
-{"duration": 1.0, "texture": ExtResource("212_lightning_Spell_b_049_png")},
-{"duration": 2.0, "texture": ExtResource("213_lightning_Spell_b_049_png")},
-{"duration": 1.0, "texture": ExtResource("214_lightning_Spell_b_050_png")},
-{"duration": 2.0, "texture": ExtResource("215_lightning_Spell_b_050_png")},
-{"duration": 1.0, "texture": ExtResource("216_lightning_Spell_b_051_png")},
-{"duration": 2.0, "texture": ExtResource("217_lightning_Spell_b_051_png")},
-{"duration": 1.0, "texture": ExtResource("218_lightning_Spell_b_052_png")},
-{"duration": 2.0, "texture": ExtResource("219_lightning_Spell_b_052_png")},
-{"duration": 1.0, "texture": ExtResource("220_lightning_Spell_b_053_png")},
-{"duration": 2.0, "texture": ExtResource("221_lightning_Spell_b_053_png")},
-{"duration": 1.0, "texture": ExtResource("222_lightning_Spell_b_054_png")},
-{"duration": 2.0, "texture": ExtResource("223_lightning_Spell_b_054_png")},
-{"duration": 1.0, "texture": ExtResource("224_lightning_Spell_b_055_png")},
-{"duration": 2.0, "texture": ExtResource("225_lightning_Spell_b_055_png")},
-{"duration": 1.0, "texture": ExtResource("226_lightning_Spell_b_056_png")},
-{"duration": 2.0, "texture": ExtResource("227_lightning_Spell_b_056_png")}
-],
-"loop": false,
-"name": &"lightning",
-"speed": 60.0
-},
-
-{
-"frames": [
-{"duration": 1.0, "texture": ExtResource("142_lightning_Spell_b_001_png")},
-{"duration": 2.0, "texture": ExtResource("143_lightning_Spell_b_001_png")},
-{"duration": 1.0, "texture": ExtResource("144_lightning_Spell_b_002_png")},
-{"duration": 2.0, "texture": ExtResource("145_lightning_Spell_b_002_png")},
-{"duration": 1.0, "texture": ExtResource("146_lightning_Spell_b_003_png")},
-{"duration": 2.0, "texture": ExtResource("147_lightning_Spell_b_003_png")},
-{"duration": 1.0, "texture": ExtResource("148_lightning_Spell_b_004_png")},
-{"duration": 2.0, "texture": ExtResource("149_lightning_Spell_b_004_png")},
-{"duration": 1.0, "texture": ExtResource("150_lightning_Spell_b_005_png")},
-{"duration": 2.0, "texture": ExtResource("151_lightning_Spell_b_005_png")},
-{"duration": 1.0, "texture": ExtResource("152_lightning_Spell_b_006_png")},
-{"duration": 2.0, "texture": ExtResource("153_lightning_Spell_b_006_png")},
-{"duration": 1.0, "texture": ExtResource("154_lightning_Spell_b_007_png")},
-{"duration": 2.0, "texture": ExtResource("155_lightning_Spell_b_007_png")},
-{"duration": 1.0, "texture": ExtResource("156_lightning_Spell_b_008_png")},
-{"duration": 2.0, "texture": ExtResource("157_lightning_Spell_b_008_png")},
-{"duration": 1.0, "texture": ExtResource("158_lightning_Spell_b_009_png")},
-{"duration": 2.0, "texture": ExtResource("159_lightning_Spell_b_009_png")},
-{"duration": 1.0, "texture": ExtResource("160_lightning_Spell_b_010_png")},
-{"duration": 2.0, "texture": ExtResource("161_lightning_Spell_b_010_png")},
-{"duration": 1.0, "texture": ExtResource("162_lightning_Spell_b_011_png")},
-{"duration": 2.0, "texture": ExtResource("163_lightning_Spell_b_011_png")},
-{"duration": 1.0, "texture": ExtResource("164_lightning_Spell_b_012_png")},
-{"duration": 2.0, "texture": ExtResource("165_lightning_Spell_b_012_png")},
-{"duration": 1.0, "texture": ExtResource("166_lightning_Spell_b_013_png")},
-{"duration": 2.0, "texture": ExtResource("167_lightning_Spell_b_013_png")},
-{"duration": 1.0, "texture": ExtResource("168_lightning_Spell_b_014_png")},
-{"duration": 2.0, "texture": ExtResource("169_lightning_Spell_b_014_png")},
-{"duration": 1.0, "texture": ExtResource("170_lightning_Spell_b_015_png")},
-{"duration": 2.0, "texture": ExtResource("171_lightning_Spell_b_015_png")},
-{"duration": 1.0, "texture": ExtResource("172_lightning_Spell_b_016_png")},
-{"duration": 2.0, "texture": ExtResource("173_lightning_Spell_b_016_png")},
-{"duration": 1.0, "texture": ExtResource("174_lightning_Spell_b_017_png")},
-{"duration": 2.0, "texture": ExtResource("175_lightning_Spell_b_017_png")},
-{"duration": 1.0, "texture": ExtResource("176_lightning_Spell_b_018_png")},
-{"duration": 2.0, "texture": ExtResource("177_lightning_Spell_b_018_png")},
-{"duration": 1.0, "texture": ExtResource("178_lightning_Spell_b_019_png")},
-{"duration": 2.0, "texture": ExtResource("179_lightning_Spell_b_019_png")},
-{"duration": 1.0, "texture": ExtResource("180_lightning_Spell_b_020_png")},
-{"duration": 2.0, "texture": ExtResource("181_lightning_Spell_b_020_png")},
-{"duration": 1.0, "texture": ExtResource("182_lightning_Spell_b_021_png")},
-{"duration": 2.0, "texture": ExtResource("183_lightning_Spell_b_021_png")},
-{"duration": 1.0, "texture": ExtResource("184_lightning_Spell_b_022_png")},
-{"duration": 2.0, "texture": ExtResource("185_lightning_Spell_b_022_png")},
-{"duration": 1.0, "texture": ExtResource("186_lightning_Spell_b_023_png")},
-{"duration": 2.0, "texture": ExtResource("187_lightning_Spell_b_023_png")},
-{"duration": 1.0, "texture": ExtResource("188_lightning_Spell_b_024_png")},
-{"duration": 2.0, "texture": ExtResource("189_lightning_Spell_b_024_png")},
-{"duration": 1.0, "texture": ExtResource("190_lightning_Spell_b_025_png")},
-{"duration": 2.0, "texture": ExtResource("191_lightning_Spell_b_025_png")},
-{"duration": 1.0, "texture": ExtResource("192_lightning_Spell_b_026_png")},
-{"duration": 2.0, "texture": ExtResource("193_lightning_Spell_b_026_png")},
-{"duration": 1.0, "texture": ExtResource("194_lightning_Spell_b_027_png")},
-{"duration": 2.0, "texture": ExtResource("195_lightning_Spell_b_027_png")},
-{"duration": 1.0, "texture": ExtResource("196_lightning_Spell_b_028_png")},
-{"duration": 2.0, "texture": ExtResource("197_lightning_Spell_b_028_png")},
-{"duration": 1.0, "texture": ExtResource("198_lightning_Spell_b_036_png")},
-{"duration": 2.0, "texture": ExtResource("199_lightning_Spell_b_036_png")},
-{"duration": 1.0, "texture": ExtResource("200_lightning_Spell_b_038_png")},
-{"duration": 2.0, "texture": ExtResource("201_lightning_Spell_b_038_png")},
-{"duration": 1.0, "texture": ExtResource("202_lightning_Spell_b_040_png")},
-{"duration": 2.0, "texture": ExtResource("203_lightning_Spell_b_040_png")},
-{"duration": 1.0, "texture": ExtResource("204_lightning_Spell_b_042_png")},
-{"duration": 2.0, "texture": ExtResource("205_lightning_Spell_b_042_png")},
-{"duration": 1.0, "texture": ExtResource("206_lightning_Spell_b_044_png")},
-{"duration": 2.0, "texture": ExtResource("207_lightning_Spell_b_044_png")},
-{"duration": 1.0, "texture": ExtResource("208_lightning_Spell_b_046_png")},
-{"duration": 2.0, "texture": ExtResource("209_lightning_Spell_b_046_png")},
-{"duration": 1.0, "texture": ExtResource("210_lightning_Spell_b_047_png")},
-{"duration": 2.0, "texture": ExtResource("211_lightning_Spell_b_047_png")},
-{"duration": 1.0, "texture": ExtResource("212_lightning_Spell_b_049_png")},
-{"duration": 2.0, "texture": ExtResource("213_lightning_Spell_b_049_png")},
-{"duration": 1.0, "texture": ExtResource("214_lightning_Spell_b_050_png")},
-{"duration": 2.0, "texture": ExtResource("215_lightning_Spell_b_050_png")},
-{"duration": 1.0, "texture": ExtResource("216_lightning_Spell_b_051_png")},
-{"duration": 2.0, "texture": ExtResource("217_lightning_Spell_b_051_png")},
-{"duration": 1.0, "texture": ExtResource("218_lightning_Spell_b_052_png")},
-{"duration": 2.0, "texture": ExtResource("219_lightning_Spell_b_052_png")},
-{"duration": 1.0, "texture": ExtResource("220_lightning_Spell_b_053_png")},
-{"duration": 2.0, "texture": ExtResource("221_lightning_Spell_b_053_png")},
-{"duration": 1.0, "texture": ExtResource("222_lightning_Spell_b_054_png")},
-{"duration": 2.0, "texture": ExtResource("223_lightning_Spell_b_054_png")},
-{"duration": 1.0, "texture": ExtResource("224_lightning_Spell_b_055_png")},
-{"duration": 2.0, "texture": ExtResource("225_lightning_Spell_b_055_png")},
-{"duration": 1.0, "texture": ExtResource("226_lightning_Spell_b_056_png")},
-{"duration": 2.0, "texture": ExtResource("227_lightning_Spell_b_056_png")}
-],
-"loop": false,
-"name": &"luce",
-"speed": 60.0
-},
-
-{
-"frames": [
-{"duration": 1.0, "texture": ExtResource("228_heal_Spell_b_001_png")},
-{"duration": 1.0, "texture": ExtResource("229_heal_Spell_b_002_png")},
-{"duration": 1.0, "texture": ExtResource("230_heal_Spell_b_003_png")},
-{"duration": 1.0, "texture": ExtResource("231_heal_Spell_b_004_png")},
-{"duration": 1.0, "texture": ExtResource("232_heal_Spell_b_005_png")},
-{"duration": 1.0, "texture": ExtResource("233_heal_Spell_b_006_png")},
-{"duration": 1.0, "texture": ExtResource("234_heal_Spell_b_007_png")},
-{"duration": 1.0, "texture": ExtResource("235_heal_Spell_b_008_png")},
-{"duration": 1.0, "texture": ExtResource("236_heal_Spell_b_009_png")},
-{"duration": 1.0, "texture": ExtResource("237_heal_Spell_b_010_png")},
-{"duration": 1.0, "texture": ExtResource("238_heal_Spell_b_011_png")},
-{"duration": 1.0, "texture": ExtResource("239_heal_Spell_b_012_png")},
-{"duration": 1.0, "texture": ExtResource("240_heal_Spell_b_013_png")},
-{"duration": 1.0, "texture": ExtResource("241_heal_Spell_b_014_png")},
-{"duration": 1.0, "texture": ExtResource("242_heal_Spell_b_015_png")},
-{"duration": 1.0, "texture": ExtResource("243_heal_Spell_b_016_png")},
-{"duration": 1.0, "texture": ExtResource("244_heal_Spell_b_017_png")},
-{"duration": 1.0, "texture": ExtResource("245_heal_Spell_b_018_png")},
-{"duration": 1.0, "texture": ExtResource("246_heal_Spell_b_019_png")},
-{"duration": 1.0, "texture": ExtResource("247_heal_Spell_b_020_png")},
-{"duration": 1.0, "texture": ExtResource("248_heal_Spell_b_021_png")},
-{"duration": 1.0, "texture": ExtResource("249_heal_Spell_b_022_png")},
-{"duration": 1.0, "texture": ExtResource("250_heal_Spell_b_023_png")},
-{"duration": 1.0, "texture": ExtResource("251_heal_Spell_b_024_png")},
-{"duration": 1.0, "texture": ExtResource("252_heal_Spell_b_025_png")},
-{"duration": 1.0, "texture": ExtResource("253_heal_Spell_b_026_png")},
-{"duration": 1.0, "texture": ExtResource("254_heal_Spell_b_027_png")},
-{"duration": 1.0, "texture": ExtResource("255_heal_Spell_b_028_png")},
-{"duration": 1.0, "texture": ExtResource("256_heal_Spell_b_029_png")},
-{"duration": 1.0, "texture": ExtResource("257_heal_Spell_b_030_png")},
-{"duration": 1.0, "texture": ExtResource("258_heal_Spell_b_031_png")},
-{"duration": 1.0, "texture": ExtResource("259_heal_Spell_b_032_png")},
-{"duration": 1.0, "texture": ExtResource("260_heal_Spell_b_033_png")},
-{"duration": 1.0, "texture": ExtResource("261_heal_Spell_b_034_png")},
-{"duration": 1.0, "texture": ExtResource("262_heal_Spell_b_035_png")},
-{"duration": 1.0, "texture": ExtResource("263_heal_Spell_b_036_png")},
-{"duration": 1.0, "texture": ExtResource("264_heal_Spell_b_037_png")},
-{"duration": 1.0, "texture": ExtResource("265_heal_Spell_b_038_png")},
-{"duration": 1.0, "texture": ExtResource("266_heal_Spell_b_039_png")},
-{"duration": 1.0, "texture": ExtResource("267_heal_Spell_b_040_png")},
-{"duration": 1.0, "texture": ExtResource("268_heal_Spell_b_041_png")},
-{"duration": 1.0, "texture": ExtResource("269_heal_Spell_b_042_png")},
-{"duration": 1.0, "texture": ExtResource("270_heal_Spell_b_043_png")},
-{"duration": 1.0, "texture": ExtResource("271_heal_Spell_b_044_png")}
-],
-"loop": false,
-"name": &"heal",
-"speed": 60.0
-},
-{
-"frames": [
-{"duration": 1.0, "texture": ExtResource("272_proj_javelin_png")}
-],
-"loop": false,
-"name": &"javelin",
-"speed": 60.0
-},
-{
-"frames": [
-{"duration": 1.0, "texture": ExtResource("273_proj_arrow_png")}
-],
-"loop": false,
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("273_proj_arrow_png")
+}],
+"loop": 0,
 "name": &"arrow",
 "speed": 60.0
-},
-{
-"frames": [
-{"duration": 1.0, "texture": ExtResource("274_proj_hand_axe_0_png")},
-{"duration": 1.0, "texture": ExtResource("275_proj_hand_axe_1_png")},
-{"duration": 1.0, "texture": ExtResource("276_proj_hand_axe_2_png")},
-{"duration": 1.0, "texture": ExtResource("277_proj_hand_axe_3_png")}
-],
-"loop": true,
+}, {
+"frames": [{
+"duration": 6.0,
+"texture": ExtResource("89_elfire_Spell_b_001_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("90_elfire_Spell_b_002_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("91_elfire_Spell_b_003_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("92_elfire_Spell_b_004_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("93_elfire_Spell_b_005_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("94_elfire_Spell_b_006_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("95_elfire_Spell_b_007_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("96_elfire_Spell_b_008_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("97_elfire_Spell_b_009_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("98_elfire_Spell_b_010_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("99_elfire_Spell_b_011_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("100_elfire_Spell_b_012_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("101_elfire_Spell_b_013_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("102_elfire_Spell_b_014_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("103_elfire_Spell_b_015_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("104_elfire_Spell_b_016_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("105_elfire_Spell_b_017_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("106_elfire_Spell_b_018_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("107_elfire_Spell_b_019_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("108_elfire_Spell_b_020_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("109_elfire_Spell_b_021_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("110_elfire_Spell_b_022_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("111_elfire_Spell_b_023_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("112_elfire_Spell_b_024_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("113_elfire_Spell_b_025_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("114_elfire_Spell_b_026_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("115_elfire_Spell_b_027_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("116_elfire_Spell_b_028_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("117_elfire_Spell_b_029_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("118_elfire_Spell_b_030_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("119_elfire_Spell_b_031_png")
+}],
+"loop": 0,
+"name": &"elfire",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("1_fire_Spell_b_001_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("2_fire_Spell_b_002_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("3_fire_Spell_b_003_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("4_fire_Spell_b_004_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("5_fire_Spell_b_005_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("6_fire_Spell_b_006_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("7_fire_Spell_b_007_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("8_fire_Spell_b_008_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("9_fire_Spell_b_009_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("10_fire_Spell_b_010_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("11_fire_Spell_b_011_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("12_fire_Spell_b_012_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("13_fire_Spell_b_013_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("14_fire_Spell_b_014_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("15_fire_Spell_b_015_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("16_fire_Spell_b_016_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("17_fire_Spell_b_017_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("18_fire_Spell_b_018_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("19_fire_Spell_b_019_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("20_fire_Spell_b_020_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("21_fire_Spell_b_021_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("22_fire_Spell_b_022_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("23_fire_Spell_b_023_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("24_fire_Spell_b_024_png")
+}],
+"loop": 0,
+"name": &"fire",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 24.0,
+"texture": ExtResource("120_flux_Spell_b_001_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("121_flux_Spell_b_002_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("122_flux_Spell_b_003_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("123_flux_Spell_b_004_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("124_flux_Spell_b_005_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("125_flux_Spell_b_006_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("126_flux_Spell_b_007_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("127_flux_Spell_b_008_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("128_flux_Spell_b_009_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("129_flux_Spell_b_010_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("130_flux_Spell_b_011_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("131_flux_Spell_b_012_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("132_flux_Spell_b_013_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("133_flux_Spell_b_014_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("134_flux_Spell_b_015_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("135_flux_Spell_b_016_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("136_flux_Spell_b_017_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("137_flux_Spell_b_018_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("138_flux_Spell_b_019_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("139_flux_Spell_b_020_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("140_flux_Spell_b_021_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("141_flux_Spell_b_022_png")
+}],
+"loop": 0,
+"name": &"flux",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("274_proj_hand_axe_0_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("275_proj_hand_axe_1_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("276_proj_hand_axe_2_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("277_proj_hand_axe_3_png")
+}],
+"loop": 1,
 "name": &"hand_axe",
 "speed": 28.0
-}
-
-]
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("228_heal_Spell_b_001_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("229_heal_Spell_b_002_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("230_heal_Spell_b_003_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("231_heal_Spell_b_004_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("232_heal_Spell_b_005_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("233_heal_Spell_b_006_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("234_heal_Spell_b_007_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("235_heal_Spell_b_008_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("236_heal_Spell_b_009_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("237_heal_Spell_b_010_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("238_heal_Spell_b_011_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("239_heal_Spell_b_012_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("240_heal_Spell_b_013_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("241_heal_Spell_b_014_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("242_heal_Spell_b_015_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("243_heal_Spell_b_016_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("244_heal_Spell_b_017_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("245_heal_Spell_b_018_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("246_heal_Spell_b_019_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("247_heal_Spell_b_020_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("248_heal_Spell_b_021_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("249_heal_Spell_b_022_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("250_heal_Spell_b_023_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("251_heal_Spell_b_024_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("252_heal_Spell_b_025_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("253_heal_Spell_b_026_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("254_heal_Spell_b_027_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("255_heal_Spell_b_028_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("256_heal_Spell_b_029_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("257_heal_Spell_b_030_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("258_heal_Spell_b_031_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("259_heal_Spell_b_032_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("260_heal_Spell_b_033_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("261_heal_Spell_b_034_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("262_heal_Spell_b_035_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("263_heal_Spell_b_036_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("264_heal_Spell_b_037_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("265_heal_Spell_b_038_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("266_heal_Spell_b_039_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("267_heal_Spell_b_040_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("268_heal_Spell_b_041_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("269_heal_Spell_b_042_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("270_heal_Spell_b_043_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("271_heal_Spell_b_044_png")
+}],
+"loop": 0,
+"name": &"heal",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("272_proj_javelin_png")
+}],
+"loop": 0,
+"name": &"javelin",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("143_lightning_Spell_b_001_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("143_lightning_Spell_b_001_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("145_lightning_Spell_b_002_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("145_lightning_Spell_b_002_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("147_lightning_Spell_b_003_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("147_lightning_Spell_b_003_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("149_lightning_Spell_b_004_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("149_lightning_Spell_b_004_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("151_lightning_Spell_b_005_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("151_lightning_Spell_b_005_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("153_lightning_Spell_b_006_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("153_lightning_Spell_b_006_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("155_lightning_Spell_b_007_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("155_lightning_Spell_b_007_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("157_lightning_Spell_b_008_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("157_lightning_Spell_b_008_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("159_lightning_Spell_b_009_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("159_lightning_Spell_b_009_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("161_lightning_Spell_b_010_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("161_lightning_Spell_b_010_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("163_lightning_Spell_b_011_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("163_lightning_Spell_b_011_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("165_lightning_Spell_b_012_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("165_lightning_Spell_b_012_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("167_lightning_Spell_b_013_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("167_lightning_Spell_b_013_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("169_lightning_Spell_b_014_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("169_lightning_Spell_b_014_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("171_lightning_Spell_b_015_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("171_lightning_Spell_b_015_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("173_lightning_Spell_b_016_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("173_lightning_Spell_b_016_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("175_lightning_Spell_b_017_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("175_lightning_Spell_b_017_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("177_lightning_Spell_b_018_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("177_lightning_Spell_b_018_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("179_lightning_Spell_b_019_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("179_lightning_Spell_b_019_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("181_lightning_Spell_b_020_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("181_lightning_Spell_b_020_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("183_lightning_Spell_b_021_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("183_lightning_Spell_b_021_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("185_lightning_Spell_b_022_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("185_lightning_Spell_b_022_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("187_lightning_Spell_b_023_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("187_lightning_Spell_b_023_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("189_lightning_Spell_b_024_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("189_lightning_Spell_b_024_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("191_lightning_Spell_b_025_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("191_lightning_Spell_b_025_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("193_lightning_Spell_b_026_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("193_lightning_Spell_b_026_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("195_lightning_Spell_b_027_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("195_lightning_Spell_b_027_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("197_lightning_Spell_b_028_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("197_lightning_Spell_b_028_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("199_lightning_Spell_b_036_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("199_lightning_Spell_b_036_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("201_lightning_Spell_b_038_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("201_lightning_Spell_b_038_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("203_lightning_Spell_b_040_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("203_lightning_Spell_b_040_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("205_lightning_Spell_b_042_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("205_lightning_Spell_b_042_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("207_lightning_Spell_b_044_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("207_lightning_Spell_b_044_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("209_lightning_Spell_b_046_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("209_lightning_Spell_b_046_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("211_lightning_Spell_b_047_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("211_lightning_Spell_b_047_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("213_lightning_Spell_b_049_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("213_lightning_Spell_b_049_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("215_lightning_Spell_b_050_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("215_lightning_Spell_b_050_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("217_lightning_Spell_b_051_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("217_lightning_Spell_b_051_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("219_lightning_Spell_b_052_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("219_lightning_Spell_b_052_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("221_lightning_Spell_b_053_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("221_lightning_Spell_b_053_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("223_lightning_Spell_b_054_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("223_lightning_Spell_b_054_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("225_lightning_Spell_b_055_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("225_lightning_Spell_b_055_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("227_lightning_Spell_b_056_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("227_lightning_Spell_b_056_png")
+}],
+"loop": 0,
+"name": &"lightning",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("143_lightning_Spell_b_001_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("143_lightning_Spell_b_001_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("145_lightning_Spell_b_002_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("145_lightning_Spell_b_002_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("147_lightning_Spell_b_003_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("147_lightning_Spell_b_003_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("149_lightning_Spell_b_004_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("149_lightning_Spell_b_004_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("151_lightning_Spell_b_005_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("151_lightning_Spell_b_005_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("153_lightning_Spell_b_006_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("153_lightning_Spell_b_006_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("155_lightning_Spell_b_007_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("155_lightning_Spell_b_007_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("157_lightning_Spell_b_008_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("157_lightning_Spell_b_008_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("159_lightning_Spell_b_009_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("159_lightning_Spell_b_009_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("161_lightning_Spell_b_010_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("161_lightning_Spell_b_010_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("163_lightning_Spell_b_011_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("163_lightning_Spell_b_011_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("165_lightning_Spell_b_012_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("165_lightning_Spell_b_012_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("167_lightning_Spell_b_013_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("167_lightning_Spell_b_013_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("169_lightning_Spell_b_014_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("169_lightning_Spell_b_014_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("171_lightning_Spell_b_015_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("171_lightning_Spell_b_015_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("173_lightning_Spell_b_016_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("173_lightning_Spell_b_016_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("175_lightning_Spell_b_017_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("175_lightning_Spell_b_017_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("177_lightning_Spell_b_018_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("177_lightning_Spell_b_018_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("179_lightning_Spell_b_019_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("179_lightning_Spell_b_019_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("181_lightning_Spell_b_020_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("181_lightning_Spell_b_020_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("183_lightning_Spell_b_021_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("183_lightning_Spell_b_021_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("185_lightning_Spell_b_022_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("185_lightning_Spell_b_022_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("187_lightning_Spell_b_023_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("187_lightning_Spell_b_023_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("189_lightning_Spell_b_024_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("189_lightning_Spell_b_024_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("191_lightning_Spell_b_025_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("191_lightning_Spell_b_025_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("193_lightning_Spell_b_026_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("193_lightning_Spell_b_026_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("195_lightning_Spell_b_027_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("195_lightning_Spell_b_027_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("197_lightning_Spell_b_028_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("197_lightning_Spell_b_028_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("199_lightning_Spell_b_036_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("199_lightning_Spell_b_036_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("201_lightning_Spell_b_038_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("201_lightning_Spell_b_038_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("203_lightning_Spell_b_040_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("203_lightning_Spell_b_040_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("205_lightning_Spell_b_042_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("205_lightning_Spell_b_042_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("207_lightning_Spell_b_044_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("207_lightning_Spell_b_044_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("209_lightning_Spell_b_046_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("209_lightning_Spell_b_046_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("211_lightning_Spell_b_047_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("211_lightning_Spell_b_047_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("213_lightning_Spell_b_049_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("213_lightning_Spell_b_049_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("215_lightning_Spell_b_050_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("215_lightning_Spell_b_050_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("217_lightning_Spell_b_051_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("217_lightning_Spell_b_051_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("219_lightning_Spell_b_052_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("219_lightning_Spell_b_052_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("221_lightning_Spell_b_053_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("221_lightning_Spell_b_053_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("223_lightning_Spell_b_054_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("223_lightning_Spell_b_054_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("225_lightning_Spell_b_055_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("225_lightning_Spell_b_055_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("227_lightning_Spell_b_056_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("227_lightning_Spell_b_056_png")
+}],
+"loop": 0,
+"name": &"luce",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("25_thunder_Spell_b_001_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_thunder_Spell_b_002_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_thunder_Spell_b_003_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_thunder_Spell_b_004_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_thunder_Spell_b_005_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_thunder_Spell_b_006_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_thunder_Spell_b_007_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_thunder_Spell_b_008_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_thunder_Spell_b_009_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_thunder_Spell_b_010_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_thunder_Spell_b_011_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_thunder_Spell_b_012_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_thunder_Spell_b_013_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_thunder_Spell_b_014_png")
+}, {
+"duration": 5.0,
+"texture": ExtResource("39_thunder_Spell_b_015_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_thunder_Spell_b_016_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_thunder_Spell_b_017_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_thunder_Spell_b_018_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_thunder_Spell_b_019_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_thunder_Spell_b_020_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_thunder_Spell_b_021_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_thunder_Spell_b_022_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_thunder_Spell_b_023_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_thunder_Spell_b_024_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_thunder_Spell_b_025_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_thunder_Spell_b_026_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_thunder_Spell_b_027_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_thunder_Spell_b_028_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_thunder_Spell_b_029_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_thunder_Spell_b_030_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("55_thunder_Spell_b_031_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_thunder_Spell_b_032_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_thunder_Spell_b_033_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_thunder_Spell_b_034_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_thunder_Spell_b_035_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_thunder_Spell_b_036_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("61_thunder_Spell_b_037_png")
+}],
+"loop": 0,
+"name": &"thunder",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 3.0,
+"texture": ExtResource("62_wind_Spell_b_001_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("63_wind_Spell_b_002_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("64_wind_Spell_b_003_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("65_wind_Spell_b_004_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("66_wind_Spell_b_005_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("67_wind_Spell_b_006_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("68_wind_Spell_b_007_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("69_wind_Spell_b_008_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("70_wind_Spell_b_009_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("71_wind_Spell_b_010_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("72_wind_Spell_b_011_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("73_wind_Spell_b_012_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("74_wind_Spell_b_013_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("75_wind_Spell_b_014_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("76_wind_Spell_b_015_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("77_wind_Spell_b_016_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("78_wind_Spell_b_017_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("79_wind_Spell_b_018_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("80_wind_Spell_b_019_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("81_wind_Spell_b_020_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("82_wind_Spell_b_021_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("83_wind_Spell_b_022_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("84_wind_Spell_b_023_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("85_wind_Spell_b_024_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("86_wind_Spell_b_025_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("87_wind_Spell_b_026_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("88_wind_Spell_b_027_png")
+}],
+"loop": 0,
+"name": &"wind",
+"speed": 60.0
+}]

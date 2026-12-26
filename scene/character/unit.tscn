@@ -6,7 +6,10 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_71hhi"]
 shader = ExtResource("2_nlwee")
+shader_parameter/team = 0
 shader_parameter/grayscale = false
+shader_parameter/red_tint = false
+shader_parameter/remove_background = true
 
 [node name="Unit" type="Node2D" unique_id=2028581135]
 script = ExtResource("1_cirfa")

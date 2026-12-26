@@ -25,7 +25,8 @@ const VISIBLE_ROWS := 7
 const ROW_HEIGHT := 16.0
 
 ## 模式按钮位置（左侧面板标题区，两个 Label）
-const MODE_BUTTON_POS := [Vector2(74, 39), Vector2(74, 54)]
+const UI := preload("res://scene/ui/skin/pixel_ui.gd")
+const MODE_BUTTON_POS := [Vector2(24, 43), Vector2(76, 43)]
 const MODE_BUTTON_SIZE := Vector2(36, 12)
 const MODE_CURSOR_OFFSET_X := -14.0
 
@@ -55,17 +56,34 @@ var _bag_index := 0
 var _bag_rows: Array[ItemRow] = []
 var _list_rows: Array[ItemRow] = []
 var _mode_labels: Array[Label] = []
+var _empty_label: Label
 var _message_label: Label = null
 var _message_timer: Timer = null
 
 
 func _ready() -> void:
-	## 保持背景横向滚动
-	var tween_bg := create_tween()
-	tween_bg.set_loops()
-	tween_bg.tween_property($BG, "position", Vector2(-240, 0), 12.0)
-	tween_bg.tween_callback(_reset_position)
-
+	$BG.texture = preload("res://scene/ui/skin/skyline.gd").texture()
+	UI.place($BG, 0, 0, 240, 160)
+	$MG.texture = null
+	var paper := Control.new()
+	add_child(paper)
+	move_child(paper, 1)
+	UI.panel(paper, Rect2i(2, 2, 113, 62))
+	UI.panel(paper, Rect2i(2, 65, 113, 94))
+	UI.panel(paper, Rect2i(116, 2, 123, 157))
+	UI.caption(paper, "运输队", Rect2i(11, 6, 85, 16), 12, UI.LIGHT)
+	UI.caption(paper, "库存", Rect2i(126, 6, 40, 16), 10, UI.LIGHT)
+	UI.caption(paper, "/", Rect2i(208, 6, 6, 16), 10, UI.MUTED)
+	UI.type_label(current_items, 10, UI.ICE)
+	UI.place(current_items, 176, 6, 28, 16)
+	UI.type_label($MG/MaxItems)
+	$MG/MaxItems.text = str(ConvoyStore.MAX_ITEMS)
+	UI.place($MG/MaxItems, 212, 6, 23, 16)
+	UI.type_label(prompt_label)
+	UI.place(prompt_label, 11, 22, 98, 15)
+	for i in [0, 2, 4, 6]:
+		UI.fill(paper, Rect2i(120, 41 + i * 16, 115, 16), UI.PACK.colors.stripe)
+	_empty_label = UI.caption(paper, "此类暂无物品", Rect2i(120, 89, 115, 16), 10, UI.MUTED, HORIZONTAL_ALIGNMENT_CENTER)
 	## 列表行高必须紧密排列
 	$Bag.add_theme_constant_override("separation", 0)
 	$ConvoyBag.add_theme_constant_override("separation", 0)
@@ -87,6 +105,7 @@ func _build_bag_rows() -> void:
 	for i in BAG_SLOTS:
 		var row: ItemRow = ITEM_ROW_SCENE.instantiate()
 		$Bag.add_child(row)
+		UI.item_row(row, 48)
 		_bag_rows.append(row)
 
 
@@ -95,6 +114,7 @@ func _build_convoy_rows() -> void:
 	for i in VISIBLE_ROWS:
 		var row: ItemRow = ITEM_ROW_SCENE.instantiate()
 		$ConvoyBag.add_child(row)
+		UI.item_row(row, 58)
 		_list_rows.append(row)
 
 
@@ -106,9 +126,7 @@ func _build_mode_buttons() -> void:
 		label.text = texts[i]
 		label.position = MODE_BUTTON_POS[i]
 		label.custom_minimum_size = MODE_BUTTON_SIZE
-		label.add_theme_font_size_override("font_size", 9)
-		label.add_theme_constant_override("outline_size", 3)
-		label.add_theme_color_override("font_outline_color", Color.BLACK)
+		UI.type_label(label)
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		add_child(label)
 		_mode_labels.append(label)
@@ -117,28 +135,23 @@ func _build_mode_buttons() -> void:
 ## 底部消息提示（错误时闪一下）
 func _build_message_label() -> void:
 	_message_label = Label.new()
-	_message_label.position = Vector2(5, 140)
-	_message_label.custom_minimum_size = Vector2(120, 12)
-	_message_label.add_theme_font_size_override("font_size", 9)
-	_message_label.add_theme_constant_override("outline_size", 3)
-	_message_label.add_theme_color_override("font_color", Color.YELLOW)
-	_message_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	_message_label.position = Vector2(8, 23)
+	_message_label.custom_minimum_size = Vector2(100, 14)
+	UI.type_label(_message_label, 8, UI.RED)
+	_message_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_message_label.visible = false
 	add_child(_message_label)
 
 	_message_timer = Timer.new()
 	_message_timer.one_shot = true
-	_message_timer.timeout.connect(func(): _message_label.visible = false)
+	_message_timer.timeout.connect(func(): _message_label.hide(); prompt_label.show())
 	add_child(_message_timer)
-
-
-func _reset_position() -> void:
-	$BG.position = Vector2.ZERO
 
 
 ## 打开面板
 func show_panel(p_unit: Unit) -> void:
 	unit = p_unit
+	prompt_label.text = MODE_DESCRIPTIONS[Phase.MODE_SELECT]
 	visible = true
 	_phase = Phase.MODE_SELECT
 	_mode_index = 0
@@ -388,6 +401,7 @@ func _refresh_after_change() -> void:
 
 ## 刷新全部显示
 func _refresh_all() -> void:
+	current_items.text = str(ConvoyStore.get_current_items())
 	## 背包
 	for i in BAG_SLOTS:
 		if unit != null and i < unit.inventory.size():
@@ -410,7 +424,8 @@ func _refresh_all() -> void:
 
 ## 更新手指光标位置
 func _update_item_cursor() -> void:
-	$Cursor.visible = (_phase == Phase.TAKE or _phase == Phase.DEPOSIT)
+	_empty_label.visible = _current_items.is_empty()
+	$Cursor.visible = (_phase == Phase.TAKE and not _current_items.is_empty()) or _phase == Phase.DEPOSIT
 	if _phase == Phase.TAKE:
 		var row := _cursor_index - _top_index
 		$Cursor.position = Vector2(
@@ -427,8 +442,8 @@ func _update_item_cursor() -> void:
 ## 更新模式按钮高亮 + 手指光标
 func _update_mode_cursor() -> void:
 	for i in _mode_labels.size():
-		var color := Color.YELLOW if i == _mode_index else Color.WHITE
-		_mode_labels[i].add_theme_color_override("font_color", color)
+		var color := UI.LIGHT if i == _mode_index else UI.PAPER
+		_mode_labels[i].label_settings.font_color = color
 	$Cursor.visible = true
 	$Cursor.position = Vector2(
 		MODE_BUTTON_POS[_mode_index].x + MODE_CURSOR_OFFSET_X,
@@ -458,6 +473,7 @@ func _update_class_cursor() -> void:
 ## 底部消息闪一下
 func _flash_message(text: String) -> void:
 	AudioManager.play_se(AudioCatalog.UI_INVALID)
+	prompt_label.hide()
 	_message_label.text = text
 	_message_label.visible = true
 	_message_timer.start(1.0)

@@ -17,6 +17,7 @@ signal item_used
 var special_item_handler: Callable = Callable()
 var last_used_effect: Dictionary = {}
 
+const UI := preload("res://scene/ui/skin/pixel_ui.gd")
 const ITEM_ROW_SCENE := preload("res://scene/ui/itemrow.tscn")
 ##手光标场景（与运输队面板同一实现模式）
 const CURSOR_HAND_SCENE := preload("res://scene/ui/cursorhand.tscn")
@@ -41,8 +42,6 @@ const PATCH_RIGHT := 13.0
 ##屏幕高度（GBA 240x160），面板底部不越界
 const VIEW_HEIGHT := 160.0
 
-const COLOR_SELECTED := Color(1, 0.95, 0.4)
-const COLOR_NORMAL := Color(1, 1, 1)
 
 ##当前打开菜单的单位
 var unit: Unit = null
@@ -71,6 +70,7 @@ func _build_panel() -> void:
 	_panel.visible = false
 
 	_bg = ITEMSBOX_SCENE.instantiate()
+	UI.frame(_bg)
 	##解除 tscn 里的最小/最大尺寸限制，由代码控制大小
 	##注意：Godot 4 的 custom_maximum_size "无限制"=(-1,-1)，(0,0) 是"上限 0×0"（会把背景钳没）
 	_bg.custom_minimum_size = Vector2(0, 0)
@@ -86,6 +86,8 @@ func _build_panel() -> void:
 	for i in BAG_SLOTS:
 		var row: ItemRow = ITEM_ROW_SCENE.instantiate()
 		_vbox.add_child(row)
+		UI.type_label(row.get_node("ItemName"))
+		UI.type_label(row.get_node("ItemDurability"), 10, UI.ICE)
 		_rows.append(row)
 
 	##手光标（cursorhand.tscn，跟随选中行移动）
@@ -239,6 +241,6 @@ func _refresh() -> void:
 		_rows[i].visible = has_item
 		if has_item:
 			_rows[i].set_item(unit.inventory[i])
-		_rows[i].modulate = COLOR_SELECTED if i == _index else COLOR_NORMAL
+		_rows[i].get_node("ItemName").label_settings.font_color = UI.LIGHT if i == _index else UI.PAPER
 	_cursor.visible = not unit.inventory.is_empty()
-	_cursor.position = Vector2(0, LIST_OFFSET.y + _index * ROW_HEIGHT)
+	_cursor.position = Vector2(-3, LIST_OFFSET.y + _index * ROW_HEIGHT)

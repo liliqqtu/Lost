@@ -1,9 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bb65dveo15i1r"]
 
-[ext_resource type="Script" path="res://scene/ui/preparations/prep_supports.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://culuh3fic2pwy" path="res://scene/ui/preparations/prep_supports.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://pnhe6gwc8isv" path="res://scene/ui/itemsbox.tscn" id="2_box"]
 [ext_resource type="PackedScene" uid="uid://hkvgn16en2gw" path="res://scene/ui/cursorhand.tscn" id="3_cursor"]
-[ext_resource type="Texture2D" path="res://assets/graphics/UI/preparations/prep_highlight_pill.png" id="4_pill"]
+[ext_resource type="Texture2D" uid="uid://c6etlbqy74gtj" path="res://assets/graphics/UI/preparations/prep_highlight_pill.png" id="4_pill"]
 [ext_resource type="FontFile" uid="uid://dnlcxmlvjasil" path="res://assets/fonts/MyPixel13_transparent.fnt" id="5_font"]
 [ext_resource type="Shader" uid="uid://c0ar22ek0cxok" path="res://data/shader/MyPixel13_transparent.gdshader" id="6_font_shader"]
 [ext_resource type="Shader" uid="uid://ki7745dtojgg" path="res://data/shader/UnitShader.gdshader" id="7_unit_shader"]
@@ -14,16 +14,16 @@ shader_parameter/main_color = Color(0.98, 0.98, 0.96, 1)
 shader_parameter/shadow_color = Color(0.14, 0.12, 0.18, 1)
 shader_parameter/bg_color = Color(0, 0, 0, 0)
 
-[sub_resource type="LabelSettings" id="LS_White9"]
+[sub_resource type="LabelSettings" id="LS_White8"]
 line_spacing = 0.0
-font_size = 9
+font_size = 8
 font_color = Color(0.98, 0.98, 0.96, 1)
 outline_size = 3
 outline_color = Color(0.08, 0.08, 0.14, 1)
 
-[sub_resource type="LabelSettings" id="LS_White8"]
+[sub_resource type="LabelSettings" id="LS_White9"]
 line_spacing = 0.0
-font_size = 8
+font_size = 9
 font_color = Color(0.98, 0.98, 0.96, 1)
 outline_size = 3
 outline_color = Color(0.08, 0.08, 0.14, 1)
@@ -35,17 +35,24 @@ font_color = Color(1, 0.94, 0.45, 1)
 outline_size = 3
 outline_color = Color(0.08, 0.08, 0.14, 1)
 
-[sub_resource type="LabelSettings" id="LS_Dim9"]
-line_spacing = 0.0
-font_size = 9
-font_color = Color(0.62, 0.64, 0.7, 1)
-outline_size = 3
-outline_color = Color(0.08, 0.08, 0.14, 1)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_unit"]
+shader = ExtResource("7_unit_shader")
+shader_parameter/team = 0
+shader_parameter/grayscale = false
+shader_parameter/red_tint = false
+shader_parameter/remove_background = true
 
 [sub_resource type="LabelSettings" id="LS_Benched9"]
 line_spacing = 0.0
 font_size = 9
 font_color = Color(0.65, 0.68, 0.74, 1)
+outline_size = 3
+outline_color = Color(0.08, 0.08, 0.14, 1)
+
+[sub_resource type="LabelSettings" id="LS_Dim9"]
+line_spacing = 0.0
+font_size = 9
+font_color = Color(0.62, 0.64, 0.7, 1)
 outline_size = 3
 outline_color = Color(0.08, 0.08, 0.14, 1)
 
@@ -56,21 +63,14 @@ font_color = Color(1, 0.94, 0.45, 1)
 outline_size = 4
 outline_color = Color(0.08, 0.08, 0.14, 1)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_unit"]
-shader = ExtResource("7_unit_shader")
-shader_parameter/team = 0
-shader_parameter/grayscale = false
-shader_parameter/red_tint = false
-shader_parameter/remove_background = true
-
-[node name="PrepSupports" type="Control"]
+[node name="PrepSupports" type="Control" unique_id=630741203]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 240.0
 offset_bottom = 160.0
 script = ExtResource("1_script")
 
-[node name="TitleLabel" type="Label" parent="."]
+[node name="TitleLabel" type="Label" parent="." unique_id=436790072]
 texture_filter = 1
 material = SubResource("ShaderMaterial_title")
 layout_mode = 0
@@ -83,7 +83,7 @@ theme_override_font_sizes/font_size = 13
 text = "支援关系"
 vertical_alignment = 1
 
-[node name="RHintLabel" type="Label" parent="."]
+[node name="RHintLabel" type="Label" parent="." unique_id=1514059112]
 layout_mode = 0
 offset_left = 166.0
 offset_top = 1.0
@@ -93,14 +93,14 @@ text = "R:说明"
 label_settings = SubResource("LS_White8")
 horizontal_alignment = 2
 
-[node name="CompletionBox" parent="." instance=ExtResource("2_box")]
+[node name="CompletionBox" parent="." unique_id=1792204965 instance=ExtResource("2_box")]
 layout_mode = 0
 offset_left = 134.0
 offset_top = 12.0
 offset_right = 232.0
 offset_bottom = 41.0
 
-[node name="CompletionTitle" type="Label" parent="CompletionBox"]
+[node name="CompletionTitle" type="Label" parent="CompletionBox" unique_id=1029831328]
 layout_mode = 0
 offset_left = 12.0
 offset_top = 6.0
@@ -110,7 +110,7 @@ text = "完成率"
 label_settings = SubResource("LS_White9")
 vertical_alignment = 1
 
-[node name="CompletionValue" type="Label" parent="CompletionBox"]
+[node name="CompletionValue" type="Label" parent="CompletionBox" unique_id=7464477]
 layout_mode = 0
 offset_left = 56.0
 offset_top = 6.0
@@ -121,14 +121,14 @@ label_settings = SubResource("LS_Gold9")
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="GridPanel" parent="." instance=ExtResource("2_box")]
+[node name="GridPanel" parent="." unique_id=93164959 instance=ExtResource("2_box")]
 layout_mode = 0
 offset_left = 8.0
 offset_top = 41.0
 offset_right = 232.0
 offset_bottom = 141.0
 
-[node name="GridHighlight" type="TextureRect" parent="GridPanel"]
+[node name="GridHighlight" type="TextureRect" parent="GridPanel" unique_id=974128076]
 texture_filter = 1
 layout_mode = 0
 offset_left = 24.0
@@ -139,25 +139,25 @@ mouse_filter = 2
 texture = ExtResource("4_pill")
 expand_mode = 1
 
-[node name="Slots" type="Control" parent="GridPanel"]
+[node name="Slots" type="Control" parent="GridPanel" unique_id=499028641]
 anchors_preset = 0
 offset_right = 224.0
 offset_bottom = 100.0
 mouse_filter = 2
 
-[node name="Slot0" type="Control" parent="GridPanel/Slots"]
+[node name="Slot0" type="Control" parent="GridPanel/Slots" unique_id=1765787200]
 anchors_preset = 0
 offset_left = 10.0
 offset_top = 14.0
 offset_right = 76.0
 offset_bottom = 30.0
 
-[node name="Sprite" type="AnimatedSprite2D" parent="GridPanel/Slots/Slot0"]
+[node name="Sprite" type="AnimatedSprite2D" parent="GridPanel/Slots/Slot0" unique_id=790621572]
 texture_filter = 1
 material = SubResource("ShaderMaterial_unit")
 position = Vector2(8, 9)
 
-[node name="NameLabel" type="Label" parent="GridPanel/Slots/Slot0"]
+[node name="NameLabel" type="Label" parent="GridPanel/Slots/Slot0" unique_id=1848338684]
 layout_mode = 0
 offset_left = 17.0
 offset_top = 1.0
@@ -166,19 +166,19 @@ offset_bottom = 15.0
 label_settings = SubResource("LS_White9")
 vertical_alignment = 1
 
-[node name="Slot1" type="Control" parent="GridPanel/Slots"]
+[node name="Slot1" type="Control" parent="GridPanel/Slots" unique_id=1895360]
 anchors_preset = 0
 offset_left = 78.0
 offset_top = 14.0
 offset_right = 144.0
 offset_bottom = 30.0
 
-[node name="Sprite" type="AnimatedSprite2D" parent="GridPanel/Slots/Slot1"]
+[node name="Sprite" type="AnimatedSprite2D" parent="GridPanel/Slots/Slot1" unique_id=1956318554]
 texture_filter = 1
 material = SubResource("ShaderMaterial_unit")
 position = Vector2(8, 9)
 
-[node name="NameLabel" type="Label" parent="GridPanel/Slots/Slot1"]
+[node name="NameLabel" type="Label" parent="GridPanel/Slots/Slot1" unique_id=1309964299]
 layout_mode = 0
 offset_left = 17.0
 offset_top = 1.0
@@ -187,19 +187,19 @@ offset_bottom = 15.0
 label_settings = SubResource("LS_White9")
 vertical_alignment = 1
 
-[node name="Slot2" type="Control" parent="GridPanel/Slots"]
+[node name="Slot2" type="Control" parent="GridPanel/Slots" unique_id=1638338306]
 anchors_preset = 0
 offset_left = 146.0
 offset_top = 14.0
 offset_right = 212.0
 offset_bottom = 30.0
 
-[node name="Sprite" type="AnimatedSprite2D" parent="GridPanel/Slots/Slot2"]
+[node name="Sprite" type="AnimatedSprite2D" parent="GridPanel/Slots/Slot2" unique_id=1474912863]
 texture_filter = 1
 material = SubResource("ShaderMaterial_unit")
 position = Vector2(8, 9)
 
-[node name="NameLabel" type="Label" parent="GridPanel/Slots/Slot2"]
+[node name="NameLabel" type="Label" parent="GridPanel/Slots/Slot2" unique_id=106170999]
 layout_mode = 0
 offset_left = 17.0
 offset_top = 1.0
@@ -208,19 +208,19 @@ offset_bottom = 15.0
 label_settings = SubResource("LS_White9")
 vertical_alignment = 1
 
-[node name="Slot3" type="Control" parent="GridPanel/Slots"]
+[node name="Slot3" type="Control" parent="GridPanel/Slots" unique_id=1006031389]
 anchors_preset = 0
 offset_left = 10.0
 offset_top = 30.0
 offset_right = 76.0
 offset_bottom = 46.0
 
-[node name="Sprite" type="AnimatedSprite2D" parent="GridPanel/Slots/Slot3"]
+[node name="Sprite" type="AnimatedSprite2D" parent="GridPanel/Slots/Slot3" unique_id=1489455594]
 texture_filter = 1
 material = SubResource("ShaderMaterial_unit")
 position = Vector2(8, 9)
 
-[node name="NameLabel" type="Label" parent="GridPanel/Slots/Slot3"]
+[node name="NameLabel" type="Label" parent="GridPanel/Slots/Slot3" unique_id=1466627441]
 layout_mode = 0
 offset_left = 17.0
 offset_top = 1.0
@@ -229,19 +229,19 @@ offset_bottom = 15.0
 label_settings = SubResource("LS_White9")
 vertical_alignment = 1
 
-[node name="Slot4" type="Control" parent="GridPanel/Slots"]
+[node name="Slot4" type="Control" parent="GridPanel/Slots" unique_id=52414732]
 anchors_preset = 0
 offset_left = 78.0
 offset_top = 30.0
 offset_right = 144.0
 offset_bottom = 46.0
 
-[node name="Sprite" type="AnimatedSprite2D" parent="GridPanel/Slots/Slot4"]
+[node name="Sprite" type="AnimatedSprite2D" parent="GridPanel/Slots/Slot4" unique_id=1399075125]
 texture_filter = 1
 material = SubResource("ShaderMaterial_unit")
 position = Vector2(8, 9)
 
-[node name="NameLabel" type="Label" parent="GridPanel/Slots/Slot4"]
+[node name="NameLabel" type="Label" parent="GridPanel/Slots/Slot4" unique_id=209418809]
 layout_mode = 0
 offset_left = 17.0
 offset_top = 1.0
@@ -250,19 +250,19 @@ offset_bottom = 15.0
 label_settings = SubResource("LS_White9")
 vertical_alignment = 1
 
-[node name="Slot5" type="Control" parent="GridPanel/Slots"]
+[node name="Slot5" type="Control" parent="GridPanel/Slots" unique_id=891658505]
 anchors_preset = 0
 offset_left = 146.0
 offset_top = 30.0
 offset_right = 212.0
 offset_bottom = 46.0
 
-[node name="Sprite" type="AnimatedSprite2D" parent="GridPanel/Slots/Slot5"]
+[node name="Sprite" type="AnimatedSprite2D" parent="GridPanel/Slots/Slot5" unique_id=1008498872]
 texture_filter = 1
 material = SubResource("ShaderMaterial_unit")
 position = Vector2(8, 9)
 
-[node name="NameLabel" type="Label" parent="GridPanel/Slots/Slot5"]
+[node name="NameLabel" type="Label" parent="GridPanel/Slots/Slot5" unique_id=2138689919]
 layout_mode = 0
 offset_left = 17.0
 offset_top = 1.0
@@ -271,19 +271,19 @@ offset_bottom = 15.0
 label_settings = SubResource("LS_White9")
 vertical_alignment = 1
 
-[node name="Slot6" type="Control" parent="GridPanel/Slots"]
+[node name="Slot6" type="Control" parent="GridPanel/Slots" unique_id=1669952461]
 anchors_preset = 0
 offset_left = 10.0
 offset_top = 46.0
 offset_right = 76.0
 offset_bottom = 62.0
 
-[node name="Sprite" type="AnimatedSprite2D" parent="GridPanel/Slots/Slot6"]
+[node name="Sprite" type="AnimatedSprite2D" parent="GridPanel/Slots/Slot6" unique_id=1476417163]
 texture_filter = 1
 material = SubResource("ShaderMaterial_unit")
 position = Vector2(8, 9)
 
-[node name="NameLabel" type="Label" parent="GridPanel/Slots/Slot6"]
+[node name="NameLabel" type="Label" parent="GridPanel/Slots/Slot6" unique_id=1492062461]
 layout_mode = 0
 offset_left = 17.0
 offset_top = 1.0
@@ -292,19 +292,19 @@ offset_bottom = 15.0
 label_settings = SubResource("LS_White9")
 vertical_alignment = 1
 
-[node name="Slot7" type="Control" parent="GridPanel/Slots"]
+[node name="Slot7" type="Control" parent="GridPanel/Slots" unique_id=1578085494]
 anchors_preset = 0
 offset_left = 78.0
 offset_top = 46.0
 offset_right = 144.0
 offset_bottom = 62.0
 
-[node name="Sprite" type="AnimatedSprite2D" parent="GridPanel/Slots/Slot7"]
+[node name="Sprite" type="AnimatedSprite2D" parent="GridPanel/Slots/Slot7" unique_id=367103037]
 texture_filter = 1
 material = SubResource("ShaderMaterial_unit")
 position = Vector2(8, 9)
 
-[node name="NameLabel" type="Label" parent="GridPanel/Slots/Slot7"]
+[node name="NameLabel" type="Label" parent="GridPanel/Slots/Slot7" unique_id=880486962]
 layout_mode = 0
 offset_left = 17.0
 offset_top = 1.0
@@ -313,19 +313,19 @@ offset_bottom = 15.0
 label_settings = SubResource("LS_White9")
 vertical_alignment = 1
 
-[node name="Slot8" type="Control" parent="GridPanel/Slots"]
+[node name="Slot8" type="Control" parent="GridPanel/Slots" unique_id=1660848335]
 anchors_preset = 0
 offset_left = 146.0
 offset_top = 46.0
 offset_right = 212.0
 offset_bottom = 62.0
 
-[node name="Sprite" type="AnimatedSprite2D" parent="GridPanel/Slots/Slot8"]
+[node name="Sprite" type="AnimatedSprite2D" parent="GridPanel/Slots/Slot8" unique_id=1978008973]
 texture_filter = 1
 material = SubResource("ShaderMaterial_unit")
 position = Vector2(8, 9)
 
-[node name="NameLabel" type="Label" parent="GridPanel/Slots/Slot8"]
+[node name="NameLabel" type="Label" parent="GridPanel/Slots/Slot8" unique_id=43549520]
 layout_mode = 0
 offset_left = 17.0
 offset_top = 1.0
@@ -334,19 +334,19 @@ offset_bottom = 15.0
 label_settings = SubResource("LS_White9")
 vertical_alignment = 1
 
-[node name="Slot9" type="Control" parent="GridPanel/Slots"]
+[node name="Slot9" type="Control" parent="GridPanel/Slots" unique_id=1129349125]
 anchors_preset = 0
 offset_left = 10.0
 offset_top = 62.0
 offset_right = 76.0
 offset_bottom = 78.0
 
-[node name="Sprite" type="AnimatedSprite2D" parent="GridPanel/Slots/Slot9"]
+[node name="Sprite" type="AnimatedSprite2D" parent="GridPanel/Slots/Slot9" unique_id=1868914223]
 texture_filter = 1
 material = SubResource("ShaderMaterial_unit")
 position = Vector2(8, 9)
 
-[node name="NameLabel" type="Label" parent="GridPanel/Slots/Slot9"]
+[node name="NameLabel" type="Label" parent="GridPanel/Slots/Slot9" unique_id=864341200]
 layout_mode = 0
 offset_left = 17.0
 offset_top = 1.0
@@ -355,19 +355,19 @@ offset_bottom = 15.0
 label_settings = SubResource("LS_White9")
 vertical_alignment = 1
 
-[node name="Slot10" type="Control" parent="GridPanel/Slots"]
+[node name="Slot10" type="Control" parent="GridPanel/Slots" unique_id=576609703]
 anchors_preset = 0
 offset_left = 78.0
 offset_top = 62.0
 offset_right = 144.0
 offset_bottom = 78.0
 
-[node name="Sprite" type="AnimatedSprite2D" parent="GridPanel/Slots/Slot10"]
+[node name="Sprite" type="AnimatedSprite2D" parent="GridPanel/Slots/Slot10" unique_id=1141750977]
 texture_filter = 1
 material = SubResource("ShaderMaterial_unit")
 position = Vector2(8, 9)
 
-[node name="NameLabel" type="Label" parent="GridPanel/Slots/Slot10"]
+[node name="NameLabel" type="Label" parent="GridPanel/Slots/Slot10" unique_id=1735574138]
 layout_mode = 0
 offset_left = 17.0
 offset_top = 1.0
@@ -376,19 +376,19 @@ offset_bottom = 15.0
 label_settings = SubResource("LS_White9")
 vertical_alignment = 1
 
-[node name="Slot11" type="Control" parent="GridPanel/Slots"]
+[node name="Slot11" type="Control" parent="GridPanel/Slots" unique_id=795272333]
 anchors_preset = 0
 offset_left = 146.0
 offset_top = 62.0
 offset_right = 212.0
 offset_bottom = 78.0
 
-[node name="Sprite" type="AnimatedSprite2D" parent="GridPanel/Slots/Slot11"]
+[node name="Sprite" type="AnimatedSprite2D" parent="GridPanel/Slots/Slot11" unique_id=614775603]
 texture_filter = 1
 material = SubResource("ShaderMaterial_unit")
 position = Vector2(8, 9)
 
-[node name="NameLabel" type="Label" parent="GridPanel/Slots/Slot11"]
+[node name="NameLabel" type="Label" parent="GridPanel/Slots/Slot11" unique_id=257017092]
 layout_mode = 0
 offset_left = 17.0
 offset_top = 1.0
@@ -397,19 +397,19 @@ offset_bottom = 15.0
 label_settings = SubResource("LS_White9")
 vertical_alignment = 1
 
-[node name="Slot12" type="Control" parent="GridPanel/Slots"]
+[node name="Slot12" type="Control" parent="GridPanel/Slots" unique_id=1805889033]
 anchors_preset = 0
 offset_left = 10.0
 offset_top = 78.0
 offset_right = 76.0
 offset_bottom = 94.0
 
-[node name="Sprite" type="AnimatedSprite2D" parent="GridPanel/Slots/Slot12"]
+[node name="Sprite" type="AnimatedSprite2D" parent="GridPanel/Slots/Slot12" unique_id=257435473]
 texture_filter = 1
 material = SubResource("ShaderMaterial_unit")
 position = Vector2(8, 9)
 
-[node name="NameLabel" type="Label" parent="GridPanel/Slots/Slot12"]
+[node name="NameLabel" type="Label" parent="GridPanel/Slots/Slot12" unique_id=1474679322]
 layout_mode = 0
 offset_left = 17.0
 offset_top = 1.0
@@ -418,19 +418,19 @@ offset_bottom = 15.0
 label_settings = SubResource("LS_White9")
 vertical_alignment = 1
 
-[node name="Slot13" type="Control" parent="GridPanel/Slots"]
+[node name="Slot13" type="Control" parent="GridPanel/Slots" unique_id=1671339309]
 anchors_preset = 0
 offset_left = 78.0
 offset_top = 78.0
 offset_right = 144.0
 offset_bottom = 94.0
 
-[node name="Sprite" type="AnimatedSprite2D" parent="GridPanel/Slots/Slot13"]
+[node name="Sprite" type="AnimatedSprite2D" parent="GridPanel/Slots/Slot13" unique_id=1999119432]
 texture_filter = 1
 material = SubResource("ShaderMaterial_unit")
 position = Vector2(8, 9)
 
-[node name="NameLabel" type="Label" parent="GridPanel/Slots/Slot13"]
+[node name="NameLabel" type="Label" parent="GridPanel/Slots/Slot13" unique_id=131678555]
 layout_mode = 0
 offset_left = 17.0
 offset_top = 1.0
@@ -439,19 +439,19 @@ offset_bottom = 15.0
 label_settings = SubResource("LS_White9")
 vertical_alignment = 1
 
-[node name="Slot14" type="Control" parent="GridPanel/Slots"]
+[node name="Slot14" type="Control" parent="GridPanel/Slots" unique_id=1579584443]
 anchors_preset = 0
 offset_left = 146.0
 offset_top = 78.0
 offset_right = 212.0
 offset_bottom = 94.0
 
-[node name="Sprite" type="AnimatedSprite2D" parent="GridPanel/Slots/Slot14"]
+[node name="Sprite" type="AnimatedSprite2D" parent="GridPanel/Slots/Slot14" unique_id=1772140095]
 texture_filter = 1
 material = SubResource("ShaderMaterial_unit")
 position = Vector2(8, 9)
 
-[node name="NameLabel" type="Label" parent="GridPanel/Slots/Slot14"]
+[node name="NameLabel" type="Label" parent="GridPanel/Slots/Slot14" unique_id=1988398102]
 layout_mode = 0
 offset_left = 17.0
 offset_top = 1.0
@@ -460,7 +460,7 @@ offset_bottom = 15.0
 label_settings = SubResource("LS_White9")
 vertical_alignment = 1
 
-[node name="PartnerPanel" parent="." instance=ExtResource("2_box")]
+[node name="PartnerPanel" parent="." unique_id=1679314401 instance=ExtResource("2_box")]
 visible = false
 layout_mode = 0
 offset_left = 8.0
@@ -468,7 +468,7 @@ offset_top = 41.0
 offset_right = 232.0
 offset_bottom = 141.0
 
-[node name="PartnerTitle" type="Label" parent="PartnerPanel"]
+[node name="PartnerTitle" type="Label" parent="PartnerPanel" unique_id=1444583885]
 layout_mode = 0
 offset_left = 14.0
 offset_top = 6.0
@@ -477,7 +477,7 @@ offset_bottom = 20.0
 label_settings = SubResource("LS_Gold9")
 vertical_alignment = 1
 
-[node name="PartnerEmpty" type="Label" parent="PartnerPanel"]
+[node name="PartnerEmpty" type="Label" parent="PartnerPanel" unique_id=2026380770]
 visible = false
 layout_mode = 0
 offset_left = 10.0
@@ -489,18 +489,18 @@ label_settings = SubResource("LS_Benched9")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Rows" type="Control" parent="PartnerPanel"]
+[node name="Rows" type="Control" parent="PartnerPanel" unique_id=1127957621]
 anchors_preset = 0
 offset_right = 224.0
 offset_bottom = 100.0
 
-[node name="Row0" type="Control" parent="PartnerPanel/Rows"]
+[node name="Row0" type="Control" parent="PartnerPanel/Rows" unique_id=2052782503]
 anchors_preset = 0
 offset_top = 22.0
 offset_right = 224.0
 offset_bottom = 40.0
 
-[node name="Icon" type="TextureRect" parent="PartnerPanel/Rows/Row0"]
+[node name="Icon" type="TextureRect" parent="PartnerPanel/Rows/Row0" unique_id=116002979]
 texture_filter = 1
 layout_mode = 0
 offset_left = 18.0
@@ -509,7 +509,7 @@ offset_right = 32.0
 offset_bottom = 15.0
 stretch_mode = 3
 
-[node name="NameLabel" type="Label" parent="PartnerPanel/Rows/Row0"]
+[node name="NameLabel" type="Label" parent="PartnerPanel/Rows/Row0" unique_id=1911620649]
 layout_mode = 0
 offset_left = 36.0
 offset_top = 1.0
@@ -518,7 +518,7 @@ offset_bottom = 15.0
 label_settings = SubResource("LS_White9")
 vertical_alignment = 1
 
-[node name="RankC" type="Label" parent="PartnerPanel/Rows/Row0"]
+[node name="RankC" type="Label" parent="PartnerPanel/Rows/Row0" unique_id=525996638]
 layout_mode = 0
 offset_left = 126.0
 offset_top = 1.0
@@ -529,7 +529,7 @@ label_settings = SubResource("LS_Dim9")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="RankB" type="Label" parent="PartnerPanel/Rows/Row0"]
+[node name="RankB" type="Label" parent="PartnerPanel/Rows/Row0" unique_id=1538160582]
 layout_mode = 0
 offset_left = 152.0
 offset_top = 1.0
@@ -540,7 +540,7 @@ label_settings = SubResource("LS_Dim9")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="RankA" type="Label" parent="PartnerPanel/Rows/Row0"]
+[node name="RankA" type="Label" parent="PartnerPanel/Rows/Row0" unique_id=945676449]
 layout_mode = 0
 offset_left = 178.0
 offset_top = 1.0
@@ -551,13 +551,13 @@ label_settings = SubResource("LS_Dim9")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Row1" type="Control" parent="PartnerPanel/Rows"]
+[node name="Row1" type="Control" parent="PartnerPanel/Rows" unique_id=1485509998]
 anchors_preset = 0
 offset_top = 40.0
 offset_right = 224.0
 offset_bottom = 58.0
 
-[node name="Icon" type="TextureRect" parent="PartnerPanel/Rows/Row1"]
+[node name="Icon" type="TextureRect" parent="PartnerPanel/Rows/Row1" unique_id=1285509752]
 texture_filter = 1
 layout_mode = 0
 offset_left = 18.0
@@ -566,7 +566,7 @@ offset_right = 32.0
 offset_bottom = 15.0
 stretch_mode = 3
 
-[node name="NameLabel" type="Label" parent="PartnerPanel/Rows/Row1"]
+[node name="NameLabel" type="Label" parent="PartnerPanel/Rows/Row1" unique_id=186582856]
 layout_mode = 0
 offset_left = 36.0
 offset_top = 1.0
@@ -575,7 +575,7 @@ offset_bottom = 15.0
 label_settings = SubResource("LS_White9")
 vertical_alignment = 1
 
-[node name="RankC" type="Label" parent="PartnerPanel/Rows/Row1"]
+[node name="RankC" type="Label" parent="PartnerPanel/Rows/Row1" unique_id=342801731]
 layout_mode = 0
 offset_left = 126.0
 offset_top = 1.0
@@ -586,7 +586,7 @@ label_settings = SubResource("LS_Dim9")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="RankB" type="Label" parent="PartnerPanel/Rows/Row1"]
+[node name="RankB" type="Label" parent="PartnerPanel/Rows/Row1" unique_id=1783496443]
 layout_mode = 0
 offset_left = 152.0
 offset_top = 1.0
@@ -597,7 +597,7 @@ label_settings = SubResource("LS_Dim9")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="RankA" type="Label" parent="PartnerPanel/Rows/Row1"]
+[node name="RankA" type="Label" parent="PartnerPanel/Rows/Row1" unique_id=1445823389]
 layout_mode = 0
 offset_left = 178.0
 offset_top = 1.0
@@ -608,13 +608,13 @@ label_settings = SubResource("LS_Dim9")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Row2" type="Control" parent="PartnerPanel/Rows"]
+[node name="Row2" type="Control" parent="PartnerPanel/Rows" unique_id=1069028096]
 anchors_preset = 0
 offset_top = 58.0
 offset_right = 224.0
 offset_bottom = 76.0
 
-[node name="Icon" type="TextureRect" parent="PartnerPanel/Rows/Row2"]
+[node name="Icon" type="TextureRect" parent="PartnerPanel/Rows/Row2" unique_id=753457194]
 texture_filter = 1
 layout_mode = 0
 offset_left = 18.0
@@ -623,7 +623,7 @@ offset_right = 32.0
 offset_bottom = 15.0
 stretch_mode = 3
 
-[node name="NameLabel" type="Label" parent="PartnerPanel/Rows/Row2"]
+[node name="NameLabel" type="Label" parent="PartnerPanel/Rows/Row2" unique_id=437964095]
 layout_mode = 0
 offset_left = 36.0
 offset_top = 1.0
@@ -632,7 +632,7 @@ offset_bottom = 15.0
 label_settings = SubResource("LS_White9")
 vertical_alignment = 1
 
-[node name="RankC" type="Label" parent="PartnerPanel/Rows/Row2"]
+[node name="RankC" type="Label" parent="PartnerPanel/Rows/Row2" unique_id=2075746915]
 layout_mode = 0
 offset_left = 126.0
 offset_top = 1.0
@@ -643,7 +643,7 @@ label_settings = SubResource("LS_Dim9")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="RankB" type="Label" parent="PartnerPanel/Rows/Row2"]
+[node name="RankB" type="Label" parent="PartnerPanel/Rows/Row2" unique_id=1724169267]
 layout_mode = 0
 offset_left = 152.0
 offset_top = 1.0
@@ -654,7 +654,7 @@ label_settings = SubResource("LS_Dim9")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="RankA" type="Label" parent="PartnerPanel/Rows/Row2"]
+[node name="RankA" type="Label" parent="PartnerPanel/Rows/Row2" unique_id=393598241]
 layout_mode = 0
 offset_left = 178.0
 offset_top = 1.0
@@ -665,13 +665,13 @@ label_settings = SubResource("LS_Dim9")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Row3" type="Control" parent="PartnerPanel/Rows"]
+[node name="Row3" type="Control" parent="PartnerPanel/Rows" unique_id=2040197037]
 anchors_preset = 0
 offset_top = 76.0
 offset_right = 224.0
 offset_bottom = 94.0
 
-[node name="Icon" type="TextureRect" parent="PartnerPanel/Rows/Row3"]
+[node name="Icon" type="TextureRect" parent="PartnerPanel/Rows/Row3" unique_id=957465668]
 texture_filter = 1
 layout_mode = 0
 offset_left = 18.0
@@ -680,7 +680,7 @@ offset_right = 32.0
 offset_bottom = 15.0
 stretch_mode = 3
 
-[node name="NameLabel" type="Label" parent="PartnerPanel/Rows/Row3"]
+[node name="NameLabel" type="Label" parent="PartnerPanel/Rows/Row3" unique_id=1154381546]
 layout_mode = 0
 offset_left = 36.0
 offset_top = 1.0
@@ -689,7 +689,7 @@ offset_bottom = 15.0
 label_settings = SubResource("LS_White9")
 vertical_alignment = 1
 
-[node name="RankC" type="Label" parent="PartnerPanel/Rows/Row3"]
+[node name="RankC" type="Label" parent="PartnerPanel/Rows/Row3" unique_id=65314685]
 layout_mode = 0
 offset_left = 126.0
 offset_top = 1.0
@@ -700,7 +700,7 @@ label_settings = SubResource("LS_Dim9")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="RankB" type="Label" parent="PartnerPanel/Rows/Row3"]
+[node name="RankB" type="Label" parent="PartnerPanel/Rows/Row3" unique_id=1554081892]
 layout_mode = 0
 offset_left = 152.0
 offset_top = 1.0
@@ -711,7 +711,7 @@ label_settings = SubResource("LS_Dim9")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="RankA" type="Label" parent="PartnerPanel/Rows/Row3"]
+[node name="RankA" type="Label" parent="PartnerPanel/Rows/Row3" unique_id=1173348126]
 layout_mode = 0
 offset_left = 178.0
 offset_top = 1.0
@@ -722,7 +722,7 @@ label_settings = SubResource("LS_Dim9")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="PromptLabel" type="Label" parent="."]
+[node name="PromptLabel" type="Label" parent="." unique_id=666301430]
 layout_mode = 0
 offset_left = 10.0
 offset_top = 141.0
@@ -733,7 +733,7 @@ label_settings = SubResource("LS_White9")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ToastLabel" type="Label" parent="."]
+[node name="ToastLabel" type="Label" parent="." unique_id=1068384705]
 visible = false
 layout_mode = 0
 offset_left = 10.0
@@ -744,10 +744,10 @@ label_settings = SubResource("LS_Toast")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ToastTimer" type="Timer" parent="."]
+[node name="ToastTimer" type="Timer" parent="." unique_id=1778885394]
 one_shot = true
 
-[node name="Cursor" parent="." instance=ExtResource("3_cursor")]
+[node name="Cursor" parent="." unique_id=791758513 instance=ExtResource("3_cursor")]
 layout_mode = 0
 offset_left = 9.0
 offset_top = 53.0

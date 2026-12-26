@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://d4j8oonrvdqci"]
 
-[ext_resource type="Script" path="res://scene/character/units/unit.gd" id="1_unit"]
+[ext_resource type="Script" uid="uid://b8uk3167wau5l" path="res://scene/character/units/unit.gd" id="1_unit"]
 [ext_resource type="SpriteFrames" path="res://data/battle_animation_tres/Gargoyle_frames.tres" id="2_battle"]
-[ext_resource type="Shader" path="res://data/shader/UnitShader.gdshader" id="3_shader"]
+[ext_resource type="Shader" uid="uid://ki7745dtojgg" path="res://data/shader/UnitShader.gdshader" id="3_shader"]
 [ext_resource type="SpriteFrames" path="res://data/map_sprite_frames/Gargoyle_map_sprite.tres" id="4_map"]
 [ext_resource type="Resource" path="res://data/class_data/gargoyle.tres" id="5_class"]
 
@@ -13,25 +13,25 @@ shader_parameter/grayscale = false
 shader_parameter/red_tint = false
 shader_parameter/remove_background = true
 
-[node name="Gargoyle" type="Node2D"]
+[node name="Gargoyle" type="Node2D" unique_id=976433790]
 script = ExtResource("1_unit")
-class_data = ExtResource("5_class")
 unit_name = "石像鬼"
 info = "长有双翼、手持长枪从空中俯冲袭来的飞行魔物"
 team = 1
-rank_lance = 0
-con = 10
+class_data = ExtResource("5_class")
 move = 7
+con = 10
+rank_lance = 0
 battle_frames = ExtResource("2_battle")
 
-[node name="MapSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="MapSprite2D" type="AnimatedSprite2D" parent="." unique_id=636644434]
 material = SubResource("ShaderMaterial_unit")
 position = Vector2(8, 0)
 sprite_frames = ExtResource("4_map")
 animation = &"idle"
 autoplay = "idle"
 
-[node name="hp" type="ProgressBar" parent="."]
+[node name="hp" type="ProgressBar" parent="." unique_id=1498428040]
 custom_maximum_size = Vector2(-1, 2)
 offset_top = 14.0
 offset_right = 16.0

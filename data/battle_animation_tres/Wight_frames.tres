@@ -1,996 +1,179 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://2psqi7olcl38"]
 
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_000.png" id="1_Sword_000"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_001.png" id="2_Sword_001"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_002.png" id="3_Sword_002"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_003.png" id="4_Sword_003"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_004.png" id="5_Sword_004"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_005.png" id="6_Sword_005"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_006.png" id="7_Sword_006"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_007.png" id="8_Sword_007"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_008.png" id="9_Sword_008"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_009.png" id="10_Sword_009"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_010.png" id="11_Sword_010"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_011.png" id="12_Sword_011"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_012.png" id="13_Sword_012"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_013.png" id="14_Sword_013"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_014.png" id="15_Sword_014"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_015.png" id="16_Sword_015"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_016.png" id="17_Sword_016"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_017.png" id="18_Sword_017"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_018.png" id="19_Sword_018"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_019.png" id="20_Sword_019"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_020.png" id="21_Sword_020"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_021.png" id="22_Sword_021"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_022.png" id="23_Sword_022"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_023.png" id="24_Sword_023"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_024.png" id="25_Sword_024"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_025.png" id="26_Sword_025"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_026.png" id="27_Sword_026"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_027.png" id="28_Sword_027"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_028.png" id="29_Sword_028"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_029.png" id="30_Sword_029"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_030.png" id="31_Sword_030"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_031.png" id="32_Sword_031"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_032.png" id="33_Sword_032"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_033.png" id="34_Sword_033"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_034.png" id="35_Sword_034"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_035.png" id="36_Sword_035"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_036.png" id="37_Sword_036"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_037.png" id="38_Sword_037"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_038.png" id="39_Sword_038"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_039.png" id="40_Sword_039"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_040.png" id="41_Sword_040"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_000.png" id="42_Lance_000"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_001.png" id="43_Lance_001"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_002.png" id="44_Lance_002"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_003.png" id="45_Lance_003"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_004.png" id="46_Lance_004"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_005.png" id="47_Lance_005"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_006.png" id="48_Lance_006"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_007.png" id="49_Lance_007"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_008.png" id="50_Lance_008"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_009.png" id="51_Lance_009"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_010.png" id="52_Lance_010"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_011.png" id="53_Lance_011"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_012.png" id="54_Lance_012"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_013.png" id="55_Lance_013"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_014.png" id="56_Lance_014"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_015.png" id="57_Lance_015"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_016.png" id="58_Lance_016"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_017.png" id="59_Lance_017"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_018.png" id="60_Lance_018"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_019.png" id="61_Lance_019"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_020.png" id="62_Lance_020"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_021.png" id="63_Lance_021"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_022.png" id="64_Lance_022"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_023.png" id="65_Lance_023"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_024.png" id="66_Lance_024"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_025.png" id="67_Lance_025"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_026.png" id="68_Lance_026"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_027.png" id="69_Lance_027"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_028.png" id="70_Lance_028"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_029.png" id="71_Lance_029"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_030.png" id="72_Lance_030"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_031.png" id="73_Lance_031"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_032.png" id="74_Lance_032"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_033.png" id="75_Lance_033"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_034.png" id="76_Lance_034"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_000.png" id="77_Axe_000"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_001.png" id="78_Axe_001"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_002.png" id="79_Axe_002"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_003.png" id="80_Axe_003"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_004.png" id="81_Axe_004"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_005.png" id="82_Axe_005"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_006.png" id="83_Axe_006"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_007.png" id="84_Axe_007"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_008.png" id="85_Axe_008"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_009.png" id="86_Axe_009"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_010.png" id="87_Axe_010"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_011.png" id="88_Axe_011"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_012.png" id="89_Axe_012"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_013.png" id="90_Axe_013"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_014.png" id="91_Axe_014"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_015.png" id="92_Axe_015"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_016.png" id="93_Axe_016"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_017.png" id="94_Axe_017"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_018.png" id="95_Axe_018"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_019.png" id="96_Axe_019"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_020.png" id="97_Axe_020"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_021.png" id="98_Axe_021"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_022.png" id="99_Axe_022"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_023.png" id="100_Axe_023"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_024.png" id="101_Axe_024"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_025.png" id="102_Axe_025"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_026.png" id="103_Axe_026"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_027.png" id="104_Axe_027"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_028.png" id="105_Axe_028"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_029.png" id="106_Axe_029"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_030.png" id="107_Axe_030"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_031.png" id="108_Axe_031"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_032.png" id="109_Axe_032"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_033.png" id="110_Axe_033"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_034.png" id="111_Axe_034"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_035.png" id="112_Axe_035"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_036.png" id="113_Axe_036"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_037.png" id="114_Axe_037"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_038.png" id="115_Axe_038"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_039.png" id="116_Axe_039"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_040.png" id="117_Axe_040"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_041.png" id="118_Axe_041"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_042.png" id="119_Axe_042"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_043.png" id="120_Axe_043"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_044.png" id="121_Axe_044"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_045.png" id="122_Axe_045"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_046.png" id="123_Axe_046"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_047.png" id="124_Axe_047"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_048.png" id="125_Axe_048"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_049.png" id="126_Axe_049"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_050.png" id="127_Axe_050"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_051.png" id="128_Axe_051"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_052.png" id="129_Axe_052"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_053.png" id="130_Axe_053"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_054.png" id="131_Axe_054"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_000.png" id="132_Bow_000"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_001.png" id="133_Bow_001"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_002.png" id="134_Bow_002"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_003.png" id="135_Bow_003"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_004.png" id="136_Bow_004"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_005.png" id="137_Bow_005"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_006.png" id="138_Bow_006"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_007.png" id="139_Bow_007"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_008.png" id="140_Bow_008"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_009.png" id="141_Bow_009"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_010.png" id="142_Bow_010"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_011.png" id="143_Bow_011"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_012.png" id="144_Bow_012"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_013.png" id="145_Bow_013"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_014.png" id="146_Bow_014"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_015.png" id="147_Bow_015"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_016.png" id="148_Bow_016"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_017.png" id="149_Bow_017"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_018.png" id="150_Bow_018"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_019.png" id="151_Bow_019"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_020.png" id="152_Bow_020"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_021.png" id="153_Bow_021"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_022.png" id="154_Bow_022"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_023.png" id="155_Bow_023"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_024.png" id="156_Bow_024"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_025.png" id="157_Bow_025"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_026.png" id="158_Bow_026"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_027.png" id="159_Bow_027"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_028.png" id="160_Bow_028"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_029.png" id="161_Bow_029"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_030.png" id="162_Bow_030"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_031.png" id="163_Bow_031"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_032.png" id="164_Bow_032"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_033.png" id="165_Bow_033"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_034.png" id="166_Bow_034"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_035.png" id="167_Bow_035"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Unarmed/Unarmed_000.png" id="168_Unarmed_000"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Unarmed/Unarmed_001.png" id="169_Unarmed_001"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Unarmed/Unarmed_002.png" id="170_Unarmed_002"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Wight-Base[U]/Unarmed/Unarmed_003.png" id="171_Unarmed_003"]
+[ext_resource type="Texture2D" uid="uid://cgkblfq1402x3" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_000.png" id="1_Sword_000"]
+[ext_resource type="Texture2D" uid="uid://bn8hl30e6tf5e" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_001.png" id="2_Sword_001"]
+[ext_resource type="Texture2D" uid="uid://ckeiq8ih1uoo8" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_002.png" id="3_Sword_002"]
+[ext_resource type="Texture2D" uid="uid://ddyexhrc35nvs" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_003.png" id="4_Sword_003"]
+[ext_resource type="Texture2D" uid="uid://b40t8bu8db3w4" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_004.png" id="5_Sword_004"]
+[ext_resource type="Texture2D" uid="uid://ffrqm5k0y0c4" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_005.png" id="6_Sword_005"]
+[ext_resource type="Texture2D" uid="uid://bexi42a88op86" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_006.png" id="7_Sword_006"]
+[ext_resource type="Texture2D" uid="uid://cvfvfqq8514ho" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_007.png" id="8_Sword_007"]
+[ext_resource type="Texture2D" uid="uid://dy4tqjugcakoh" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_008.png" id="9_Sword_008"]
+[ext_resource type="Texture2D" uid="uid://dfn20edaqswdy" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_009.png" id="10_Sword_009"]
+[ext_resource type="Texture2D" uid="uid://bx1eifta2aj0f" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_010.png" id="11_Sword_010"]
+[ext_resource type="Texture2D" uid="uid://dxkdgrkly5w1p" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_011.png" id="12_Sword_011"]
+[ext_resource type="Texture2D" uid="uid://dyffva2pyu3og" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_012.png" id="13_Sword_012"]
+[ext_resource type="Texture2D" uid="uid://wi3o465hhajl" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_013.png" id="14_Sword_013"]
+[ext_resource type="Texture2D" uid="uid://cimhhlb3dgqhp" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_014.png" id="15_Sword_014"]
+[ext_resource type="Texture2D" uid="uid://bscv6om8ng641" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_015.png" id="16_Sword_015"]
+[ext_resource type="Texture2D" uid="uid://cjvtuiln6vecn" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_016.png" id="17_Sword_016"]
+[ext_resource type="Texture2D" uid="uid://btmk86df6yd7o" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_017.png" id="18_Sword_017"]
+[ext_resource type="Texture2D" uid="uid://bt7gswgyflci3" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_018.png" id="19_Sword_018"]
+[ext_resource type="Texture2D" uid="uid://bxobj640d401r" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_019.png" id="20_Sword_019"]
+[ext_resource type="Texture2D" uid="uid://bpaprofwfkcar" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_020.png" id="21_Sword_020"]
+[ext_resource type="Texture2D" uid="uid://dd3ht7gh4rx3i" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_021.png" id="22_Sword_021"]
+[ext_resource type="Texture2D" uid="uid://g5xtbxvx3e55" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_022.png" id="23_Sword_022"]
+[ext_resource type="Texture2D" uid="uid://pl4fs8j5lb3p" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_023.png" id="24_Sword_023"]
+[ext_resource type="Texture2D" uid="uid://cvswk2y6yf82y" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_024.png" id="25_Sword_024"]
+[ext_resource type="Texture2D" uid="uid://dkfxqcbuaa2d1" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_025.png" id="26_Sword_025"]
+[ext_resource type="Texture2D" uid="uid://cck3a3fpois81" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_026.png" id="27_Sword_026"]
+[ext_resource type="Texture2D" uid="uid://dllltq6uaf17m" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_027.png" id="28_Sword_027"]
+[ext_resource type="Texture2D" uid="uid://d0iqf1sihnsty" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_028.png" id="29_Sword_028"]
+[ext_resource type="Texture2D" uid="uid://dqfvqdul3vh3t" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_029.png" id="30_Sword_029"]
+[ext_resource type="Texture2D" uid="uid://b16awbc6qni5p" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_030.png" id="31_Sword_030"]
+[ext_resource type="Texture2D" uid="uid://dc0xq1ys1se8b" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_031.png" id="32_Sword_031"]
+[ext_resource type="Texture2D" uid="uid://str27lrm4gui" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_032.png" id="33_Sword_032"]
+[ext_resource type="Texture2D" uid="uid://crgr28c8mndoy" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_033.png" id="34_Sword_033"]
+[ext_resource type="Texture2D" uid="uid://do3tb6k17obmu" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_034.png" id="35_Sword_034"]
+[ext_resource type="Texture2D" uid="uid://dmqyb0ygi0xgv" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_035.png" id="36_Sword_035"]
+[ext_resource type="Texture2D" uid="uid://ban5o8c3y3484" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_036.png" id="37_Sword_036"]
+[ext_resource type="Texture2D" uid="uid://bq8nmxkrjaobw" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_037.png" id="38_Sword_037"]
+[ext_resource type="Texture2D" uid="uid://dnvfxnpcb7q5v" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_038.png" id="39_Sword_038"]
+[ext_resource type="Texture2D" uid="uid://uqnauodyr5iv" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_039.png" id="40_Sword_039"]
+[ext_resource type="Texture2D" uid="uid://d2lwj7eprdl5r" path="res://assets/battle_animations/Wight-Base[U]/Sword/Sword_040.png" id="41_Sword_040"]
+[ext_resource type="Texture2D" uid="uid://df282dxattomr" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_000.png" id="42_Lance_000"]
+[ext_resource type="Texture2D" uid="uid://dua2o73lq76fp" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_001.png" id="43_Lance_001"]
+[ext_resource type="Texture2D" uid="uid://caemt1hiu5xiw" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_002.png" id="44_Lance_002"]
+[ext_resource type="Texture2D" uid="uid://cbsfkiepa2b4h" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_003.png" id="45_Lance_003"]
+[ext_resource type="Texture2D" uid="uid://baekf5ya8363q" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_004.png" id="46_Lance_004"]
+[ext_resource type="Texture2D" uid="uid://buf4i21c6wjoa" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_005.png" id="47_Lance_005"]
+[ext_resource type="Texture2D" uid="uid://cqjhwfhatcpqa" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_006.png" id="48_Lance_006"]
+[ext_resource type="Texture2D" uid="uid://byjmadmd85vdx" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_007.png" id="49_Lance_007"]
+[ext_resource type="Texture2D" uid="uid://dh41vals50txo" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_008.png" id="50_Lance_008"]
+[ext_resource type="Texture2D" uid="uid://7jbwttlxim1g" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_009.png" id="51_Lance_009"]
+[ext_resource type="Texture2D" uid="uid://cuokhjeles8wy" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_010.png" id="52_Lance_010"]
+[ext_resource type="Texture2D" uid="uid://bwnmtw75m671i" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_011.png" id="53_Lance_011"]
+[ext_resource type="Texture2D" uid="uid://dtdfnxktlarph" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_012.png" id="54_Lance_012"]
+[ext_resource type="Texture2D" uid="uid://cankunpebcl4u" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_013.png" id="55_Lance_013"]
+[ext_resource type="Texture2D" uid="uid://quk550vjjyi3" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_014.png" id="56_Lance_014"]
+[ext_resource type="Texture2D" uid="uid://dsoha3ldreq55" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_015.png" id="57_Lance_015"]
+[ext_resource type="Texture2D" uid="uid://ckj155y6i6nb2" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_016.png" id="58_Lance_016"]
+[ext_resource type="Texture2D" uid="uid://bn81h7kv6jtau" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_017.png" id="59_Lance_017"]
+[ext_resource type="Texture2D" uid="uid://dchw1aa5xl8ss" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_018.png" id="60_Lance_018"]
+[ext_resource type="Texture2D" uid="uid://b36w8d6e1aw67" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_019.png" id="61_Lance_019"]
+[ext_resource type="Texture2D" uid="uid://sjsiu6f5lwh8" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_020.png" id="62_Lance_020"]
+[ext_resource type="Texture2D" uid="uid://by10osta1wuc0" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_021.png" id="63_Lance_021"]
+[ext_resource type="Texture2D" uid="uid://e2d86lgkle1f" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_022.png" id="64_Lance_022"]
+[ext_resource type="Texture2D" uid="uid://bavrn4ph5ueo7" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_023.png" id="65_Lance_023"]
+[ext_resource type="Texture2D" uid="uid://bycixbx8d382j" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_024.png" id="66_Lance_024"]
+[ext_resource type="Texture2D" uid="uid://ujbhex8e7xsf" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_025.png" id="67_Lance_025"]
+[ext_resource type="Texture2D" uid="uid://ft3nlq1e7rlh" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_026.png" id="68_Lance_026"]
+[ext_resource type="Texture2D" uid="uid://frncysl7b2fe" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_027.png" id="69_Lance_027"]
+[ext_resource type="Texture2D" uid="uid://buc0gdl21rfgn" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_028.png" id="70_Lance_028"]
+[ext_resource type="Texture2D" uid="uid://des6srbybomoy" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_029.png" id="71_Lance_029"]
+[ext_resource type="Texture2D" uid="uid://dqsvwqpxvw6ge" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_030.png" id="72_Lance_030"]
+[ext_resource type="Texture2D" uid="uid://cmch8w53yxd0t" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_031.png" id="73_Lance_031"]
+[ext_resource type="Texture2D" uid="uid://d1u4knqpb215o" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_032.png" id="74_Lance_032"]
+[ext_resource type="Texture2D" uid="uid://bhf3qrxbpafn" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_033.png" id="75_Lance_033"]
+[ext_resource type="Texture2D" uid="uid://b0wvbckhrt0vt" path="res://assets/battle_animations/Wight-Base[U]/Lance/Lance_034.png" id="76_Lance_034"]
+[ext_resource type="Texture2D" uid="uid://di83tatrihhte" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_000.png" id="77_Axe_000"]
+[ext_resource type="Texture2D" uid="uid://dcf1pmdk5h0p3" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_001.png" id="78_Axe_001"]
+[ext_resource type="Texture2D" uid="uid://b6dvaijwgpa74" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_002.png" id="79_Axe_002"]
+[ext_resource type="Texture2D" uid="uid://cc54mc867h7nk" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_003.png" id="80_Axe_003"]
+[ext_resource type="Texture2D" uid="uid://c3h3rneropqch" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_004.png" id="81_Axe_004"]
+[ext_resource type="Texture2D" uid="uid://y8xoao1a6xfl" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_005.png" id="82_Axe_005"]
+[ext_resource type="Texture2D" uid="uid://cqqeb82nsld7c" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_006.png" id="83_Axe_006"]
+[ext_resource type="Texture2D" uid="uid://yrr6yw314tvo" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_007.png" id="84_Axe_007"]
+[ext_resource type="Texture2D" uid="uid://di71rwtvd7lh4" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_008.png" id="85_Axe_008"]
+[ext_resource type="Texture2D" uid="uid://0uphn7wh2b44" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_009.png" id="86_Axe_009"]
+[ext_resource type="Texture2D" uid="uid://qmgw1yaxg4iv" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_010.png" id="87_Axe_010"]
+[ext_resource type="Texture2D" uid="uid://cb0ei3c12n48u" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_011.png" id="88_Axe_011"]
+[ext_resource type="Texture2D" uid="uid://badhq56qc8e7g" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_012.png" id="89_Axe_012"]
+[ext_resource type="Texture2D" uid="uid://b86bfxrobiu3d" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_013.png" id="90_Axe_013"]
+[ext_resource type="Texture2D" uid="uid://f6pd08iletsi" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_014.png" id="91_Axe_014"]
+[ext_resource type="Texture2D" uid="uid://cys13e8m40u75" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_015.png" id="92_Axe_015"]
+[ext_resource type="Texture2D" uid="uid://b53veflbx6qqg" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_016.png" id="93_Axe_016"]
+[ext_resource type="Texture2D" uid="uid://cei65rk1tjsdt" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_017.png" id="94_Axe_017"]
+[ext_resource type="Texture2D" uid="uid://dqonqtx64bvo" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_018.png" id="95_Axe_018"]
+[ext_resource type="Texture2D" uid="uid://dmvketqvco2vp" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_019.png" id="96_Axe_019"]
+[ext_resource type="Texture2D" uid="uid://bahcitfu23cy7" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_020.png" id="97_Axe_020"]
+[ext_resource type="Texture2D" uid="uid://b63clfsbw7uhq" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_021.png" id="98_Axe_021"]
+[ext_resource type="Texture2D" uid="uid://c2uxle831proi" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_022.png" id="99_Axe_022"]
+[ext_resource type="Texture2D" uid="uid://dn20duygkrkn7" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_023.png" id="100_Axe_023"]
+[ext_resource type="Texture2D" uid="uid://bdhhcwjlkkea4" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_024.png" id="101_Axe_024"]
+[ext_resource type="Texture2D" uid="uid://csohvnmohnlmo" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_025.png" id="102_Axe_025"]
+[ext_resource type="Texture2D" uid="uid://cmckjoinjxrib" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_026.png" id="103_Axe_026"]
+[ext_resource type="Texture2D" uid="uid://tu4eipiksl8s" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_027.png" id="104_Axe_027"]
+[ext_resource type="Texture2D" uid="uid://d2wy8m7abs7dx" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_028.png" id="105_Axe_028"]
+[ext_resource type="Texture2D" uid="uid://cmonhb8vrmkcg" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_029.png" id="106_Axe_029"]
+[ext_resource type="Texture2D" uid="uid://d2vmcfdslniuh" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_030.png" id="107_Axe_030"]
+[ext_resource type="Texture2D" uid="uid://chwrljwa367nu" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_031.png" id="108_Axe_031"]
+[ext_resource type="Texture2D" uid="uid://dmovqwiume2kq" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_032.png" id="109_Axe_032"]
+[ext_resource type="Texture2D" uid="uid://bk4s5tn65b4b7" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_033.png" id="110_Axe_033"]
+[ext_resource type="Texture2D" uid="uid://hje756hqgw25" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_034.png" id="111_Axe_034"]
+[ext_resource type="Texture2D" uid="uid://bofoc13an0sl" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_035.png" id="112_Axe_035"]
+[ext_resource type="Texture2D" uid="uid://bncew7dc7ek00" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_036.png" id="113_Axe_036"]
+[ext_resource type="Texture2D" uid="uid://cis0p2t0a7xq0" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_037.png" id="114_Axe_037"]
+[ext_resource type="Texture2D" uid="uid://dnxwupeonts6j" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_038.png" id="115_Axe_038"]
+[ext_resource type="Texture2D" uid="uid://bu1iwbu1xps0k" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_039.png" id="116_Axe_039"]
+[ext_resource type="Texture2D" uid="uid://d1h6gd5mtv6xh" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_040.png" id="117_Axe_040"]
+[ext_resource type="Texture2D" uid="uid://dn6sx8g0mrcmi" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_041.png" id="118_Axe_041"]
+[ext_resource type="Texture2D" uid="uid://irrskhuo13l1" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_042.png" id="119_Axe_042"]
+[ext_resource type="Texture2D" uid="uid://k3fxwikbst2h" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_043.png" id="120_Axe_043"]
+[ext_resource type="Texture2D" uid="uid://2pg7ojsqkv7k" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_044.png" id="121_Axe_044"]
+[ext_resource type="Texture2D" uid="uid://crk2u4b2qa8lm" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_045.png" id="122_Axe_045"]
+[ext_resource type="Texture2D" uid="uid://cw6swe46gx1vs" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_046.png" id="123_Axe_046"]
+[ext_resource type="Texture2D" uid="uid://cuialvemdh82y" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_047.png" id="124_Axe_047"]
+[ext_resource type="Texture2D" uid="uid://xovpf32go7x8" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_048.png" id="125_Axe_048"]
+[ext_resource type="Texture2D" uid="uid://dftoi5ufly8vc" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_049.png" id="126_Axe_049"]
+[ext_resource type="Texture2D" uid="uid://co64k33poujn8" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_050.png" id="127_Axe_050"]
+[ext_resource type="Texture2D" uid="uid://ck1vff8pgywmt" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_051.png" id="128_Axe_051"]
+[ext_resource type="Texture2D" uid="uid://bpi8bdyq8wchs" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_052.png" id="129_Axe_052"]
+[ext_resource type="Texture2D" uid="uid://6m4ao3lyfjd4" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_053.png" id="130_Axe_053"]
+[ext_resource type="Texture2D" uid="uid://b3qrkgb2fjf04" path="res://assets/battle_animations/Wight-Base[U]/Axe/Axe_054.png" id="131_Axe_054"]
+[ext_resource type="Texture2D" uid="uid://bccdoyj3eg8k0" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_000.png" id="132_Bow_000"]
+[ext_resource type="Texture2D" uid="uid://cbxml3tfb5igg" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_001.png" id="133_Bow_001"]
+[ext_resource type="Texture2D" uid="uid://xbbj7sa0poqo" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_002.png" id="134_Bow_002"]
+[ext_resource type="Texture2D" uid="uid://btyb2chpjm8mq" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_003.png" id="135_Bow_003"]
+[ext_resource type="Texture2D" uid="uid://ba1ol55fdpclj" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_004.png" id="136_Bow_004"]
+[ext_resource type="Texture2D" uid="uid://dkf2q73ngo68d" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_005.png" id="137_Bow_005"]
+[ext_resource type="Texture2D" uid="uid://p1ln6aem2bew" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_006.png" id="138_Bow_006"]
+[ext_resource type="Texture2D" uid="uid://bpy5vcj83u83h" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_007.png" id="139_Bow_007"]
+[ext_resource type="Texture2D" uid="uid://b8u7faokmt75m" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_008.png" id="140_Bow_008"]
+[ext_resource type="Texture2D" uid="uid://bext8hhpsuco1" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_009.png" id="141_Bow_009"]
+[ext_resource type="Texture2D" uid="uid://jgkj55qrc4uo" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_010.png" id="142_Bow_010"]
+[ext_resource type="Texture2D" uid="uid://bdlc6qtw67ko5" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_011.png" id="143_Bow_011"]
+[ext_resource type="Texture2D" uid="uid://dbljfk6wgyom" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_012.png" id="144_Bow_012"]
+[ext_resource type="Texture2D" uid="uid://giunh3ee2nnr" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_013.png" id="145_Bow_013"]
+[ext_resource type="Texture2D" uid="uid://brgk33gqs3ig4" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_014.png" id="146_Bow_014"]
+[ext_resource type="Texture2D" uid="uid://yhjy5233pj7b" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_015.png" id="147_Bow_015"]
+[ext_resource type="Texture2D" uid="uid://w7l0h1yrp0hq" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_016.png" id="148_Bow_016"]
+[ext_resource type="Texture2D" uid="uid://dcg78sffu7lgt" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_017.png" id="149_Bow_017"]
+[ext_resource type="Texture2D" uid="uid://bojjhtcvt8tv2" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_018.png" id="150_Bow_018"]
+[ext_resource type="Texture2D" uid="uid://7nk8pwi1xkn5" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_019.png" id="151_Bow_019"]
+[ext_resource type="Texture2D" uid="uid://ba307tdxd5kik" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_020.png" id="152_Bow_020"]
+[ext_resource type="Texture2D" uid="uid://du1k6txxpd8o5" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_021.png" id="153_Bow_021"]
+[ext_resource type="Texture2D" uid="uid://d0bnvbdxl5mxm" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_022.png" id="154_Bow_022"]
+[ext_resource type="Texture2D" uid="uid://cp6q7kbldebm7" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_023.png" id="155_Bow_023"]
+[ext_resource type="Texture2D" uid="uid://djd5vwjhoa5wp" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_024.png" id="156_Bow_024"]
+[ext_resource type="Texture2D" uid="uid://8rs06hyecgo6" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_025.png" id="157_Bow_025"]
+[ext_resource type="Texture2D" uid="uid://bixt38hwv1kad" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_026.png" id="158_Bow_026"]
+[ext_resource type="Texture2D" uid="uid://busmxgkpwjmu" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_027.png" id="159_Bow_027"]
+[ext_resource type="Texture2D" uid="uid://dotlh1nhe3s3c" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_028.png" id="160_Bow_028"]
+[ext_resource type="Texture2D" uid="uid://fns6xyjwf566" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_029.png" id="161_Bow_029"]
+[ext_resource type="Texture2D" uid="uid://ban357lqlpgtj" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_030.png" id="162_Bow_030"]
+[ext_resource type="Texture2D" uid="uid://c7v2jxf8ttxgx" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_031.png" id="163_Bow_031"]
+[ext_resource type="Texture2D" uid="uid://kxdfiov2didk" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_032.png" id="164_Bow_032"]
+[ext_resource type="Texture2D" uid="uid://bgirxds3xvi7n" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_033.png" id="165_Bow_033"]
+[ext_resource type="Texture2D" uid="uid://bm4gl702mwfvv" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_034.png" id="166_Bow_034"]
+[ext_resource type="Texture2D" uid="uid://drrvr08bodubo" path="res://assets/battle_animations/Wight-Base[U]/Bow/Bow_035.png" id="167_Bow_035"]
+[ext_resource type="Texture2D" uid="uid://2lg6ykxdpn4i" path="res://assets/battle_animations/Wight-Base[U]/Unarmed/Unarmed_000.png" id="168_Unarmed_000"]
+[ext_resource type="Texture2D" uid="uid://ct76whxapj5w4" path="res://assets/battle_animations/Wight-Base[U]/Unarmed/Unarmed_001.png" id="169_Unarmed_001"]
+[ext_resource type="Texture2D" uid="uid://dsqq84maupjf7" path="res://assets/battle_animations/Wight-Base[U]/Unarmed/Unarmed_002.png" id="170_Unarmed_002"]
+[ext_resource type="Texture2D" uid="uid://bux2knd6opoxt" path="res://assets/battle_animations/Wight-Base[U]/Unarmed/Unarmed_003.png" id="171_Unarmed_003"]
 
 [resource]
-animations = [
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_Sword_000")
-}, {
-"duration": 2.0,
-"texture": ExtResource("2_Sword_001")
-}, {
-"duration": 4.0,
-"texture": ExtResource("3_Sword_002")
-}, {
-"duration": 4.0,
-"texture": ExtResource("4_Sword_003")
-}, {
-"duration": 8.0,
-"texture": ExtResource("5_Sword_004")
-}, {
-"duration": 4.0,
-"texture": ExtResource("6_Sword_005")
-}, {
-"duration": 4.0,
-"texture": ExtResource("7_Sword_006")
-}, {
-"duration": 4.0,
-"texture": ExtResource("8_Sword_007")
-}, {
-"duration": 8.0,
-"texture": ExtResource("9_Sword_008")
-}, {
-"duration": 4.0,
-"texture": ExtResource("10_Sword_009")
-}, {
-"duration": 4.0,
-"texture": ExtResource("11_Sword_010")
-}, {
-"duration": 8.0,
-"texture": ExtResource("12_Sword_011")
-}, {
-"duration": 4.0,
-"texture": ExtResource("13_Sword_012")
-}, {
-"duration": 16.0,
-"texture": ExtResource("14_Sword_013")
-}, {
-"duration": 2.0,
-"texture": ExtResource("15_Sword_014")
-}, {
-"duration": 1.0,
-"texture": ExtResource("16_Sword_015")
-}, {
-"duration": 4.0,
-"texture": ExtResource("17_Sword_016")
-}, {
-"duration": 4.0,
-"texture": ExtResource("18_Sword_017")
-}, {
-"duration": 4.0,
-"texture": ExtResource("19_Sword_018")
-}, {
-"duration": 8.0,
-"texture": ExtResource("20_Sword_019")
-}, {
-"duration": 4.0,
-"texture": ExtResource("21_Sword_020")
-}, {
-"duration": 4.0,
-"texture": ExtResource("22_Sword_021")
-}, {
-"duration": 4.0,
-"texture": ExtResource("23_Sword_022")
-}, {
-"duration": 5.0,
-"texture": ExtResource("24_Sword_023")
-}, {
-"duration": 3.0,
-"texture": ExtResource("24_Sword_023")
-}, {
-"duration": 3.0,
-"texture": ExtResource("25_Sword_024")
-}, {
-"duration": 1.0,
-"texture": ExtResource("1_Sword_000")
-}],
-"loop": false,
-"name": &"sword",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_Sword_000")
-}, {
-"duration": 4.0,
-"texture": ExtResource("25_Sword_024")
-}, {
-"duration": 12.0,
-"texture": ExtResource("24_Sword_023")
-}, {
-"duration": 4.0,
-"texture": ExtResource("26_Sword_025")
-}, {
-"duration": 12.0,
-"texture": ExtResource("24_Sword_023")
-}, {
-"duration": 4.0,
-"texture": ExtResource("26_Sword_025")
-}, {
-"duration": 12.0,
-"texture": ExtResource("24_Sword_023")
-}, {
-"duration": 4.0,
-"texture": ExtResource("26_Sword_025")
-}, {
-"duration": 18.0,
-"texture": ExtResource("24_Sword_023")
-}, {
-"duration": 4.0,
-"texture": ExtResource("23_Sword_022")
-}, {
-"duration": 4.0,
-"texture": ExtResource("22_Sword_021")
-}, {
-"duration": 4.0,
-"texture": ExtResource("21_Sword_020")
-}, {
-"duration": 8.0,
-"texture": ExtResource("20_Sword_019")
-}, {
-"duration": 4.0,
-"texture": ExtResource("19_Sword_018")
-}, {
-"duration": 4.0,
-"texture": ExtResource("18_Sword_017")
-}, {
-"duration": 12.0,
-"texture": ExtResource("27_Sword_026")
-}, {
-"duration": 3.0,
-"texture": ExtResource("28_Sword_027")
-}, {
-"duration": 2.0,
-"texture": ExtResource("29_Sword_028")
-}, {
-"duration": 8.0,
-"texture": ExtResource("30_Sword_029")
-}, {
-"duration": 2.0,
-"texture": ExtResource("31_Sword_030")
-}, {
-"duration": 8.0,
-"texture": ExtResource("32_Sword_031")
-}, {
-"duration": 2.0,
-"texture": ExtResource("33_Sword_032")
-}, {
-"duration": 1.0,
-"texture": ExtResource("16_Sword_015")
-}, {
-"duration": 4.0,
-"texture": ExtResource("17_Sword_016")
-}, {
-"duration": 4.0,
-"texture": ExtResource("18_Sword_017")
-}, {
-"duration": 4.0,
-"texture": ExtResource("19_Sword_018")
-}, {
-"duration": 8.0,
-"texture": ExtResource("20_Sword_019")
-}, {
-"duration": 4.0,
-"texture": ExtResource("21_Sword_020")
-}, {
-"duration": 4.0,
-"texture": ExtResource("22_Sword_021")
-}, {
-"duration": 4.0,
-"texture": ExtResource("23_Sword_022")
-}, {
-"duration": 5.0,
-"texture": ExtResource("24_Sword_023")
-}, {
-"duration": 3.0,
-"texture": ExtResource("24_Sword_023")
-}, {
-"duration": 3.0,
-"texture": ExtResource("25_Sword_024")
-}, {
-"duration": 1.0,
-"texture": ExtResource("1_Sword_000")
-}],
-"loop": false,
-"name": &"sword_crit",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_Sword_000")
-}, {
-"duration": 2.0,
-"texture": ExtResource("34_Sword_033")
-}, {
-"duration": 1.0,
-"texture": ExtResource("35_Sword_034")
-}, {
-"duration": 2.0,
-"texture": ExtResource("34_Sword_033")
-}, {
-"duration": 1.0,
-"texture": ExtResource("1_Sword_000")
-}],
-"loop": false,
-"name": &"sword_ranged",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_Sword_000")
-}, {
-"duration": 2.0,
-"texture": ExtResource("34_Sword_033")
-}, {
-"duration": 2.0,
-"texture": ExtResource("35_Sword_034")
-}, {
-"duration": 2.0,
-"texture": ExtResource("36_Sword_035")
-}, {
-"duration": 2.0,
-"texture": ExtResource("37_Sword_036")
-}, {
-"duration": 2.0,
-"texture": ExtResource("36_Sword_035")
-}, {
-"duration": 2.0,
-"texture": ExtResource("37_Sword_036")
-}, {
-"duration": 2.0,
-"texture": ExtResource("36_Sword_035")
-}, {
-"duration": 2.0,
-"texture": ExtResource("37_Sword_036")
-}, {
-"duration": 2.0,
-"texture": ExtResource("36_Sword_035")
-}, {
-"duration": 2.0,
-"texture": ExtResource("37_Sword_036")
-}, {
-"duration": 1.0,
-"texture": ExtResource("35_Sword_034")
-}, {
-"duration": 2.0,
-"texture": ExtResource("34_Sword_033")
-}, {
-"duration": 1.0,
-"texture": ExtResource("1_Sword_000")
-}],
-"loop": false,
-"name": &"sword_ranged_crit",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_Sword_000")
-}, {
-"duration": 2.0,
-"texture": ExtResource("38_Sword_037")
-}, {
-"duration": 2.0,
-"texture": ExtResource("39_Sword_038")
-}, {
-"duration": 1.0,
-"texture": ExtResource("40_Sword_039")
-}, {
-"duration": 2.0,
-"texture": ExtResource("39_Sword_038")
-}, {
-"duration": 2.0,
-"texture": ExtResource("38_Sword_037")
-}, {
-"duration": 1.0,
-"texture": ExtResource("1_Sword_000")
-}],
-"loop": false,
-"name": &"sword_dodge",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_Sword_000")
-}],
-"loop": true,
-"name": &"sword_idle",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_Sword_000")
-}, {
-"duration": 2.0,
-"texture": ExtResource("2_Sword_001")
-}, {
-"duration": 4.0,
-"texture": ExtResource("3_Sword_002")
-}, {
-"duration": 4.0,
-"texture": ExtResource("4_Sword_003")
-}, {
-"duration": 8.0,
-"texture": ExtResource("5_Sword_004")
-}, {
-"duration": 4.0,
-"texture": ExtResource("6_Sword_005")
-}, {
-"duration": 4.0,
-"texture": ExtResource("7_Sword_006")
-}, {
-"duration": 4.0,
-"texture": ExtResource("8_Sword_007")
-}, {
-"duration": 8.0,
-"texture": ExtResource("9_Sword_008")
-}, {
-"duration": 4.0,
-"texture": ExtResource("10_Sword_009")
-}, {
-"duration": 4.0,
-"texture": ExtResource("11_Sword_010")
-}, {
-"duration": 8.0,
-"texture": ExtResource("12_Sword_011")
-}, {
-"duration": 4.0,
-"texture": ExtResource("13_Sword_012")
-}, {
-"duration": 16.0,
-"texture": ExtResource("14_Sword_013")
-}, {
-"duration": 2.0,
-"texture": ExtResource("41_Sword_040")
-}, {
-"duration": 1.0,
-"texture": ExtResource("16_Sword_015")
-}, {
-"duration": 4.0,
-"texture": ExtResource("17_Sword_016")
-}, {
-"duration": 4.0,
-"texture": ExtResource("18_Sword_017")
-}, {
-"duration": 4.0,
-"texture": ExtResource("19_Sword_018")
-}, {
-"duration": 8.0,
-"texture": ExtResource("20_Sword_019")
-}, {
-"duration": 4.0,
-"texture": ExtResource("21_Sword_020")
-}, {
-"duration": 4.0,
-"texture": ExtResource("22_Sword_021")
-}, {
-"duration": 4.0,
-"texture": ExtResource("23_Sword_022")
-}, {
-"duration": 5.0,
-"texture": ExtResource("24_Sword_023")
-}, {
-"duration": 3.0,
-"texture": ExtResource("24_Sword_023")
-}, {
-"duration": 3.0,
-"texture": ExtResource("25_Sword_024")
-}, {
-"duration": 1.0,
-"texture": ExtResource("1_Sword_000")
-}],
-"loop": false,
-"name": &"sword_miss",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("42_Lance_000")
-}, {
-"duration": 3.0,
-"texture": ExtResource("43_Lance_001")
-}, {
-"duration": 5.0,
-"texture": ExtResource("44_Lance_002")
-}, {
-"duration": 8.0,
-"texture": ExtResource("45_Lance_003")
-}, {
-"duration": 3.0,
-"texture": ExtResource("46_Lance_004")
-}, {
-"duration": 2.0,
-"texture": ExtResource("47_Lance_005")
-}, {
-"duration": 5.0,
-"texture": ExtResource("48_Lance_006")
-}, {
-"duration": 5.0,
-"texture": ExtResource("49_Lance_007")
-}, {
-"duration": 4.0,
-"texture": ExtResource("50_Lance_008")
-}, {
-"duration": 4.0,
-"texture": ExtResource("51_Lance_009")
-}, {
-"duration": 4.0,
-"texture": ExtResource("52_Lance_010")
-}, {
-"duration": 6.0,
-"texture": ExtResource("53_Lance_011")
-}, {
-"duration": 5.0,
-"texture": ExtResource("54_Lance_012")
-}, {
-"duration": 3.0,
-"texture": ExtResource("55_Lance_013")
-}, {
-"duration": 18.0,
-"texture": ExtResource("56_Lance_014")
-}, {
-"duration": 2.0,
-"texture": ExtResource("57_Lance_015")
-}, {
-"duration": 2.0,
-"texture": ExtResource("58_Lance_016")
-}, {
-"duration": 1.0,
-"texture": ExtResource("59_Lance_017")
-}, {
-"duration": 3.0,
-"texture": ExtResource("58_Lance_016")
-}, {
-"duration": 6.0,
-"texture": ExtResource("56_Lance_014")
-}, {
-"duration": 8.0,
-"texture": ExtResource("55_Lance_013")
-}, {
-"duration": 7.0,
-"texture": ExtResource("54_Lance_012")
-}, {
-"duration": 6.0,
-"texture": ExtResource("53_Lance_011")
-}, {
-"duration": 4.0,
-"texture": ExtResource("52_Lance_010")
-}, {
-"duration": 4.0,
-"texture": ExtResource("51_Lance_009")
-}, {
-"duration": 4.0,
-"texture": ExtResource("50_Lance_008")
-}, {
-"duration": 3.0,
-"texture": ExtResource("46_Lance_004")
-}, {
-"duration": 3.0,
-"texture": ExtResource("43_Lance_001")
-}, {
-"duration": 1.0,
-"texture": ExtResource("42_Lance_000")
-}],
-"loop": false,
-"name": &"lance",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("42_Lance_000")
-}, {
-"duration": 4.0,
-"texture": ExtResource("60_Lance_018")
-}, {
-"duration": 4.0,
-"texture": ExtResource("61_Lance_019")
-}, {
-"duration": 4.0,
-"texture": ExtResource("60_Lance_018")
-}, {
-"duration": 4.0,
-"texture": ExtResource("61_Lance_019")
-}, {
-"duration": 4.0,
-"texture": ExtResource("60_Lance_018")
-}, {
-"duration": 4.0,
-"texture": ExtResource("61_Lance_019")
-}, {
-"duration": 4.0,
-"texture": ExtResource("60_Lance_018")
-}, {
-"duration": 4.0,
-"texture": ExtResource("61_Lance_019")
-}, {
-"duration": 4.0,
-"texture": ExtResource("60_Lance_018")
-}, {
-"duration": 4.0,
-"texture": ExtResource("61_Lance_019")
-}, {
-"duration": 4.0,
-"texture": ExtResource("60_Lance_018")
-}, {
-"duration": 5.0,
-"texture": ExtResource("62_Lance_020")
-}, {
-"duration": 6.0,
-"texture": ExtResource("48_Lance_006")
-}, {
-"duration": 20.0,
-"texture": ExtResource("49_Lance_007")
-}, {
-"duration": 6.0,
-"texture": ExtResource("50_Lance_008")
-}, {
-"duration": 6.0,
-"texture": ExtResource("51_Lance_009")
-}, {
-"duration": 6.0,
-"texture": ExtResource("52_Lance_010")
-}, {
-"duration": 8.0,
-"texture": ExtResource("53_Lance_011")
-}, {
-"duration": 6.0,
-"texture": ExtResource("54_Lance_012")
-}, {
-"duration": 4.0,
-"texture": ExtResource("55_Lance_013")
-}, {
-"duration": 16.0,
-"texture": ExtResource("56_Lance_014")
-}, {
-"duration": 2.0,
-"texture": ExtResource("57_Lance_015")
-}, {
-"duration": 1.0,
-"texture": ExtResource("58_Lance_016")
-}, {
-"duration": 3.0,
-"texture": ExtResource("59_Lance_017")
-}, {
-"duration": 3.0,
-"texture": ExtResource("58_Lance_016")
-}, {
-"duration": 6.0,
-"texture": ExtResource("56_Lance_014")
-}, {
-"duration": 8.0,
-"texture": ExtResource("55_Lance_013")
-}, {
-"duration": 7.0,
-"texture": ExtResource("54_Lance_012")
-}, {
-"duration": 6.0,
-"texture": ExtResource("53_Lance_011")
-}, {
-"duration": 4.0,
-"texture": ExtResource("52_Lance_010")
-}, {
-"duration": 4.0,
-"texture": ExtResource("51_Lance_009")
-}, {
-"duration": 4.0,
-"texture": ExtResource("50_Lance_008")
-}, {
-"duration": 3.0,
-"texture": ExtResource("46_Lance_004")
-}, {
-"duration": 3.0,
-"texture": ExtResource("43_Lance_001")
-}, {
-"duration": 1.0,
-"texture": ExtResource("42_Lance_000")
-}],
-"loop": false,
-"name": &"lance_crit",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("42_Lance_000")
-}, {
-"duration": 2.0,
-"texture": ExtResource("63_Lance_021")
-}, {
-"duration": 3.0,
-"texture": ExtResource("64_Lance_022")
-}, {
-"duration": 12.0,
-"texture": ExtResource("65_Lance_023")
-}, {
-"duration": 2.0,
-"texture": ExtResource("66_Lance_024")
-}, {
-"duration": 1.0,
-"texture": ExtResource("67_Lance_025")
-}, {
-"duration": 4.0,
-"texture": ExtResource("51_Lance_009")
-}, {
-"duration": 4.0,
-"texture": ExtResource("50_Lance_008")
-}, {
-"duration": 4.0,
-"texture": ExtResource("46_Lance_004")
-}, {
-"duration": 5.0,
-"texture": ExtResource("43_Lance_001")
-}, {
-"duration": 1.0,
-"texture": ExtResource("42_Lance_000")
-}],
-"loop": false,
-"name": &"lance_ranged",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("42_Lance_000")
-}, {
-"duration": 2.0,
-"texture": ExtResource("63_Lance_021")
-}, {
-"duration": 3.0,
-"texture": ExtResource("64_Lance_022")
-}, {
-"duration": 2.0,
-"texture": ExtResource("68_Lance_026")
-}, {
-"duration": 2.0,
-"texture": ExtResource("69_Lance_027")
-}, {
-"duration": 2.0,
-"texture": ExtResource("70_Lance_028")
-}, {
-"duration": 2.0,
-"texture": ExtResource("71_Lance_029")
-}, {
-"duration": 12.0,
-"texture": ExtResource("64_Lance_022")
-}, {
-"duration": 3.0,
-"texture": ExtResource("65_Lance_023")
-}, {
-"duration": 2.0,
-"texture": ExtResource("66_Lance_024")
-}, {
-"duration": 1.0,
-"texture": ExtResource("67_Lance_025")
-}, {
-"duration": 4.0,
-"texture": ExtResource("51_Lance_009")
-}, {
-"duration": 4.0,
-"texture": ExtResource("50_Lance_008")
-}, {
-"duration": 4.0,
-"texture": ExtResource("46_Lance_004")
-}, {
-"duration": 5.0,
-"texture": ExtResource("43_Lance_001")
-}, {
-"duration": 1.0,
-"texture": ExtResource("42_Lance_000")
-}],
-"loop": false,
-"name": &"lance_ranged_crit",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("42_Lance_000")
-}, {
-"duration": 2.0,
-"texture": ExtResource("72_Lance_030")
-}, {
-"duration": 2.0,
-"texture": ExtResource("73_Lance_031")
-}, {
-"duration": 1.0,
-"texture": ExtResource("74_Lance_032")
-}, {
-"duration": 2.0,
-"texture": ExtResource("73_Lance_031")
-}, {
-"duration": 2.0,
-"texture": ExtResource("72_Lance_030")
-}, {
-"duration": 1.0,
-"texture": ExtResource("42_Lance_000")
-}],
-"loop": false,
-"name": &"lance_dodge",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("42_Lance_000")
-}],
-"loop": true,
-"name": &"lance_idle",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("42_Lance_000")
-}, {
-"duration": 3.0,
-"texture": ExtResource("43_Lance_001")
-}, {
-"duration": 5.0,
-"texture": ExtResource("44_Lance_002")
-}, {
-"duration": 8.0,
-"texture": ExtResource("45_Lance_003")
-}, {
-"duration": 3.0,
-"texture": ExtResource("46_Lance_004")
-}, {
-"duration": 2.0,
-"texture": ExtResource("47_Lance_005")
-}, {
-"duration": 5.0,
-"texture": ExtResource("48_Lance_006")
-}, {
-"duration": 5.0,
-"texture": ExtResource("49_Lance_007")
-}, {
-"duration": 4.0,
-"texture": ExtResource("50_Lance_008")
-}, {
-"duration": 4.0,
-"texture": ExtResource("51_Lance_009")
-}, {
-"duration": 4.0,
-"texture": ExtResource("52_Lance_010")
-}, {
-"duration": 6.0,
-"texture": ExtResource("53_Lance_011")
-}, {
-"duration": 5.0,
-"texture": ExtResource("54_Lance_012")
-}, {
-"duration": 3.0,
-"texture": ExtResource("55_Lance_013")
-}, {
-"duration": 18.0,
-"texture": ExtResource("56_Lance_014")
-}, {
-"duration": 2.0,
-"texture": ExtResource("56_Lance_014")
-}, {
-"duration": 2.0,
-"texture": ExtResource("75_Lance_033")
-}, {
-"duration": 1.0,
-"texture": ExtResource("76_Lance_034")
-}, {
-"duration": 3.0,
-"texture": ExtResource("75_Lance_033")
-}, {
-"duration": 6.0,
-"texture": ExtResource("56_Lance_014")
-}, {
-"duration": 8.0,
-"texture": ExtResource("55_Lance_013")
-}, {
-"duration": 7.0,
-"texture": ExtResource("54_Lance_012")
-}, {
-"duration": 6.0,
-"texture": ExtResource("53_Lance_011")
-}, {
-"duration": 4.0,
-"texture": ExtResource("52_Lance_010")
-}, {
-"duration": 4.0,
-"texture": ExtResource("51_Lance_009")
-}, {
-"duration": 4.0,
-"texture": ExtResource("50_Lance_008")
-}, {
-"duration": 3.0,
-"texture": ExtResource("46_Lance_004")
-}, {
-"duration": 3.0,
-"texture": ExtResource("43_Lance_001")
-}, {
-"duration": 1.0,
-"texture": ExtResource("42_Lance_000")
-}],
-"loop": false,
-"name": &"lance_miss",
-"speed": 60.0
-},
-{
+animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("77_Axe_000")
@@ -1079,11 +262,10 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("77_Axe_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"axe",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("77_Axe_000")
@@ -1232,11 +414,136 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("77_Axe_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"axe_crit",
 "speed": 60.0
-},
-{
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("77_Axe_000")
+}, {
+"duration": 2.0,
+"texture": ExtResource("127_Axe_050")
+}, {
+"duration": 2.0,
+"texture": ExtResource("128_Axe_051")
+}, {
+"duration": 1.0,
+"texture": ExtResource("129_Axe_052")
+}, {
+"duration": 2.0,
+"texture": ExtResource("128_Axe_051")
+}, {
+"duration": 2.0,
+"texture": ExtResource("127_Axe_050")
+}, {
+"duration": 1.0,
+"texture": ExtResource("77_Axe_000")
+}],
+"loop": 0,
+"name": &"axe_dodge",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("77_Axe_000")
+}],
+"loop": 1,
+"name": &"axe_idle",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("77_Axe_000")
+}, {
+"duration": 2.0,
+"texture": ExtResource("78_Axe_001")
+}, {
+"duration": 4.0,
+"texture": ExtResource("79_Axe_002")
+}, {
+"duration": 4.0,
+"texture": ExtResource("80_Axe_003")
+}, {
+"duration": 8.0,
+"texture": ExtResource("81_Axe_004")
+}, {
+"duration": 4.0,
+"texture": ExtResource("82_Axe_005")
+}, {
+"duration": 4.0,
+"texture": ExtResource("83_Axe_006")
+}, {
+"duration": 4.0,
+"texture": ExtResource("84_Axe_007")
+}, {
+"duration": 8.0,
+"texture": ExtResource("85_Axe_008")
+}, {
+"duration": 4.0,
+"texture": ExtResource("86_Axe_009")
+}, {
+"duration": 4.0,
+"texture": ExtResource("87_Axe_010")
+}, {
+"duration": 8.0,
+"texture": ExtResource("88_Axe_011")
+}, {
+"duration": 4.0,
+"texture": ExtResource("89_Axe_012")
+}, {
+"duration": 16.0,
+"texture": ExtResource("90_Axe_013")
+}, {
+"duration": 1.0,
+"texture": ExtResource("91_Axe_014")
+}, {
+"duration": 1.0,
+"texture": ExtResource("130_Axe_053")
+}, {
+"duration": 4.0,
+"texture": ExtResource("131_Axe_054")
+}, {
+"duration": 8.0,
+"texture": ExtResource("88_Axe_011")
+}, {
+"duration": 4.0,
+"texture": ExtResource("87_Axe_010")
+}, {
+"duration": 4.0,
+"texture": ExtResource("86_Axe_009")
+}, {
+"duration": 8.0,
+"texture": ExtResource("85_Axe_008")
+}, {
+"duration": 4.0,
+"texture": ExtResource("84_Axe_007")
+}, {
+"duration": 4.0,
+"texture": ExtResource("83_Axe_006")
+}, {
+"duration": 4.0,
+"texture": ExtResource("82_Axe_005")
+}, {
+"duration": 8.0,
+"texture": ExtResource("81_Axe_004")
+}, {
+"duration": 4.0,
+"texture": ExtResource("80_Axe_003")
+}, {
+"duration": 4.0,
+"texture": ExtResource("79_Axe_002")
+}, {
+"duration": 4.0,
+"texture": ExtResource("94_Axe_017")
+}, {
+"duration": 1.0,
+"texture": ExtResource("77_Axe_000")
+}],
+"loop": 0,
+"name": &"axe_miss",
+"speed": 60.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("77_Axe_000")
@@ -1277,11 +584,10 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("77_Axe_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"axe_ranged",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("77_Axe_000")
@@ -1382,140 +688,10 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("77_Axe_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"axe_ranged_crit",
 "speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("77_Axe_000")
 }, {
-"duration": 2.0,
-"texture": ExtResource("127_Axe_050")
-}, {
-"duration": 2.0,
-"texture": ExtResource("128_Axe_051")
-}, {
-"duration": 1.0,
-"texture": ExtResource("129_Axe_052")
-}, {
-"duration": 2.0,
-"texture": ExtResource("128_Axe_051")
-}, {
-"duration": 2.0,
-"texture": ExtResource("127_Axe_050")
-}, {
-"duration": 1.0,
-"texture": ExtResource("77_Axe_000")
-}],
-"loop": false,
-"name": &"axe_dodge",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("77_Axe_000")
-}],
-"loop": true,
-"name": &"axe_idle",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("77_Axe_000")
-}, {
-"duration": 2.0,
-"texture": ExtResource("78_Axe_001")
-}, {
-"duration": 4.0,
-"texture": ExtResource("79_Axe_002")
-}, {
-"duration": 4.0,
-"texture": ExtResource("80_Axe_003")
-}, {
-"duration": 8.0,
-"texture": ExtResource("81_Axe_004")
-}, {
-"duration": 4.0,
-"texture": ExtResource("82_Axe_005")
-}, {
-"duration": 4.0,
-"texture": ExtResource("83_Axe_006")
-}, {
-"duration": 4.0,
-"texture": ExtResource("84_Axe_007")
-}, {
-"duration": 8.0,
-"texture": ExtResource("85_Axe_008")
-}, {
-"duration": 4.0,
-"texture": ExtResource("86_Axe_009")
-}, {
-"duration": 4.0,
-"texture": ExtResource("87_Axe_010")
-}, {
-"duration": 8.0,
-"texture": ExtResource("88_Axe_011")
-}, {
-"duration": 4.0,
-"texture": ExtResource("89_Axe_012")
-}, {
-"duration": 16.0,
-"texture": ExtResource("90_Axe_013")
-}, {
-"duration": 1.0,
-"texture": ExtResource("91_Axe_014")
-}, {
-"duration": 1.0,
-"texture": ExtResource("130_Axe_053")
-}, {
-"duration": 4.0,
-"texture": ExtResource("131_Axe_054")
-}, {
-"duration": 8.0,
-"texture": ExtResource("88_Axe_011")
-}, {
-"duration": 4.0,
-"texture": ExtResource("87_Axe_010")
-}, {
-"duration": 4.0,
-"texture": ExtResource("86_Axe_009")
-}, {
-"duration": 8.0,
-"texture": ExtResource("85_Axe_008")
-}, {
-"duration": 4.0,
-"texture": ExtResource("84_Axe_007")
-}, {
-"duration": 4.0,
-"texture": ExtResource("83_Axe_006")
-}, {
-"duration": 4.0,
-"texture": ExtResource("82_Axe_005")
-}, {
-"duration": 8.0,
-"texture": ExtResource("81_Axe_004")
-}, {
-"duration": 4.0,
-"texture": ExtResource("80_Axe_003")
-}, {
-"duration": 4.0,
-"texture": ExtResource("79_Axe_002")
-}, {
-"duration": 4.0,
-"texture": ExtResource("94_Axe_017")
-}, {
-"duration": 1.0,
-"texture": ExtResource("77_Axe_000")
-}],
-"loop": false,
-"name": &"axe_miss",
-"speed": 60.0
-},
-{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("132_Bow_000")
@@ -1580,11 +756,10 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("132_Bow_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"bow",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("132_Bow_000")
@@ -1691,11 +866,44 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("132_Bow_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"bow_crit",
 "speed": 60.0
-},
-{
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("132_Bow_000")
+}, {
+"duration": 2.0,
+"texture": ExtResource("165_Bow_033")
+}, {
+"duration": 2.0,
+"texture": ExtResource("166_Bow_034")
+}, {
+"duration": 1.0,
+"texture": ExtResource("167_Bow_035")
+}, {
+"duration": 2.0,
+"texture": ExtResource("166_Bow_034")
+}, {
+"duration": 2.0,
+"texture": ExtResource("165_Bow_033")
+}, {
+"duration": 1.0,
+"texture": ExtResource("132_Bow_000")
+}],
+"loop": 0,
+"name": &"bow_dodge",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("132_Bow_000")
+}],
+"loop": 1,
+"name": &"bow_idle",
+"speed": 60.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("132_Bow_000")
@@ -1760,11 +968,78 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("132_Bow_000")
 }],
-"loop": false,
+"loop": 0,
+"name": &"bow_miss",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("132_Bow_000")
+}, {
+"duration": 6.0,
+"texture": ExtResource("133_Bow_001")
+}, {
+"duration": 4.0,
+"texture": ExtResource("134_Bow_002")
+}, {
+"duration": 8.0,
+"texture": ExtResource("135_Bow_003")
+}, {
+"duration": 4.0,
+"texture": ExtResource("136_Bow_004")
+}, {
+"duration": 5.0,
+"texture": ExtResource("137_Bow_005")
+}, {
+"duration": 5.0,
+"texture": ExtResource("138_Bow_006")
+}, {
+"duration": 5.0,
+"texture": ExtResource("139_Bow_007")
+}, {
+"duration": 2.0,
+"texture": ExtResource("140_Bow_008")
+}, {
+"duration": 2.0,
+"texture": ExtResource("141_Bow_009")
+}, {
+"duration": 2.0,
+"texture": ExtResource("142_Bow_010")
+}, {
+"duration": 2.0,
+"texture": ExtResource("143_Bow_011")
+}, {
+"duration": 2.0,
+"texture": ExtResource("144_Bow_012")
+}, {
+"duration": 2.0,
+"texture": ExtResource("145_Bow_013")
+}, {
+"duration": 3.0,
+"texture": ExtResource("146_Bow_014")
+}, {
+"duration": 5.0,
+"texture": ExtResource("147_Bow_015")
+}, {
+"duration": 14.0,
+"texture": ExtResource("148_Bow_016")
+}, {
+"duration": 2.0,
+"texture": ExtResource("149_Bow_017")
+}, {
+"duration": 8.0,
+"texture": ExtResource("150_Bow_018")
+}, {
+"duration": 4.0,
+"texture": ExtResource("151_Bow_019")
+}, {
+"duration": 1.0,
+"texture": ExtResource("132_Bow_000")
+}],
+"loop": 0,
 "name": &"bow_ranged",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("132_Bow_000")
@@ -1871,116 +1146,812 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("132_Bow_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"bow_ranged_crit",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("132_Bow_000")
-}, {
-"duration": 2.0,
-"texture": ExtResource("165_Bow_033")
-}, {
-"duration": 2.0,
-"texture": ExtResource("166_Bow_034")
-}, {
-"duration": 1.0,
-"texture": ExtResource("167_Bow_035")
-}, {
-"duration": 2.0,
-"texture": ExtResource("166_Bow_034")
-}, {
-"duration": 2.0,
-"texture": ExtResource("165_Bow_033")
-}, {
-"duration": 1.0,
-"texture": ExtResource("132_Bow_000")
-}],
-"loop": false,
-"name": &"bow_dodge",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("132_Bow_000")
-}],
-"loop": true,
-"name": &"bow_idle",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("132_Bow_000")
-}, {
-"duration": 6.0,
-"texture": ExtResource("133_Bow_001")
-}, {
-"duration": 4.0,
-"texture": ExtResource("134_Bow_002")
-}, {
-"duration": 8.0,
-"texture": ExtResource("135_Bow_003")
-}, {
-"duration": 4.0,
-"texture": ExtResource("136_Bow_004")
-}, {
-"duration": 5.0,
-"texture": ExtResource("137_Bow_005")
-}, {
-"duration": 5.0,
-"texture": ExtResource("138_Bow_006")
-}, {
-"duration": 5.0,
-"texture": ExtResource("139_Bow_007")
-}, {
-"duration": 2.0,
-"texture": ExtResource("140_Bow_008")
-}, {
-"duration": 2.0,
-"texture": ExtResource("141_Bow_009")
-}, {
-"duration": 2.0,
-"texture": ExtResource("142_Bow_010")
-}, {
-"duration": 2.0,
-"texture": ExtResource("143_Bow_011")
-}, {
-"duration": 2.0,
-"texture": ExtResource("144_Bow_012")
-}, {
-"duration": 2.0,
-"texture": ExtResource("145_Bow_013")
+"texture": ExtResource("42_Lance_000")
 }, {
 "duration": 3.0,
-"texture": ExtResource("146_Bow_014")
+"texture": ExtResource("43_Lance_001")
 }, {
 "duration": 5.0,
-"texture": ExtResource("147_Bow_015")
-}, {
-"duration": 14.0,
-"texture": ExtResource("148_Bow_016")
-}, {
-"duration": 2.0,
-"texture": ExtResource("149_Bow_017")
+"texture": ExtResource("44_Lance_002")
 }, {
 "duration": 8.0,
-"texture": ExtResource("150_Bow_018")
+"texture": ExtResource("45_Lance_003")
+}, {
+"duration": 3.0,
+"texture": ExtResource("46_Lance_004")
+}, {
+"duration": 2.0,
+"texture": ExtResource("47_Lance_005")
+}, {
+"duration": 5.0,
+"texture": ExtResource("48_Lance_006")
+}, {
+"duration": 5.0,
+"texture": ExtResource("49_Lance_007")
 }, {
 "duration": 4.0,
-"texture": ExtResource("151_Bow_019")
+"texture": ExtResource("50_Lance_008")
+}, {
+"duration": 4.0,
+"texture": ExtResource("51_Lance_009")
+}, {
+"duration": 4.0,
+"texture": ExtResource("52_Lance_010")
+}, {
+"duration": 6.0,
+"texture": ExtResource("53_Lance_011")
+}, {
+"duration": 5.0,
+"texture": ExtResource("54_Lance_012")
+}, {
+"duration": 3.0,
+"texture": ExtResource("55_Lance_013")
+}, {
+"duration": 18.0,
+"texture": ExtResource("56_Lance_014")
+}, {
+"duration": 2.0,
+"texture": ExtResource("57_Lance_015")
+}, {
+"duration": 2.0,
+"texture": ExtResource("58_Lance_016")
 }, {
 "duration": 1.0,
-"texture": ExtResource("132_Bow_000")
+"texture": ExtResource("59_Lance_017")
+}, {
+"duration": 3.0,
+"texture": ExtResource("58_Lance_016")
+}, {
+"duration": 6.0,
+"texture": ExtResource("56_Lance_014")
+}, {
+"duration": 8.0,
+"texture": ExtResource("55_Lance_013")
+}, {
+"duration": 7.0,
+"texture": ExtResource("54_Lance_012")
+}, {
+"duration": 6.0,
+"texture": ExtResource("53_Lance_011")
+}, {
+"duration": 4.0,
+"texture": ExtResource("52_Lance_010")
+}, {
+"duration": 4.0,
+"texture": ExtResource("51_Lance_009")
+}, {
+"duration": 4.0,
+"texture": ExtResource("50_Lance_008")
+}, {
+"duration": 3.0,
+"texture": ExtResource("46_Lance_004")
+}, {
+"duration": 3.0,
+"texture": ExtResource("43_Lance_001")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_Lance_000")
 }],
-"loop": false,
-"name": &"bow_miss",
+"loop": 0,
+"name": &"lance",
 "speed": 60.0
-},
-{
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("42_Lance_000")
+}, {
+"duration": 4.0,
+"texture": ExtResource("60_Lance_018")
+}, {
+"duration": 4.0,
+"texture": ExtResource("61_Lance_019")
+}, {
+"duration": 4.0,
+"texture": ExtResource("60_Lance_018")
+}, {
+"duration": 4.0,
+"texture": ExtResource("61_Lance_019")
+}, {
+"duration": 4.0,
+"texture": ExtResource("60_Lance_018")
+}, {
+"duration": 4.0,
+"texture": ExtResource("61_Lance_019")
+}, {
+"duration": 4.0,
+"texture": ExtResource("60_Lance_018")
+}, {
+"duration": 4.0,
+"texture": ExtResource("61_Lance_019")
+}, {
+"duration": 4.0,
+"texture": ExtResource("60_Lance_018")
+}, {
+"duration": 4.0,
+"texture": ExtResource("61_Lance_019")
+}, {
+"duration": 4.0,
+"texture": ExtResource("60_Lance_018")
+}, {
+"duration": 5.0,
+"texture": ExtResource("62_Lance_020")
+}, {
+"duration": 6.0,
+"texture": ExtResource("48_Lance_006")
+}, {
+"duration": 20.0,
+"texture": ExtResource("49_Lance_007")
+}, {
+"duration": 6.0,
+"texture": ExtResource("50_Lance_008")
+}, {
+"duration": 6.0,
+"texture": ExtResource("51_Lance_009")
+}, {
+"duration": 6.0,
+"texture": ExtResource("52_Lance_010")
+}, {
+"duration": 8.0,
+"texture": ExtResource("53_Lance_011")
+}, {
+"duration": 6.0,
+"texture": ExtResource("54_Lance_012")
+}, {
+"duration": 4.0,
+"texture": ExtResource("55_Lance_013")
+}, {
+"duration": 16.0,
+"texture": ExtResource("56_Lance_014")
+}, {
+"duration": 2.0,
+"texture": ExtResource("57_Lance_015")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_Lance_016")
+}, {
+"duration": 3.0,
+"texture": ExtResource("59_Lance_017")
+}, {
+"duration": 3.0,
+"texture": ExtResource("58_Lance_016")
+}, {
+"duration": 6.0,
+"texture": ExtResource("56_Lance_014")
+}, {
+"duration": 8.0,
+"texture": ExtResource("55_Lance_013")
+}, {
+"duration": 7.0,
+"texture": ExtResource("54_Lance_012")
+}, {
+"duration": 6.0,
+"texture": ExtResource("53_Lance_011")
+}, {
+"duration": 4.0,
+"texture": ExtResource("52_Lance_010")
+}, {
+"duration": 4.0,
+"texture": ExtResource("51_Lance_009")
+}, {
+"duration": 4.0,
+"texture": ExtResource("50_Lance_008")
+}, {
+"duration": 3.0,
+"texture": ExtResource("46_Lance_004")
+}, {
+"duration": 3.0,
+"texture": ExtResource("43_Lance_001")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_Lance_000")
+}],
+"loop": 0,
+"name": &"lance_crit",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("42_Lance_000")
+}, {
+"duration": 2.0,
+"texture": ExtResource("72_Lance_030")
+}, {
+"duration": 2.0,
+"texture": ExtResource("73_Lance_031")
+}, {
+"duration": 1.0,
+"texture": ExtResource("74_Lance_032")
+}, {
+"duration": 2.0,
+"texture": ExtResource("73_Lance_031")
+}, {
+"duration": 2.0,
+"texture": ExtResource("72_Lance_030")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_Lance_000")
+}],
+"loop": 0,
+"name": &"lance_dodge",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("42_Lance_000")
+}],
+"loop": 1,
+"name": &"lance_idle",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("42_Lance_000")
+}, {
+"duration": 3.0,
+"texture": ExtResource("43_Lance_001")
+}, {
+"duration": 5.0,
+"texture": ExtResource("44_Lance_002")
+}, {
+"duration": 8.0,
+"texture": ExtResource("45_Lance_003")
+}, {
+"duration": 3.0,
+"texture": ExtResource("46_Lance_004")
+}, {
+"duration": 2.0,
+"texture": ExtResource("47_Lance_005")
+}, {
+"duration": 5.0,
+"texture": ExtResource("48_Lance_006")
+}, {
+"duration": 5.0,
+"texture": ExtResource("49_Lance_007")
+}, {
+"duration": 4.0,
+"texture": ExtResource("50_Lance_008")
+}, {
+"duration": 4.0,
+"texture": ExtResource("51_Lance_009")
+}, {
+"duration": 4.0,
+"texture": ExtResource("52_Lance_010")
+}, {
+"duration": 6.0,
+"texture": ExtResource("53_Lance_011")
+}, {
+"duration": 5.0,
+"texture": ExtResource("54_Lance_012")
+}, {
+"duration": 3.0,
+"texture": ExtResource("55_Lance_013")
+}, {
+"duration": 18.0,
+"texture": ExtResource("56_Lance_014")
+}, {
+"duration": 2.0,
+"texture": ExtResource("56_Lance_014")
+}, {
+"duration": 2.0,
+"texture": ExtResource("75_Lance_033")
+}, {
+"duration": 1.0,
+"texture": ExtResource("76_Lance_034")
+}, {
+"duration": 3.0,
+"texture": ExtResource("75_Lance_033")
+}, {
+"duration": 6.0,
+"texture": ExtResource("56_Lance_014")
+}, {
+"duration": 8.0,
+"texture": ExtResource("55_Lance_013")
+}, {
+"duration": 7.0,
+"texture": ExtResource("54_Lance_012")
+}, {
+"duration": 6.0,
+"texture": ExtResource("53_Lance_011")
+}, {
+"duration": 4.0,
+"texture": ExtResource("52_Lance_010")
+}, {
+"duration": 4.0,
+"texture": ExtResource("51_Lance_009")
+}, {
+"duration": 4.0,
+"texture": ExtResource("50_Lance_008")
+}, {
+"duration": 3.0,
+"texture": ExtResource("46_Lance_004")
+}, {
+"duration": 3.0,
+"texture": ExtResource("43_Lance_001")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_Lance_000")
+}],
+"loop": 0,
+"name": &"lance_miss",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("42_Lance_000")
+}, {
+"duration": 2.0,
+"texture": ExtResource("63_Lance_021")
+}, {
+"duration": 3.0,
+"texture": ExtResource("64_Lance_022")
+}, {
+"duration": 12.0,
+"texture": ExtResource("65_Lance_023")
+}, {
+"duration": 2.0,
+"texture": ExtResource("66_Lance_024")
+}, {
+"duration": 1.0,
+"texture": ExtResource("67_Lance_025")
+}, {
+"duration": 4.0,
+"texture": ExtResource("51_Lance_009")
+}, {
+"duration": 4.0,
+"texture": ExtResource("50_Lance_008")
+}, {
+"duration": 4.0,
+"texture": ExtResource("46_Lance_004")
+}, {
+"duration": 5.0,
+"texture": ExtResource("43_Lance_001")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_Lance_000")
+}],
+"loop": 0,
+"name": &"lance_ranged",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("42_Lance_000")
+}, {
+"duration": 2.0,
+"texture": ExtResource("63_Lance_021")
+}, {
+"duration": 3.0,
+"texture": ExtResource("64_Lance_022")
+}, {
+"duration": 2.0,
+"texture": ExtResource("68_Lance_026")
+}, {
+"duration": 2.0,
+"texture": ExtResource("69_Lance_027")
+}, {
+"duration": 2.0,
+"texture": ExtResource("70_Lance_028")
+}, {
+"duration": 2.0,
+"texture": ExtResource("71_Lance_029")
+}, {
+"duration": 12.0,
+"texture": ExtResource("64_Lance_022")
+}, {
+"duration": 3.0,
+"texture": ExtResource("65_Lance_023")
+}, {
+"duration": 2.0,
+"texture": ExtResource("66_Lance_024")
+}, {
+"duration": 1.0,
+"texture": ExtResource("67_Lance_025")
+}, {
+"duration": 4.0,
+"texture": ExtResource("51_Lance_009")
+}, {
+"duration": 4.0,
+"texture": ExtResource("50_Lance_008")
+}, {
+"duration": 4.0,
+"texture": ExtResource("46_Lance_004")
+}, {
+"duration": 5.0,
+"texture": ExtResource("43_Lance_001")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_Lance_000")
+}],
+"loop": 0,
+"name": &"lance_ranged_crit",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_Sword_000")
+}, {
+"duration": 2.0,
+"texture": ExtResource("2_Sword_001")
+}, {
+"duration": 4.0,
+"texture": ExtResource("3_Sword_002")
+}, {
+"duration": 4.0,
+"texture": ExtResource("4_Sword_003")
+}, {
+"duration": 8.0,
+"texture": ExtResource("5_Sword_004")
+}, {
+"duration": 4.0,
+"texture": ExtResource("6_Sword_005")
+}, {
+"duration": 4.0,
+"texture": ExtResource("7_Sword_006")
+}, {
+"duration": 4.0,
+"texture": ExtResource("8_Sword_007")
+}, {
+"duration": 8.0,
+"texture": ExtResource("9_Sword_008")
+}, {
+"duration": 4.0,
+"texture": ExtResource("10_Sword_009")
+}, {
+"duration": 4.0,
+"texture": ExtResource("11_Sword_010")
+}, {
+"duration": 8.0,
+"texture": ExtResource("12_Sword_011")
+}, {
+"duration": 4.0,
+"texture": ExtResource("13_Sword_012")
+}, {
+"duration": 16.0,
+"texture": ExtResource("14_Sword_013")
+}, {
+"duration": 2.0,
+"texture": ExtResource("15_Sword_014")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_Sword_015")
+}, {
+"duration": 4.0,
+"texture": ExtResource("17_Sword_016")
+}, {
+"duration": 4.0,
+"texture": ExtResource("18_Sword_017")
+}, {
+"duration": 4.0,
+"texture": ExtResource("19_Sword_018")
+}, {
+"duration": 8.0,
+"texture": ExtResource("20_Sword_019")
+}, {
+"duration": 4.0,
+"texture": ExtResource("21_Sword_020")
+}, {
+"duration": 4.0,
+"texture": ExtResource("22_Sword_021")
+}, {
+"duration": 4.0,
+"texture": ExtResource("23_Sword_022")
+}, {
+"duration": 5.0,
+"texture": ExtResource("24_Sword_023")
+}, {
+"duration": 3.0,
+"texture": ExtResource("24_Sword_023")
+}, {
+"duration": 3.0,
+"texture": ExtResource("25_Sword_024")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_Sword_000")
+}],
+"loop": 0,
+"name": &"sword",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_Sword_000")
+}, {
+"duration": 4.0,
+"texture": ExtResource("25_Sword_024")
+}, {
+"duration": 12.0,
+"texture": ExtResource("24_Sword_023")
+}, {
+"duration": 4.0,
+"texture": ExtResource("26_Sword_025")
+}, {
+"duration": 12.0,
+"texture": ExtResource("24_Sword_023")
+}, {
+"duration": 4.0,
+"texture": ExtResource("26_Sword_025")
+}, {
+"duration": 12.0,
+"texture": ExtResource("24_Sword_023")
+}, {
+"duration": 4.0,
+"texture": ExtResource("26_Sword_025")
+}, {
+"duration": 18.0,
+"texture": ExtResource("24_Sword_023")
+}, {
+"duration": 4.0,
+"texture": ExtResource("23_Sword_022")
+}, {
+"duration": 4.0,
+"texture": ExtResource("22_Sword_021")
+}, {
+"duration": 4.0,
+"texture": ExtResource("21_Sword_020")
+}, {
+"duration": 8.0,
+"texture": ExtResource("20_Sword_019")
+}, {
+"duration": 4.0,
+"texture": ExtResource("19_Sword_018")
+}, {
+"duration": 4.0,
+"texture": ExtResource("18_Sword_017")
+}, {
+"duration": 12.0,
+"texture": ExtResource("27_Sword_026")
+}, {
+"duration": 3.0,
+"texture": ExtResource("28_Sword_027")
+}, {
+"duration": 2.0,
+"texture": ExtResource("29_Sword_028")
+}, {
+"duration": 8.0,
+"texture": ExtResource("30_Sword_029")
+}, {
+"duration": 2.0,
+"texture": ExtResource("31_Sword_030")
+}, {
+"duration": 8.0,
+"texture": ExtResource("32_Sword_031")
+}, {
+"duration": 2.0,
+"texture": ExtResource("33_Sword_032")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_Sword_015")
+}, {
+"duration": 4.0,
+"texture": ExtResource("17_Sword_016")
+}, {
+"duration": 4.0,
+"texture": ExtResource("18_Sword_017")
+}, {
+"duration": 4.0,
+"texture": ExtResource("19_Sword_018")
+}, {
+"duration": 8.0,
+"texture": ExtResource("20_Sword_019")
+}, {
+"duration": 4.0,
+"texture": ExtResource("21_Sword_020")
+}, {
+"duration": 4.0,
+"texture": ExtResource("22_Sword_021")
+}, {
+"duration": 4.0,
+"texture": ExtResource("23_Sword_022")
+}, {
+"duration": 5.0,
+"texture": ExtResource("24_Sword_023")
+}, {
+"duration": 3.0,
+"texture": ExtResource("24_Sword_023")
+}, {
+"duration": 3.0,
+"texture": ExtResource("25_Sword_024")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_Sword_000")
+}],
+"loop": 0,
+"name": &"sword_crit",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_Sword_000")
+}, {
+"duration": 2.0,
+"texture": ExtResource("38_Sword_037")
+}, {
+"duration": 2.0,
+"texture": ExtResource("39_Sword_038")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_Sword_039")
+}, {
+"duration": 2.0,
+"texture": ExtResource("39_Sword_038")
+}, {
+"duration": 2.0,
+"texture": ExtResource("38_Sword_037")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_Sword_000")
+}],
+"loop": 0,
+"name": &"sword_dodge",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_Sword_000")
+}],
+"loop": 1,
+"name": &"sword_idle",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_Sword_000")
+}, {
+"duration": 2.0,
+"texture": ExtResource("2_Sword_001")
+}, {
+"duration": 4.0,
+"texture": ExtResource("3_Sword_002")
+}, {
+"duration": 4.0,
+"texture": ExtResource("4_Sword_003")
+}, {
+"duration": 8.0,
+"texture": ExtResource("5_Sword_004")
+}, {
+"duration": 4.0,
+"texture": ExtResource("6_Sword_005")
+}, {
+"duration": 4.0,
+"texture": ExtResource("7_Sword_006")
+}, {
+"duration": 4.0,
+"texture": ExtResource("8_Sword_007")
+}, {
+"duration": 8.0,
+"texture": ExtResource("9_Sword_008")
+}, {
+"duration": 4.0,
+"texture": ExtResource("10_Sword_009")
+}, {
+"duration": 4.0,
+"texture": ExtResource("11_Sword_010")
+}, {
+"duration": 8.0,
+"texture": ExtResource("12_Sword_011")
+}, {
+"duration": 4.0,
+"texture": ExtResource("13_Sword_012")
+}, {
+"duration": 16.0,
+"texture": ExtResource("14_Sword_013")
+}, {
+"duration": 2.0,
+"texture": ExtResource("41_Sword_040")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_Sword_015")
+}, {
+"duration": 4.0,
+"texture": ExtResource("17_Sword_016")
+}, {
+"duration": 4.0,
+"texture": ExtResource("18_Sword_017")
+}, {
+"duration": 4.0,
+"texture": ExtResource("19_Sword_018")
+}, {
+"duration": 8.0,
+"texture": ExtResource("20_Sword_019")
+}, {
+"duration": 4.0,
+"texture": ExtResource("21_Sword_020")
+}, {
+"duration": 4.0,
+"texture": ExtResource("22_Sword_021")
+}, {
+"duration": 4.0,
+"texture": ExtResource("23_Sword_022")
+}, {
+"duration": 5.0,
+"texture": ExtResource("24_Sword_023")
+}, {
+"duration": 3.0,
+"texture": ExtResource("24_Sword_023")
+}, {
+"duration": 3.0,
+"texture": ExtResource("25_Sword_024")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_Sword_000")
+}],
+"loop": 0,
+"name": &"sword_miss",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_Sword_000")
+}, {
+"duration": 2.0,
+"texture": ExtResource("34_Sword_033")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_Sword_034")
+}, {
+"duration": 2.0,
+"texture": ExtResource("34_Sword_033")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_Sword_000")
+}],
+"loop": 0,
+"name": &"sword_ranged",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_Sword_000")
+}, {
+"duration": 2.0,
+"texture": ExtResource("34_Sword_033")
+}, {
+"duration": 2.0,
+"texture": ExtResource("35_Sword_034")
+}, {
+"duration": 2.0,
+"texture": ExtResource("36_Sword_035")
+}, {
+"duration": 2.0,
+"texture": ExtResource("37_Sword_036")
+}, {
+"duration": 2.0,
+"texture": ExtResource("36_Sword_035")
+}, {
+"duration": 2.0,
+"texture": ExtResource("37_Sword_036")
+}, {
+"duration": 2.0,
+"texture": ExtResource("36_Sword_035")
+}, {
+"duration": 2.0,
+"texture": ExtResource("37_Sword_036")
+}, {
+"duration": 2.0,
+"texture": ExtResource("36_Sword_035")
+}, {
+"duration": 2.0,
+"texture": ExtResource("37_Sword_036")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_Sword_034")
+}, {
+"duration": 2.0,
+"texture": ExtResource("34_Sword_033")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_Sword_000")
+}],
+"loop": 0,
+"name": &"sword_ranged_crit",
+"speed": 60.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("168_Unarmed_000")
@@ -2003,20 +1974,43 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("168_Unarmed_000")
 }],
-"loop": false,
+"loop": 0,
 "name": &"unarmed_dodge",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("168_Unarmed_000")
 }],
-"loop": true,
+"loop": 1,
 "name": &"unarmed_idle",
 "speed": 60.0
-}
-]
+}]
 metadata/battle_animation_version = 1
-metadata/battle_animation_aliases = {"axe_critical": "axe_crit", "axe_stand": "axe_idle", "axe_dodge_ranged": "axe_dodge", "bow_critical": "bow_crit", "bow_stand": "bow_idle", "bow_dodge_ranged": "bow_dodge", "lance_critical": "lance_crit", "lance_stand": "lance_idle", "lance_dodge_ranged": "lance_dodge", "unarmed_stand": "unarmed_idle", "unarmed_dodge_ranged": "unarmed_dodge", "sword_critical": "sword_crit", "sword_stand": "sword_idle", "sword_dodge_ranged": "sword_dodge"}
-metadata/battle_animation_impacts = {"sword": 1.2833333333333334, "sword_crit": 2.2666666666666666, "sword_miss": 1.25, "lance": 1.3, "lance_crit": 2.1666666666666665, "lance_miss": 1.2666666666666666, "axe": 1.2666666666666666, "axe_crit": 2.4, "axe_miss": 1.25}
+metadata/battle_animation_aliases = {
+"axe_critical": "axe_crit",
+"axe_dodge_ranged": "axe_dodge",
+"axe_stand": "axe_idle",
+"bow_critical": "bow_crit",
+"bow_dodge_ranged": "bow_dodge",
+"bow_stand": "bow_idle",
+"lance_critical": "lance_crit",
+"lance_dodge_ranged": "lance_dodge",
+"lance_stand": "lance_idle",
+"sword_critical": "sword_crit",
+"sword_dodge_ranged": "sword_dodge",
+"sword_stand": "sword_idle",
+"unarmed_dodge_ranged": "unarmed_dodge",
+"unarmed_stand": "unarmed_idle"
+}
+metadata/battle_animation_impacts = {
+"axe": 1.2666666666666666,
+"axe_crit": 2.4,
+"axe_miss": 1.25,
+"lance": 1.3,
+"lance_crit": 2.1666666666666665,
+"lance_miss": 1.2666666666666666,
+"sword": 1.2833333333333334,
+"sword_crit": 2.2666666666666666,
+"sword_miss": 1.25
+}

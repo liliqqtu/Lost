@@ -18,7 +18,7 @@ func enter_phase(was_attack := true) -> void:
 	print("%s 进入再移动阶段，剩余力 %d" % [bm.selected_unit.unit_name, bm.selected_unit.canto_remaining])
 
 
-##CANTO_MOVING 状态输入：yes 移动到目标格，no 原地结束再移动
+##CANTO_MOVING 状态输入：yes 移动到目标格，no 原地结束再移动，R 查看光标下单位信息
 func handle_input(event: InputEvent) -> void:
 	if _moving:
 		return
@@ -26,6 +26,8 @@ func handle_input(event: InputEvent) -> void:
 		_start_canto_move(bm.cursor.cell)
 	elif event.is_action_pressed("no"):
 		_finish_canto(bm.selected_unit.cell)
+	elif event.is_action_pressed("R"):
+		bm.open_unit_info_at_cursor(BattleManager.State.CANTO_MOVING)
 
 
 ## 执行再移动，动画和伏兵提示期间拒绝重复输入。

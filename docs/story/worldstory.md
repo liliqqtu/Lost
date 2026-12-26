@@ -1,9 +1,9 @@
-# Godot 4.7 · 仿 GBA《火焰纹章：存在与虚无（Lost）》剧情总纲（重构版）
+# Lost《存在与虚无》剧情总纲（重构版）
 
-> 目录约定：
-> - `docs/story/level/` 存放各章具体事件、对白与地图流程（第 4 章起及外传待按本总纲逐章重写）
-> - `docs/story/character/` 存放人物角色卡与演出指引
-> - 本版总纲保留 **序章～第 3 章** 原有主线事件，将后续剧情精简重组为 **19 章主线 + 3 章可选外传（支线）**，以「忒的仿徨与求索」「伊萨尔的去与归」「三铃因果与魔王交易」为主轴。
+这份总纲确定新版故事的因果、人物动机和分支后果。保留序章至第三章的主干，后续重组为 19 章主线和 3 章可选外传。主轴是忒的仿徨与求索、伊萨尔的去与归，以及三铃与魔王的交易。
+
+- 创作时查[人物卡](character/)和[分章剧本](level/)。可调整措辞、场面调度、留白和分镜。改动人物抉择时，沿后续章节检查代价与回响。
+- 接入时先查[对白迁移](#对白迁移)。运行中的战役沿用序章至第 24 章的编号。新版文稿已经写到终局，场景、存档、事件与对白尚未一起切换。请用章名和版本识别章节。
 
 ---
 
@@ -47,7 +47,7 @@
 
 ### 3. 圣物与「断弦」的分阶段规则
 - **圣枪「守隘」**（杉岭灰桦家所守）与**圣剑「明界」**（瑟兰王室所守）为古战流传 S 级兵器，对魔物具特效。
-- **遗弓「断弦」**（[weapon_snapped_string_bow.tres](file:///e:/Dream/Lost/data/items/weapon_snapped_string_bow.tres)）：不再是贵族宗室库房里的借条军械，而是前代无名弓手留在北院废墟的**未上弦残弓**。
+- **遗弓「断弦」**（[weapon_snapped_string_bow.tres](../../data/items/weapon_snapped_string_bow.tres)）：不再是贵族宗室库房里的借条军械，而是前代无名弓手留在北院废墟的**未上弦残弓**。
   - **阶段一（第 11 章取得）**：取得时连同**配好备用的专用弦与整备具**作为**未上弦剧情遗器（`snapped_bow_unstrung`）**存放（解释为何伊芙未提前持神弓平推，也避免破坏第 11 章难度）。
   - **阶段二（第 12 章转职同步启用）**：转职抉择事务中正式扣弦启用并写入 `snapped_bow_repaired = true`（A 线由忒亲自扣弦；B 线由伊芙替其绑好挂回鞍侧），两条路线均将忒的弓熟练度提升至 **S（上限 5，实际经验 251）**，确保无需刷熟练度即可持有（同时须同步修正完整版物品描述，移除“无弦”字样）。
     - **求索线（游侠）**：叠加 `求索` 射程成为 `2-4` 格。
@@ -62,8 +62,8 @@
 
 | 角色 | 角色定位与性格精修 | 机制与核心弧光 |
 | :--- | :--- | :--- |
-| **忒（Te）** | 迷茫的游牧青年；**执行明确任务时果断可靠，但一旦必须自己拍板全局方向与取舍便会退缩**。 | 初始 `rank_bow = 4`（上限 A）、`weapon_xp[3] = 31`（实际 D）。个人技 **仿徨**（[lost.tres](file:///e:/Dream/Lost/data/skills/lost.tres)，全武器射程 `-1`），弓成 `1-1` 近身战。第 12 章**战中转职**分化。 |
-| **伊萨尔（Isar）** | 暗之贤者，养父兼旧师。 | 职业技 **公在**（[mitsein.tres](file:///e:/Dream/Lost/data/skills/mitsein.tres)，2 格友军双防 `+2`）。第 8 章交接队伍后赴瑟兰求援；第 14 章**无外援军归来，但冒险带回三铃旧架封阵图与王室运铃情报**。 |
+| **忒（Te）** | 迷茫的游牧青年；**执行明确任务时果断可靠，但一旦必须自己拍板全局方向与取舍便会退缩**。 | 初始 `rank_bow = 4`（上限 A）、`weapon_xp[3] = 31`（实际 D）。个人技 **仿徨**（[lost.tres](../../data/skills/lost.tres)，全武器射程 `-1`），弓成 `1-1` 近身战。第 12 章**战中转职**分化。 |
+| **伊萨尔（Isar）** | 暗之贤者，养父兼旧师。 | 职业技 **公在**（[mitsein.tres](../../data/skills/mitsein.tres)，2 格友军双防 `+2`）。第 8 章交接队伍后赴瑟兰求援；第 14 章**无外援军归来，但冒险带回三铃旧架封阵图与王室运铃情报**。 |
 | **艾莲（Elaine）** | 花亭孤儿、青梅竹马；**主线地位次于忒与伊萨尔，但在第 14 章渡口展现独立决断**。 | **舞者**。主线不沦为只会等待的符号，在渡口安置伤员与急切撤离之间与忒产生真实意见碰撞；**爱情线完整放入 `te_elaine` 支援（C/B/A）并受剧情阶段锁控制**。 |
 | **赛琳（Celine）** | **新增角色** · 弃爵流浪的旧贵族女剑圣。 | 上位**剑圣**，携 **必杀剑** 与 **勇者剑**。外传 B 于孤山隘口替南撤牧民断后，最后一批平民通过后随我方撤退；对忒提出直接质问而非居高临下说教。 |
 | **魔王** | 封于回声台深处的古灾与虚无诱惑者。 | 不只空喊死亡口号，而是在第 18～19 章抛出现场可验证的**“局部停潮换取放弃他人”**交易，精准考验忒在第 12 章所选之路是否真正站得住。 |
@@ -140,7 +140,7 @@
 - **人物表现精准化**：忒日常放哨与跟进任务并不怯场，但一旦独自落入不知底细的埋伏，便本能缩到肉眼能彻底看清的近距离才敢放箭。
 
 #### 第一章《向崖底纵越之人》（原 `level_1`）
-- **流程扩充**：断风隘口商队雇有小型护卫队（3 名绿军护卫士兵与洗心革面的前山贼队长 **加尔**），雷恩跳崖摔伤腿后与薇拉一同出现，忒或雷恩可说得加尔永久入队（加尔曾被奥伦一剑打服，将在第 2～3 章引出对奥伦的伏笔与告别）。击退布雷特一伙后护送商车脱困。
+- **流程扩充**：断风隘口商队雇有小型护卫队（4 名护卫士兵与洗心革面的前山贼队长 **加尔**，其中 2 名士兵在[开场](level/level_1.md#地图与事件)牺牲），雷恩跳崖摔伤腿后与薇拉一同出现，忒或雷恩可说得加尔永久入队（加尔曾被奥伦一剑打服，将在第 2～3 章引出对奥伦的伏笔与告别）。击退布雷特一伙后护送商车脱困。
 
 #### 第二章《风缘花亭》（原 `level_2`）
 - **流程保留**：回到伊萨尔收养忒与艾莲的风缘花亭。克洛伊从守备岗赶来，经艾莲说得加入；守住病房撑到城防赶到。贼人盗走藏在旧祭器箱中拆去铃舌的第一枚召魔铃。伊萨尔记挂旧友奥伦安危，众人带水壶连夜奔赴南山废神殿。
@@ -249,30 +249,64 @@
 
 ---
 
-## 六、文件迁移对照表与代码接口待办（Gate）
+## 六、从新版剧本到可玩战役
 
-1. **当前已完成同步的重构文档**：
-   - 总纲：[worldstory.md](file:///e:/Dream/Lost/docs/story/worldstory.md)
-   - 分章大纲与对白脚本（已重构 19 主章 + 3 外传）：`docs/story/level/level_0.md` ~ `level_3.md`（保留前传）、`level_4.md` ~ `level_19.md`（新版主线）以及 `level_6x.md`（外传 A）、`level_9x.md`（外传 B）、`level_14x.md`（外传 C）。
-   - 核心与同步修订角色卡：[te.md](file:///e:/Dream/Lost/docs/story/character/te.md)、[isar.md](file:///e:/Dream/Lost/docs/story/character/isar.md)、[elaine.md](file:///e:/Dream/Lost/docs/story/character/elaine.md)、[garr.md](file:///e:/Dream/Lost/docs/story/character/garr.md)、[celine.md](file:///e:/Dream/Lost/docs/story/character/celine.md)、[demon_king.md](file:///e:/Dream/Lost/docs/story/character/demon_king.md)、[eve.md](file:///e:/Dream/Lost/docs/story/character/eve.md)、[herpo.md](file:///e:/Dream/Lost/docs/story/character/herpo.md)、[gray_marquis.md](file:///e:/Dream/Lost/docs/story/character/gray_marquis.md)、[liting.md](file:///e:/Dream/Lost/docs/story/character/liting.md)、[miko.md](file:///e:/Dream/Lost/docs/story/character/miko.md)、[shuoen.md](file:///e:/Dream/Lost/docs/story/character/shuoen.md)、[vidor.md](file:///e:/Dream/Lost/docs/story/character/vidor.md)、[haine.md](file:///e:/Dream/Lost/docs/story/character/haine.md)、[yarui.md](file:///e:/Dream/Lost/docs/story/character/yarui.md)、[shuluo.md](file:///e:/Dream/Lost/docs/story/character/shuluo.md)、[daning.md](file:///e:/Dream/Lost/docs/story/character/daning.md)。
-2. **新旧章号、运行场景与对白资源三重映射（禁止直接覆盖旧资源）**：
-   - `build_story_dialogue.py` 当前仍按数字文件名写入 `data/story/level_N.tres` 且跳过 `*x.md`。**迁槽前严禁用新版 `level_15..19.md` 覆盖原 `data/story/level_15..19.tres`**，须先隔离新版导出路径或完成下表场景槽位与 `story_chapter.gd` 全量重映射后再统一切换。
+### 对白迁移
+
+[当前战役目录](../../scripts/campaign_snapshot.gd)决定存档对应的场景。[章节对白](../../scripts/chapter_dialogue.gd)按运行章号加载 `data/story/level_N.tres`，按段落名取词。标题 `## 场次` 与 `### 分支` 组成键 `场次/分支`，找不到时会跳过该段。改标题也会影响游戏。
+
+[生成脚本](../../tools/scripts/build_story_dialogue.py)只按数字文件名写入同号资源，忽略带 `x` 的外传。**迁移期间禁止直接全量写回。** 即使章名相同，也要核对对白键。第六章开场仍取「军牌与调令」「核对箱子」「交接提前」，[新版第六章](level/level_6.md)只保留了其中最后一个键。
+
+1. 创作时直接改文稿。接入前核对下表、[开场与收尾](../../scene/level/story_chapter_catalog.gd)、本章脚本、事件和角色分支。序章和第一章另有独立脚本。
+2. 在项目根目录用以下 PowerShell 命令只读比较，输出每个变动章的旧键缺失列表。空列表只说明旧键都在，仍需核对内容和章节归属。
+
+```powershell
+$OutputEncoding = [Text.UTF8Encoding]::new($false)
+@'
+import json, runpy
+from pathlib import Path
+
+# 只调用解析函数，不执行写入资源的 main()。
+bake = runpy.run_path("tools/scripts/build_story_dialogue.py")["bake"]
+for source in sorted(Path("docs/story/level").glob("level_*.md")):
+    target = Path("data/story") / (source.stem + ".tres")
+    if not source.stem.removeprefix("level_").isdigit() or not target.exists():
+        print(source.stem, "未映射")
+        continue
+    old = json.loads(target.read_text(encoding="utf-8-sig").split("sections = ", 1)[1])
+    new = bake(source.read_text(encoding="utf-8-sig"))
+    if old != new:
+        print(source.stem, "内容有变化，缺失旧键", sorted(old.keys() - new.keys()))
+'@ | python -X utf8 -B -
+```
+
+3. 只有同号场景、调用键和文稿已对齐时，才用 `python tools/scripts/build_story_dialogue.py --chapter N` 更新该章，检查资源差异并验证相关分支。异号、外传或旧键仍被引用的章节须先隔离输出或完成映射迁移，不能靠改文件名覆盖旧章。
+4. 涉及章序变更时，同时核对选档标题、场景入口、跨章继承与旧存档。用[章节测试](../../tests/README.md)及实际演出确认对白出现、可跳过、战后可继续。
+
+### 新旧章节对照
+
+下表列的是重构目标与可复用的旧场景。生成脚本目前不会自动应用这张表。
 
 | 新版文稿 | 新章名 | 当前对应原场景 / 规则模块 | 过渡资源与遗留文稿处置 |
 | --- | --- | --- | --- |
-| `level_0` ~ `level_6` | 序章 ~ 第六章 | 原 `level_0` ~ `level_6` | 槽位一致，可直接烘焙 |
+| `level_0` ~ `level_6` | 序章 ~ 第六章 | 原 `level_0` ~ `level_6` | 章号一致。第 5、6 章已发现段落改名或删除，核对调用后再单章生成 |
 | `level_6x` | 外传 A《水线与退信》 | 改造原 `level_7`（盐闸） | 扩展 `build_story_dialogue.py` 支持 `x` 后缀输出 |
 | `level_7` / `level_8` | 第七章 / 第八章 | 原 `level_8` / `level_9` | 迁移阶段指向旧 `8/9` 槽位；第 8 章末伊萨尔离队 |
-| `level_9` / `level_9x` | 第九章 / 外传 B《孤山不退》 | 原 `level_12` / 新建 `level_9x` | 收编白桥；外传 B 塞琳登场；压缩旧 `level_10`~`11` |
+| `level_9` / `level_9x` | 第九章 / 外传 B《孤山不退》 | 原 `level_12` / 新建 `level_9x` | 收编白桥；外传 B 赛琳登场；压缩旧 `level_10`~`11` |
 | `level_10` ~ `level_12` | 第十章 ~ 第十二章 | 原 `level_13` / `level_15` / `level_16` | D2~D4 无师线；第 12 章战中双线转职 |
 | `level_13` / `level_14` | 第十三章 / 第十四章 | 原 `level_17` / `level_18`（`frostmarch_chapter_rules.gd`） | 迁移阶段接入原 `17/18` 对白槽位 |
 | `level_14x` | 外传 C《北境孤旗》 | 改造原 `level_19`（`grain_road_rules.gd` 整合旧 `14`） | 写入 `northern_banner_cleared`，决定「守隘」归属 |
 | `level_15` / `level_16` | 第十五章 / 第十六章 | 原 `level_20`（`grain_road_rules.gd` + `quarry_relics.gd`） / 原 `level_21`（`grain_road_rules.gd`） | **旧 `level_20.md`~`21.md` 暂留盘面兼容当前旧 `scene 20..21` 槽位**，迁槽后下线 |
 | `level_17` ~ `level_19` | 第十七章 ~ 第十九章 | 原 `level_22`~`24`（`echo_stair_rules.gd` / `witness_hall_rules.gd` / `bell_sealing_rules.gd`） | **旧 `level_22.md`~`24.md` 暂留盘面兼容当前旧 `scene 22..24` 槽位**，迁槽后下线 |
 
-3. **工程与存档改造门禁（尚未实施，编码阶段逐项落地）**：
-   - **对白键全量对齐与解析切换**：修正 `tools/scripts/build_story_dialogue.py` 支持 `*x.md` 及新版槽位映射；同步 `story_chapter_catalog.gd`、`echo_stair_rules.gd`、`witness_hall_rules.gd`、`bell_sealing_rules.gd` 中第 16～19 章新版 `##/###` 键名（含路线子节与 Boss 首战/击破分键取词，避免 `collect()`/`boss_lines()` 返回空或截取错误）。
-   - **终局断能门禁与单闸/三闸拆分**：保留 [bell_sealing_rules.gd](file:///e:/Dream/Lost/scene/level/bell_sealing_rules.gd#L30) 魔王开局 `85% HP`（对应第 18 章塞勒「明界」一剑浅伤），但在脚本内将“三铃已归位旧架”设为破核心甲与压回王座封口（`demon_repelled`）的前置条件；同时把单处落闸拆为“单闸答到”，仅当三闸全部落稳才触发 `三闸合拢（终局封印）` 终局演出。
-   - **外传 C 禁枪规则与全关卡圣物防软锁**：改造 [quarry_relics.gd](file:///e:/Dream/Lost/scene/level/quarry_relics.gd) 与 [frostmarch_chapter_rules.gd](file:///e:/Dream/Lost/scene/level/frostmarch_chapter_rules.gd#L322) / [echo_stair_rules.gd](file:///e:/Dream/Lost/scene/level/echo_stair_rules.gd) —— 严格校验 `story_flags["northern_banner_cleared"]` 禁止未走外传 C 时空降「守隘」与灰桦副枪手；完善「断弦」（及第 19 章「明界」）的耐久耗尽保护与未破甲专属保障射击；可用性检查必须排除“已阵亡、无对应武器熟练度、或正被救援携带中”的持有者。
-   - **必保角色统一拦截与结算旗标迁移**：在 `grain_road_rules`、`echo_stair_rules`、`witness_hall_rules`、`bell_sealing_rules` 委托判胜负前强制校验**忒、艾莲、伊萨尔**在场且存活；于第 17 章结算在保留 `echo_gate_rubbing_recovered` 兼容的同时同步写入 `faceless_general_defeated` 与 `sealing_blueprint_verified`。
-   - **角色/职业/支援与结局分支**：为 [unit.gd](file:///e:/Dream/Lost/scene/character/units/unit.gd) 实现第 12 章免道具战中转职契约、男版 `nomad_trooper_m.tres`（`mount_type = 1`）、`seek.tres`（`求索`）、[elixir.tres](file:///e:/Dream/Lost/data/items/fe8/elixir.tres) 实装或替换方案；在 [support_store.gd](file:///e:/Dream/Lost/scripts/support_store.gd) 注册 `te_elaine` 资源（C/B/A 文本与 `isar_left_once` / `te_promotion_route` 阶段锁）；在 [story_chapter_catalog.gd](file:///e:/Dream/Lost/scene/level/story_chapter_catalog.gd) 第 19 章尾声严格依据路线、`SupportStore.get_level("忒", "艾莲") >= 3` 及艾莲存活状态分流四结局；完善 [campaign_snapshot.gd](file:///e:/Dream/Lost/scripts/campaign_snapshot.gd) 的伊萨尔离队快照与外传分支。
+已随重构稿修订的人物卡包括 `te`、`isar`、`elaine`、`garr`、`celine`、`demon_king`、`eve`、`herpo`、`gray_marquis`、`liting`、`miko`、`shuoen`、`vidor`、`haine`、`yarui`、`shuluo` 和 `daning`。
+
+### 工程与存档迁移待办
+
+以下为重构计划，实施时逐项核实。旧章号只作迁移参照。
+
+- **对白键全量对齐与解析切换**：修正 `tools/scripts/build_story_dialogue.py` 支持 `*x.md` 及新版槽位映射；同步 `story_chapter_catalog.gd`、`echo_stair_rules.gd`、`witness_hall_rules.gd`、`bell_sealing_rules.gd` 中第 16～19 章新版 `##/###` 键名（含路线子节与 Boss 首战/击破分键取词，避免 `collect()`/`boss_lines()` 返回空或截取错误）。
+- **终局断能门禁与单闸/三闸拆分**：保留 [bell_sealing_rules.gd](../../scene/level/bell_sealing_rules.gd#L30) 魔王开局 `85% HP`（对应第 18 章塞勒「明界」一剑浅伤），但在脚本内将“三铃已归位旧架”设为破核心甲与压回王座封口（`demon_repelled`）的前置条件；同时把单处落闸拆为“单闸答到”，仅当三闸全部落稳才触发 `三闸合拢（终局封印）` 终局演出。
+- **外传 C 禁枪规则与全关卡圣物防软锁**：改造 [quarry_relics.gd](../../scene/level/quarry_relics.gd) 与 [frostmarch_chapter_rules.gd](../../scene/level/frostmarch_chapter_rules.gd#L322) / [echo_stair_rules.gd](../../scene/level/echo_stair_rules.gd) —— 严格校验 `story_flags["northern_banner_cleared"]` 禁止未走外传 C 时空降「守隘」与灰桦副枪手；完善「断弦」（及第 19 章「明界」）的耐久耗尽保护与未破甲专属保障射击；可用性检查必须排除“已阵亡、无对应武器熟练度、或正被救援携带中”的持有者。
+- **必保角色统一拦截与结算旗标迁移**：在 `grain_road_rules`、`echo_stair_rules`、`witness_hall_rules`、`bell_sealing_rules` 委托判胜负前强制校验**忒、艾莲、伊萨尔**在场且存活；于第 17 章结算在保留 `echo_gate_rubbing_recovered` 兼容的同时同步写入 `faceless_general_defeated` 与 `sealing_blueprint_verified`。
+- **角色/职业/支援与结局分支**：为 [unit.gd](../../scene/character/units/unit.gd) 实现第 12 章免道具战中转职契约、男版 `nomad_trooper_m.tres`（`mount_type = 1`）、`seek.tres`（`求索`）、[elixir.tres](../../data/items/fe8/elixir.tres) 实装或替换方案；在 [support_store.gd](../../scripts/support_store.gd) 注册 `te_elaine` 资源（C/B/A 文本与 `isar_left_once` / `te_promotion_route` 阶段锁）；在 [story_chapter_catalog.gd](../../scene/level/story_chapter_catalog.gd) 第 19 章尾声严格依据路线、`SupportStore.get_level("忒", "艾莲") >= 3` 及艾莲存活状态分流四结局；完善 [campaign_snapshot.gd](../../scripts/campaign_snapshot.gd) 的伊萨尔离队快照与外传分支。

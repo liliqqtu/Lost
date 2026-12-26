@@ -29,6 +29,9 @@ signal closed
 }
 
 ##逐字速度（秒/字）
+const UI := preload("res://scene/ui/skin/pixel_ui.gd")
+var _speaker_plate: NinePatchRect
+var _speaker_name: Label
 const CHAR_DELAY := 0.04
 const MAX_VISIBLE_ROWS := 3
 
@@ -45,9 +48,39 @@ var _speaker_sides: Dictionary = {}
 var _mouth_slot: TextureRect
 var _mouth_base: Texture2D
 var _mouth_elapsed := 0.0
+## 战场地图说话光标回调（由 BattleMapInteraction 注入；未注入时零延迟跳过）
+var speaker_gate: Callable = Callable()
+var speaker_sync: Callable = Callable()
+var speaker_presenter: Callable = Callable()
+var _waiting_speaker := false
+var _play_session := 0
 
 
+## 商店使用独立的窄行排版。剧情三行高 51px，含上下内边距后仍能留出姓名签。
 func _ready() -> void:
+	UI.frame(dialogue, UI.PANEL, UI.BRASS)
+	# 尾尖与框底重叠三像素，左右肖像沿用各自的翻转方向。
+	var tip := Image.create(12, 9, false, Image.FORMAT_RGBA8)
+	for y in 9:
+		var start := maxi(0, y - 2)
+		var end := 7 + y / 2
+		for x in range(start, end + 1):
+			var edge := x == start or x == end or y == 8
+			tip.set_pixel(x, y, UI.BRASS if edge else UI.PANEL)
+	var tail := ImageTexture.create_from_image(tip)
+	for slot in slots.values():
+		slot.get_node("Bubble").texture = tail
+	var prompt := Image.create(16, 16, false, Image.FORMAT_RGBA8)
+	for y in 5:
+		prompt.fill_rect(Rect2i(4 + y, 5 + y, 9 - y * 2, 1), UI.LIGHT if y < 3 else UI.BRASS)
+	arrow.texture = ImageTexture.create_from_image(prompt)
+	UI.type_label(text_label, 12)
+	UI.line_height(text_label, 17)
+	text_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	text_label.size_flags_horizontal = Control.SIZE_FILL
+	_speaker_plate = UI.panel(dialogue, Rect2i(0, -15, 60, 17), UI.PACK.colors.header, UI.BRASS)
+	_speaker_name = UI.caption(_speaker_plate, "", Rect2i(4, 1, 52, 14), 10, UI.LIGHT, HORIZONTAL_ALIGNMENT_CENTER)
+	_speaker_plate.hide()
 	visible = false
 	set_process(false)
 	##箭头上下浮动：动画锚点偏移（不捕获 position，Dialogue 改尺寸后不会漂移）
@@ -68,6 +101,8 @@ func open(lines: Array, portraits: Dictionary = {}, bg_texture: Texture2D = null
 	_portraits = portraits
 	_index = 0
 	_active = true
+	_waiting_speaker = false
+	_play_session += 1
 	_clear_all_slots()
 	_speaker_sides.clear()
 	##背景：关卡内对话为空
@@ -76,6 +111,30 @@ func open(lines: Array, portraits: Dictionary = {}, bg_texture: Texture2D = null
 	else:
 		bg.texture = bg_texture
 		bg.visible = true
+	_present_and_show_current_line()
+
+
+## 根据当前句是否为新加入的地图说话单位，决定先隐藏对话框并等待光标到位，或直接显示。
+func _present_and_show_current_line() -> void:
+	var line: Dictionary = _lines[_index]
+	if speaker_gate.is_valid() and speaker_gate.call(line):
+		_waiting_speaker = true
+		_stop_mouth()
+		if _type_tween != null and _type_tween.is_valid():
+			_type_tween.kill()
+		_typing = false
+		visible = false
+		var my_session := _play_session
+		if speaker_presenter.is_valid():
+			await speaker_presenter.call(line)
+		if not _active or my_session != _play_session or not is_inside_tree():
+			return
+		_waiting_speaker = false
+		visible = true
+		_show_line(_index)
+		return
+	if speaker_sync.is_valid():
+		speaker_sync.call(line)
 	visible = true
 	_show_line(_index)
 
@@ -83,6 +142,11 @@ func open(lines: Array, portraits: Dictionary = {}, bg_texture: Texture2D = null
 ##外部输入入口（由 BattleManager 在 DIALOGUE 状态转发）
 func handle_input(event: InputEvent) -> void:
 	if not _active or not event.is_pressed() or event.is_echo():
+		return
+	if _waiting_speaker:
+		if event.is_action_pressed("start"):
+			AudioManager.play_se(AudioCatalog.UI_CONFIRM)
+			_finish()
 		return
 	if event.is_action_pressed("yes") or event.is_action_pressed("no"):
 		AudioManager.play_se(AudioCatalog.UI_CONFIRM)
@@ -95,7 +159,7 @@ func handle_input(event: InputEvent) -> void:
 			if _index >= _lines.size():
 				_finish()
 			else:
-				_show_line(_index)
+				_present_and_show_current_line()
 	elif event.is_action_pressed("start"):
 		AudioManager.play_se(AudioCatalog.UI_CONFIRM)
 		_finish()
@@ -153,6 +217,14 @@ func _show_line(i: int, first_row: int = 0) -> void:
 		if _rows.size() > MAX_VISIBLE_ROWS:
 			dialogue.size.x = dialogue.custom_maximum_size.x
 		_position_dialogue(_speaker_sides.get(speaker, ""))
+		_speaker_plate.visible = not speaker.is_empty() and _speaker_sides.has(speaker)
+		if _speaker_plate.visible:
+			var width := clampi(speaker.length() * 10 + 16, 44, 90)
+			_speaker_plate.size.x = width
+			_speaker_plate.position.x = dialogue.size.x - width if side.begins_with("right") else 0.0
+			_speaker_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			_speaker_name.size.x = width - 8
+			_speaker_name.text = speaker
 	arrow.visible = false
 	var revealed := 0 if first_row == 0 else text.length() - visible_rows[-1].length()
 	_start_typing(revealed, text.length(), cue.is_empty())
@@ -215,6 +287,8 @@ func _complete_line() -> void:
 ##结束：隐藏整个对话场景、广播
 func _finish() -> void:
 	_active = false
+	_waiting_speaker = false
+	_play_session += 1
 	_typing = false
 	if _type_tween != null and _type_tween.is_valid():
 		_type_tween.kill()

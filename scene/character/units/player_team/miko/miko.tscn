@@ -1,15 +1,15 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cmjj06afvumjj"]
 
-[ext_resource type="PackedScene" path="res://scene/character/unit.tscn" id="1_unit"]
-[ext_resource type="Resource" path="res://data/class_data/miko.tres" id="3_class"]
-[ext_resource type="SpriteFrames" path="res://data/map_sprite_frames/Ranger_F_map_sprite.tres" id="4_map"]
+[ext_resource type="PackedScene" uid="uid://cx0lkcbo2loqh" path="res://scene/character/unit.tscn" id="1_unit"]
+[ext_resource type="Resource" uid="uid://bxy50s25clg6q" path="res://data/class_data/miko.tres" id="3_class"]
+[ext_resource type="SpriteFrames" uid="uid://b0lm5dbn0xq86" path="res://data/map_sprite_frames/Ranger_F_map_sprite.tres" id="4_map"]
 [ext_resource type="SpriteFrames" path="res://data/battle_animation_tres/Ranger_F_frames.tres" id="5_battle"]
-[ext_resource type="Script" path="res://scripts/item.gd" id="6_item"]
+[ext_resource type="Script" uid="uid://ki2tfb5awnwe" path="res://scripts/item.gd" id="6_item"]
 [ext_resource type="Resource" path="res://data/items/fe8/steel_sword.tres" id="7_sword"]
 [ext_resource type="Resource" path="res://data/items/fe8/iron_bow.tres" id="8_bow"]
-[ext_resource type="Resource" path="res://data/items/fe8/vulnerary.tres" id="9_heal"]
+[ext_resource type="Resource" uid="uid://d1dvhals2hcah" path="res://data/items/fe8/vulnerary.tres" id="9_heal"]
 
-[node name="Miko" instance=ExtResource("1_unit")]
+[node name="Miko" unique_id=1832549799 instance=ExtResource("1_unit")]
 unit_name = "米珂"
 unit_id = &"miko"
 info = "花亭的传令骑兵，熟记街巷交接点与守备所文书去向。"
@@ -35,10 +35,10 @@ weapon_xp = {
 }
 battle_frames = ExtResource("5_battle")
 
-[node name="MapSprite2D" parent="." index="0"]
+[node name="MapSprite2D" parent="." index="0" unique_id=1848687586]
 sprite_frames = ExtResource("4_map")
 
-[node name="hp" type="ProgressBar" parent="." index="1"]
+[node name="hp" type="ProgressBar" parent="." index="1" unique_id=424628684]
 custom_maximum_size = Vector2(-1, 2)
 offset_top = 14.0
 offset_right = 16.0

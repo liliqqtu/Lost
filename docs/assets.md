@@ -112,6 +112,8 @@
 * 当前 `Talk.open()` 的肖像槽接收单张 `Texture2D`。静态显示时用 `AtlasTexture` 读取左上角 96×80。自动播放嘴型需要对话 UI 在说话时按上述坐标替换切片，图集本身只提供素材。
 * 复用流程见项目 Skill `$lost-character-portrait`。
 
+**忒（现用）** 使用 `te_study_b.png`。职业卡、状态与升级面板、支援和剧情共用左上角 96×80 主肖像。嘴型块在主像上的左上角为 `(24, 40)`，居中显示的节点坐标为 `(40, 48)`。制作记录见 `tools/raw_assets/portrait/te/study/`。下文的 80×72 v1 保留作历史参考。
+
 ### 2. 职业卡 (Class Card)
 * 存放目录：`res://assets/graphics/Class Card/`
 * 画幅尺寸：**$80 \times 72$ px**。

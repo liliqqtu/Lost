@@ -1,5 +1,7 @@
 class_name StatArrow extends TextureRect
 
+const UI := preload("res://scene/ui/skin/pixel_ui.gd")
+
 ##"""属性比较升降指示箭头组件（复刻 GBA 火焰纹章）：
 ##使用 assets/graphics/UI/up_and_down.png (30x10)
 ##左侧 15x10 为上升箭头，右侧 15x10 为下降箭头。
@@ -23,7 +25,7 @@ func _init() -> void:
 	size = Vector2(15, 10)
 	expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_atlas = AtlasTexture.new()
-	_atlas.atlas = ARROW_TEXTURE
+	_atlas.atlas = UI.PACK.artwork(ARROW_TEXTURE)
 	texture = _atlas
 	visible = false
 

@@ -11,6 +11,8 @@ const TEMPLATE_TERRAINS := {
 	"forest": "森林",
 	"fort": "要塞",
 	"desert": "沙漠",
+	"temple": "神殿",
+	"indoor": "室内",
 }
 
 @export var template_id := "forest"

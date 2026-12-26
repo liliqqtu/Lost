@@ -1,23 +1,20 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cbtljyd2w0fiq"]
 
-[ext_resource type="PackedScene" path="res://scene/character/unit.tscn" id="1_unit"]
+[ext_resource type="PackedScene" uid="uid://cx0lkcbo2loqh" path="res://scene/character/unit.tscn" id="1_unit"]
 [ext_resource type="Resource" path="res://data/class_data/monk_f.tres" id="3_class"]
-[ext_resource type="SpriteFrames" path="res://data/map_sprite_frames/Monk_F_map_sprite.tres" id="4_map"]
+[ext_resource type="SpriteFrames" uid="uid://ixrxm6a8amb4" path="res://data/map_sprite_frames/Monk_F_map_sprite.tres" id="4_map"]
 [ext_resource type="SpriteFrames" path="res://data/battle_animation_tres/Monk_F_frames.tres" id="5_battle"]
-[ext_resource type="Script" path="res://scripts/item.gd" id="6_item"]
+[ext_resource type="Script" uid="uid://ki2tfb5awnwe" path="res://scripts/item.gd" id="6_item"]
 [ext_resource type="Resource" path="res://data/items/fe8/lightning.tres" id="7_weapon"]
-[ext_resource type="Resource" path="res://data/items/fe8/vulnerary.tres" id="8_heal"]
+[ext_resource type="Resource" uid="uid://d1dvhals2hcah" path="res://data/items/fe8/vulnerary.tres" id="8_heal"]
 [ext_resource type="Resource" path="res://data/items/fe8/torch_item.tres" id="9_torch"]
 
-[node name="Lyra" instance=ExtResource("1_unit")]
+[node name="Lyra" unique_id=874295785 instance=ExtResource("1_unit")]
 unit_name = "莱拉"
 unit_id = &"lyra"
 info = "隶属教会的修道女，察觉旧封印松动与魔物残息而独自寻上山来。"
 class_data = ExtResource("3_class")
 lv = 4
-move = 5
-max_hp = 20
-hp = 20
 str = 1
 mag = 9
 skl = 8
@@ -33,10 +30,10 @@ weapon_xp = {
 }
 battle_frames = ExtResource("5_battle")
 
-[node name="MapSprite2D" parent="." index="0"]
+[node name="MapSprite2D" parent="." index="0" unique_id=1848687586]
 sprite_frames = ExtResource("4_map")
 
-[node name="hp" type="ProgressBar" parent="." index="1"]
+[node name="hp" type="ProgressBar" parent="." index="1" unique_id=1219252165]
 custom_maximum_size = Vector2(-1, 2)
 offset_top = 14.0
 offset_right = 16.0

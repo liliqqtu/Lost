@@ -154,6 +154,26 @@ const PROFILES := {
 		"wind_scale": 1.20,
 		"tint_strength": 0.96,
 	},
+	"temple": {
+		"id": "temple",
+		"label": "神殿",
+		"outdoor": 1.0,
+		"rain_scale": 0.55,
+		"snow_scale": 0.45,
+		"splash_scale": 0.45,
+		"puddle_scale": 0.35,
+		"snow_cover_scale": 0.45,
+		"mist_scale": 1.25,
+		"sunbeam_scale": 1.35,
+		"mote_scale": 0.85,
+		"firefly_scale": 0.45,
+		"indoor_lamp": 0.65,
+		"leaf_drift": 0.0,
+		"rock_sheen": 0.70,
+		"water_ripple": 0.25,
+		"wind_scale": 0.55,
+		"tint_strength": 0.88,
+	},
 	"indoor": {
 		"id": "indoor",
 		"label": "室内",
@@ -194,7 +214,9 @@ static func classify(terrain_name: String, bg_path := "") -> String:
 			return "fort"
 		"沙漠", "荒漠", "沙地", "沙丘":
 			return "desert"
-		"地板", "柱子", "墙壁", "可破坏墙壁", "楼梯", "宝箱", "宝箱开", "门", "宝座", "逃脱口", "室内", "城堡", "地牢":
+		"神殿", "祭坛":
+			return "temple"
+		"地板", "柱子", "墙壁", "可破坏墙壁", "楼梯", "阶梯", "宝箱", "宝箱开", "门", "宝座", "王座", "逃脱口", "室内", "城堡", "地牢", "大厅", "走廊", "宫殿":
 			return "indoor"
 		"遗迹":
 			return "fort" if lower_path.contains("temple") else "plains"

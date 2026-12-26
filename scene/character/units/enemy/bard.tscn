@@ -1,9 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://s0ejqtp6yfjf"]
 
-[ext_resource type="Script" path="res://scene/character/units/unit.gd" id="1_unit"]
+[ext_resource type="Script" uid="uid://b8uk3167wau5l" path="res://scene/character/units/unit.gd" id="1_unit"]
 [ext_resource type="SpriteFrames" path="res://data/battle_animation_tres/Bard_M_frames.tres" id="2_battle"]
-[ext_resource type="Shader" path="res://data/shader/UnitShader.gdshader" id="3_shader"]
-[ext_resource type="SpriteFrames" path="res://data/map_sprite_frames/Bard_M_map_sprite.tres" id="4_map"]
+[ext_resource type="Shader" uid="uid://ki7745dtojgg" path="res://data/shader/UnitShader.gdshader" id="3_shader"]
+[ext_resource type="SpriteFrames" uid="uid://cv5sjwysofw5m" path="res://data/map_sprite_frames/Bard_M_map_sprite.tres" id="4_map"]
 [ext_resource type="Resource" path="res://data/class_data/bard_m.tres" id="5_class"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_unit"]
@@ -13,24 +13,22 @@ shader_parameter/grayscale = false
 shader_parameter/red_tint = false
 shader_parameter/remove_background = true
 
-[node name="Bard" type="Node2D"]
+[node name="Bard" type="Node2D" unique_id=1615006326]
 script = ExtResource("1_unit")
-class_data = ExtResource("5_class")
 unit_name = "吟游诗人"
 info = "用悠扬琴音鼓舞同伴再次行动的游吟诗人"
 team = 1
-con = 5
-move = 5
+class_data = ExtResource("5_class")
 battle_frames = ExtResource("2_battle")
 
-[node name="MapSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="MapSprite2D" type="AnimatedSprite2D" parent="." unique_id=1787348723]
 material = SubResource("ShaderMaterial_unit")
 position = Vector2(8, 0)
 sprite_frames = ExtResource("4_map")
 animation = &"idle"
 autoplay = "idle"
 
-[node name="hp" type="ProgressBar" parent="."]
+[node name="hp" type="ProgressBar" parent="." unique_id=1344375609]
 custom_maximum_size = Vector2(-1, 2)
 offset_top = 14.0
 offset_right = 16.0

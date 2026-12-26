@@ -3,7 +3,7 @@ extends Control
 
 ##"""存档选择界面（SaveSlotMenu）
 ##存档列表每次显示三张卡片，上下移动时滚动查看全部槽位。
-##每卡片宽阔居中显示章节名称，右下角展示当前光标选中槽位的游戏时长 (PLAY-TIME)。
+##卡片展示章节、进度、时长和难度，选中项带金色边框。
 ##通过 SceneTransition 实现平滑黑屏淡入淡出。"""
 
 enum State {
@@ -19,25 +19,20 @@ enum State {
 
 const TITLE_SCREEN_PATH := "res://scene/ui/title_screen.tscn"
 const PROLOGUE_SCENE_PATH := "res://scene/level/level_0/level_0.tscn"
-const CHAPTER_SAVE_HINT := "Z 保存  X 跳过"
-
-const TEX_SLOT_EMPTY := preload("res://assets/graphics/UI/save_slot_empty.png")
-const TEX_SLOT_ACTIVE := preload("res://assets/graphics/UI/save_slot_active.png")
-const SAVE_CARD_SHADER := preload("res://data/shader/save_slot_card.gdshader")
+const UI := preload("res://scene/ui/skin/pixel_ui.gd")
 const ITEMSBOX_SCENE := preload("res://scene/ui/itemsbox.tscn")
 const CURSOR_HAND_SCENE := preload("res://scene/ui/cursorhand.tscn")
-const LABEL_SETTING_TRES := preload("res://assets/graphics/UI/label_settings.tres")
+var _book := preload("res://scene/ui/skin/save_book.gd").new()
 
 ##光标在三个可见行的 Y 坐标，与场景中的卡片位置对应。
-const CURSOR_SLOT_Y: Array[float] = [34.0, 68.0, 102.0]
-const CURSOR_SLOT_X: float = 34.0
+const CURSOR_SLOT_Y: Array[float] = [43.0, 77.0, 111.0]
+const CURSOR_SLOT_X: float = 7.0
 
 ##二次确认框光标固定坐标（0: 确定, 1: 取消），防止首帧容器未排版导致漂移
-const CONFIRM_CURSOR_X: Array[float] = [42.0, 88.0]
+const CONFIRM_CURSOR_X: Array[float] = [36.0, 84.0]
 const CONFIRM_CURSOR_Y: float = 32.0
 
 @onready var cursor_hand: Control = $CursorHand
-@onready var fog_overlay: ColorRect = $FogGlowOverlay
 @onready var slot_cards: Array[TextureRect] = [
 	$Cards/Slot1,
 	$Cards/Slot2,
@@ -76,7 +71,6 @@ var _difficulty_panel: NinePatchRect = null
 var _difficulty_cursor: Control = null
 var _difficulty_labels: Array[Label] = []
 var _is_transitioning: bool = false
-var _fog_time: float = 0.0
 var _chapter_save: Dictionary = {}
 
 
@@ -87,17 +81,11 @@ func _ready() -> void:
 	if not _chapter_save.is_empty():
 		selected_slot_index = clampi(SaveManager.current_slot - 1, 0, SaveManagerClass.MAX_SLOTS - 1)
 		$HeaderBar/HeaderLabel.text = "保存进度"
-		$BottomHint.text = CHAPTER_SAVE_HINT
 		AudioManager.play_bgm(AudioCatalog.BGM_TITLE)
 	_build_difficulty_panel()
+	_book.setup(self, not _chapter_save.is_empty())
 	_refresh_all_slots()
 	_update_slot_cursor()
-
-
-func _process(delta: float) -> void:
-	_fog_time += delta
-	if fog_overlay and fog_overlay.material:
-		(fog_overlay.material as ShaderMaterial).set_shader_parameter("custom_time", _fog_time)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -156,6 +144,7 @@ func _update_slot_cursor() -> void:
 	slot_scroll_bar.value = _first_visible_slot_index
 	slot_position.text = "%d／%d" % [selected_slot_index + 1, SaveManagerClass.MAX_SLOTS]
 	cursor_hand.position = Vector2(CURSOR_SLOT_X, CURSOR_SLOT_Y[selected_slot_index - _first_visible_slot_index])
+	_book.mark(slot_cards, selected_slot_index - _first_visible_slot_index)
 	_update_play_time_display()
 
 
@@ -193,7 +182,7 @@ func _open_action_menu() -> void:
 	action_items[0].text = "已通关" if meta.get("chapter_id") == "cleared" else "继续"
 	action_panel.visible = true
 	var base_y: float = cursor_hand.position.y - 12.0
-	action_panel.position = Vector2(170.0, clampf(base_y, 16.0, 85.0))
+	action_panel.position = Vector2(171.0, clampf(base_y, 16.0, 85.0))
 	_update_action_menu_cursor()
 
 
@@ -223,8 +212,9 @@ func _handle_input_action_menu(event: InputEvent) -> void:
 
 
 func _update_action_menu_cursor() -> void:
-	var target_label := action_items[action_menu_index]
-	action_cursor.position = Vector2(-1.0, target_label.position.y + 5.0)
+	for i in action_items.size():
+		action_items[i].label_settings.font_color = UI.LIGHT if i == action_menu_index else UI.PAPER
+	action_cursor.position = Vector2(-3, 5 + action_menu_index * 14)
 
 
 func _execute_action_menu_choice() -> void:
@@ -247,6 +237,7 @@ func _execute_action_menu_choice() -> void:
 func _show_confirm_dialog(new_state: State, prompt_text: String) -> void:
 	current_state = new_state
 	confirm_dialog_index = 1 if new_state in [State.CONFIRM_CHAPTER_OVERWRITE, State.CONFIRM_CHAPTER_SKIP] else 0
+	action_panel.hide()
 	confirm_prompt.text = prompt_text
 	confirm_dialog.visible = true
 	_update_confirm_cursor()
@@ -257,6 +248,7 @@ func _close_confirm_dialog() -> void:
 	if current_state in [State.CONFIRM_NEW, State.CONFIRM_CHAPTER_OVERWRITE, State.CONFIRM_CHAPTER_SKIP]:
 		current_state = State.SELECT_SLOT
 	else:
+		action_panel.show()
 		current_state = State.ACTION_MENU
 
 
@@ -279,8 +271,10 @@ func _update_confirm_cursor() -> void:
 	var target_btn: Label = confirm_btn_yes if confirm_dialog_index == 0 else confirm_btn_no
 	var cursor_x: float = CONFIRM_CURSOR_X[confirm_dialog_index]
 	if target_btn != null and target_btn.position.x > 0:
-		cursor_x = target_btn.position.x - 16.0
+		cursor_x = target_btn.position.x - 20.0
 	confirm_cursor.position = Vector2(cursor_x, CONFIRM_CURSOR_Y)
+	confirm_btn_yes.label_settings.font_color = UI.LIGHT if confirm_dialog_index == 0 else UI.PAPER
+	confirm_btn_no.label_settings.font_color = UI.LIGHT if confirm_dialog_index == 1 else UI.PAPER
 
 
 func _execute_confirm_choice() -> void:
@@ -324,7 +318,6 @@ func _build_difficulty_panel() -> void:
 
 	var title := Label.new()
 	title.text = "选择游戏难度"
-	title.label_settings = LABEL_SETTING_TRES
 	title.position = Vector2(0, 8)
 	title.size = Vector2(204, 14)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -337,7 +330,6 @@ func _build_difficulty_panel() -> void:
 	for i in entries.size():
 		var lbl := Label.new()
 		lbl.text = entries[i]
-		lbl.label_settings = LABEL_SETTING_TRES
 		lbl.position = Vector2(28, 28 + i * 18)
 		lbl.size = Vector2(166, 14)
 		_difficulty_panel.add_child(lbl)
@@ -381,12 +373,12 @@ func _handle_input_difficulty(event: InputEvent) -> void:
 
 
 func _update_difficulty_cursor() -> void:
-	_difficulty_cursor.position = Vector2(12, 27 + difficulty_index * 18)
+	_difficulty_cursor.position = Vector2(7, 31 + difficulty_index * 18)
 	for i in _difficulty_labels.size():
 		if i == difficulty_index:
-			_difficulty_labels[i].modulate = Color(1.0, 0.55, 0.55) if i == 1 else Color(1.0, 0.95, 0.4)
+			_difficulty_labels[i].modulate = UI.PACK.colors.red if i == 1 else UI.PACK.colors.selected
 		else:
-			_difficulty_labels[i].modulate = Color(0.85, 0.85, 0.85)
+			_difficulty_labels[i].modulate = UI.PACK.colors.dim
 
 
 ##==================== 业务跳转与状态刷新 ====================
@@ -396,6 +388,7 @@ func _complete_chapter_save(slot_id: int) -> void:
 	current_state = State.SELECT_SLOT
 	if not SaveManager.complete_chapter_save(_chapter_save, slot_id):
 		AudioManager.play_se(AudioCatalog.UI_SAVE_INVALID)
+		_book.show_error()
 		$BottomHint.text = "写入失败，请重试"
 		return
 	_is_transitioning = true
@@ -438,45 +431,8 @@ func _load_and_start_game(slot_id: int) -> void:
 func _refresh_all_slots() -> void:
 	for i in slot_cards.size():
 		var slot_id := _first_visible_slot_index + i + 1
-		var card := slot_cards[i]
-		var meta := SaveManager.get_slot_meta(slot_id)
-		var lbl_chapter: Label = card.get_node("LblChapter")
-		var badge := card.get_node_or_null("LblDifficulty") as Label
-		if badge == null:
-			badge = Label.new()
-			badge.name = "LblDifficulty"
-			badge.label_settings = LABEL_SETTING_TRES
-			badge.position = Vector2(88, 17)
-			badge.size = Vector2(34, 11)
-			badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-			card.add_child(badge)
-
-		if meta.get("is_empty", true):
-			card.texture = TEX_SLOT_EMPTY
-			card.material = null
-			lbl_chapter.offset_top = 2.0
-			lbl_chapter.offset_bottom = -2.0
-			lbl_chapter.text = "-- 没有档案 --"
-			lbl_chapter.modulate = Color(0.75, 0.75, 0.75, 0.9)
-			badge.visible = false
-		else:
-			card.texture = TEX_SLOT_ACTIVE
-			var diff := SaveManagerClass.normalize_difficulty(meta.get("difficulty", SaveManagerClass.DIFFICULTY_NORMAL))
-			var is_hard := diff == SaveManagerClass.DIFFICULTY_HARD
-			var mat := card.material as ShaderMaterial
-			if mat == null or mat.shader != SAVE_CARD_SHADER:
-				mat = ShaderMaterial.new()
-				mat.shader = SAVE_CARD_SHADER
-				card.material = mat
-			mat.set_shader_parameter("is_hard", is_hard)
-			var ch_name: String = meta.get("chapter_name", "序章 一寸之遥的呼吸")
-			lbl_chapter.offset_top = 1.0
-			lbl_chapter.offset_bottom = -6.0
-			lbl_chapter.text = ch_name
-			lbl_chapter.modulate = Color(1.0, 1.0, 1.0, 1.0)
-			badge.text = diff
-			badge.modulate = Color(1.0, 0.75, 0.75) if is_hard else Color(0.82, 0.95, 1.0)
-			badge.visible = true
+		_book.populate(slot_cards[i], slot_id, SaveManager.get_slot_meta(slot_id))
+	_book.mark(slot_cards, selected_slot_index - _first_visible_slot_index)
 
 
 func _is_confirm_action(event: InputEvent) -> bool:

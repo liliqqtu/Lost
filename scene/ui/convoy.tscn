@@ -17,6 +17,35 @@
 [ext_resource type="Texture2D" uid="uid://c03cipg5lj4p7" path="res://assets/graphics/UI/ItemIconClass/item_class_cursor.png" id="15_0o5d2"]
 [ext_resource type="PackedScene" uid="uid://hkvgn16en2gw" path="res://scene/ui/cursorhand.tscn" id="16_bgqk5"]
 
+[sub_resource type="FontFile" id="FontFile_text"]
+subpixel_positioning = 0
+msdf_pixel_range = 14
+msdf_size = 128
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/14/0/ascent = 0.0
+cache/0/14/0/descent = 0.0
+cache/0/14/0/underline_position = 0.0
+cache/0/14/0/underline_thickness = 0.0
+cache/0/14/0/scale = 1.0
+cache/0/9/0/ascent = 0.0
+cache/0/9/0/descent = 0.0
+cache/0/9/0/underline_position = 0.0
+cache/0/9/0/underline_thickness = 0.0
+cache/0/9/0/scale = 1.0
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qbwhc"]
 shader = ExtResource("4_126ym")
 shader_parameter/dark = false
@@ -67,8 +96,6 @@ shader = ExtResource("14_l48bn")
 shader_parameter/flash_speed = 3.0
 shader_parameter/min_brightness = 0.35
 shader_parameter/max_brightness = 1.0
-
-[sub_resource type="FontFile" id="FontFile_text"]
 
 [node name="Convoy" type="Control" unique_id=362246116]
 layout_mode = 3

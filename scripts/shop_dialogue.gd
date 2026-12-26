@@ -6,10 +6,12 @@ func _ready() -> void:
 	dialogue.custom_minimum_size = Vector2(160, 48)
 	dialogue.custom_maximum_size = Vector2(160, 48)
 	text_label.custom_maximum_size = Vector2(144, 28)
-	text_label.add_theme_font_size_override("font_size", 10)
+	UI.type_label(text_label)
+	UI.line_height(text_label, 12)
+	text_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 
 func _position_dialogue(_side: String) -> void:
-	dialogue.position = Vector2(72, 8)
+	dialogue.position = Vector2(72, 2)
 
 func show_prompt(text: String) -> void:
 	open([{"text": text, "paginate": false}])

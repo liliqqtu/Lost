@@ -1,6 +1,8 @@
 class_name PrepItemList
 extends Control
 
+const UI := preload("res://scene/ui/skin/pixel_ui.gd")
+
 ## 战前准备 —— 全局物品列表（场景预布局于 prep_item_list.tscn）。
 
 signal closed
@@ -91,7 +93,7 @@ func refresh() -> void:
 	_entries = PrepItemService.build_global_list(_roster, filter)
 	_title_label.text = "%s · 物品总览 (%d)" % [_actor.unit_name if _actor != null else "", _entries.size()]
 	for i in _cat_nodes.size():
-		_cat_nodes[i].modulate = Color(1.0, 0.96, 0.45, 1.0) if i == _cat_cursor else Color(0.55, 0.58, 0.66, 0.85)
+		_cat_nodes[i].modulate = UI.PACK.colors.category if i == _cat_cursor else UI.PACK.colors.category_dim
 
 	_row_index = clampi(_row_index, 0, maxi(_entries.size() - 1, 0))
 	_scroll_top = clampi(_scroll_top, maxi(0, _row_index - VISIBLE_ROWS + 1), _row_index)
@@ -111,7 +113,7 @@ func refresh() -> void:
 		owner_lbl.text = str(entry.owner_name)
 		var is_self: bool = entry.owner_kind == &"unit" and entry.owner_unit == _actor
 		var col: Color = PrepUIStyle.COLOR_DIM if is_self else (PrepUIStyle.COLOR_GOLD if entry.owner_kind == &"convoy" else PrepUIStyle.COLOR_TEXT)
-		item_row.modulate = Color(0.75, 0.75, 0.82, 1.0) if is_self else Color.WHITE
+		item_row.modulate = UI.PACK.colors.owned if is_self else Color.WHITE
 		PrepUIStyle.set_label_color(owner_lbl, col)
 
 	_list_cursor.visible = (not _swapping_bag) and (not _entries.is_empty())

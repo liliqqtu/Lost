@@ -1,57 +1,106 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://ceufs0tk22co5"]
 
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_000.png" id="1_magic_Magic_000_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_001.png" id="2_magic_Magic_001_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_002.png" id="3_magic_Magic_002_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_003.png" id="4_magic_Magic_003_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_004.png" id="5_magic_Magic_004_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_005.png" id="6_magic_Magic_005_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_006.png" id="7_magic_Magic_006_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_007.png" id="8_magic_Magic_007_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_008.png" id="9_magic_Magic_008_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_009.png" id="10_magic_Magic_009_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_010.png" id="11_magic_Magic_010_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_011.png" id="12_magic_Magic_011_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_012.png" id="13_magic_Magic_012_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_013.png" id="14_magic_Magic_013_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_014.png" id="15_magic_Magic_014_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_015.png" id="16_magic_Magic_015_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_016.png" id="17_magic_Magic_016_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_017.png" id="18_magic_Magic_017_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_018.png" id="19_magic_Magic_018_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_019.png" id="20_magic_Magic_019_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_020.png" id="21_magic_Magic_020_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_021.png" id="22_magic_Magic_021_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_022.png" id="23_magic_Magic_022_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_023.png" id="24_magic_Magic_023_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_024.png" id="25_magic_Magic_024_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_025.png" id="26_magic_Magic_025_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_026.png" id="27_magic_Magic_026_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_027.png" id="28_magic_Magic_027_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_028.png" id="29_magic_Magic_028_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_029.png" id="30_magic_Magic_029_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_030.png" id="31_magic_Magic_030_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_031.png" id="32_magic_Magic_031_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_032.png" id="33_magic_Magic_032_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_033.png" id="34_magic_Magic_033_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_034.png" id="35_magic_Magic_034_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_035.png" id="36_magic_Magic_035_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_036.png" id="37_magic_Magic_036_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_037.png" id="38_magic_Magic_037_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_038.png" id="39_magic_Magic_038_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_039.png" id="40_magic_Magic_039_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_040.png" id="41_magic_Magic_040_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_041.png" id="42_magic_Magic_041_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_042.png" id="43_magic_Magic_042_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_043.png" id="44_magic_Magic_043_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_044.png" id="45_magic_Magic_044_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_045.png" id="46_magic_Magic_045_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_046.png" id="47_magic_Magic_046_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_047.png" id="48_magic_Magic_047_png"]
+[ext_resource type="Texture2D" uid="uid://du0yrl8aqn8e4" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_000.png" id="1_magic_Magic_000_png"]
+[ext_resource type="Texture2D" uid="uid://0h7to1ak18xj" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_001.png" id="2_magic_Magic_001_png"]
+[ext_resource type="Texture2D" uid="uid://yvxmcm7i68g1" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_002.png" id="3_magic_Magic_002_png"]
+[ext_resource type="Texture2D" uid="uid://c3qovwo8edl62" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_003.png" id="4_magic_Magic_003_png"]
+[ext_resource type="Texture2D" uid="uid://b4pharolqc1fu" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_004.png" id="5_magic_Magic_004_png"]
+[ext_resource type="Texture2D" uid="uid://bomr0300txihd" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_005.png" id="6_magic_Magic_005_png"]
+[ext_resource type="Texture2D" uid="uid://d07xgi14qclkx" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_006.png" id="7_magic_Magic_006_png"]
+[ext_resource type="Texture2D" uid="uid://d4g6f1rmwqf86" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_007.png" id="8_magic_Magic_007_png"]
+[ext_resource type="Texture2D" uid="uid://cw5qmbfjk1eew" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_008.png" id="9_magic_Magic_008_png"]
+[ext_resource type="Texture2D" uid="uid://dq5t3uklw0g53" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_009.png" id="10_magic_Magic_009_png"]
+[ext_resource type="Texture2D" uid="uid://ccrsox56q0ojb" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_010.png" id="11_magic_Magic_010_png"]
+[ext_resource type="Texture2D" uid="uid://c5relko3yxm33" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_011.png" id="12_magic_Magic_011_png"]
+[ext_resource type="Texture2D" uid="uid://dgsi03baufxwb" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_012.png" id="13_magic_Magic_012_png"]
+[ext_resource type="Texture2D" uid="uid://bpi7xwwb3bicd" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_013.png" id="14_magic_Magic_013_png"]
+[ext_resource type="Texture2D" uid="uid://cctf5xw1gn87b" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_014.png" id="15_magic_Magic_014_png"]
+[ext_resource type="Texture2D" uid="uid://caln1wqxmtryr" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_015.png" id="16_magic_Magic_015_png"]
+[ext_resource type="Texture2D" uid="uid://b4l7b46ah41vv" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_016.png" id="17_magic_Magic_016_png"]
+[ext_resource type="Texture2D" uid="uid://dkjb3k866d20l" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_017.png" id="18_magic_Magic_017_png"]
+[ext_resource type="Texture2D" uid="uid://ctdbvvvqn4jw2" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_018.png" id="19_magic_Magic_018_png"]
+[ext_resource type="Texture2D" uid="uid://chwp1d68yennj" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_019.png" id="20_magic_Magic_019_png"]
+[ext_resource type="Texture2D" uid="uid://ddhb7l1varuxa" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_020.png" id="21_magic_Magic_020_png"]
+[ext_resource type="Texture2D" uid="uid://csyffbsbe3jci" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_021.png" id="22_magic_Magic_021_png"]
+[ext_resource type="Texture2D" uid="uid://ca1on7vbiomwm" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_022.png" id="23_magic_Magic_022_png"]
+[ext_resource type="Texture2D" uid="uid://i7evrdy0qnc5" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_023.png" id="24_magic_Magic_023_png"]
+[ext_resource type="Texture2D" uid="uid://wjfwfbgtegfk" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_024.png" id="25_magic_Magic_024_png"]
+[ext_resource type="Texture2D" uid="uid://dxsrysfjh2mfn" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_025.png" id="26_magic_Magic_025_png"]
+[ext_resource type="Texture2D" uid="uid://cf4lhfrgxcaao" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_026.png" id="27_magic_Magic_026_png"]
+[ext_resource type="Texture2D" uid="uid://rxs4f44rxo2x" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_027.png" id="28_magic_Magic_027_png"]
+[ext_resource type="Texture2D" uid="uid://d0noxoriubpag" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_028.png" id="29_magic_Magic_028_png"]
+[ext_resource type="Texture2D" uid="uid://3y2ndp2078mf" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_029.png" id="30_magic_Magic_029_png"]
+[ext_resource type="Texture2D" uid="uid://bmonsdshiolys" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_030.png" id="31_magic_Magic_030_png"]
+[ext_resource type="Texture2D" uid="uid://clg6rj3u53t1t" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_031.png" id="32_magic_Magic_031_png"]
+[ext_resource type="Texture2D" uid="uid://dx02yhnf22y1w" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_032.png" id="33_magic_Magic_032_png"]
+[ext_resource type="Texture2D" uid="uid://bvppnmd3f4dn8" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_033.png" id="34_magic_Magic_033_png"]
+[ext_resource type="Texture2D" uid="uid://bsfflqv6rileh" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_034.png" id="35_magic_Magic_034_png"]
+[ext_resource type="Texture2D" uid="uid://bwa60y65ju86s" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_035.png" id="36_magic_Magic_035_png"]
+[ext_resource type="Texture2D" uid="uid://d1ocnfkyglrd8" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_036.png" id="37_magic_Magic_036_png"]
+[ext_resource type="Texture2D" uid="uid://55bs3d7u3ffy" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_037.png" id="38_magic_Magic_037_png"]
+[ext_resource type="Texture2D" uid="uid://bxbysrfbqobd0" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_038.png" id="39_magic_Magic_038_png"]
+[ext_resource type="Texture2D" uid="uid://f65a7f87nwa" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_039.png" id="40_magic_Magic_039_png"]
+[ext_resource type="Texture2D" uid="uid://cyeyumm8jsp6e" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_040.png" id="41_magic_Magic_040_png"]
+[ext_resource type="Texture2D" uid="uid://blcf3afpulv8p" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_041.png" id="42_magic_Magic_041_png"]
+[ext_resource type="Texture2D" uid="uid://x0vspj6s8dad" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_042.png" id="43_magic_Magic_042_png"]
+[ext_resource type="Texture2D" uid="uid://bmymwda1pg4ds" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_043.png" id="44_magic_Magic_043_png"]
+[ext_resource type="Texture2D" uid="uid://0pjc3huufdcb" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_044.png" id="45_magic_Magic_044_png"]
+[ext_resource type="Texture2D" uid="uid://cevhks27uvs3j" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_045.png" id="46_magic_Magic_045_png"]
+[ext_resource type="Texture2D" uid="uid://c5d5qm40pwqhe" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_046.png" id="47_magic_Magic_046_png"]
+[ext_resource type="Texture2D" uid="uid://d2qt7alyk76ml" path="res://assets/battle_animations/Summoner-Base[M]/Magic/Magic_047.png" id="48_magic_Magic_047_png"]
 
 [resource]
-animations = [
-{
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_magic_Magic_000_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("47_magic_Magic_046_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_magic_Magic_047_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("47_magic_Magic_046_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_magic_Magic_047_png")
+}],
+"loop": 0,
+"name": &"magic_dodge",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 6.0,
+"texture": ExtResource("17_magic_Magic_016_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_magic_Magic_000_png")
+}],
+"loop": 0,
+"name": &"magic_end",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_magic_Magic_000_png")
+}],
+"loop": 1,
+"name": &"magic_idle",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 4.0,
+"texture": ExtResource("15_magic_Magic_014_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_magic_Magic_015_png")
+}],
+"loop": 1,
+"name": &"magic_loop",
+"speed": 60.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_magic_Magic_000_png")
@@ -134,11 +183,10 @@ animations = [
 "duration": 6.0,
 "texture": ExtResource("13_magic_Magic_012_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"magic_start",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_magic_Magic_000_png")
@@ -320,65 +368,26 @@ animations = [
 "duration": 6.0,
 "texture": ExtResource("13_magic_Magic_012_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"magic_start_crit",
 "speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_magic_Magic_000_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("47_magic_Magic_046_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("48_magic_Magic_047_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("47_magic_Magic_046_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("48_magic_Magic_047_png")
-}],
-"loop": false,
-"name": &"magic_dodge",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_magic_Magic_000_png")
-}],
-"loop": true,
-"name": &"magic_idle",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 4.0,
-"texture": ExtResource("15_magic_Magic_014_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("16_magic_Magic_015_png")
-}],
-"loop": true,
-"name": &"magic_loop",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 6.0,
-"texture": ExtResource("17_magic_Magic_016_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("1_magic_Magic_000_png")
-}],
-"loop": false,
-"name": &"magic_end",
-"speed": 60.0
-}
-]
+}]
 metadata/battle_animation_version = 1
-metadata/battle_animation_aliases = {"magic_critical": "magic_start_crit", "magic_stand": "magic_idle", "magic_mode_11": "magic_idle", "magic_idle_ranged": "magic_idle", "magic": "magic_start", "anima": "magic_start", "dark": "magic_start", "light": "magic_start", "magic_ranged": "magic_start", "magic_miss": "magic_start", "magic_crit": "magic_start_crit", "magic_ranged_crit": "magic_start_crit", "magic_loop_crit": "magic_loop", "magic_end_crit": "magic_end", "magic_dodge_ranged": "magic_dodge"}
+metadata/battle_animation_aliases = {
+"anima": "magic_start",
+"dark": "magic_start",
+"light": "magic_start",
+"magic": "magic_start",
+"magic_crit": "magic_start_crit",
+"magic_critical": "magic_start_crit",
+"magic_dodge_ranged": "magic_dodge",
+"magic_end_crit": "magic_end",
+"magic_idle_ranged": "magic_idle",
+"magic_loop_crit": "magic_loop",
+"magic_miss": "magic_start",
+"magic_mode_11": "magic_idle",
+"magic_ranged": "magic_start",
+"magic_ranged_crit": "magic_start_crit",
+"magic_stand": "magic_idle"
+}
 metadata/battle_animation_impacts = {}

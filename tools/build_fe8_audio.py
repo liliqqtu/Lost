@@ -89,6 +89,57 @@ def classify_song(song_id: int, raw_name: str, group: int):
     return os.path.join("se", "combat"), "wav"
 
 
+def fix_sf2_generator_order(sf2_path: str) -> tuple[int, int]:
+    """Reorder SF2 pbag/ibag generators so KeyRange(43)/VelRange(44) precede ADSR and Instrument(41)/SampleID(53) sit last."""
+    with open(sf2_path, "rb") as f:
+        data = bytearray(f.read())
+
+    def iter_chunks(buf: bytes, start: int, end: int):
+        pos = start
+        while pos + 8 <= end:
+            cid = buf[pos:pos + 4]
+            sz = struct.unpack_from("<I", buf, pos + 4)[0]
+            yield cid, pos + 8, pos + 8 + sz
+            pos += 8 + sz + (sz & 1)
+
+    pdta = {}
+    for cid, start, end in iter_chunks(data, 12, len(data)):
+        if cid == b"LIST" and data[start:start + 4] == b"pdta":
+            for scid, s_start, s_end in iter_chunks(data, start + 4, end):
+                pdta[scid] = (s_start, s_end)
+
+    def reorder_bags(bag_key: bytes, gen_key: bytes, terminal_op: int) -> int:
+        b_start, b_end = pdta[bag_key]
+        g_start, g_end = pdta[gen_key]
+        bags = [struct.unpack_from("<HH", data, off) for off in range(b_start, b_end, 4)]
+        gens = [struct.unpack_from("<HH", data, off) for off in range(g_start, g_end, 4)]
+        changed = 0
+        for i in range(len(bags) - 1):
+            g0, g1 = bags[i][0], bags[i + 1][0]
+            if g1 <= g0:
+                continue
+            chunk = gens[g0:g1]
+            # Per SF2 2.01 spec: keyRange(43) first, velRange(44) second, instrument(41)/sampleID(53) last.
+            head = [g for g in chunk if g[0] == 43] + [g for g in chunk if g[0] == 44]
+            tail = [g for g in chunk if g[0] == terminal_op]
+            mid = [g for g in chunk if g[0] not in (43, 44, terminal_op)]
+            reordered = head + mid + tail
+            if reordered != chunk:
+                changed += 1
+                gens[g0:g1] = reordered
+        if changed:
+            packed = b"".join(struct.pack("<HH", op, amt) for op, amt in gens)
+            data[g_start:g_end] = packed
+        return changed
+
+    fixed_p = reorder_bags(b"pbag", b"pgen", 41)
+    fixed_i = reorder_bags(b"ibag", b"igen", 53)
+    if fixed_p or fixed_i:
+        with open(sf2_path, "wb") as f:
+            f.write(data)
+    return fixed_p, fixed_i
+
+
 def trim_wav_silence(wav_path: str, threshold: int = 24) -> bool:
     with wave.open(wav_path, "rb") as r:
         params = r.getparams()
@@ -133,7 +184,7 @@ def process_one(task):
     try:
         res = subprocess.run(
             [FLUIDSYNTH, "-ni", "-F", tmp_wav, "-r", "44100", SF2_PATH, mid_path],
-            capture_output=True, timeout=180
+            stdin=subprocess.DEVNULL, capture_output=True, timeout=180
         )
     except subprocess.TimeoutExpired:
         print(f"WARN: FluidSynth timeout for song {song_id:03d} ({filename})")
@@ -180,6 +231,10 @@ def process_one(task):
 def main():
     os.makedirs(WAV_TMP, exist_ok=True)
     os.makedirs(OUT_ROOT, exist_ok=True)
+    if os.path.exists(SF2_PATH):
+        fixed_p, fixed_i = fix_sf2_generator_order(SF2_PATH)
+        if fixed_p or fixed_i:
+            print(f"Reordered SF2 generator bags: pbags={fixed_p}, ibags={fixed_i}")
     names = load_sound_names()
     groups = read_song_groups()
 

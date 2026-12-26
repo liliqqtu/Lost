@@ -1,17 +1,17 @@
-[gd_scene format=4]
+[gd_scene format=4 uid="uid://hjf0pobcej83"]
 
-[ext_resource type="Script" path="res://tests/test_sandbox.gd" id="1_script"]
-[ext_resource type="PackedScene" path="res://scene/ui/camera.tscn" id="2_camera"]
-[ext_resource type="TileSet" path="res://data/Tilesets/Abandoned_temple.tres" id="3_tileset"]
-[ext_resource type="Texture2D" path="res://assets/graphics/UI/maphighlight.png" id="4_hl"]
-[ext_resource type="PackedScene" path="res://scene/character/units/player_team/te/te.tscn" id="5_te"]
-[ext_resource type="PackedScene" path="res://scene/character/units/player_team/vera/vera.tscn" id="6_vera"]
-[ext_resource type="PackedScene" path="res://scene/character/units/player_team/reyn/reyn.tscn" id="7_reyn"]
-[ext_resource type="PackedScene" path="res://scene/character/units/enemy/brigand.tscn" id="8_brigand"]
-[ext_resource type="PackedScene" path="res://scene/character/units/enemy/archer_m.tscn" id="9_archer"]
-[ext_resource type="PackedScene" path="res://scene/character/units/enemy/soldier_m.tscn" id="10_soldier"]
-[ext_resource type="PackedScene" path="res://scene/ui/cursor.tscn" id="11_cursor"]
-[ext_resource type="Texture2D" path="res://assets/graphics/UI/{Lukiroh} Player Phase.png" id="12_phase"]
+[ext_resource type="Script" uid="uid://b6uokjnejw7ff" path="res://tests/test_sandbox.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://bfrx3eeqe2vcs" path="res://scene/ui/camera.tscn" id="2_camera"]
+[ext_resource type="TileSet" uid="uid://ciw06hmjp2hae" path="res://data/Tilesets/Abandoned_temple.tres" id="3_tileset"]
+[ext_resource type="Texture2D" uid="uid://c5n5wawfxq0xr" path="res://assets/graphics/UI/maphighlight.png" id="4_hl"]
+[ext_resource type="PackedScene" uid="uid://cxj0kcl55613h" path="res://scene/character/units/player_team/te/te.tscn" id="5_te"]
+[ext_resource type="PackedScene" uid="uid://hs5ycs8p88vu" path="res://scene/character/units/player_team/vera/vera.tscn" id="6_vera"]
+[ext_resource type="PackedScene" uid="uid://cpppxvkyv26hm" path="res://scene/character/units/player_team/reyn/reyn.tscn" id="7_reyn"]
+[ext_resource type="PackedScene" uid="uid://c73b8favdp0fg" path="res://scene/character/units/enemy/brigand.tscn" id="8_brigand"]
+[ext_resource type="PackedScene" uid="uid://cohamnaf1mpl4" path="res://scene/character/units/enemy/archer_m.tscn" id="9_archer"]
+[ext_resource type="PackedScene" uid="uid://cbggt24vhv3qj" path="res://scene/character/units/enemy/soldier_m.tscn" id="10_soldier"]
+[ext_resource type="PackedScene" uid="uid://d2kohdrb8xqeu" path="res://scene/ui/cursor.tscn" id="11_cursor"]
+[ext_resource type="Texture2D" uid="uid://bnql5g5oaxrsq" path="res://assets/graphics/UI/{Lukiroh} Player Phase.png" id="12_phase"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hl"]
 texture = ExtResource("4_hl")
@@ -22,47 +22,47 @@ texture = ExtResource("4_hl")
 [sub_resource type="TileSet" id="TileSet_hl"]
 sources/0 = SubResource("TileSetAtlasSource_hl")
 
-[node name="TestSandbox" type="Node2D"]
+[node name="TestSandbox" type="Node2D" unique_id=73615387]
 script = ExtResource("1_script")
 
-[node name="Camera" parent="." instance=ExtResource("2_camera")]
+[node name="Camera" parent="." unique_id=1024620528 instance=ExtResource("2_camera")]
 position = Vector2(112, 80)
 
-[node name="TileMapLayer" type="TileMapLayer" parent="."]
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=110651015]
 tile_map_data = PackedByteArray("AAAAAAAAAAAGAAIAAAABAAAAAAACAAIAAAACAAAAAAACAAIAAAADAAAAAAAGAAIAAAAEAAAAAAACAAIAAAAFAAAAAAACAAIAAAAGAAAAAAAGAAIAAAAHAAAAAAACAAIAAAAIAAAAAAACAAIAAAAJAAAAAAAGAAIAAAAKAAAAAAACAAIAAAALAAAAAAACAAIAAAAMAAAAAAAGAAIAAAANAAAAAAACAAIAAAAAAAEAAAACAAIAAAABAAEAAAACAAIAAAACAAEAAAAGAAIAAAADAAEAAAACAAIAAAAEAAEAAAACAAIAAAAFAAEAAAAGAAIAAAAGAAEAAAACAAIAAAAHAAEAAAACAAIAAAAIAAEAAAAGAAIAAAAJAAEAAAACAAIAAAAKAAEAAAACAAIAAAALAAEAAAAGAAIAAAAMAAEAAAACAAIAAAANAAEAAAACAAIAAAAAAAIAAAACAAIAAAABAAIAAAAGAAIAAAACAAIAAAACAAIAAAADAAIAAAACAAIAAAAEAAIAAAAGAAIAAAAFAAIAAAACAAIAAAAGAAIAAAACAAIAAAAHAAIAAAAGAAIAAAAIAAIAAAACAAIAAAAJAAIAAAACAAIAAAAKAAIAAAAGAAIAAAALAAIAAAACAAIAAAAMAAIAAAACAAIAAAANAAIAAAAGAAIAAAAAAAMAAAAGAAIAAAABAAMAAAACAAIAAAACAAMAAAACAAIAAAADAAMAAAAGAAIAAAAEAAMAAAACAAIAAAAFAAMAAAACAAIAAAAGAAMAAAAGAAIAAAAHAAMAAAACAAIAAAAIAAMAAAACAAIAAAAJAAMAAAAGAAIAAAAKAAMAAAACAAIAAAALAAMAAAACAAIAAAAMAAMAAAAGAAIAAAANAAMAAAACAAIAAAAAAAQAAAACAAIAAAABAAQAAAACAAIAAAACAAQAAAAGAAIAAAADAAQAAAACAAIAAAAEAAQAAAACAAIAAAAFAAQAAAAGAAIAAAAGAAQAAAACAAIAAAAHAAQAAAACAAIAAAAIAAQAAAAGAAIAAAAJAAQAAAACAAIAAAAKAAQAAAACAAIAAAALAAQAAAAGAAIAAAAMAAQAAAACAAIAAAANAAQAAAACAAIAAAAAAAUAAAACAAIAAAABAAUAAAAGAAIAAAACAAUAAAACAAIAAAADAAUAAAACAAIAAAAEAAUAAAAGAAIAAAAFAAUAAAACAAIAAAAGAAUAAAACAAIAAAAHAAUAAAAGAAIAAAAIAAUAAAACAAIAAAAJAAUAAAACAAIAAAAKAAUAAAAGAAIAAAALAAUAAAACAAIAAAAMAAUAAAACAAIAAAANAAUAAAAGAAIAAAAAAAYAAAAGAAIAAAABAAYAAAACAAIAAAACAAYAAAACAAIAAAADAAYAAAAGAAIAAAAEAAYAAAACAAIAAAAFAAYAAAACAAIAAAAGAAYAAAAGAAIAAAAHAAYAAAACAAIAAAAIAAYAAAACAAIAAAAJAAYAAAAGAAIAAAAKAAYAAAACAAIAAAALAAYAAAACAAIAAAAMAAYAAAAGAAIAAAANAAYAAAACAAIAAAAAAAcAAAACAAIAAAABAAcAAAACAAIAAAACAAcAAAAGAAIAAAADAAcAAAACAAIAAAAEAAcAAAACAAIAAAAFAAcAAAAGAAIAAAAGAAcAAAACAAIAAAAHAAcAAAACAAIAAAAIAAcAAAAGAAIAAAAJAAcAAAACAAIAAAAKAAcAAAACAAIAAAALAAcAAAAGAAIAAAAMAAcAAAACAAIAAAANAAcAAAACAAIAAAAAAAgAAAACAAIAAAABAAgAAAAGAAIAAAACAAgAAAACAAIAAAADAAgAAAACAAIAAAAEAAgAAAAGAAIAAAAFAAgAAAACAAIAAAAGAAgAAAACAAIAAAAHAAgAAAAGAAIAAAAIAAgAAAACAAIAAAAJAAgAAAACAAIAAAAKAAgAAAAGAAIAAAALAAgAAAACAAIAAAAMAAgAAAACAAIAAAANAAgAAAAGAAIAAAAAAAkAAAAGAAIAAAABAAkAAAACAAIAAAACAAkAAAACAAIAAAADAAkAAAAGAAIAAAAEAAkAAAACAAIAAAAFAAkAAAACAAIAAAAGAAkAAAAGAAIAAAAHAAkAAAACAAIAAAAIAAkAAAACAAIAAAAJAAkAAAAGAAIAAAAKAAkAAAACAAIAAAALAAkAAAACAAIAAAAMAAkAAAAGAAIAAAANAAkAAAACAAIAAAA=")
 tile_set = ExtResource("3_tileset")
 
-[node name="HighLightMapLayer" type="TileMapLayer" parent="."]
+[node name="HighLightMapLayer" type="TileMapLayer" parent="." unique_id=784330324]
 tile_set = SubResource("TileSet_hl")
 
-[node name="Units" type="Node2D" parent="."]
+[node name="Units" type="Node2D" parent="." unique_id=95479759]
 
-[node name="Te" parent="Units" instance=ExtResource("5_te")]
+[node name="Te" parent="Units" unique_id=2127538825 instance=ExtResource("5_te")]
 position = Vector2(48, 64)
 
-[node name="Vera" parent="Units" instance=ExtResource("6_vera")]
+[node name="Vera" parent="Units" unique_id=1777643160 instance=ExtResource("6_vera")]
 position = Vector2(48, 80)
 
-[node name="Reyn" parent="Units" instance=ExtResource("7_reyn")]
+[node name="Reyn" parent="Units" unique_id=1248524275 instance=ExtResource("7_reyn")]
 position = Vector2(64, 64)
 
-[node name="Enemy" type="Node2D" parent="Units"]
+[node name="Enemy" type="Node2D" parent="Units" unique_id=2084713076]
 
-[node name="Brigand1" parent="Units/Enemy" instance=ExtResource("8_brigand")]
+[node name="Brigand1" parent="Units/Enemy" unique_id=1803140783 instance=ExtResource("8_brigand")]
 position = Vector2(128, 64)
 
-[node name="Archer1" parent="Units/Enemy" instance=ExtResource("9_archer")]
+[node name="Archer1" parent="Units/Enemy" unique_id=1783236980 instance=ExtResource("9_archer")]
 position = Vector2(144, 80)
 
-[node name="Soldier1" parent="Units/Enemy" instance=ExtResource("10_soldier")]
+[node name="Soldier1" parent="Units/Enemy" unique_id=682768549 instance=ExtResource("10_soldier")]
 position = Vector2(128, 96)
 
-[node name="Cursor" parent="." instance=ExtResource("11_cursor")]
+[node name="Cursor" parent="." unique_id=1622201063 instance=ExtResource("11_cursor")]
 position = Vector2(48, 64)
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1541966271]
 
-[node name="Phase Switch Shadow" type="ColorRect" parent="CanvasLayer"]
+[node name="Phase Switch Shadow" type="ColorRect" parent="CanvasLayer" unique_id=1363776288]
 visible = false
 anchors_preset = 8
 anchor_left = 0.5
@@ -77,7 +77,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.21568628, 0.21568628, 0.21568628, 0.44705883)
 
-[node name="Phase Switch" type="TextureRect" parent="CanvasLayer"]
+[node name="Phase Switch" type="TextureRect" parent="CanvasLayer" unique_id=1484333367]
 visible = false
 anchors_preset = 8
 anchor_left = 0.5

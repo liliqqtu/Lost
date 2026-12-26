@@ -1,6 +1,14 @@
 # Lost 项目总览
 
-Lost 以《圣魔之光石》（FE8）的回合制战棋为玩法基础，在 Godot 4.7 中实现自己的章节、角色、关卡目标和技能。这里串起游戏流程和系统职责，也可以按[修改目标](#按修改目标查找)快速定位资源、场景、脚本和设计说明。开发约定见 [AGENTS.md](../AGENTS.md)。
+Lost 使用 Godot 4.8 和 GDScript。本页按改动目标索引相关文件，开发约定见 [AGENTS.md](../AGENTS.md)，已知问题和待验收项见[工作看板](issue.md)。
+
+## 怎样使用这些资料
+
+| 要回答的问题 | 查哪里 |
+| --- | --- |
+| 玩家现在会遇到什么？ | 运行相应场景，对照脚本、资源、存档和[测试](../tests/README.md)。下文流程描述当前版本。 |
+| 哪些设计需要延续？ | 先看任务要求和对应专题里的体验目标。角色选择与世界规则见[剧情总纲](story/worldstory.md)和[人物卡](story/character/)。旧布局、配色、台词和分镜可继续打磨。 |
+| 新版剧本对应哪个场景？ | [新旧章节对照](story/worldstory.md#新旧章节对照)列出目标映射。当前存档用[原战役编号](../scripts/campaign_snapshot.gd)。写回对白前先做[只读比较](story/worldstory.md#对白迁移)。 |
 
 ## 玩家流程
 
@@ -21,14 +29,14 @@ Lost 以《圣魔之光石》（FE8）的回合制战棋为玩法基础，在 Go
 | 战斗与终局 | [战斗计算](../scripts/battle_calculator.gd)提供预报数值与打击序列，[战斗执行](../scripts/battle_combat.gd)结算并驱动演出。行动结束由 `BattleManager.finalize_action()` 收尾，胜负信号交给关卡处理。 |
 | 存档与跨章 | [SaveManager](../scripts/save_manager.gd)管理槽位、会话和文件读写，[CampaignSnapshot](../scripts/campaign_snapshot.gd)捕获或恢复战局并交接跨章队伍。章中存档恢复位置、行动状态和事件进度等战局信息，跨章存档带走队伍成长、装备、资金和运输队等长期进度。 |
 
-## 玩法确定
+## 玩法与设计依据
 
 - **战斗基线**。沿用 FE8 式格子移动、武器相克、攻速追击和武器耐久。命中、伤害、出手顺序与技能触发条件查[战斗规则](combat_system.md)。
 - **单位与成长**。个人、职业、武器技能都使用 `Skill` 资源。装备、背包、武器熟练度和支援规则查[单位与物品](unit_and_items.md)。
 - **Lost 的关卡规则**。每章各自设置胜负条件、增援、招募和特殊指令。例如第三章有瓦匠撤出和落石闸的事件。修改触发条件或设计新的过关方式时，先查对应的[章节剧本与地图事件](story/level/)。
 - **交互与演出**。地图与战斗特写使用同一套战斗规则。菜单焦点、信息窗避让和演出样式查 [UI 与交互](ui_and_interaction.md)及[战斗动画资源](battle_animation_resources.md)。
 
-引用 FE8 时写明沿用的是哪条规则。涉及 Lost 自己的决定时，在对应专题或章节写清触发条件和结果。可以用「待定」标记仍在讨论的内容，用「待实现」标记已决定但还没接入的内容。
+记录新决定时，把触发条件、玩家能感知的结果与原因写在对应专题或章节。提案、已确定但待实现的设计和当前行为分开标明，其他文档链接到该处。
 
 ## 按修改目标查找
 
@@ -45,19 +53,13 @@ Lost 以《圣魔之光石》（FE8）的回合制战棋为玩法基础，在 Go
 | 武器、职业、角色或支援数据 | [单位与物品](unit_and_items.md) | [物品资源](../data/items/)、[职业资源](../data/class_data/)、[角色场景](../scene/character/units/player_team/)、[支援配置](../data/support/)、[单位脚本](../scene/character/units/unit.gd) |
 | 关卡地图、地形、道路和门墙 | [关卡场景规范](level_scene_spec.md)、[地图瓦片规范](tileset_resources.md)、[本章地图与事件](story/level/) | [关卡场景](../scene/level/)的 `Units/Enemy` 同步展示困难模式非增援敌军。第二至第六章可用[地图布局源](../tools/scripts/story_map_layouts.py)和[地图生成脚本](../tools/scripts/build_story_maps.py)更新场景。[第七至第九章地图生成脚本](../tools/map_pipeline/build_finale_maps.py)更新 Tiled 草图、地形资源及场景。 |
 | 敌军位置、出场阵容、增援和难度 | [关卡场景规范](level_scene_spec.md)、[本章地图与事件](story/level/)、[单位与物品](unit_and_items.md) | 首发单位在[关卡场景](../scene/level/)中拖动，保存后即改变格坐标。[阵容配置](../scene/level/chapter_layouts.gd)管理难度、出场名单和未预摆单位的坐标。[校验及预览属性同步](../tools/scripts/sync_level_units.py)保留场景中的出场格。 |
-| 章节对白、招募、胜负目标和特殊指令 | [剧情大纲](story/worldstory.md)及[本章剧本](story/level/) | 在本章 Markdown 修改对白，用[对白生成脚本](../tools/scripts/build_story_dialogue.py)更新[运行时对白资源](../data/story/)。触发条件和目标查本章关卡脚本及[章节规则](../scene/level/chapter_rules.gd)。 |
+| 章节对白、招募、胜负目标和特殊指令 | [对白迁移](story/worldstory.md#对白迁移)及[本章剧本](story/level/) | [运行时对白](../data/story/)由[对白读取器](../scripts/chapter_dialogue.gd)按键收集。触发条件和目标查本章脚本、[章节目录](../scene/level/story_chapter_catalog.gd)和[章节规则](../scene/level/chapter_rules.gd)。 |
 | 保存、继续、重试、跨章继承 | [存档约定](fixes_and_save_format.md) | [关卡系统菜单](../scripts/level_system_ui.gd)、[槽位与会话](../scripts/save_manager.gd)、[战局快照](../scripts/campaign_snapshot.gd) |
 
-## 动手前写下修改说明
+## 怎样判断改动有效
 
-从上表找到对应位置，把下面几行写进聊天或任务说明。自己改和交给 Codex 改都可以用同一份说明。
+- **界面**要用真实角色、物品和长文本走一遍选择与取消。看玩家能否辨认当前焦点、比较收益和风险，并回到原位置。
+- **关卡**要按实际出场格、移动力和事件时点推演关键回合。检查玩家何时得到信息、何时能行动，以及不同选择有没有不同后果。
+- **演出**要考虑玩家此时知道什么，决定用动作、镜头、声音或对白交代信息。连看演出前后的操作，确认跳过与正常播放到达同一战局。
 
-```markdown
-- **改动位置**（界面、资源或章节，已知时附上文件）
-- **当前表现**（从哪一步进入，会看到什么）
-- **期望改成**（在什么条件下，显示什么或发生什么）
-- **范围**（作用于哪些界面、模式、角色或章节）
-- **验收**（按哪些步骤操作，看到什么就算完成）
-```
-
-例如要改战斗技能提示，可以写「战斗特写里，右侧单位触发瞬杀时，在其名字下方显示瞬杀图标和文字，从右向左滑入后消失。进一场可触发瞬杀的战斗，确认图标、名称、位置和方向。」手动预览和自动化入口见[测试说明](../tests/README.md)。
+需要复现问题时，说明从哪一步进入、看到什么、希望改变什么即可。开放设计可以从体验目标出发，先试做再决定细节。

@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dniophauxd0xv"]
 
-[ext_resource type="Script" path="res://scene/ui/promotion_ceremony.gd" id="1_pc"]
+[ext_resource type="Script" uid="uid://c840plsvd7aj4" path="res://scene/ui/promotion_ceremony.gd" id="1_pc"]
 
-[node name="PromotionCeremony" type="Control"]
+[node name="PromotionCeremony" type="Control" unique_id=440034978]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

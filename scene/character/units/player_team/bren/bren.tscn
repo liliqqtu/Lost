@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://db8bh81fjlex2"]
 
 [ext_resource type="PackedScene" uid="uid://cx0lkcbo2loqh" path="res://scene/character/unit.tscn" id="1_unit"]
-[ext_resource type="Resource" path="res://data/class_data/fighter_m.tres" id="3_class"]
+[ext_resource type="Resource" uid="uid://dqqrcxso0tv6k" path="res://data/class_data/fighter_m.tres" id="3_class"]
 [ext_resource type="SpriteFrames" uid="uid://lhv34h2bq8cm" path="res://data/map_sprite_frames/Fighter_M_map_sprite.tres" id="4_map"]
 [ext_resource type="SpriteFrames" path="res://data/battle_animation_tres/Fighter_M_frames.tres" id="5_battle"]
 [ext_resource type="Script" uid="uid://ki2tfb5awnwe" path="res://scripts/item.gd" id="6_item"]

@@ -54,7 +54,7 @@
 
 ## 二、物品与背包生命周期（关键架构约定）
 
-为防止多人开发/AI维护过程中出现“耐久状态不同步”、“已坏武器仍装备”等典型缺陷，严格规定以下生命周期不变量：
+外部代码只通过 [Unit](../scene/character/units/unit.gd) 的接口管理物品。不得直接修改 `unit.inventory` 或给 `current_weapon` 赋值。
 
 ```text
 [外部系统: 关卡掉落/开箱/交换/运输队/换装]
@@ -66,20 +66,24 @@
 │ • trade_item_at(index, other, other_index = -1) -> bool│
 │ • remove_item(item: Item) -> bool                      │
 │ • remove_item_at(index: int) -> bool                   │
-│ • equip_item(weapon: Weapon) -> bool                   │
+│ • equip_item(item: Item) -> bool                       │
 │ • consume_weapon_durability() -> bool                  │
 │ • break_current_weapon() -> bool                       │
 └────────────────────────────────────────────────────────┘
 ```
 
 ### 核心不变量原则：
-1. **背包实例唯一性**：`current_weapon` 必须指向 `inventory` 数组内的某个具体实例，严禁脱离背包单独实例化武器。
+1. **背包实例唯一性**：`current_weapon` 非空时必须指向 `inventory` 数组内的某个具体实例，严禁脱离背包单独实例化武器。
 2. **模板隔离**：所有从 `.tres` 读取的物品，放入背包前必须执行 `duplicate()`，避免多个单位共享同一模板造成耐久互相污染。
 3. **损坏自卸装**：武器耐久降至 0 时，自动触发 `break_current_weapon()`，同时卸下装备并从背包中销毁。
 4. **背包上限**由 `Unit.BAG_LIMIT = 5` 统一提供。
 5. **交换与整理**由 `Unit.trade_item_at(index, other, other_index)` 完成。指定本单位时调换两个槽位，装备绑定保持原物品实例。指定另一单位时，传入对方槽位可满包互换，省略该参数会追加到对方背包末尾。换走的装备自动卸下，失败不改变双方背包或装备。
 
 ---
+
+### 面板、预报与战斗共用的数据
+
+个人、职业和武器都挂载 [Skill](../scripts/skill.gd)。用 `Unit.get_all_active_skills()` 读取当前生效技能，用 `get_effective_*()` 读取含装备与技能修正的数值。武器射程和能攻击到的格子分别查 `Unit.get_weapon_ranges()` 和 `Unit.get_attack_range(tile_map, cells)`。传入的攻击起点只包含合法停留格。比较指定武器时使用 Unit 的对应查询接口，避免临时更改装备。
 
 ## 三、武器等级与熟练度（Weapon Rank）
 
@@ -125,7 +129,7 @@
 
 1. **双难度模式（`正常` / `困难`）**：
    - 新建游戏时在 `SaveSlotMenu`（`SELECT_DIFFICULTY`）选择难度；存档元数据保存 `difficulty` 字段。
-   - `SaveSlotMenu` 通过 `data/shader/save_slot_card.gdshader` 将「困难」存档卡渲染为深红色并附加难度角标；「正常」保持原青蓝色卡片。
+   - `SaveSlotMenu` 为困难存档显示难度角标。classic 沿用原有着色器，其他主题用 `hard` 指定底色，避免依赖原有蓝色像素。
    - **战败规则**：剧情强制撤退保护之外的蓝军阵亡时，「正常」模式仅本关退场（`casual_withdrawn = true`）并于下一章满血归队；「困难」模式记入 `SaveManager.fallen_units` 永久阵亡。
 2. **兵种原型与数据驱动关卡 (`enemy_archetypes.gd` / `chapter_layouts.gd` / `chapter_roster.gd`)**：
    - 各章通过 `ChapterLayouts.get_layout(chapter, SaveManager.is_hard_difficulty())` 筛选出场单位。`base` 定义基础阵容，`hard_override` 调整困难数值，`hard_extra` 追加困难单位。预摆单位在关卡场景中摆放，运行时按 `unit_id` 读取格坐标。

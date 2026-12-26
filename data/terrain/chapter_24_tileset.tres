@@ -1,5 +1,6 @@
-[gd_resource type="TileSet" format=3]
-[ext_resource type="Texture2D" path="res://assets/graphics/Tilesets/FE8 - Black Temple - 5f006061.png" id="tex0"]
+[gd_resource type="TileSet" format=3 uid="uid://dlr4dy7ki2454"]
+
+[ext_resource type="Texture2D" uid="uid://bh0mu5my1j2t7" path="res://assets/graphics/Tilesets/FE8 - Black Temple - 5f006061.png" id="tex0"]
 
 [sub_resource type="TileSetAtlasSource" id="Atlas0"]
 texture = ExtResource("tex0")
@@ -104,13 +105,11 @@ texture = ExtResource("tex0")
 4:24/0/custom_data_1 = "wall"
 4:24/0/custom_data_2 = "black_sanctuary_04_24"
 4:24/0/custom_data_5 = "禁止"
-4:24/0/custom_data_6 = false
 8:24/0 = 0
 8:24/0/custom_data_0 = "墙壁"
 8:24/0/custom_data_1 = "wall"
 8:24/0/custom_data_2 = "black_sanctuary_08_24"
 8:24/0/custom_data_5 = "禁止"
-8:24/0/custom_data_6 = false
 18:24/0 = 0
 18:24/0/custom_data_0 = "地板"
 18:24/0/custom_data_1 = "floor"
@@ -122,7 +121,6 @@ texture = ExtResource("tex0")
 7:25/0/custom_data_1 = "wall"
 7:25/0/custom_data_2 = "black_sanctuary_07_25"
 7:25/0/custom_data_5 = "禁止"
-7:25/0/custom_data_6 = false
 8:25/0 = 0
 8:25/0/custom_data_0 = "柱子"
 8:25/0/custom_data_1 = "pillar"

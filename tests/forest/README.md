@@ -4,7 +4,7 @@
 
 ## 独立预览与自动校验
 
-在 Godot 4.7 中打开 `res://tests/forest/forest_preview.tscn` 按 F6，可直接预览白昼空景、动作演出与多天气表现（不修改关卡与玩家配置）。
+在 Godot 4.8 中打开 `res://tests/forest/forest_preview.tscn` 按 F6，可直接预览白昼空景、动作演出与多天气表现（不修改关卡与玩家配置）。
 
 | 按键 | 效果 |
 | --- | --- |
@@ -17,7 +17,7 @@
 | 0–7 | 切换无天气与晴、夜、雨、雾、雪、雨雾、动态循环 |
 
 ```powershell
-$godot = 'E:/Godot/Godot_v4.7-stable_mono_win64/Godot_v4.7-stable_mono_win64_console.exe'
+$godot = 'E:/Godot/Godot_v4.8-stable_win64/Godot_v4.8-stable_win64_console.exe'
 $scene = 'res://tests/forest/forest_preview.tscn'
 
 # 六组动作与森林资源路径校验
@@ -33,7 +33,7 @@ $scene = 'res://tests/forest/forest_preview.tscn'
 
 ```powershell
 $source = 'tests/forest/source'
-$godot = 'E:/Godot/Godot_v4.7-stable_mono_win64/Godot_v4.7-stable_mono_win64_console.exe'
+$godot = 'E:/Godot/Godot_v4.8-stable_win64/Godot_v4.8-stable_win64_console.exe'
 
 # 仅导出在 forest.blend 中手工调整后的模型（执行俯视无遮挡检查）
 & 'E:/Blender/blender.exe' -b "$source/forest.blend" --python-exit-code 1 --python "$source/build_forest.py" -- --export-only

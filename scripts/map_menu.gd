@@ -14,14 +14,8 @@ signal closed
 
 const ITEMSBOX_SCENE := preload("res://scene/ui/itemsbox.tscn")
 const CURSOR_HAND_SCENE := preload("res://scene/ui/cursorhand.tscn")
-const LABEL_SETTING_TRES := preload("res://assets/graphics/UI/label_settings.tres")
-
-const PANEL_WIDTH := 78.0
-const ROW_HEIGHT := 13.0
-const PATCH_MARGIN := 13.0
-
-const COLOR_SELECTED := Color(1, 0.95, 0.4)
-const COLOR_NORMAL := Color(1, 1, 1)
+const PANEL_WIDTH := 78
+var _style := preload("res://scene/ui/skin/command_style.gd").new()
 
 var _panel: NinePatchRect
 var _vbox: VBoxContainer
@@ -44,9 +38,8 @@ func _build_ui() -> void:
 
 	_vbox = VBoxContainer.new()
 	_vbox.name = "VBox"
-	_vbox.position = Vector2(PATCH_MARGIN, PATCH_MARGIN)
-	_vbox.add_theme_constant_override("separation", 0)
 	_panel.add_child(_vbox)
+	_style.setup(_panel, PANEL_WIDTH)
 
 	var options := ["结束", "保存", "主菜单"]
 	if show_objectives:
@@ -56,17 +49,13 @@ func _build_ui() -> void:
 	for text in options:
 		var lbl := Label.new()
 		lbl.text = text
-		lbl.label_settings = LABEL_SETTING_TRES.duplicate()
-		lbl.custom_minimum_size = Vector2(52, 10)
-		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_vbox.add_child(lbl)
 		_labels.append(lbl)
 
 	_hand = CURSOR_HAND_SCENE.instantiate()
 	_panel.add_child(_hand)
 
-	var total_h := PATCH_MARGIN * 2 + options.size() * ROW_HEIGHT
-	_panel.size = Vector2(PANEL_WIDTH, total_h)
+	_style.layout(_panel, _labels, PANEL_WIDTH)
 
 
 func open(screen_pos: Vector2 = Vector2(12, 24)) -> void:
@@ -137,10 +126,4 @@ func _battle_mode_text() -> String:
 
 func _refresh() -> void:
 	_labels[-1].text = _battle_mode_text()
-	for i in _labels.size():
-		var col := COLOR_SELECTED if i == _selected else COLOR_NORMAL
-		_labels[i].add_theme_color_override("font_color", col)
-
-	if _hand != null:
-		_hand.visible = true
-		_hand.position = Vector2(-3.0, PATCH_MARGIN + _selected * ROW_HEIGHT - 3.0)
+	_style.select(_labels, _selected, _hand)

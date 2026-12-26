@@ -1,5 +1,7 @@
 extends Node2D
 
+const UI := preload("res://scene/ui/skin/pixel_ui.gd")
+
 const Actions = preload("res://scripts/battle_animation_actions.gd")
 const Playback = preload("res://scene/ui/battle_animation_playback.gd")
 const COMBAT_AUDIO := preload("res://scripts/combat_audio.gd")
@@ -131,6 +133,12 @@ var _reaction_tween: Tween
 var presentation: Node
 
 func _ready() -> void:
+	UI.PACK.apply_art($BattleScreen)
+	if UI.PACK.id != "classic":
+		for label in battle_screen.get_children():
+			if label is Label:
+				var tint := UI.PACK.colors.hud_miss if label.name.ends_with("MISS") else UI.PACK.colors.hud
+				label.add_theme_color_override("font_color", tint)
 	projectile_fx.setup(self)
 	weather_controller = WEATHER_CONTROLLER.new()
 	weather_controller.setup(self)
@@ -172,18 +180,19 @@ func play(attacker: Unit, defender: Unit, sequence: Array, attacker_terrain: Str
 	_setup_palette(player_anim, player_unit.team)
 	_setup_palette(enemy_anim, enemy_unit.team)
 
-	##背景按防御方所在地形选取，脚下小图按各自地形
+	##背景按防御方所在地形选取，脚下小图按各自地形；若可切入立体舞台则同步传递模板语境给天气层。
 	var player_terrain_name := attacker_terrain if player_unit == attacker else defender_terrain
 	var enemy_terrain_name := attacker_terrain if enemy_unit == attacker else defender_terrain
-	prepare_weather_stage(defender_terrain, player_terrain_name, enemy_terrain_name)
+	var stage_template: String = presentation.resolve_template(defender_terrain, defender.cell) if (is_instance_valid(presentation) and presentation.can_enter(defender_terrain, defender.cell)) else ""
+	prepare_weather_stage(defender_terrain, player_terrain_name, enemy_terrain_name, stage_template)
 
-	await enter_stage(defender_terrain)
+	await enter_stage(defender_terrain, defender.cell)
 
 
 ## 准备好双方真实站位和天气后交给转场。返回时即可播放交战台词、打击或辅助动作。
-func enter_stage(terrain: String) -> void:
-	if is_instance_valid(presentation) and presentation.can_enter(terrain):
-		await presentation.enter(terrain)
+func enter_stage(terrain: String, target_cell := Vector2i(-999999, -999999)) -> void:
+	if is_instance_valid(presentation) and presentation.can_enter(terrain, target_cell):
+		await presentation.enter(terrain, target_cell)
 	else:
 		await get_tree().create_timer(INTRO_DELAY).timeout
 
@@ -194,13 +203,13 @@ func set_weather_source(source: Object) -> void:
 		weather_controller.set_weather_source(source)
 
 ## 统一应用背景、平台纹理及对应地形的环境天气参数。
-func prepare_weather_stage(bg_terrain := "", player_terrain_name := "", enemy_terrain_name := "") -> void:
+func prepare_weather_stage(bg_terrain := "", player_terrain_name := "", enemy_terrain_name := "", template_id := "") -> void:
 	if weather_controller == null:
 		weather_controller = WEATHER_CONTROLLER.new()
 		weather_controller.setup(self)
 		if _pending_weather_source != null:
 			weather_controller.set_weather_source(_pending_weather_source)
-	weather_controller.apply_stage(bg_terrain, player_terrain_name, enemy_terrain_name)
+	weather_controller.apply_stage(bg_terrain, player_terrain_name, enemy_terrain_name, template_id)
 
 ##"""战斗调色：按队伍阵营（0我方蓝 / 1敌方红 / 2友军绿）驱动着色器，兼容布尔入参"""
 func _setup_palette(sprite: AnimatedSprite2D, team_arg: Variant) -> void:
@@ -294,6 +303,9 @@ func play_strike(attacker: Unit, is_hit: bool, is_crit: bool, damage: int) -> vo
 	_strike_damage = damage
 	_impact_done = false
 	var atk_sprite := player_anim if attacker == player_unit else enemy_anim
+	## 攻击方始终置于防御方上层，避免近战突进时武器/角色被防御方遮挡
+	atk_sprite.z_index = 1
+	_strike_def_sprite.z_index = 0
 	var projectile := _projectile_kind(attacker, atk_sprite)
 	var is_melee := projectile == &"" and not _is_magic_strike(attacker, atk_sprite)
 	if weather_controller != null:
@@ -477,6 +489,8 @@ func close() -> void:
 	modulate = Color.WHITE
 	player_anim.modulate = Color.WHITE
 	enemy_anim.modulate = Color.WHITE
+	player_anim.z_index = 0
+	enemy_anim.z_index = 0
 	player_miss_label.visible = false
 	player_miss_label.modulate.a = 1.0
 	enemy_miss_label.visible = false
@@ -499,12 +513,12 @@ func _get_display_hp(unit: Unit) -> int:
 func show_skill_activation(unit: Unit, skill: Skill) -> void:
 	var sprite := player_anim if unit == player_unit else enemy_anim
 	_flash_white(sprite, 2)
-	await fx.show_skill_caption(self, sprite, skill.display_name, Color("#f9db84"))
+	await fx.show_skill_caption(self, sprite, skill.display_name, UI.PACK.colors.skill)
 
 func show_skill_recovery(unit: Unit, healing: int) -> void:
 	_set_display_hp(unit, unit.hp)
 	var sprite := player_anim if unit == player_unit else enemy_anim
-	await fx.show_skill_caption(self, sprite, "+%d" % healing, Color("#a0f6ab"))
+	await fx.show_skill_caption(self, sprite, "+%d" % healing, UI.PACK.colors.heal)
 
 ##"""战后经验条演出（委托 fx）"""
 func show_exp(old_exp: int, new_exp: int) -> void:

@@ -6,7 +6,7 @@ const MERGE := preload("res://scene/battle/valley/descent.gdshader")
 const PROBE := preload("res://tests/valley/crossing_probe.gd")
 const DIRECTIONS := [Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT, Vector2i.UP]
 const WEATHER_NAMES := ["原图","日光","月夜","雨天","山雾","落雪","雨雾","动态"]
-const TEMPLATE_CHOICES := ["", "valley", "forest", "fort", "desert"]
+const TEMPLATE_CHOICES := ["", "valley", "forest", "fort", "desert", "temple", "indoor"]
 var rig := RIG.new()
 var _locations: Array[Vector2i] = [Vector2i(7,3)]
 var _site_index := 0
@@ -153,13 +153,12 @@ func _prepare_pair() -> void:
 		_cast = -1
 
 
-## 保留原有战斗预热。室内退回原图，室外只替换背景和脚下平台。
+## 保留原有战斗预热。包含室外地板、半露天神殿与纯室内在内的全套模板均进入三维舞台。
 func _open(battle, index: int) -> void:
 	_intro_pending = true
-	var indoor: bool = rig.site.indoor
 	for item in [battle.back_ground,battle.player_terrain,battle.enemy_terrain]:
-		item.visible = indoor
-	rig.render(not indoor)
+		item.visible = false
+	rig.render(true)
 	rig.sync()
 	rig.orbit(1.0,0.0)
 	if _first_draw:
@@ -169,6 +168,10 @@ func _open(battle, index: int) -> void:
 		if not _busy:
 			_show_names(0.01)
 	await super(battle,index)
+	if battle.weather_controller != null:
+		var enemy_terrain := Pathfinder.get_terrain_name(tile_map, _enemy.cell)
+		var hero_terrain := Pathfinder.get_terrain_name(tile_map, _heroes[index].cell)
+		battle.weather_controller.on_battle_open(enemy_terrain, hero_terrain, enemy_terrain, rig.active_template)
 	_intro_pending = false
 
 
@@ -307,7 +310,7 @@ func _attack() -> void:
 	_segment = "sync"
 	_presenting = true
 	_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-	rig.render(not rig.site.indoor)
+	rig.render(true)
 	rig.sync()
 	_stage.weather_controller.sync_now()
 	_hud_origin = _stage.battle_screen.position

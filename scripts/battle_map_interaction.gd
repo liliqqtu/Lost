@@ -4,12 +4,19 @@ extends RefCounted
 const COMBAT_AUDIO := preload("res://scripts/combat_audio.gd")
 
 const ENEMY_MAP_ACTIONS := preload("res://scripts/enemy_map_actions.gd")
+const DIALOGUE_CURSORS_SCRIPT := preload("res://scripts/battle_dialogue_cursors.gd")
 
 ##地图交互（自 battle_manager.gd 分包，阶段五 5E）：村庄/宝箱访问、人物对话。
 ##负责行动菜单附加项探测（访问/开启/对话）、交互执行（消耗钥匙/发放奖励）
 ##与对话播放（系统提示/人物对话/事件对话共用 talk 场景）。
 
-var bm: BattleManager
+var bm: BattleManager:
+	set(value):
+		bm = value
+		if dialogue_cursors != null:
+			dialogue_cursors.bm = value
+##战场对话光标控制器：无 CG 时为新加入发言的地图单位落锁像素光标
+var dialogue_cursors: RefCounted = DIALOGUE_CURSORS_SCRIPT.new()
 ##对话场景（5E 重构：talk.tscn 替代旧 dialogue_box，系统提示/人物对话/事件对话共用）
 var talk_scene: Node = null
 ##人物对话数据提供者（5E）：关卡侧注入 func(unit, target) -> Dictionary
@@ -287,11 +294,28 @@ func open_dialogue(speaker: String, lines: Array[String], cue: StringName = &"")
 ##正式对话（5E 重构）：lines 每项 {"speaker","text","side"}，portraits 说话人->肖像，bg 背景CG
 ##DIALOGUE 状态阻塞输入，播完恢复原状态
 func play_dialogue(lines: Array, portraits: Dictionary = {}, bg_texture: Texture2D = null) -> void:
-	if talk_scene == null:
+	if talk_scene == null or lines.is_empty():
 		return
 	var prev := bm.state
 	bm.state = BattleManager.State.DIALOGUE
-	bm.cursor.set_process(false)
+	if bm.cursor != null:
+		bm.cursor.set_process(false)
+	dialogue_cursors.bm = bm
+	dialogue_cursors.begin_session(bg_texture)
+	var has_hooks := "speaker_gate" in talk_scene and "speaker_sync" in talk_scene and "speaker_presenter" in talk_scene
+	if has_hooks:
+		talk_scene.speaker_gate = func(line: Dictionary) -> bool:
+			return dialogue_cursors.needs_speaker_intro(line, bg_texture)
+		talk_scene.speaker_sync = func(line: Dictionary) -> void:
+			dialogue_cursors.sync_framed_speaker(line, bg_texture)
+		talk_scene.speaker_presenter = func(line: Dictionary) -> void:
+			await dialogue_cursors.intro_speaker(line, bg_texture)
 	talk_scene.open(lines, portraits, bg_texture)
 	await talk_scene.closed
-	bm.state = prev
+	dialogue_cursors.clear()
+	if has_hooks and is_instance_valid(talk_scene):
+		talk_scene.speaker_gate = Callable()
+		talk_scene.speaker_sync = Callable()
+		talk_scene.speaker_presenter = Callable()
+	if bm != null and is_instance_valid(bm):
+		bm.state = prev

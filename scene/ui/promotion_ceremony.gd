@@ -1,6 +1,8 @@
 class_name PromotionCeremony
 extends Control
 
+const UI := preload("res://scene/ui/skin/pixel_ui.gd")
+
 ## 转职仪式演出界面（240×160 原生 GBA 演出舞台）
 ## 播放旧职业待机 -> 光柱蜕变闪白 -> 新职业战斗动画亮相 -> GradeUp 能力提升面板 -> 额外提示收尾。
 
@@ -29,9 +31,15 @@ func _init() -> void:
 func _make_label(pos: Vector2, sz: Vector2, font_size: int, color: Color) -> Label:
 	var lbl := Label.new()
 	lbl.position = pos
-	lbl.size = sz
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	if UI.PACK.id != "classic":
+		UI.type_label(lbl, 10 if font_size >= 9 else 8, color)
+		# 初次测量前先应用字阶，避免继承默认字体的最小行高。
+		lbl.custom_minimum_size = sz
+		lbl.reset_size.call_deferred()
+		return lbl
+	lbl.size = sz
 	var ls := LABEL_SETTING_TRES.duplicate() as LabelSettings
 	ls.font_size = font_size
 	ls.font_color = color
@@ -43,12 +51,16 @@ func _make_label(pos: Vector2, sz: Vector2, font_size: int, color: Color) -> Lab
 
 func _build_ui() -> void:
 	var bg := TextureRect.new()
-	bg.texture = BG_TEX
+	bg.texture = UI.PACK.artwork(BG_TEX)
 	bg.size = Vector2(240, 160)
 	bg.stretch_mode = TextureRect.STRETCH_SCALE
 	add_child(bg)
+	if UI.PACK.id != "classic" and bg.texture == BG_TEX:
+		bg.texture = preload("res://scene/ui/skin/skyline.gd").texture()
+		UI.panel(bg, Rect2i(16, 0, 208, 18))
+		UI.panel(bg, Rect2i(8, 112, 224, 45), UI.PANEL, UI.BRASS)
 
-	_title_label = _make_label(Vector2(20, 2), Vector2(200, 14), 8, Color(0.85, 0.92, 1.0))
+	_title_label = _make_label(Vector2(20, 2), Vector2(200, 14), 8, UI.PACK.colors.promote_text)
 	add_child(_title_label)
 
 	# 248×160 GBA 战斗帧有效角色立绘重心位于 x=187.5, y=104，居中石台 (120, 106)
@@ -64,10 +76,10 @@ func _build_ui() -> void:
 	_sprite.material = mat
 	add_child(_sprite)
 
-	_banner_label = _make_label(Vector2(18, 138), Vector2(204, 14), 9, Color(1.0, 0.96, 0.62))
+	_banner_label = _make_label(Vector2(18, 138), Vector2(204, 14), 9, UI.PACK.colors.promote_title)
 	add_child(_banner_label)
 
-	_sub_label = _make_label(Vector2(16, 118), Vector2(208, 12), 7, Color(0.75, 0.98, 1.0))
+	_sub_label = _make_label(Vector2(16, 118), Vector2(208, 12), 7, UI.PACK.colors.promote_stat)
 	add_child(_sub_label)
 
 	_flash_rect = ColorRect.new()

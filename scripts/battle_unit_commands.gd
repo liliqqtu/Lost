@@ -20,6 +20,7 @@ var item_menu: Node = null
 var convoy_panel: Node = null
 ##人物信息面板（阶段五 5B）
 var unit_info_panel: Node = null
+var _info_return_state := BattleManager.State.CURSOR
 ##武器选择界面（攻击前选择武器与查看属性）
 var weapon_select_menu: Node = null
 ##攻击范围内是否有敌方单位（决定菜单"攻击"项是否可用）
@@ -320,13 +321,11 @@ func handle_target_select_input(event: InputEvent) -> void:
 				hide_forecast()
 				await bm.interaction.attack_wall(bm.selected_unit, wall)
 	elif event.is_action_pressed("no"):
-		##取消目标选择，优先返回武器选择界面；无武器选择界面时退回行动菜单
 		hide_forecast()
 		if weapon_select_menu != null:
 			_enter_weapon_select()
 		else:
 			show_action_menu()
-
 
 ##循环切换攻击目标：索引回绕，光标直接跳到目标格
 func _cycle_target(dir: int) -> void:
@@ -456,16 +455,22 @@ func reset_forecast_cache() -> void:
 
 
 ##==================== 人物信息面板（阶段五 5B） ====================
+##打开人物信息面板并记录关闭后要恢复的战斗状态
+func show_unit_info(unit: Unit, return_state: BattleManager.State = BattleManager.State.CURSOR) -> void:
+	_info_return_state = return_state
+	unit_info_panel.show_panel(unit, false, bm.units)
+	bm.state = BattleManager.State.UNIT_INFO
+	bm.cursor.set_process(false)
 
-##处理人物信息面板输入：R/取消键关闭，左右键切页，上下键切换同队伍单位
-##信息查看（R）优先：查看中或刚打开时由面板消费输入（切页/切单位暂停）
+##处理人物信息面板输入：R/取消键关闭并恢复进入前状态，左右切页，上下切同队单位
 func handle_unit_info_input(event: InputEvent) -> void:
 	if unit_info_panel != null and unit_info_panel.has_method("handle_info_input") \
 			and unit_info_panel.handle_info_input(event):
 		return
 	if event.is_action_pressed("R") or event.is_action_pressed("no"):
 		unit_info_panel.hide_panel()
-		bm.state = BattleManager.State.CURSOR
+		bm.state = _info_return_state
+		_info_return_state = BattleManager.State.CURSOR
 		bm.cursor.set_process(true)
 	elif event.is_action_pressed("ui_left"):
 		unit_info_panel.cycle_page(-1)
@@ -475,7 +480,6 @@ func handle_unit_info_input(event: InputEvent) -> void:
 		_cycle_info_unit(-1)
 	elif event.is_action_pressed("ui_down"):
 		_cycle_info_unit(1)
-
 
 ##人物面板上下键：在同队伍单位间循环切换（按格子坐标排序，索引回绕）
 func _cycle_info_unit(dir: int) -> void:

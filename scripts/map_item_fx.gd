@@ -1,6 +1,8 @@
 class_name MapItemFX
 extends RefCounted
 
+const UI := preload("res://scene/ui/skin/pixel_ui.gd")
+
 ## 地图道具/消耗品使用演出：负责伤药回血、能力成长道具与火把的光粒、血条平滑过渡、飘字与音效。
 
 const MAP_COMBAT_FX := preload("res://scripts/map_combat_fx.gd")
@@ -43,7 +45,7 @@ static func _play_heal(host: Node2D, actor: Unit, before_hp: int, after_hp: int,
 			return
 
 	var caption := "+%d" % healed if healed > 0 else "HP已满"
-	var text_color := Color("#8cffaa") if healed > 0 else Color("#d8e6dc")
+	var text_color := UI.PACK.colors.item_heal if healed > 0 else UI.PACK.colors.item_text
 	await MAP_COMBAT_FX.float_text(host, actor.global_position + Vector2(8, 0), caption, text_color)
 	if is_instance_valid(actor):
 		actor.update_hp_bar()

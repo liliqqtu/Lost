@@ -1,6 +1,12 @@
 # 关卡场景（`level_*.tscn`）通用创建与维护规范
 
-本规范定义 `res://scene/level/` 下各关卡场景的节点骨架、单位摆放约定、坐标精度规则、运行期真源同步机制及校验流程。所有新增或调整关卡的 Agent 与开发者均应遵守本规范。
+这里约定关卡装配、坐标、数据来源与校验。路线、视野、目标顺序、增援时点、敌人行为和镜头可以围绕玩法重新设计。下文的章节编号采用[当前运行场景](../scripts/campaign_snapshot.gd)，涉及新版故事时先核对[新旧章节对照](story/worldstory.md#新旧章节对照)。
+
+## 关卡设计与试玩
+
+从玩家第一次获得信息的回合开始推演。若设计意图是让玩家在救援和分兵之间取舍，先确认两条路线都赶得上，再比较各自的风险与代价。检查普通和困难模式、可选角色缺席，以及读档后关键事件能否继续。
+
+例如第三章的石闸会截断后续增援。[章节测试](../tests/test_story_campaign.gd)能验证指令和胜利条件，测试里直接移动单位到事件格，无法验证真实回合预算。要判断落闸是否形成战术选择，还需从[实际出场格](../scene/level/level_3/level_3.tscn)走到操作格，对照[增援时点](../scene/level/chapter_layouts.gd)记录能阻断哪一波。具体疑点见[工作看板](issue.md#设计待验证)。
 
 ---
 
@@ -40,7 +46,7 @@ LevelN (Node2D)                   # 挂载继承自 Level 的脚本（如 level_
 
 ### 2.1 场景坐标与阵容筛选
 
-- `level_*.tscn` 保存预摆单位的唯一出场坐标。在 Godot 里拖动节点并保存后，章首开战会用新的格子。`ChapterRoster.build()` 先按 `unit_id` 收集坐标，再清理预摆节点并按难度生成单位。`Units` 和 `Units/Enemy` 使用关卡原点，位置按 16 像素网格对齐。
+- `level_*.tscn` 保存预摆单位的唯一出场坐标。在 Godot 里拖动节点并保存后，章首开战会用新的格子。`ChapterRoster.build()` 先按 `unit_id` 收集坐标，再清理预摆节点并按难度生成单位。开场演出可临时从别处入场，抵达出场格时也读取同一坐标。`Units` 和 `Units/Enemy` 使用关卡原点，位置按 16 像素网格对齐。
 - `chapter_layouts.gd` 及 `chapter_layouts_late.gd` 管理阵容、难度、继承资格和增援时机。已预摆的条目写 `[unit_id, team, options]`，未预摆的写 `[unit_id, cell_x, cell_y, team, options]`。`options` 可以省略。
 - 编辑器显示困难难度可能出场的首发单位。游戏根据当前难度筛选 `base` 和 `hard_extra`，困难追加的单位不会进入普通战局。章中读档会恢复存档里的实时格坐标。
 
@@ -64,9 +70,9 @@ LevelN (Node2D)                   # 挂载继承自 Level 的脚本（如 level_
 
 ## 3. 坐标、地图瓦片与脚本规范
 
-1. **坐标规范**：遵守 [AGENTS.md](../AGENTS.md) 核心约束——格子坐标统一用 `Vector2i` 并命名为 `cell`；场景中的节点 `position` 严格按 `16×16` 网格对齐（即 `x * 16, y * 16`）。
+1. **坐标规范**：遵守 [AGENTS.md](../AGENTS.md) 核心约束——格子坐标统一用 `Vector2i` 和 `cell`，多个格子可写作 `start_cell`、`target_cell`。预摆单位的 `position` 按 `16×16` 网格对齐（即 `x * 16, y * 16`）。
 2. **地形与图块集**：
-   - tools\tiled agent通过修改.tmx文件来修改地图。
+   - 使用 Tiled 的地图在 `tools/tiled/` 下维护。若 `.tmx` 由下方脚本生成，先改生成源，避免重新导出时丢失修改。
    - `TileMapLayer` 所用 `TileSet` 必须符合 [地图瓦片集属性规范](tileset_resources.md) 与 `data/terrain/tileset_catalog.json` 字段定义，不得出现空白占位图块或未定义地形名。
    - 若关卡包含第 2–6 章的程序化地图布局修改，请先编辑 `tools/scripts/story_map_layouts.py`，再运行 `python tools/scripts/build_story_maps.py`（该脚本仅更新 `TileSet` 引用与 `tile_map_data`，会保留已同步的 `Units` 与 `Units/Enemy` 节点）。
    - 第 7–15 章通过 `tools/map_pipeline/build_finale_maps.py`（7–9 章）、`build_chapters_10_12.py`（10–12 章）及 `build_chapters_13_15.py`（13–15 章）维护，从蓝图编译 Tiled 草图、导出 TileSet 并更新场景地形，再运行 `sync_level_units.py` 同步单位。可用 `--chapter N` 指定单章。
@@ -76,7 +82,7 @@ LevelN (Node2D)                   # 挂载继承自 Level 的脚本（如 level_
    - `HighLightMapLayer` 在 `.tscn` 内保持瓦片为空，仅携带高亮图集定义。
 3. **脚本职责与拆分**：
    - 通用剧情章节在根节点挂载 `res://scene/level/story_chapter.gd` 并设置 `chapter` 导出变量。复杂跨章规则用独立的 `RefCounted` 子模块实现。
-   - 拥有独立开场导演或特殊逻辑的关卡编写专用脚本并 `extends Level`。`.gd` 脚本建议控制在 500 行以内，超过时检查职责是否集中、读起来是否清楚。复杂开场演出或机制可按职责拆出独立 `RefCounted` 子模块（参见 `scene/level/level_0/prologue_opening.gd`）。
+   - 拥有独立开场导演或特殊逻辑的关卡编写专用脚本并 `extends Level`。按职责和可读性决定是否拆分脚本。复杂开场演出或机制可按职责拆出独立 `RefCounted` 子模块（参见 `scene/level/level_0/prologue_opening.gd`）。
 4. **可交互物**：
    - 在 `TileMapLayer` 上摆好对应地形图块后，在关卡脚本重写 `get_tile_objects()` 按 `Vector2i` 格子键配置宝箱奖励与替换图块 ID、可破坏墙壁耐久与替换地面、以及武器/道具店货单；民居对话/奖励覆盖 `get_village_dialogue(cell, unit)` 与 `get_village_reward(cell)`。
 
@@ -89,17 +95,14 @@ LevelN (Node2D)                   # 挂载继承自 Level 的脚本（如 level_
 1. **编辑数据与地形**：
    - 在 `TileMapLayer` 绘制地图（或更新 `story_map_layouts.py` 后执行 `build_story_maps.py`）。
    - 在 `scene/level/chapter_layouts.gd` 中编写或调整普通/困难敌军配置、Boss、掉落与增援波次。
-2. **同步关卡场景单位的预览属性**（调整职业、物品或数值时）：
-   ```powershell
-   python tools/scripts/sync_level_units.py
-   ```
-   可用 `--chapter N` 指定单章。脚本读取场景中的出场坐标来更新预摆节点属性，将 `Cursor` 对齐主角起点，并保留地形数据与节点 UID。
-3. **执行三项强制验证**：
-   ```powershell
-   python tools/scripts/sync_level_units.py --check
-   python tools/level_audit.py
-   ```
-   并在 Godot 4.7 中运行自动化测试套件检查场景契约与战斗流：
-   ```powershell
-   & "E:\Godot\Godot_v4.7-stable_mono_win64\Godot_v4.7-stable_mono_win64_console.exe" --headless --path "E:\Dream\Lost" res://tests/test_suite.tscn -- level_scenes tileset_resources story_maps story_campaign campaign_finale campaign_16_18 campaign_19_21 campaign_22 campaign_ending difficulty_and_new_features runner
-   ```
+2. 调整职业、物品或数值时，用 `python tools/scripts/sync_level_units.py --chapter N` 同步该章预览属性，把 N 换成运行章号。脚本按场景中的出场格更新节点，将 `Cursor` 对齐主角起点。省略章节号会重写全部关卡。只拖动站位时，保存场景后直接校验。
+3. 在项目根目录验证预摆与场景。第一条仅检查，第二条审计地形、出生格和可达性，第三条用 Godot 4.8 检查场景契约。
+
+```powershell
+python tools/scripts/sync_level_units.py --check
+python tools/level_audit.py
+$godot = 'E:/Godot/Godot_v4.8-stable_win64/Godot_v4.8-stable_win64_console.exe'
+./tests/run_tests.ps1 -Godot $godot -Cases level_scenes
+```
+
+地形变更加测 `tileset_resources`、`story_maps`。目标、阵容或事件变更加测对应章节与难度，跨章变化要覆盖继承和结局。用例选择及完整回归见[测试说明](../tests/README.md)。

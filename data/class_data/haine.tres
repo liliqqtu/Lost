@@ -1,10 +1,10 @@
-[gd_resource type="Resource" script_class="ClassData" format=3]
+[gd_resource type="Resource" script_class="ClassData" format=3 uid="uid://cc0k1olkefthx"]
 
-[ext_resource type="Script" path="res://scripts/class_data.gd" id="1_class"]
-[ext_resource type="Texture2D" path="res://assets/graphics/Character Portrait/haine.png" id="2_portrait"]
-[ext_resource type="Script" path="res://scripts/skill.gd" id="3_skill"]
+[ext_resource type="Script" uid="uid://b7tgj14glu46f" path="res://scripts/class_data.gd" id="1_class"]
+[ext_resource type="Texture2D" uid="uid://dhuscuyv54hce" path="res://assets/graphics/Character Portrait/haine.png" id="2_portrait"]
+[ext_resource type="Script" uid="uid://ya11tcahbnio" path="res://scripts/skill.gd" id="3_skill"]
 [ext_resource type="Resource" path="res://data/skills/hold_pass.tres" id="4_hold_pass"]
-[ext_resource type="Resource" path="res://data/affinity/ice.tres" id="5_affinity"]
+[ext_resource type="Resource" uid="uid://caiceaff0001" path="res://data/affinity/ice.tres" id="5_affinity"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_portrait"]
 atlas = ExtResource("2_portrait")
@@ -19,19 +19,18 @@ class_card = SubResource("AtlasTexture_portrait")
 is_promoted = true
 affinity = ExtResource("5_affinity")
 cap_hp = 60
-cap_str = 27
-cap_skl = 25
-cap_spd = 21
-cap_def_h = 28
-cap_res = 23
-cap_luk = 30
 growths_hp = 70
-growths_str = 40
+cap_str = 27
 growths_mag = 10
+cap_skl = 25
 growths_skl = 50
+cap_spd = 21
 growths_spd = 25
-growths_def_h = 55
-growths_res = 30
+cap_luk = 30
 growths_luk = 45
-class_traits = Array[StringName]([&"armor"])
+cap_def_h = 28
+growths_def_h = 55
+cap_res = 23
+growths_res = 30
 skills = Array[ExtResource("3_skill")]([ExtResource("4_hold_pass")])
+class_traits = Array[StringName]([&"armor"])

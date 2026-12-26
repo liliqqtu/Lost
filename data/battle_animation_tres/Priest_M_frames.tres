@@ -1,18 +1,17 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://cry5eaj188ecl"]
 
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Priest-Base[M]/Staff/Staff_000.png" id="1_staff_Staff_000_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Priest-Base[M]/Staff/Staff_001.png" id="2_staff_Staff_001_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Priest-Base[M]/Staff/Staff_002.png" id="3_staff_Staff_002_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Priest-Base[M]/Staff/Staff_003.png" id="4_staff_Staff_003_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Priest-Base[M]/Staff/Staff_004.png" id="5_staff_Staff_004_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Priest-Base[M]/Staff/Staff_005.png" id="6_staff_Staff_005_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Priest-Base[M]/Staff/Staff_006.png" id="7_staff_Staff_006_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Priest-Base[M]/Staff/Staff_007.png" id="8_staff_Staff_007_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Priest-Base[M]/Staff/Staff_008.png" id="9_staff_Staff_008_png"]
+[ext_resource type="Texture2D" uid="uid://b756du3mxb6v6" path="res://assets/battle_animations/Priest-Base[M]/Staff/Staff_000.png" id="1_staff_Staff_000_png"]
+[ext_resource type="Texture2D" uid="uid://dnsypaaq3dn71" path="res://assets/battle_animations/Priest-Base[M]/Staff/Staff_001.png" id="2_staff_Staff_001_png"]
+[ext_resource type="Texture2D" uid="uid://fxkeqbrorm6" path="res://assets/battle_animations/Priest-Base[M]/Staff/Staff_002.png" id="3_staff_Staff_002_png"]
+[ext_resource type="Texture2D" uid="uid://dvbbyyw0eoj6t" path="res://assets/battle_animations/Priest-Base[M]/Staff/Staff_003.png" id="4_staff_Staff_003_png"]
+[ext_resource type="Texture2D" uid="uid://kml46vh5pt2a" path="res://assets/battle_animations/Priest-Base[M]/Staff/Staff_004.png" id="5_staff_Staff_004_png"]
+[ext_resource type="Texture2D" uid="uid://b3tt2xmh3e4ys" path="res://assets/battle_animations/Priest-Base[M]/Staff/Staff_005.png" id="6_staff_Staff_005_png"]
+[ext_resource type="Texture2D" uid="uid://6ij2le0hq7ck" path="res://assets/battle_animations/Priest-Base[M]/Staff/Staff_006.png" id="7_staff_Staff_006_png"]
+[ext_resource type="Texture2D" uid="uid://bn46hk655qtbk" path="res://assets/battle_animations/Priest-Base[M]/Staff/Staff_007.png" id="8_staff_Staff_007_png"]
+[ext_resource type="Texture2D" uid="uid://bpbs1yw246cwy" path="res://assets/battle_animations/Priest-Base[M]/Staff/Staff_008.png" id="9_staff_Staff_008_png"]
 
 [resource]
-animations = [
-{
+animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_staff_Staff_000_png")
@@ -35,11 +34,10 @@ animations = [
 "duration": 4.0,
 "texture": ExtResource("7_staff_Staff_006_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"staff",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_staff_Staff_000_png")
@@ -62,11 +60,10 @@ animations = [
 "duration": 4.0,
 "texture": ExtResource("7_staff_Staff_006_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"staff_crit",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_staff_Staff_000_png")
@@ -83,20 +80,18 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("9_staff_Staff_008_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"staff_dodge",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_staff_Staff_000_png")
 }],
-"loop": true,
+"loop": 1,
 "name": &"staff_idle",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_staff_Staff_000_png")
@@ -119,11 +114,10 @@ animations = [
 "duration": 4.0,
 "texture": ExtResource("7_staff_Staff_006_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"staff_miss",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_staff_Staff_000_png")
@@ -146,11 +140,10 @@ animations = [
 "duration": 4.0,
 "texture": ExtResource("7_staff_Staff_006_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"staff_ranged",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_staff_Staff_000_png")
@@ -173,11 +166,19 @@ animations = [
 "duration": 4.0,
 "texture": ExtResource("7_staff_Staff_006_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"staff_ranged_crit",
 "speed": 60.0
-}
-]
+}]
 metadata/battle_animation_version = 1
-metadata/battle_animation_aliases = {"staff_critical": "staff_crit", "staff_stand": "staff_idle", "staff_mode_11": "staff_idle", "staff_mode_5": "staff_ranged", "staff_mode_6": "staff_ranged_crit", "staff_idle_ranged": "staff_idle", "staff_start": "staff", "staff_dodge_ranged": "staff_dodge"}
+metadata/battle_animation_aliases = {
+"staff_critical": "staff_crit",
+"staff_dodge_ranged": "staff_dodge",
+"staff_idle_ranged": "staff_idle",
+"staff_mode_11": "staff_idle",
+"staff_mode_5": "staff_ranged",
+"staff_mode_6": "staff_ranged_crit",
+"staff_stand": "staff_idle",
+"staff_start": "staff"
+}
 metadata/battle_animation_impacts = {}

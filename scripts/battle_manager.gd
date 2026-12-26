@@ -374,11 +374,15 @@ func _handle_cursor_input(event: InputEvent) -> void:
 		map_menu_requested.emit()
 	elif event.is_action_pressed("R"):
 		##光标停在任意单位上（不分敌我）打开人物信息面板
-		var unit := _get_unit_at(cursor.cell)
-		if unit != null and fog.is_unit_visible(unit) and commands.unit_info_panel != null:
-			commands.unit_info_panel.show_panel(unit, false, units)
-			state = State.UNIT_INFO
-			cursor.set_process(false)
+		open_unit_info_at_cursor(State.CURSOR)
+
+##打开光标所在格单位的人物信息面板，并在关闭后恢复指定的战斗状态
+func open_unit_info_at_cursor(return_state: State = state) -> bool:
+	var unit := _get_unit_at(cursor.cell)
+	if unit == null or not fog.is_unit_visible(unit) or commands.unit_info_panel == null:
+		return false
+	commands.show_unit_info(unit, return_state)
+	return true
 
 func _handle_unit_selected_input(event: InputEvent) -> void:
 	movement._handle_unit_selected_input(event)

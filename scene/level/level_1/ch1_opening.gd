@@ -79,7 +79,8 @@ static func play(level: Level, story: RefCounted) -> void:
 
 	cam_anchor.global_position = (te.global_position + isar.global_position) * 0.5
 	bm.cutscene_focus = cam_anchor
-	await level.get_tree().create_timer(0.28).timeout
+	# 章节标题黑幕淡出后，镜头停在最北方待机多久再开始走路
+	await level.get_tree().create_timer(1.28).timeout
 	if not _alive(level):
 		return
 
@@ -88,7 +89,7 @@ static func play(level: Level, story: RefCounted) -> void:
 		level,
 		te, _vertical_path(te.cell, te_cell),
 		isar, _vertical_path(isar.cell, isar_cell),
-		0.16
+		0.48
 	)
 	if not _alive(level):
 		return
@@ -113,7 +114,7 @@ static func play(level: Level, story: RefCounted) -> void:
 		return
 	reyn.show()
 	vera.show()
-	await _walk_pair(level, reyn, WEST_CLIMB_PATH, vera, VERA_LOOKOUT_PATH, 0.14)
+	await _walk_pair(level, reyn, WEST_CLIMB_PATH, vera, VERA_LOOKOUT_PATH, 0.32)
 	if not _alive(level):
 		return
 	await level.play_chapter_dialogue(story.collect(["车折在坡底/西侧小路"]))
@@ -130,7 +131,7 @@ static func play(level: Level, story: RefCounted) -> void:
 		return
 
 	if soldier_a != null and soldier_f != null and soldier_f in bm.units:
-		await _walk_path(soldier_a, [soldier_a.cell, soldier_a_cell], 0.14)
+		await _walk_path(soldier_a, [soldier_a.cell, soldier_a_cell], 0.36)
 		if not _alive(level):
 			return
 		await _map_kill(level, bm, soldier_a, soldier_f)
@@ -145,7 +146,7 @@ static func play(level: Level, story: RefCounted) -> void:
 			return
 		var step_path := BANDIT_ADVANCE_PATH.duplicate()
 		step_path[step_path.size() - 1] = bandit_cell
-		await _walk_path(bandit_intro, step_path, 0.13)
+		await _walk_path(bandit_intro, step_path, 0.40)
 	elif bandit_intro != null:
 		_place_unit(bandit_intro, bandit_cell)
 	if not _alive(level):

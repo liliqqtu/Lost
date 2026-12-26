@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="ClassData" format=3]
+[gd_resource type="Resource" script_class="ClassData" format=3 uid="uid://cu0gfbaj8ivty"]
 
-[ext_resource type="Script" path="res://scripts/class_data.gd" id="1_class"]
-[ext_resource type="Texture2D" path="res://assets/graphics/Character Portrait/shuluo.png" id="2_portrait"]
-[ext_resource type="Script" path="res://scripts/skill.gd" id="3_skill"]
+[ext_resource type="Script" uid="uid://b7tgj14glu46f" path="res://scripts/class_data.gd" id="1_class"]
+[ext_resource type="Texture2D" uid="uid://b14od86t8gqwn" path="res://assets/graphics/Character Portrait/shuluo.png" id="2_portrait"]
+[ext_resource type="Script" uid="uid://ya11tcahbnio" path="res://scripts/skill.gd" id="3_skill"]
 [ext_resource type="Resource" path="res://data/skills/return_rope.tres" id="4_return_rope"]
 [ext_resource type="Resource" uid="uid://cawindaff001" path="res://data/affinity/wind.tres" id="5_affinity"]
 
@@ -16,23 +16,20 @@ script = ExtResource("1_class")
 job_name = "挽索龙骑"
 job_info = "熟习峡口绳路与断台停落的飞行枪兵，非攻击行动后可再移动。"
 class_card = SubResource("AtlasTexture_portrait")
-mount_type = 1
 affinity = ExtResource("5_affinity")
 cap_hp = 54
 cap_str = 22
-cap_skl = 23
-cap_spd = 23
-cap_luk = 30
-cap_def_h = 22
-cap_res = 18
-cap_con = 20
-growths_hp = 80
 growths_str = 50
 growths_mag = 5
+cap_skl = 23
 growths_skl = 50
+cap_spd = 23
 growths_spd = 45
+cap_luk = 30
 growths_luk = 35
-growths_def_h = 40
+cap_def_h = 22
+cap_res = 18
 growths_res = 20
-class_traits = Array[StringName]([&"flier", &"dragon"])
 skills = Array[ExtResource("3_skill")]([ExtResource("4_return_rope")])
+mount_type = 1
+class_traits = Array[StringName]([&"flier", &"dragon"])

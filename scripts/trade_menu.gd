@@ -13,6 +13,7 @@ class_name TradeMenu
 ##关闭后由 BattleManager 重算攻击范围并回到行动菜单
 signal closed
 
+const UI := preload("res://scene/ui/skin/pixel_ui.gd")
 const ITEM_ROW_SCENE := preload("res://scene/ui/itemrow.tscn")
 ##手光标场景（与物品栏/行动菜单同一实现模式）
 const CURSOR_HAND_SCENE := preload("res://scene/ui/cursorhand.tscn")
@@ -24,8 +25,8 @@ const ROW_HEIGHT := 16.0
 ##列表在各自面板内的起点（左侧留手光标位）
 const LIST_OFFSET := Vector2(16, 13)
 ##itemsbox 九宫格边距（patch_margin_*）
-const PATCH_TOP := 13.0
-const PATCH_BOTTOM := 14.0
+const PATCH_TOP := 6.0
+const PATCH_BOTTOM := 6.0
 const PATCH_RIGHT := 13.0
 ##背景最小宽度（itemsbox 纹理的最小九宫格宽度）
 const MIN_WIDTH := 48.0
@@ -39,10 +40,10 @@ const VIEW_HEIGHT := 160.0
 ##交换界面两侧并排，240 宽放不下完整名称列：压缩物品名列宽度
 const NAME_COLUMN_WIDTH := 44.0
 
-const COLOR_SELECTED := Color(1, 0.95, 0.4)
-const COLOR_NORMAL := Color(1, 1, 1)
+static var COLOR_SELECTED := UI.PACK.colors.selected
+const COLOR_NORMAL := Color.WHITE
 ##拾取中的物品行（半透明黄，提示"正在搬运"）
-const COLOR_HELD := Color(1, 0.95, 0.4, 0.55)
+static var COLOR_HELD := UI.PACK.colors.held
 
 ##交换双方：0=左侧（行动单位）1=右侧（友军）
 var _units: Array[Unit] = []
@@ -82,13 +83,15 @@ func _build_panel() -> void:
 ##构建一侧：class card（先加，绘制在物品栏之下）+ itemsbox 背景 + VBox 物品行
 func _build_side() -> Dictionary:
 	var card := TextureRect.new()
-	card.stretch_mode = TextureRect.STRETCH_KEEP
+	card.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	card.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_panel.add_child(card)
 
 	var bg: NinePatchRect = ITEMSBOX_SCENE.instantiate()
 	##注意：custom_maximum_size "无限制"=(-1,-1)，(0,0) 是"上限 0×0"（会把背景钳没）
 	bg.custom_minimum_size = Vector2(0, 0)
 	bg.custom_maximum_size = Vector2(-1, -1)
+	UI.frame(bg)
 	_panel.add_child(bg)
 
 	var vbox := VBoxContainer.new()
@@ -99,7 +102,7 @@ func _build_side() -> Dictionary:
 	for i in BAG_SLOTS:
 		var row: ItemRow = ITEM_ROW_SCENE.instantiate()
 		##两侧并排放不下完整名称列：压缩名称列宽度
-		(row.get_node("ItemName") as Label).custom_minimum_size = Vector2(NAME_COLUMN_WIDTH, 0)
+		UI.item_row(row, int(NAME_COLUMN_WIDTH))
 		vbox.add_child(row)
 		rows.append(row)
 	return {"card": card, "bg": bg, "vbox": vbox, "rows": rows, "box_x": 0.0, "box_w": MIN_WIDTH}
@@ -262,8 +265,8 @@ func _layout() -> void:
 		(s["vbox"] as VBoxContainer).position = Vector2(box_x + LIST_OFFSET.x, _box_y + PATCH_TOP)
 		var card := s["card"] as TextureRect
 		if card.texture != null:
-			var card_w: float = card.texture.get_size().x
-			card.position = Vector2(box_x + (box_w - card_w) * 0.5, CARD_TOP)
+			card.size = Vector2(box_w, _box_y - CARD_TOP)
+			card.position = Vector2(box_x, CARD_TOP)
 		s["box_x"] = box_x
 		s["box_w"] = box_w
 

@@ -1,98 +1,97 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://caysctlpwu62n"]
 
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_000.png" id="1_Sword/Sword_000_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_001.png" id="2_Sword/Sword_001_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_002.png" id="3_Sword/Sword_002_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_003.png" id="4_Sword/Sword_003_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_004.png" id="5_Sword/Sword_004_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_005.png" id="6_Sword/Sword_005_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_006.png" id="7_Sword/Sword_006_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_007.png" id="8_Sword/Sword_007_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_008.png" id="9_Sword/Sword_008_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_009.png" id="10_Sword/Sword_009_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_010.png" id="11_Sword/Sword_010_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_011.png" id="12_Sword/Sword_011_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_012.png" id="13_Sword/Sword_012_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_013.png" id="14_Sword/Sword_013_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_014.png" id="15_Sword/Sword_014_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_015.png" id="16_Sword/Sword_015_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_016.png" id="17_Sword/Sword_016_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_017.png" id="18_Sword/Sword_017_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_018.png" id="19_Sword/Sword_018_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_019.png" id="20_Sword/Sword_019_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_020.png" id="21_Sword/Sword_020_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_021.png" id="22_Sword/Sword_021_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_022.png" id="23_Sword/Sword_022_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_023.png" id="24_Sword/Sword_023_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_024.png" id="25_Sword/Sword_024_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_025.png" id="26_Sword/Sword_025_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_026.png" id="27_Sword/Sword_026_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_027.png" id="28_Sword/Sword_027_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_028.png" id="29_Sword/Sword_028_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_029.png" id="30_Sword/Sword_029_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_030.png" id="31_Sword/Sword_030_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_031.png" id="32_Sword/Sword_031_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_032.png" id="33_Sword/Sword_032_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_033.png" id="34_Sword/Sword_033_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_034.png" id="35_Sword/Sword_034_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_035.png" id="36_Sword/Sword_035_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_036.png" id="37_Sword/Sword_036_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_037.png" id="38_Sword/Sword_037_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_038.png" id="39_Sword/Sword_038_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_039.png" id="40_Sword/Sword_039_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_040.png" id="41_Sword/Sword_040_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_041.png" id="42_Sword/Sword_041_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_042.png" id="43_Sword/Sword_042_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_043.png" id="44_Sword/Sword_043_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_044.png" id="45_Sword/Sword_044_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_045.png" id="46_Sword/Sword_045_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_046.png" id="47_Sword/Sword_046_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_047.png" id="48_Sword/Sword_047_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_048.png" id="49_Sword/Sword_048_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_049.png" id="50_Sword/Sword_049_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_050.png" id="51_Sword/Sword_050_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_051.png" id="52_Sword/Sword_051_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_052.png" id="53_Sword/Sword_052_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_053.png" id="54_Sword/Sword_053_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_054.png" id="55_Sword/Sword_054_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_055.png" id="56_Sword/Sword_055_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_056.png" id="57_Sword/Sword_056_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_057.png" id="58_Sword/Sword_057_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_058.png" id="59_Sword/Sword_058_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_059.png" id="60_Sword/Sword_059_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_060.png" id="61_Sword/Sword_060_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_061.png" id="62_Sword/Sword_061_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_062.png" id="63_Sword/Sword_062_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_063.png" id="64_Sword/Sword_063_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_064.png" id="65_Sword/Sword_064_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_065.png" id="66_Sword/Sword_065_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_066.png" id="67_Sword/Sword_066_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_067.png" id="68_Sword/Sword_067_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_068.png" id="69_Sword/Sword_068_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_069.png" id="70_Sword/Sword_069_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_070.png" id="71_Sword/Sword_070_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_071.png" id="72_Sword/Sword_071_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_072.png" id="73_Sword/Sword_072_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_073.png" id="74_Sword/Sword_073_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_074.png" id="75_Sword/Sword_074_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_075.png" id="76_Sword/Sword_075_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_076.png" id="77_Sword/Sword_076_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_077.png" id="78_Sword/Sword_077_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_078.png" id="79_Sword/Sword_078_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_079.png" id="80_Sword/Sword_079_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_080.png" id="81_Sword/Sword_080_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Unarmed/Unarmed_000.png" id="82_Unarmed/Unarmed_000_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Unarmed/Unarmed_001.png" id="83_Unarmed/Unarmed_001_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Unarmed/Unarmed_002.png" id="84_Unarmed/Unarmed_002_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Unarmed/Unarmed_003.png" id="85_Unarmed/Unarmed_003_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Unarmed/Unarmed_004.png" id="86_Unarmed/Unarmed_004_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Unarmed/Unarmed_005.png" id="87_Unarmed/Unarmed_005_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Unarmed/Unarmed_006.png" id="88_Unarmed/Unarmed_006_png"]
-[ext_resource type="Texture2D" path="res://assets/battle_animations/Villager-Custom[M]/Unarmed/Unarmed_007.png" id="89_Unarmed/Unarmed_007_png"]
+[ext_resource type="Texture2D" uid="uid://cpd2mvbxctcpq" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_000.png" id="1_Sword/Sword_000_png"]
+[ext_resource type="Texture2D" uid="uid://bhxcnr44cjjcf" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_001.png" id="2_Sword/Sword_001_png"]
+[ext_resource type="Texture2D" uid="uid://ccsf4innse5no" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_002.png" id="3_Sword/Sword_002_png"]
+[ext_resource type="Texture2D" uid="uid://cthw02yabt6yp" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_003.png" id="4_Sword/Sword_003_png"]
+[ext_resource type="Texture2D" uid="uid://vqmiw830ntrq" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_004.png" id="5_Sword/Sword_004_png"]
+[ext_resource type="Texture2D" uid="uid://gaktasdbmc7k" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_005.png" id="6_Sword/Sword_005_png"]
+[ext_resource type="Texture2D" uid="uid://e7ehiulasfqg" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_006.png" id="7_Sword/Sword_006_png"]
+[ext_resource type="Texture2D" uid="uid://gta7j3qc72ey" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_007.png" id="8_Sword/Sword_007_png"]
+[ext_resource type="Texture2D" uid="uid://c33058utct5dc" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_008.png" id="9_Sword/Sword_008_png"]
+[ext_resource type="Texture2D" uid="uid://bmov0x088v6sk" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_009.png" id="10_Sword/Sword_009_png"]
+[ext_resource type="Texture2D" uid="uid://cuftj7hnko5aw" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_010.png" id="11_Sword/Sword_010_png"]
+[ext_resource type="Texture2D" uid="uid://b2gvoqjyey1gw" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_011.png" id="12_Sword/Sword_011_png"]
+[ext_resource type="Texture2D" uid="uid://cvoqx8xx6xbjr" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_012.png" id="13_Sword/Sword_012_png"]
+[ext_resource type="Texture2D" uid="uid://bycvh1qxl1jd2" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_013.png" id="14_Sword/Sword_013_png"]
+[ext_resource type="Texture2D" uid="uid://d17bnijyu0q60" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_014.png" id="15_Sword/Sword_014_png"]
+[ext_resource type="Texture2D" uid="uid://bdmalgd42kjvg" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_015.png" id="16_Sword/Sword_015_png"]
+[ext_resource type="Texture2D" uid="uid://cghrduqlwqsgh" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_016.png" id="17_Sword/Sword_016_png"]
+[ext_resource type="Texture2D" uid="uid://dfgamfimxg1g8" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_017.png" id="18_Sword/Sword_017_png"]
+[ext_resource type="Texture2D" uid="uid://try5flba30c4" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_018.png" id="19_Sword/Sword_018_png"]
+[ext_resource type="Texture2D" uid="uid://dtryn7oh3ho8m" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_019.png" id="20_Sword/Sword_019_png"]
+[ext_resource type="Texture2D" uid="uid://dax36x5aknh6y" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_020.png" id="21_Sword/Sword_020_png"]
+[ext_resource type="Texture2D" uid="uid://nyf60fefy8pr" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_021.png" id="22_Sword/Sword_021_png"]
+[ext_resource type="Texture2D" uid="uid://c4lqm4stq5aul" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_022.png" id="23_Sword/Sword_022_png"]
+[ext_resource type="Texture2D" uid="uid://neltph55ywp2" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_023.png" id="24_Sword/Sword_023_png"]
+[ext_resource type="Texture2D" uid="uid://hhnxsacmkpvy" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_024.png" id="25_Sword/Sword_024_png"]
+[ext_resource type="Texture2D" uid="uid://iwvtx6khhy18" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_025.png" id="26_Sword/Sword_025_png"]
+[ext_resource type="Texture2D" uid="uid://d3bjqafuu0co6" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_026.png" id="27_Sword/Sword_026_png"]
+[ext_resource type="Texture2D" uid="uid://bfb8faos3kytn" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_027.png" id="28_Sword/Sword_027_png"]
+[ext_resource type="Texture2D" uid="uid://dfi1obylbf3qe" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_028.png" id="29_Sword/Sword_028_png"]
+[ext_resource type="Texture2D" uid="uid://cepwwgq0328wr" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_029.png" id="30_Sword/Sword_029_png"]
+[ext_resource type="Texture2D" uid="uid://nbn7lynj5jv" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_030.png" id="31_Sword/Sword_030_png"]
+[ext_resource type="Texture2D" uid="uid://dklpkd1luey5r" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_031.png" id="32_Sword/Sword_031_png"]
+[ext_resource type="Texture2D" uid="uid://cghi2po2mfhkb" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_032.png" id="33_Sword/Sword_032_png"]
+[ext_resource type="Texture2D" uid="uid://b52ni8uydd317" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_033.png" id="34_Sword/Sword_033_png"]
+[ext_resource type="Texture2D" uid="uid://wlms1y1mx8tc" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_034.png" id="35_Sword/Sword_034_png"]
+[ext_resource type="Texture2D" uid="uid://c6qu001qakyo5" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_035.png" id="36_Sword/Sword_035_png"]
+[ext_resource type="Texture2D" uid="uid://cakco4ic6wauv" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_036.png" id="37_Sword/Sword_036_png"]
+[ext_resource type="Texture2D" uid="uid://3ufx3en61xnx" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_037.png" id="38_Sword/Sword_037_png"]
+[ext_resource type="Texture2D" uid="uid://dxax16dqgkfj2" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_038.png" id="39_Sword/Sword_038_png"]
+[ext_resource type="Texture2D" uid="uid://clqbj0hl5iun1" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_039.png" id="40_Sword/Sword_039_png"]
+[ext_resource type="Texture2D" uid="uid://c3ximvoccrmn6" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_040.png" id="41_Sword/Sword_040_png"]
+[ext_resource type="Texture2D" uid="uid://qpjs67pibuv0" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_041.png" id="42_Sword/Sword_041_png"]
+[ext_resource type="Texture2D" uid="uid://c0ue765hwws2m" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_042.png" id="43_Sword/Sword_042_png"]
+[ext_resource type="Texture2D" uid="uid://dgubut3a5vw1h" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_043.png" id="44_Sword/Sword_043_png"]
+[ext_resource type="Texture2D" uid="uid://b81ir2mo7qdr7" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_044.png" id="45_Sword/Sword_044_png"]
+[ext_resource type="Texture2D" uid="uid://dfrb4adgfwc2u" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_045.png" id="46_Sword/Sword_045_png"]
+[ext_resource type="Texture2D" uid="uid://d0vd0hbpqocgc" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_046.png" id="47_Sword/Sword_046_png"]
+[ext_resource type="Texture2D" uid="uid://dfbnve667n3no" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_047.png" id="48_Sword/Sword_047_png"]
+[ext_resource type="Texture2D" uid="uid://doqrryhfdijh6" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_048.png" id="49_Sword/Sword_048_png"]
+[ext_resource type="Texture2D" uid="uid://bxocnx43k64hb" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_049.png" id="50_Sword/Sword_049_png"]
+[ext_resource type="Texture2D" uid="uid://ddf0rbxf8popb" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_050.png" id="51_Sword/Sword_050_png"]
+[ext_resource type="Texture2D" uid="uid://bnpfiocmxj1jg" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_051.png" id="52_Sword/Sword_051_png"]
+[ext_resource type="Texture2D" uid="uid://cw4crlu5ey5te" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_052.png" id="53_Sword/Sword_052_png"]
+[ext_resource type="Texture2D" uid="uid://mf27g1a56scc" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_053.png" id="54_Sword/Sword_053_png"]
+[ext_resource type="Texture2D" uid="uid://ih26u50mik8f" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_054.png" id="55_Sword/Sword_054_png"]
+[ext_resource type="Texture2D" uid="uid://bu6tl4k12so07" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_055.png" id="56_Sword/Sword_055_png"]
+[ext_resource type="Texture2D" uid="uid://cbe0x3g5cmodv" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_056.png" id="57_Sword/Sword_056_png"]
+[ext_resource type="Texture2D" uid="uid://b03186424rvff" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_057.png" id="58_Sword/Sword_057_png"]
+[ext_resource type="Texture2D" uid="uid://cmpsgaxar7s46" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_058.png" id="59_Sword/Sword_058_png"]
+[ext_resource type="Texture2D" uid="uid://cjs1etagfcwml" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_059.png" id="60_Sword/Sword_059_png"]
+[ext_resource type="Texture2D" uid="uid://d0oq04wmymelv" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_060.png" id="61_Sword/Sword_060_png"]
+[ext_resource type="Texture2D" uid="uid://bcy6wiyu6au6o" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_061.png" id="62_Sword/Sword_061_png"]
+[ext_resource type="Texture2D" uid="uid://7vv5dq7c8wbu" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_062.png" id="63_Sword/Sword_062_png"]
+[ext_resource type="Texture2D" uid="uid://mx0vyukk1yy0" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_063.png" id="64_Sword/Sword_063_png"]
+[ext_resource type="Texture2D" uid="uid://deljpbl7ev8mb" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_064.png" id="65_Sword/Sword_064_png"]
+[ext_resource type="Texture2D" uid="uid://3in1rieehkmk" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_065.png" id="66_Sword/Sword_065_png"]
+[ext_resource type="Texture2D" uid="uid://bda4oudooia4t" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_066.png" id="67_Sword/Sword_066_png"]
+[ext_resource type="Texture2D" uid="uid://cyf4x0duso2vd" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_067.png" id="68_Sword/Sword_067_png"]
+[ext_resource type="Texture2D" uid="uid://d07tnx5vf6wj4" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_068.png" id="69_Sword/Sword_068_png"]
+[ext_resource type="Texture2D" uid="uid://evxckk2tbgd8" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_069.png" id="70_Sword/Sword_069_png"]
+[ext_resource type="Texture2D" uid="uid://dnpauq8alwbhe" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_070.png" id="71_Sword/Sword_070_png"]
+[ext_resource type="Texture2D" uid="uid://ciugjogtwrfue" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_071.png" id="72_Sword/Sword_071_png"]
+[ext_resource type="Texture2D" uid="uid://bhuaad63d0kfu" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_072.png" id="73_Sword/Sword_072_png"]
+[ext_resource type="Texture2D" uid="uid://cwf01etht5lv4" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_073.png" id="74_Sword/Sword_073_png"]
+[ext_resource type="Texture2D" uid="uid://cq6eev7i5kkmi" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_074.png" id="75_Sword/Sword_074_png"]
+[ext_resource type="Texture2D" uid="uid://lhern2ycea5q" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_075.png" id="76_Sword/Sword_075_png"]
+[ext_resource type="Texture2D" uid="uid://bdrms548bimin" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_076.png" id="77_Sword/Sword_076_png"]
+[ext_resource type="Texture2D" uid="uid://c6386pxpms7xg" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_077.png" id="78_Sword/Sword_077_png"]
+[ext_resource type="Texture2D" uid="uid://dhb2sk2ibxdca" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_078.png" id="79_Sword/Sword_078_png"]
+[ext_resource type="Texture2D" uid="uid://c5b51ttqo4dof" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_079.png" id="80_Sword/Sword_079_png"]
+[ext_resource type="Texture2D" uid="uid://d01npecmbk41l" path="res://assets/battle_animations/Villager-Custom[M]/Sword/Sword_080.png" id="81_Sword/Sword_080_png"]
+[ext_resource type="Texture2D" uid="uid://8cu2ags4cwtm" path="res://assets/battle_animations/Villager-Custom[M]/Unarmed/Unarmed_000.png" id="82_Unarmed/Unarmed_000_png"]
+[ext_resource type="Texture2D" uid="uid://ba1gibf1sdsuu" path="res://assets/battle_animations/Villager-Custom[M]/Unarmed/Unarmed_001.png" id="83_Unarmed/Unarmed_001_png"]
+[ext_resource type="Texture2D" uid="uid://bevp8fqt65cft" path="res://assets/battle_animations/Villager-Custom[M]/Unarmed/Unarmed_002.png" id="84_Unarmed/Unarmed_002_png"]
+[ext_resource type="Texture2D" uid="uid://brq64uwss4bl5" path="res://assets/battle_animations/Villager-Custom[M]/Unarmed/Unarmed_003.png" id="85_Unarmed/Unarmed_003_png"]
+[ext_resource type="Texture2D" uid="uid://dnb22e23liowe" path="res://assets/battle_animations/Villager-Custom[M]/Unarmed/Unarmed_004.png" id="86_Unarmed/Unarmed_004_png"]
+[ext_resource type="Texture2D" uid="uid://b6b8byw1mr3wo" path="res://assets/battle_animations/Villager-Custom[M]/Unarmed/Unarmed_005.png" id="87_Unarmed/Unarmed_005_png"]
+[ext_resource type="Texture2D" uid="uid://dlhf7oyugksd8" path="res://assets/battle_animations/Villager-Custom[M]/Unarmed/Unarmed_006.png" id="88_Unarmed/Unarmed_006_png"]
+[ext_resource type="Texture2D" uid="uid://ciqxxy3xtjte5" path="res://assets/battle_animations/Villager-Custom[M]/Unarmed/Unarmed_007.png" id="89_Unarmed/Unarmed_007_png"]
 
 [resource]
-animations = [
-{
+animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_Sword/Sword_000_png")
@@ -193,11 +192,10 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("1_Sword/Sword_000_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"sword",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_Sword/Sword_000_png")
@@ -313,176 +311,10 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("1_Sword/Sword_000_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"sword_crit",
 "speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_Sword/Sword_000_png")
 }, {
-"duration": 1.0,
-"texture": ExtResource("1_Sword/Sword_000_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("54_Sword/Sword_053_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("55_Sword/Sword_054_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("56_Sword/Sword_055_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("57_Sword/Sword_056_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("58_Sword/Sword_057_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("59_Sword/Sword_058_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("60_Sword/Sword_059_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("61_Sword/Sword_060_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("62_Sword/Sword_061_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("63_Sword/Sword_062_png")
-}, {
-"duration": 6.0,
-"texture": ExtResource("64_Sword/Sword_063_png")
-}, {
-"duration": 6.0,
-"texture": ExtResource("65_Sword/Sword_064_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("64_Sword/Sword_063_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("66_Sword/Sword_065_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("67_Sword/Sword_066_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("68_Sword/Sword_067_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("69_Sword/Sword_068_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("1_Sword/Sword_000_png")
-}],
-"loop": false,
-"name": &"sword_ranged",
-"speed": 60.0
-},
-{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_Sword/Sword_000_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("1_Sword/Sword_000_png")
-}, {
-"duration": 60.0,
-"texture": ExtResource("32_Sword/Sword_031_png")
-}, {
-"duration": 6.0,
-"texture": ExtResource("1_Sword/Sword_000_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("54_Sword/Sword_053_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("55_Sword/Sword_054_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("56_Sword/Sword_055_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("57_Sword/Sword_056_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("58_Sword/Sword_057_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("59_Sword/Sword_058_png")
-}, {
-"duration": 2.0,
-"texture": ExtResource("60_Sword/Sword_059_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("61_Sword/Sword_060_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("62_Sword/Sword_061_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("63_Sword/Sword_062_png")
-}, {
-"duration": 6.0,
-"texture": ExtResource("64_Sword/Sword_063_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("70_Sword/Sword_069_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("65_Sword/Sword_064_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("71_Sword/Sword_070_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("65_Sword/Sword_064_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("71_Sword/Sword_070_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("65_Sword/Sword_064_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("71_Sword/Sword_070_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("65_Sword/Sword_064_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("71_Sword/Sword_070_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("65_Sword/Sword_064_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("64_Sword/Sword_063_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("66_Sword/Sword_065_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("67_Sword/Sword_066_png")
-}, {
-"duration": 3.0,
-"texture": ExtResource("68_Sword/Sword_067_png")
-}, {
-"duration": 4.0,
-"texture": ExtResource("69_Sword/Sword_068_png")
-}, {
-"duration": 1.0,
-"texture": ExtResource("1_Sword/Sword_000_png")
-}],
-"loop": false,
-"name": &"sword_ranged_crit",
-"speed": 60.0
-},
-{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_Sword/Sword_000_png")
@@ -520,20 +352,18 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("1_Sword/Sword_000_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"sword_dodge",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 2.0,
 "texture": ExtResource("1_Sword/Sword_000_png")
 }],
-"loop": true,
+"loop": 1,
 "name": &"sword_idle",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_Sword/Sword_000_png")
@@ -634,11 +464,173 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("1_Sword/Sword_000_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"sword_miss",
 "speed": 60.0
-},
-{
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_Sword/Sword_000_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_Sword/Sword_000_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("54_Sword/Sword_053_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("55_Sword/Sword_054_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("56_Sword/Sword_055_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("57_Sword/Sword_056_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("58_Sword/Sword_057_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("59_Sword/Sword_058_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("60_Sword/Sword_059_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("61_Sword/Sword_060_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("62_Sword/Sword_061_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("63_Sword/Sword_062_png")
+}, {
+"duration": 6.0,
+"texture": ExtResource("64_Sword/Sword_063_png")
+}, {
+"duration": 6.0,
+"texture": ExtResource("65_Sword/Sword_064_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("64_Sword/Sword_063_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("66_Sword/Sword_065_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("67_Sword/Sword_066_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("68_Sword/Sword_067_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("69_Sword/Sword_068_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_Sword/Sword_000_png")
+}],
+"loop": 0,
+"name": &"sword_ranged",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_Sword/Sword_000_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_Sword/Sword_000_png")
+}, {
+"duration": 60.0,
+"texture": ExtResource("32_Sword/Sword_031_png")
+}, {
+"duration": 6.0,
+"texture": ExtResource("1_Sword/Sword_000_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("54_Sword/Sword_053_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("55_Sword/Sword_054_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("56_Sword/Sword_055_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("57_Sword/Sword_056_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("58_Sword/Sword_057_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("59_Sword/Sword_058_png")
+}, {
+"duration": 2.0,
+"texture": ExtResource("60_Sword/Sword_059_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("61_Sword/Sword_060_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("62_Sword/Sword_061_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("63_Sword/Sword_062_png")
+}, {
+"duration": 6.0,
+"texture": ExtResource("64_Sword/Sword_063_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("70_Sword/Sword_069_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("65_Sword/Sword_064_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("71_Sword/Sword_070_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("65_Sword/Sword_064_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("71_Sword/Sword_070_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("65_Sword/Sword_064_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("71_Sword/Sword_070_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("65_Sword/Sword_064_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("71_Sword/Sword_070_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("65_Sword/Sword_064_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("64_Sword/Sword_063_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("66_Sword/Sword_065_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("67_Sword/Sword_066_png")
+}, {
+"duration": 3.0,
+"texture": ExtResource("68_Sword/Sword_067_png")
+}, {
+"duration": 4.0,
+"texture": ExtResource("69_Sword/Sword_068_png")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_Sword/Sword_000_png")
+}],
+"loop": 0,
+"name": &"sword_ranged_crit",
+"speed": 60.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("82_Unarmed/Unarmed_000_png")
@@ -676,20 +668,27 @@ animations = [
 "duration": 1.0,
 "texture": ExtResource("82_Unarmed/Unarmed_000_png")
 }],
-"loop": false,
+"loop": 0,
 "name": &"unarmed_dodge",
 "speed": 60.0
-},
-{
+}, {
 "frames": [{
 "duration": 2.0,
 "texture": ExtResource("82_Unarmed/Unarmed_000_png")
 }],
-"loop": true,
+"loop": 1,
 "name": &"unarmed_idle",
 "speed": 60.0
-}
-]
+}]
 metadata/battle_animation_version = 1
-metadata/battle_animation_aliases = {"unarmed_dodge_ranged": "unarmed_dodge", "unarmed_idle_ranged": "unarmed_idle", "sword_idle_ranged": "sword_idle", "sword_dodge_ranged": "sword_dodge"}
-metadata/battle_animation_impacts = {"sword": 0.8, "sword_crit": 2.4, "sword_miss": 0.8}
+metadata/battle_animation_aliases = {
+"sword_dodge_ranged": "sword_dodge",
+"sword_idle_ranged": "sword_idle",
+"unarmed_dodge_ranged": "unarmed_dodge",
+"unarmed_idle_ranged": "unarmed_idle"
+}
+metadata/battle_animation_impacts = {
+"sword": 0.8,
+"sword_crit": 2.4,
+"sword_miss": 0.8
+}

@@ -13,6 +13,24 @@ class MenuStub extends Node:
 	func close() -> void:
 		pass
 
+## 人物信息面板替身，记录打开的目标与开关次数以验证选中移动中按 R 的状态流转。
+class UnitInfoPanelStub extends Node:
+	var visible := false
+	var current_unit: Unit = null
+	var opened_units: Array[Unit] = []
+	var closed_count := 0
+
+	## 打开面板并记录传入的目标单位。
+	func show_panel(unit: Unit, _preserve_page: bool = false, _units: Array = []) -> void:
+		visible = true
+		current_unit = unit
+		opened_units.append(unit)
+
+	## 关闭面板并累计关闭次数。
+	func hide_panel() -> void:
+		visible = false
+		closed_count += 1
+
 ## 模拟不在单位列表里的剧情占格。
 class CorridorRules extends RefCounted:
 	## 标出直线路段上不可进入的格子。
@@ -25,11 +43,15 @@ func _ready() -> void:
 	bm.tile_map = _map()
 	bm.high_light_layer = _map()
 	bm.cursor = load("res://scene/ui/cursor.gd").new()
+	bm.cursor.map_rect = Rect2i(-10, -10, 32, 32)
 	add_child(bm.cursor)
 	add_child(bm)
 	var menu := MenuStub.new()
 	add_child(menu)
 	bm.set_action_menu(menu)
+	var info_panel := UnitInfoPanelStub.new()
+	add_child(info_panel)
+	bm.set_unit_info_panel(info_panel)
 	var actor := _unit(0, 0)
 	var foe := _unit(1, 5)
 	actor.personal_skills.append(load("res://data/skills/flourish.tres"))
@@ -40,8 +62,37 @@ func _ready() -> void:
 	yes.pressed = true
 	bm._select_unit(actor)
 	var before := actor.canto_remaining
+	check(bm.cursor.restrict_to.is_empty(), "选中单位后光标不限制在移动范围内")
 	bm.cursor.set_cell(Vector2i(3, 0))
 	bm._update_path_preview()
+	check(bm.last_path_cursor == Vector2i(3, 0) and bm.current_path.back() == Vector2i(3, 0), "移动范围内路径跟随光标")
+	bm.cursor.set_cell(Vector2i(10, 0))
+	bm._update_path_preview()
+	check(bm.cursor.cell == Vector2i(10, 0) and not bm.move_range.has(bm.cursor.cell), "光标可在地图内自由移出移动范围")
+	check(bm.last_path_cursor == Vector2i(3, 0) and bm.current_path.back() == Vector2i(3, 0), "移出移动范围后绿色路径保持在最后有效格")
+	bm.handle_input(yes)
+	check(bm.state == BattleManager.State.UNIT_SELECTED and actor.cell == Vector2i.ZERO, "范围外按确认保持选中状态且不移动")
+	var r_key := InputEventAction.new()
+	r_key.action = "R"
+	r_key.pressed = true
+	bm.cursor.set_cell(foe.cell)
+	bm._update_path_preview()
+	bm.handle_input(r_key)
+	check(bm.state == BattleManager.State.UNIT_INFO and info_panel.visible and info_panel.current_unit == foe, "选中移动状态下按 R 可查看范围外敌方信息")
+	bm.handle_input(r_key)
+	check(bm.state == BattleManager.State.UNIT_SELECTED and not info_panel.visible and bm.cursor.is_processing(), "关闭敌方信息后恢复单位选中状态并恢复光标移动")
+	bm.cursor.set_cell(actor.cell)
+	bm._update_path_preview()
+	bm.handle_input(r_key)
+	check(bm.state == BattleManager.State.UNIT_INFO and info_panel.current_unit == actor, "选中移动状态下按 R 也可查看我方信息")
+	var no_key := InputEventAction.new()
+	no_key.action = "no"
+	no_key.pressed = true
+	bm.handle_input(no_key)
+	check(bm.state == BattleManager.State.UNIT_SELECTED and not info_panel.visible, "取消关闭我方信息后仍保留单位选中状态")
+	bm.cursor.set_cell(Vector2i(2, 0))
+	bm._update_path_preview()
+	check(bm.last_path_cursor == Vector2i(2, 0) and bm.current_path.back() == Vector2i(2, 0), "移回移动范围后绿色路径重新指向光标")
 	bm.cursor.set_cell(actor.cell)
 	bm._update_path_preview()
 	check(bm.current_path == [actor.cell], "回到原点清除旧预览")

@@ -11,17 +11,17 @@ const float BG_TOLERANCE = 0.02;
 
 
 void fragment() {
-    vec4 color = texture(TEXTURE, UV);
-    vec3 c = color.rgb;
+	vec4 color = texture(TEXTURE, UV);
+	vec3 c = color.rgb;
 
-    // ========================================
-    // 1. 抠除绿色背景
-    // ========================================
+	// ========================================
+	// 1. 抠除绿色背景
+	// ========================================
 
-    if (remove_background) {
-        if (distance(c, BG_COLOR) < BG_TOLERANCE) {
-            color.a = 0.0;
-        }
-    }
+	if (remove_background) {
+		if (distance(c, BG_COLOR) < BG_TOLERANCE) {
+			color.a = 0.0;
+		}
+	}
 COLOR = vec4(c, color.a);
 }

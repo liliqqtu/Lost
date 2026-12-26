@@ -125,7 +125,7 @@ func get_weather_source() -> Object:
 
 
 ## 统一配置战斗背景、双侧地形台纹理及对应的天气环境（供开场、治疗、再动共用）。
-func apply_stage(bg_terrain := "", player_terrain_name := "", enemy_terrain_name := "") -> void:
+func apply_stage(bg_terrain := "", player_terrain_name := "", enemy_terrain_name := "", template_id := "") -> void:
 	if _ba == null:
 		return
 	_ba.back_ground.texture = _ba.TERRAIN_BG.get(bg_terrain, _ba.DEFAULT_BG)
@@ -133,7 +133,7 @@ func apply_stage(bg_terrain := "", player_terrain_name := "", enemy_terrain_name
 	_ba.enemy_terrain.texture = _ba.TERRAIN_SPRITE.get(enemy_terrain_name, _ba.DEFAULT_TERRAIN)
 	if not is_instance_valid(_weather_source):
 		_resolve_ancestor_weather()
-	on_battle_open(bg_terrain, player_terrain_name, enemy_terrain_name)
+	on_battle_open(bg_terrain, player_terrain_name, enemy_terrain_name, template_id)
 
 
 ## 当独立注入缺失时，沿场景树向上查找所属关卡的地图天气控制器。
@@ -146,8 +146,24 @@ func _resolve_ancestor_weather() -> void:
 		cursor = cursor.get_parent()
 
 
+## 根据地形名与 3D 舞台模板 ID 解析最终使用的环境档。
+func _resolve_profile(terrain_name: String, tex_path: String, template_id: String, is_bg: bool) -> Dictionary:
+	if template_id == "indoor":
+		if is_bg or ENV.classify(terrain_name, tex_path) == "indoor":
+			return ENV.PROFILES["indoor"].duplicate()
+	elif template_id == "temple":
+		if is_bg or ENV.classify(terrain_name, tex_path) in ["indoor", "temple"]:
+			return ENV.PROFILES["temple"].duplicate()
+	elif template_id == "fort":
+		if is_bg or ENV.classify(terrain_name, tex_path) in ["indoor", "fort"]:
+			return ENV.PROFILES["fort"].duplicate()
+	elif is_bg and ENV.PROFILES.has(template_id) and template_id != "valley":
+		return ENV.PROFILES[template_id].duplicate()
+	return ENV.profile_for(terrain_name, tex_path)
+
+
 ## 进入战斗特写时更新地形环境配置、背景裁切边界并立即同步首帧天气。
-func on_battle_open(bg_terrain := "", player_terrain := "", enemy_terrain := "") -> void:
+func on_battle_open(bg_terrain := "", player_terrain := "", enemy_terrain := "", template_id := "") -> void:
 	if not _initialized:
 		return
 	_action_serial += 1
@@ -158,9 +174,11 @@ func on_battle_open(bg_terrain := "", player_terrain := "", enemy_terrain := "")
 	var bg_path: String = bg_tex.resource_path if bg_tex != null else ""
 	var p_path: String = p_tex.resource_path if p_tex != null else ""
 	var e_path: String = e_tex.resource_path if e_tex != null else ""
-	_bg_env = ENV.profile_for(bg_terrain, bg_path)
-	_player_env = ENV.profile_for(player_terrain if not player_terrain.is_empty() else bg_terrain, p_path if not p_path.is_empty() else bg_path)
-	_enemy_env = ENV.profile_for(enemy_terrain if not enemy_terrain.is_empty() else bg_terrain, e_path if not e_path.is_empty() else bg_path)
+	_bg_env = _resolve_profile(bg_terrain, bg_path, template_id, true)
+	var p_name := player_terrain if not player_terrain.is_empty() else bg_terrain
+	var e_name := enemy_terrain if not enemy_terrain.is_empty() else bg_terrain
+	_player_env = _resolve_profile(p_name, p_path if not p_path.is_empty() else bg_path, template_id, false)
+	_enemy_env = _resolve_profile(e_name, e_path if not e_path.is_empty() else bg_path, template_id, false)
 	_scene_bounds = ENV.detect_scene_bounds(bg_tex)
 	sync_now()
 

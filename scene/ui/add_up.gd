@@ -1,4 +1,6 @@
 extends Control
+
+const UI := preload("res://scene/ui/skin/pixel_ui.gd")
 ## 星星沿阿基米德螺线生成，生成阶段用时约为 count × spawn_interval。
 ## 升级系统：改为受控播放——grade_up 场景调用 play() 触发，不再 _ready 自动播放
 
@@ -27,10 +29,12 @@ func _ready() -> void:
 	$"1".visible = false
 	$"+".visible = false
 	$Arrowt.visible = false
+	$BG.hide()
 
 
 ## 依序生成星星、逐帧播放箭头，再显示 +N（常规升级为 +1，转职兼容 +2/+3 等）。
 func play(delta: int = 1, time_scale: float = 1.0) -> void:
+	$Arrowt.hide()
 	_delta = maxi(1, delta)
 	_time_scale = maxf(time_scale, 0.01)
 	count = 15
@@ -57,22 +61,11 @@ func play_arrowt() -> void:
 		return
 	# AudioManager 触发一次加点音效，无需等待音效播完即可显示 +N。
 	AudioManager.play_se(AudioCatalog.SE_STAT_UP)
-	$"+".visible = true
-	if _delta == 1:
-		$"1".visible = true
-	else:
-		if _delta_label == null:
-			_delta_label = Label.new()
-			_delta_label.position = Vector2(2, -1)
-			var ls := preload("res://assets/graphics/UI/label_settings.tres").duplicate() as LabelSettings
-			ls.font_size = 9
-			ls.font_color = Color(1.0, 0.96, 0.72, 1.0)
-			ls.outline_size = 2
-			ls.outline_color = Color(0.18, 0.12, 0.05, 1.0)
-			_delta_label.label_settings = ls
-			add_child(_delta_label)
-		_delta_label.text = str(_delta)
-		_delta_label.visible = true
+	arrow.hide()
+	if _delta_label == null:
+		_delta_label = UI.caption(self, "", Rect2i(-6, -2, 22, 14), 10, UI.GREEN)
+	_delta_label.text = "+%d" % _delta
+	_delta_label.show()
 
 
 func play_star():
