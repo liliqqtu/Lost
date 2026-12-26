@@ -311,6 +311,12 @@ class ValidateContentTests(unittest.TestCase):
         self.change(DIALOGUE, ["lines", 1, "speaker"], "lin")
         self.assert_issue("E_SPEAKER", DIALOGUE, "/lines/1/speaker")
 
+    def test_unreferenced_dialogue_has_no_speaker_context(self):
+        record = self.read(EVENT)
+        record["actions"] = record["actions"][1:]
+        self.write(EVENT, record)
+        self.assert_issue("E_OWNER", DIALOGUE, "/id")
+
     def test_reserved_skill_id(self):
         new_path = "skills/brave.json"
         record = self.read(SKILL)

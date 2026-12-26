@@ -207,6 +207,7 @@ def validate_semantics(registry: dict[str, dict[str, dict]],
             if ref("chapters", ident, f"/events/{i}", "events", event):
                 owners[event].append((ident, unit_ids))
 
+    referenced_dialogues = set()
     for ident, event in registry["events"].items():
         owner = owners[ident]
         if len(owner) != 1:
@@ -226,11 +227,14 @@ def validate_semantics(registry: dict[str, dict[str, dict]],
                     alias("events", ident, path+"/item", "items", op["item"])
                 if op["type"] == "dialogue" and ref("events", ident, path+"/dialogue", "dialogues", op["dialogue"]):
                     d = op["dialogue"]
+                    referenced_dialogues.add(d)
                     if units is not None:
                         for j, line in enumerate(registry["dialogues"][d]["lines"]):
                             if line["speaker"] != "narrator" and line["speaker"] not in units:
                                 issue("dialogues", d, f"/lines/{j}/speaker", "E_SPEAKER",
                                       f"unknown speaker in chapter {owner[0][0]!r}")
+    for d in sorted(registry["dialogues"].keys() - referenced_dialogues):
+        issue("dialogues", d, "/id", "E_OWNER", "dialogue must be referenced by at least one event")
     for chapter_id, chapter in registry["chapters"].items():
         spawned = set()
         for eid in chapter["events"]:
