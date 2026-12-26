@@ -1,0 +1,21 @@
+{
+  "id": "guide_offer",
+  "lines": [
+    {
+      "speaker": "he_xiu",
+      "text": "你知道这里的路吗？"
+    },
+    {
+      "speaker": "jin_chuan",
+      "text": "知道一条没有路牌的小径。我原本只想一个人走。"
+    },
+    {
+      "speaker": "he_xiu",
+      "text": "那就同行吧。等到了桥，我们再决定接下来往哪边。"
+    },
+    {
+      "speaker": "jin_chuan",
+      "text": "……好。我只负责认路，不替任何人决定目的地。"
+    }
+  ]
+}

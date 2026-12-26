@@ -1,0 +1,41 @@
+{
+  "id": "find_the_banner",
+  "once": true,
+  "trigger": {
+    "type": "turn_start",
+    "turn": 2
+  },
+  "conditions": [
+    {
+      "type": "unit_alive",
+      "unit": "he_xiu"
+    },
+    {
+      "type": "flag_equals",
+      "scope": "story",
+      "flag": "banner_signalled",
+      "value": false
+    }
+  ],
+  "actions": [
+    {
+      "type": "dialogue",
+      "dialogue": "banner_found"
+    },
+    {
+      "type": "give_item",
+      "unit": "he_xiu",
+      "item": "medicine"
+    },
+    {
+      "type": "reinforce",
+      "unit": "relay_a"
+    },
+    {
+      "type": "set_flag",
+      "scope": "story",
+      "flag": "banner_signalled",
+      "value": true
+    }
+  ]
+}

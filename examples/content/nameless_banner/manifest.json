@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "id": "nameless_banner",
+  "name": "无名之旗",
+  "campaign": {
+    "chapters": [
+      "blank_banner",
+      "bridge_vigil",
+      "raise_the_flag"
+    ]
+  },
+  "content": {
+    "characters": [
+      "characters/he_xiu.json",
+      "characters/jin_chuan.json",
+      "characters/li_shi.json",
+      "characters/mu_yan.json",
+      "characters/nan_ruo.json",
+      "characters/ridge_blocker.json",
+      "characters/ridge_lookout.json",
+      "characters/sang_tang.json",
+      "characters/seal_guard.json"
+    ],
+    "classes": [
+      "classes/banner_runner.json",
+      "classes/field_guide.json",
+      "classes/road_guard.json",
+      "classes/trail_hand.json",
+      "classes/watch_archer.json"
+    ],
+    "skills": [
+      "skills/banner_step.json",
+      "skills/borrowed_breath.json",
+      "skills/camp_guide.json",
+      "skills/clear_line.json",
+      "skills/far_lantern.json",
+      "skills/guarded_reach.json",
+      "skills/last_brace.json",
+      "skills/neighbour_shield.json",
+      "skills/spring_in_stone.json",
+      "skills/tethered_hope.json"
+    ],
+    "maps": [
+      "maps/embers_bridge.json",
+      "maps/last_ridge.json",
+      "maps/quiet_pass.json"
+    ],
+    "chapters": [
+      "chapters/blank_banner.json",
+      "chapters/bridge_vigil.json",
+      "chapters/raise_the_flag.json"
+    ],
+    "events": [
+      "events/carry_the_banner.json",
+      "events/find_the_banner.json",
+      "events/offer_the_road.json",
+      "events/read_the_signal.json",
+      "events/watch_the_embers.json"
+    ],
+    "dialogues": [
+      "dialogues/banner_carried.json",
+      "dialogues/banner_found.json",
+      "dialogues/blank_banner_end.json",
+      "dialogues/blank_banner_open.json",
+      "dialogues/bridge_vigil_end.json",
+      "dialogues/bridge_vigil_open.json",
+      "dialogues/embers_watch.json",
+      "dialogues/guide_offer.json",
+      "dialogues/raise_the_flag_end.json",
+      "dialogues/raise_the_flag_open.json",
+      "dialogues/signal_read.json"
+    ]
+  },
+  "resources": {
+    "items": {
+      "travel_sword": "data/items/weapon_iron_sword.tres",
+      "iron_lance": "data/items/fe8/iron_lance.tres",
+      "iron_axe": "data/items/fe8/iron_axe.tres",
+      "iron_bow": "data/items/fe8/iron_bow.tres",
+      "medicine": "data/items/fe8/vulnerary.tres"
+    },
+    "tilesets": {
+      "mountain_fort": "data/terrain/chapter_2_tileset.tres"
+    }
+  }
+}

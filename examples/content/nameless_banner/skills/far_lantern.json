@@ -1,0 +1,7 @@
+{
+  "id": "far_lantern",
+  "name": "远灯",
+  "description": "最大攻击射程提高1格。",
+  "trigger": "passive",
+  "max_range_delta": 1
+}

@@ -1,0 +1,29 @@
+{
+  "id": "seal_guard",
+  "name": "封路守头",
+  "description": "跟随封山命令守在要道上的枪兵。",
+  "class": "road_guard",
+  "level": 2,
+  "stats": {
+    "max_hp": 22,
+    "str": 6,
+    "mag": 0,
+    "skl": 6,
+    "spd": 4,
+    "def_h": 6,
+    "res": 2,
+    "luk": 2,
+    "con": 10,
+    "move": 2
+  },
+  "skills": [],
+  "inventory": [
+    "iron_lance"
+  ],
+  "weapon_ranks": {
+    "lance": "D"
+  },
+  "weapon_xp": {
+    "lance": 1
+  }
+}

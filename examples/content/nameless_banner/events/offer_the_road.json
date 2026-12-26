@@ -1,0 +1,26 @@
+{
+  "id": "offer_the_road",
+  "once": true,
+  "trigger": {
+    "type": "talk",
+    "actor": "he_xiu",
+    "target": "jin_chuan"
+  },
+  "conditions": [],
+  "actions": [
+    {
+      "type": "dialogue",
+      "dialogue": "guide_offer"
+    },
+    {
+      "type": "recruit",
+      "unit": "jin_chuan"
+    },
+    {
+      "type": "set_flag",
+      "scope": "story",
+      "flag": "guide_joined",
+      "value": true
+    }
+  ]
+}

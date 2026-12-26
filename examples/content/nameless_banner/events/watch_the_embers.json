@@ -1,0 +1,32 @@
+{
+  "id": "watch_the_embers",
+  "once": true,
+  "trigger": {
+    "type": "turn_start",
+    "turn": 2
+  },
+  "conditions": [
+    {
+      "type": "flag_equals",
+      "scope": "story",
+      "flag": "watch_signal",
+      "value": false
+    }
+  ],
+  "actions": [
+    {
+      "type": "dialogue",
+      "dialogue": "embers_watch"
+    },
+    {
+      "type": "reinforce",
+      "unit": "relay_b"
+    },
+    {
+      "type": "set_flag",
+      "scope": "story",
+      "flag": "watch_signal",
+      "value": true
+    }
+  ]
+}

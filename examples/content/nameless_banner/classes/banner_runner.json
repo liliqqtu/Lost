@@ -1,0 +1,34 @@
+{
+  "id": "banner_runner",
+  "name": "持旗行者",
+  "description": "以脚步联络沿途聚落，非战斗行动后还能继续赶路。",
+  "caps": {
+    "hp": 45,
+    "str": 24,
+    "mag": 20,
+    "skl": 25,
+    "spd": 25,
+    "def_h": 23,
+    "res": 25,
+    "luk": 25,
+    "con": 20,
+    "move": 10
+  },
+  "growths": {
+    "hp": 80,
+    "str": 45,
+    "mag": 5,
+    "skl": 50,
+    "spd": 50,
+    "def_h": 35,
+    "res": 25,
+    "luk": 40
+  },
+  "skills": [
+    "banner_step"
+  ],
+  "mount_type": "foot",
+  "class_traits": [
+    "swordsman"
+  ]
+}

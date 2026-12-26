@@ -1,0 +1,77 @@
+{
+  "id": "embers_bridge",
+  "name": "桥火未熄",
+  "tileset": "mountain_fort",
+  "rows": [
+    [
+      "fe8_fort_06_00",
+      "fe8_fort_06_00",
+      "fe8_fort_03_13",
+      "fe8_fort_06_00",
+      "fe8_fort_06_00",
+      "fe8_fort_00_08",
+      "fe8_fort_06_00",
+      "fe8_fort_06_00"
+    ],
+    [
+      "fe8_fort_06_00",
+      "fe8_fort_06_00",
+      "fe8_fort_03_13",
+      "fe8_fort_06_00",
+      "fe8_fort_06_00",
+      "fe8_fort_03_13",
+      "fe8_fort_06_00",
+      "fe8_fort_06_00"
+    ],
+    [
+      "fe8_fort_22_19",
+      "fe8_fort_22_19",
+      "fe8_fort_22_19",
+      "fe8_fort_22_19",
+      "fe8_fort_22_19",
+      "fe8_fort_22_19",
+      "fe8_fort_22_19",
+      "fe8_fort_22_19"
+    ],
+    [
+      "fe8_fort_06_00",
+      "fe8_fort_00_08",
+      "fe8_fort_06_00",
+      "fe8_fort_03_13",
+      "fe8_fort_06_00",
+      "fe8_fort_06_00",
+      "fe8_fort_03_13",
+      "fe8_fort_06_00"
+    ],
+    [
+      "fe8_fort_06_00",
+      "fe8_fort_06_00",
+      "fe8_fort_06_00",
+      "fe8_fort_22_19",
+      "fe8_fort_22_19",
+      "fe8_fort_22_19",
+      "fe8_fort_06_00",
+      "fe8_fort_06_00"
+    ],
+    [
+      "fe8_fort_00_08",
+      "fe8_fort_06_00",
+      "fe8_fort_06_00",
+      "fe8_fort_03_13",
+      "fe8_fort_06_00",
+      "fe8_fort_00_08",
+      "fe8_fort_06_00",
+      "fe8_fort_06_00"
+    ],
+    [
+      "fe8_fort_06_00",
+      "fe8_fort_06_00",
+      "fe8_fort_00_08",
+      "fe8_fort_06_00",
+      "fe8_fort_06_00",
+      "fe8_fort_06_00",
+      "fe8_fort_06_00",
+      "fe8_fort_06_00"
+    ]
+  ]
+}

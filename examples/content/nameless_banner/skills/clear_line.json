@@ -1,0 +1,9 @@
+{
+  "id": "clear_line",
+  "name": "清线",
+  "description": "技术提高2点。",
+  "trigger": "passive",
+  "stat_modifiers": {
+    "skl": 2
+  }
+}

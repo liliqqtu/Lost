@@ -1,0 +1,10 @@
+{
+  "id": "borrowed_breath",
+  "name": "余息",
+  "description": "自身生命值不高于50%时，速度提高2点。",
+  "trigger": "passive",
+  "hp_threshold_percent": 50,
+  "stat_modifiers": {
+    "spd": 2
+  }
+}

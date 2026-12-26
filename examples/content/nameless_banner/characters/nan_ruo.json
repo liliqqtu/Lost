@@ -1,0 +1,30 @@
+{
+  "id": "nan_ruo",
+  "name": "南箬",
+  "description": "北坡的引路人，知道旧旗杆的位置，想让每条归路都有标记。",
+  "class": "field_guide",
+  "level": 3,
+  "stats": {
+    "max_hp": 23,
+    "str": 8,
+    "mag": 0,
+    "skl": 10,
+    "spd": 9,
+    "def_h": 5,
+    "res": 5,
+    "luk": 8,
+    "con": 6,
+    "move": 4
+  },
+  "skills": [],
+  "inventory": [
+    "travel_sword",
+    "medicine"
+  ],
+  "weapon_ranks": {
+    "sword": "A"
+  },
+  "weapon_xp": {
+    "sword": 31
+  }
+}

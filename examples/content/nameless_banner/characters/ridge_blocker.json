@@ -1,0 +1,29 @@
+{
+  "id": "ridge_blocker",
+  "name": "封山巡丁",
+  "description": "受命看守山道的临时巡丁。无法判断外来者是否带来新的灾祸。",
+  "class": "trail_hand",
+  "level": 1,
+  "stats": {
+    "max_hp": 17,
+    "str": 5,
+    "mag": 0,
+    "skl": 5,
+    "spd": 5,
+    "def_h": 3,
+    "res": 1,
+    "luk": 1,
+    "con": 9,
+    "move": 3
+  },
+  "skills": [],
+  "inventory": [
+    "iron_axe"
+  ],
+  "weapon_ranks": {
+    "axe": "D"
+  },
+  "weapon_xp": {
+    "axe": 1
+  }
+}

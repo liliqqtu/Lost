@@ -1,0 +1,32 @@
+{
+  "id": "mu_yan",
+  "name": "沐砚",
+  "description": "旧桥的看守，愿意站在队伍的最前面承担风险。",
+  "class": "road_guard",
+  "level": 2,
+  "stats": {
+    "max_hp": 29,
+    "str": 8,
+    "mag": 0,
+    "skl": 8,
+    "spd": 6,
+    "def_h": 9,
+    "res": 4,
+    "luk": 4,
+    "con": 10,
+    "move": 3
+  },
+  "skills": [
+    "guarded_reach"
+  ],
+  "inventory": [
+    "iron_lance",
+    "medicine"
+  ],
+  "weapon_ranks": {
+    "lance": "A"
+  },
+  "weapon_xp": {
+    "lance": 31
+  }
+}

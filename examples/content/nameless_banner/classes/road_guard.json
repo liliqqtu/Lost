@@ -1,0 +1,32 @@
+{
+  "id": "road_guard",
+  "name": "路口守卫",
+  "description": "身边的人可以放心通过路口的长枪守护者。",
+  "caps": {
+    "hp": 50,
+    "str": 25,
+    "mag": 18,
+    "skl": 22,
+    "spd": 20,
+    "def_h": 28,
+    "res": 22,
+    "luk": 20,
+    "con": 25,
+    "move": 10
+  },
+  "growths": {
+    "hp": 85,
+    "str": 45,
+    "mag": 5,
+    "skl": 40,
+    "spd": 30,
+    "def_h": 55,
+    "res": 30,
+    "luk": 35
+  },
+  "skills": [
+    "neighbour_shield"
+  ],
+  "mount_type": "foot",
+  "class_traits": []
+}

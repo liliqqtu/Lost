@@ -1,0 +1,8 @@
+{
+  "id": "spring_in_stone",
+  "name": "石隙生泉",
+  "description": "命中时有有效技术÷2（向下取整）%的概率回复该击实际伤害量的生命。",
+  "trigger": "passive",
+  "strike_effect": "sol",
+  "strike_chance_per_skl": 0.5
+}

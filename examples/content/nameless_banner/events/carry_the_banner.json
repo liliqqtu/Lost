@@ -1,0 +1,31 @@
+{
+  "id": "carry_the_banner",
+  "once": true,
+  "trigger": {
+    "type": "turn_start",
+    "turn": 1
+  },
+  "conditions": [
+    {
+      "type": "flag_equals",
+      "scope": "story",
+      "flag": "banner_signalled",
+      "value": true
+    },
+    {
+      "type": "unit_alive",
+      "unit": "mu_yan"
+    }
+  ],
+  "actions": [
+    {
+      "type": "dialogue",
+      "dialogue": "banner_carried"
+    },
+    {
+      "type": "give_item",
+      "unit": "mu_yan",
+      "item": "medicine"
+    }
+  ]
+}
