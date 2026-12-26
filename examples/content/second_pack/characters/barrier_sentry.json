@@ -1,0 +1,29 @@
+{
+  "id": "barrier_sentry",
+  "name": "封路哨卫",
+  "description": "不让任何人穿过旧站，怕雨后塌方继续发生。",
+  "class": "road_blocker",
+  "level": 1,
+  "stats": {
+    "max_hp": 19,
+    "str": 5,
+    "mag": 0,
+    "skl": 6,
+    "spd": 5,
+    "def_h": 4,
+    "res": 1,
+    "luk": 2,
+    "con": 7,
+    "move": 3
+  },
+  "skills": [],
+  "inventory": [
+    "travel_sword"
+  ],
+  "weapon_ranks": {
+    "sword": "D"
+  },
+  "weapon_xp": {
+    "sword": 1
+  }
+}

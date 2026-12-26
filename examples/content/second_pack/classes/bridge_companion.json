@@ -1,0 +1,34 @@
+{
+  "id": "bridge_companion",
+  "name": "引灯人",
+  "description": "持剑守在旅伴身侧的向导。",
+  "caps": {
+    "hp": 42,
+    "str": 20,
+    "mag": 16,
+    "skl": 23,
+    "spd": 22,
+    "def_h": 23,
+    "res": 20,
+    "luk": 20,
+    "con": 20,
+    "move": 10
+  },
+  "growths": {
+    "hp": 80,
+    "str": 35,
+    "mag": 10,
+    "skl": 45,
+    "spd": 40,
+    "def_h": 50,
+    "res": 35,
+    "luk": 50
+  },
+  "skills": [
+    "near_lantern"
+  ],
+  "mount_type": "foot",
+  "class_traits": [
+    "swordsman"
+  ]
+}

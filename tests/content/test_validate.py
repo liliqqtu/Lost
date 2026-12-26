@@ -301,7 +301,7 @@ class ValidateContentTests(unittest.TestCase):
         record = self.read(EVENT)
         record["actions"].append({"type": "reinforce", "unit": "guard_2"})
         self.write(EVENT, record)
-        self.assert_issue("E_REINFORCE", EVENT, "/actions/3/unit")
+        self.assert_issue("E_REINFORCE", EVENT, "/actions/4/unit")
 
     def test_event_unit_reference_cannot_use_character_template_id(self):
         self.change(EVENT, ["actions", 1, "unit"], "guard")

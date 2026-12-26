@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://tests/content/content_experiment_level.tscn" id="base"]
+[ext_resource type="Script" path="res://tests/content/content_event_experiment_level.gd" id="script"]
+
+[node name="ContentEventExperiment" instance=ExtResource("base")]
+script = ExtResource("script")

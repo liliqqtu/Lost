@@ -1,0 +1,30 @@
+{
+  "id": "chengsha",
+  "name": "澄砂",
+  "description": "提灯赶路的旧桥看守，想陪乌栖走完最后一段邮路。",
+  "class": "bridge_companion",
+  "level": 2,
+  "stats": {
+    "max_hp": 22,
+    "str": 6,
+    "mag": 0,
+    "skl": 7,
+    "spd": 7,
+    "def_h": 5,
+    "res": 3,
+    "luk": 5,
+    "con": 7,
+    "move": 3
+  },
+  "skills": [],
+  "inventory": [
+    "travel_sword",
+    "medicine"
+  ],
+  "weapon_ranks": {
+    "sword": "C"
+  },
+  "weapon_xp": {
+    "sword": 1
+  }
+}

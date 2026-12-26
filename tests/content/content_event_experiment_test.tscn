@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tests/content/content_event_experiment_test.gd" id="script"]
+
+[node name="ContentEventExperimentTest" type="Node"]
+script = ExtResource("script")

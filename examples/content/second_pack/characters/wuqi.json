@@ -1,0 +1,31 @@
+{
+  "id": "wuqi",
+  "name": "乌栖",
+  "description": "在暴雨里弄丢了邮袋，只剩一封没有送出的信。",
+  "class": "letter_bearer",
+  "level": 2,
+  "stats": {
+    "max_hp": 23,
+    "str": 8,
+    "mag": 0,
+    "skl": 9,
+    "spd": 8,
+    "def_h": 5,
+    "res": 2,
+    "luk": 4,
+    "con": 7,
+    "move": 3
+  },
+  "skills": [
+    "rainward_oath"
+  ],
+  "inventory": [
+    "travel_sword"
+  ],
+  "weapon_ranks": {
+    "sword": "C"
+  },
+  "weapon_xp": {
+    "sword": 1
+  }
+}

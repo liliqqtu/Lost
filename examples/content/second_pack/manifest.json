@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "letter_beyond_the_rain",
+  "name": "雨后未寄出的信",
+  "content": {
+    "characters": [
+      "characters/wuqi.json",
+      "characters/chengsha.json",
+      "characters/barrier_sentry.json"
+    ],
+    "classes": [
+      "classes/letter_bearer.json",
+      "classes/bridge_companion.json",
+      "classes/road_blocker.json"
+    ],
+    "skills": [
+      "skills/rainward_oath.json",
+      "skills/near_lantern.json"
+    ],
+    "maps": [
+      "maps/post_road.json"
+    ],
+    "chapters": [
+      "chapters/last_post.json"
+    ],
+    "events": [
+      "events/hidden_wayfarer.json"
+    ],
+    "dialogues": [
+      "dialogues/wet_pocket.json"
+    ]
+  },
+  "resources": {
+    "items": {
+      "travel_sword": "data/items/weapon_iron_sword.tres",
+      "medicine": "data/items/fe8/vulnerary.tres"
+    },
+    "tilesets": {
+      "fort": "data/terrain/chapter_2_tileset.tres"
+    }
+  }
+}

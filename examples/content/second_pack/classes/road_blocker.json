@@ -1,0 +1,30 @@
+{
+  "id": "road_blocker",
+  "name": "封路者",
+  "description": "受命盘查行旅的山道护卫。",
+  "caps": {
+    "hp": 35,
+    "str": 20,
+    "mag": 15,
+    "skl": 20,
+    "spd": 20,
+    "def_h": 20,
+    "res": 15,
+    "luk": 20,
+    "con": 20,
+    "move": 10
+  },
+  "growths": {
+    "hp": 65,
+    "str": 40,
+    "mag": 0,
+    "skl": 35,
+    "spd": 35,
+    "def_h": 35,
+    "res": 20,
+    "luk": 25
+  },
+  "skills": [],
+  "mount_type": "foot",
+  "class_traits": []
+}

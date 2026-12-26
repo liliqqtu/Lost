@@ -18,3 +18,5 @@ __pycache__/
 *.pyc
 tools/raw_assets/
 tools/*Trim.mp4
+
+!/.agents/skills/lost-content-authoring/SKILL.md

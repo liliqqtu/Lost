@@ -1,0 +1,51 @@
+{
+  "id": "last_post",
+  "name": "终站前的最后一封信",
+  "map": "post_road",
+  "units": [
+    {
+      "id": "postman",
+      "character": "wuqi",
+      "team": "player",
+      "cell": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "lamplighter",
+      "character": "chengsha",
+      "team": "player",
+      "cell": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "watchman",
+      "character": "barrier_sentry",
+      "team": "enemy",
+      "cell": [
+        6,
+        2
+      ]
+    },
+    {
+      "id": "late_watch",
+      "character": "barrier_sentry",
+      "team": "enemy",
+      "cell": [
+        6,
+        4
+      ],
+      "hidden": true
+    }
+  ],
+  "events": [
+    "hidden_wayfarer"
+  ],
+  "objectives": {
+    "victory": "rout",
+    "defeat": "loss_all_players"
+  }
+}

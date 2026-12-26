@@ -16,6 +16,11 @@
       "unit": "guard_2"
     },
     {
+      "type": "give_item",
+      "item": "vulnerary",
+      "unit": "lin_1"
+    },
+    {
       "type": "set_flag",
       "scope": "chapter",
       "flag": "watch_arrived",
