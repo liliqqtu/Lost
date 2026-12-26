@@ -24,6 +24,11 @@ func _new_controller() -> void:
 	controller.storage_root = save_root
 	controller.automated_test = true
 	add_child(controller)
+	var deadline := Time.get_ticks_msec() + 30000
+	while Time.get_ticks_msec() < deadline:
+		if controller.state == "title":
+			return
+		await get_tree().process_frame
 
 func _click(label: String) -> bool:
 	for node in controller.find_children("*", "Button", true, false):
@@ -62,19 +67,19 @@ func _dispose() -> void:
 	await get_tree().process_frame
 
 func _run() -> void:
-	_new_controller()
+	await _new_controller()
 	if _check(controller.state == "title" and _click("新游戏"), "portable pack/chapter reaches real title and new game button"):
 		if _check(await _wait_cursor(), "native new game assembles and runs turn-start event"):
 			var level = controller.current_level
 			_check(level.chapter_id == "lpt10" and level.actors.has("aux_") and level.actors.has("com0"),
 				"near-device chapter and placement IDs survive assembly")
 			_check(level.chapter_event_flags.get("con_", false), "near-device chapter flag set by real event")
-			_check(controller.save_level(level), "native battle checkpoint saved")
+			_check(await controller.save_level(level), "native battle checkpoint saved")
 			var data: Dictionary = controller.store.load_slot(1)
 			_check(data.get("chapter_id") == "lpt10" and data.get("chapter_flags", {}).get("con_", false),
 				"portable IDs and flags survive physical slot read")
 			await _dispose()
-			_new_controller()
+			await _new_controller()
 			if _check(controller.state == "title" and _click("继续"), "fresh title has enabled Continue"):
 				if _check(await _wait_cursor(), "native Continue reassembles battle"):
 					level = controller.current_level

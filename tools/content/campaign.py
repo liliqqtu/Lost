@@ -53,8 +53,17 @@ def command(godot: str, repo: Path, pack_id: str, *, smoke_frames: int | None = 
         raise BuildError("content campaign scene is not installed")
     cmd = [str(Path(exe).absolute()), "--path", str(repo)]
     if smoke_frames is not None:
-        cmd.extend(["--headless", "--quit-after", str(smoke_frames)])
-    return cmd + [SCENE, "--", f"--content-pack={pack_id}"]
+        if not 1 <= smoke_frames <= 10000:
+            raise InputError("smoke frames must be between 1 and 10000")
+        # The title now verifies dependencies in a worker. A global
+        # --quit-after counter may expire before it is ready on a slow
+        # disk. The scene exits after N verified-title frames; the
+        # subprocess timeout still bounds a stuck or failed startup.
+        cmd.append("--headless")
+    cmd += [SCENE, "--", f"--content-pack={pack_id}"]
+    if smoke_frames is not None:
+        cmd.append(f"--content-smoke-frames={smoke_frames}")
+    return cmd
 
 
 def smoke_ok(result, pack_id: str) -> bool:

@@ -49,12 +49,17 @@ func _exercise(pack: String) -> bool:
 	controller.storage_root = test_root
 	controller.automated_test = true
 	add_child(controller)
-	if not check(controller.state == "title" and controller.start_new_game(), "verified native title creates an isolated checkpoint"):
+	var deadline := Time.get_ticks_msec() + 30000
+	while Time.get_ticks_msec() < deadline:
+		if controller.state == "title":
+			break
+		await get_tree().process_frame
+	if not check(controller.state == "title" and await controller.start_new_game(), "verified native title creates an isolated checkpoint"):
 		return false
 	if not check(await _wait_for_cursor(), "native first chapter reaches player cursor"):
 		return false
 	var level: Node = controller.current_level
-	if not check(controller.save_level(level), "valid original native dependencies permit battle save"):
+	if not check(await controller.save_level(level), "valid original native dependencies permit battle save"):
 		return false
 	var primary := test_root.path_join(pack).path_join("slot_1.json")
 	var primary_before := FileAccess.get_sha256(primary)
@@ -78,13 +83,13 @@ func _exercise(pack: String) -> bool:
 	file.close()
 	check(FileAccess.get_sha256(marker) == marker_before and not controller._build_is_current(),
 			"live native dependency drift invalidates unchanged marker")
-	check(not controller.save_level(level) and "原生玩法依赖" in controller.last_error,
+	check(not await controller.save_level(level) and "原生玩法依赖" in controller.last_error,
 			"mid-chapter save refuses drift with actionable error")
 	# Exercise the real controller's victory callback at a terminal fixture.
 	# This tests the checkpoint boundary, not tactical combat outcome logic.
 	level.result = 1
 	level.battle_manager.battle_over = true
-	controller.chapter_completed(level)
+	await controller.chapter_completed(level)
 	check(controller.state == "error" and not controller._pending_clear.is_empty() and "原生玩法依赖" in controller.last_error,
 			"terminal completion cannot advance with stale native dependencies")
 	check(FileAccess.get_sha256(primary) == primary_before and FileAccess.get_sha256(primary + ".bak") == backup_before,
@@ -94,10 +99,13 @@ func _exercise(pack: String) -> bool:
 	var fresh := CAMPAIGN.instantiate()
 	fresh.pack_id = pack
 	fresh.storage_root = test_root
-	check(not fresh._load_campaign(), "fresh title refuses old native dependency hashes")
+	check(not await fresh._load_campaign(), "fresh title refuses old native dependency hashes")
 	fresh.free()
 	controller.show_title()
-	check(not controller.continue_game() and not controller.start_new_game(true) and FileAccess.get_sha256(primary) == primary_before and FileAccess.get_sha256(primary + ".bak") == backup_before,
+	var continued: bool = await controller.continue_game()
+	var offered: bool = not await controller.start_new_game() and controller.state == "confirm_new"
+	var restarted: bool = await controller.start_new_game(true) if offered else false
+	check(not continued and offered and not restarted and "原生玩法依赖" in controller.last_error and FileAccess.get_sha256(primary) == primary_before and FileAccess.get_sha256(primary + ".bak") == backup_before,
 			"continue and confirmed New cannot overwrite/archive stale checkpoints")
 	SaveManagerClass.storage_directory = previous_save_root
 	return true

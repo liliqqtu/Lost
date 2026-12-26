@@ -23,7 +23,7 @@ python tests/content/run_native_identity_live.py --isolated-checkout
 
 ## 接口
 
-- `ContentCampaignStore.new(pack_id, campaign_identity, chapter_ids, storage_root)`：`load_slot(slot)` 返回校验后的封套，否则空字典及 `last_error`；可恢复有效备份（`recovered_backup`）或完整且校验通过的中断临时档（`recovered_interrupted`）。读取不会覆盖原档，继续/重试时先告知玩家并由其确认恢复。`save_slot(slot, envelope)` 不修改传入对象；先验证再写临时文件，同时旋转有效备份，并原子替换主文件。已有不兼容档拒绝覆盖，损坏档必须存在兼容的可校验恢复来源才允许再次保存。玩家明确确认新建后可调用 `archive_slot(slot)`，旧文件改名保留。
+- `ContentCampaignStore.new(pack_id, campaign_identity, chapter_ids, storage_root)`：`load_slot(slot)` 返回校验后的封套，否则空字典及 `last_error`；可恢复有效备份（`recovered_backup`）或完整且校验通过的中断临时档（`recovered_interrupted`）。读取不会覆盖原档，继续/重试时先告知玩家并由其确认恢复。`save_slot(slot, envelope)` 不修改传入对象；先验证再写临时文件，同时旋转有效备份，并原子替换主文件。已有不兼容档拒绝覆盖，损坏档必须存在兼容的可校验恢复来源才允许再次保存。玩家请求新建时先调用 `observe_slot(slot)` 固定待确认的文件版本，明确确认后调用 `replace_slot(slot, envelope)`，在同一槽位事务内核对版本、归档旧档、提交首章。单独归档接口 `archive_slot(slot)` 也必须基于此前观察或已读取/写入的版本。
 - `ContentCampaignSnapshot.new_game(context)`：生成首章 `chapter_start`。
 - `capture(level, context)`：仅玩家阶段 CURSOR / ACTION_MENU，且未执行事件、未终局。失败返回空字典。
 - `restore(level, envelope)`：已装配可信章节和事件后、开场/回合推进前调用。成功返回 true；`battle` 恢复实际回合，`chapter_start` 仅恢复永久队伍/共享状态，再按新章流程运行。
@@ -34,7 +34,7 @@ python tests/content/run_native_identity_live.py --isolated-checkout
 
 下一章始终以新章编译坐标、阵营/角色模板为准，只继承匹配单位的成长与背包/装备，章首回满 HP 和重置行动状态；前章未出战的成员保留在 roster 中。已阵亡成员不重新加入。普通难度的撤退单位仍遵循原生继承机制。跨章转职/内容版本迁移不自动处理。
 
-外层 JSON 为槽号、原始封套 JSON 字符串和其 SHA-256 校验值，避免 JSON 数值读回规范化造成误判。校验值用于发现误损坏，不是签名或防作弊机制。只允许固定场景/资源类型及编译包本身的生成路径，拒绝未知字段、目录穿越和脚本路径。存档不参与加载脚本或自定义场景跳转。
+外层 JSON 为槽号、原始封套 JSON 字符串及其 SHA-256 校验值，P6.2 新写入还附带随机 `revision`，每次提交都不同；读取兼容没有该字段的旧封装（仍须通过战役身份校验）。原始字符串校验避免 JSON 数值读回规范化造成误判。校验值用于发现误损坏，不是签名或防作弊机制。只允许固定场景/资源类型及编译包本身的生成路径，拒绝未知字段、目录穿越和脚本路径。存档不参与加载脚本或自定义场景跳转。
 
 
 ## P6.1 损坏恢复与中断写入
@@ -44,3 +44,24 @@ python tests/content/run_native_identity_live.py --isolated-checkout
 - 每次槽位读写/归档先在同一目录原子创建带 PID 和随机标识的独立事务声明，再检查其余本槽声明。活动或状态未知的进程阻断当前事务，可确认不存在的旧进程声明改名保留。不会盲删残留，文件和声明均拒绝符号链接。不依赖文件修改时间猜测活动写入；PID 重用保守视作活动。Linux 检查本机 /proc，Windows 通过非交互、固定参数的 PowerShell .NET 进程状态检查，无法确认时拒绝。此为共享同一槽位、遵守该协议的本地进程间协调，不提供跨机器文件同步或恶意并发改写路径的防御。
 - P6.0 旧版没有事务声明，无法识别其活动临时文件。升级前应退出所有旧游戏进程；不同版本不要并行访问同一槽位。对旧版遗留的固定 `.tmp`、`.bak.tmp` 保留原始字节后移出活动路径。未知的文件/目录或不能确认是否仍活动的声明不会自动删除或抢占，遇到拒绝请退出并确认不再有其他游戏写入。
 - 新游戏确认归档同时保留主档、备份和中断临时档，即便它们不兼容或损坏；链接或活动声明会阻止归档。旧 Lost 主线存档流程未改。
+
+
+## P6.2 会话间版本冲突
+
+槽位事务声明只能阻止同时写文件，不能识别两个已读旧进度的会话。每个 Store 成功读取/写入时记录主档与备份精确字节的 SHA-256；若读取的是恢复档，则同时记录两份活动临时文件。写入和章末结算在持有槽位声明后、任何实际写入或归档之前再次核对这些已观察的版本。正常主档旁出现的中断临时文件仍按 P6.1 原样保留，不阻断已有进度的保存；恢复档、明确归档确认则严格核对所观察的四个活动文件。
+
+- 旧会话不能手动保存、反复保存、章末结算、归档或覆盖另一个会话刚提交的进度。查看槽位状态和失败的重试不会更新旧会话的读版本。每次成功提交使用随机版本值，即使封套内容相同，正常写入也不会产生相同的外层字节。普通 Save 不允许未读取的 Store 覆盖已有可恢复进度。
+- New 确认前固定观察版本；确认后在同一个声明内完成核对、归档和新建，不开放归档后、首写前的无锁空槽。若待确认的空槽或旧档已被其他会话更新，返回标题，保留文件，不自动确认新的版本。
+- Continue/Retry 的恢复确认也再次核对此前读到的版本。冲突时指引返回标题并通过 Continue 读取最新进度；结算菜单禁用无效的旧进度重试。普通 IO 失败仍可提示重试。
+- 这是遵守当前版本事务协议的 Store 之间的乐观并发控制，不是分布式锁、防篡改签名或掉电级原子事务。独立归档与新写入虽然由同一槽声明保护，写入失败时仍可能只有已经保留的归档文件；并行运行未实现版本检查的旧版游戏不受保护。升级前应先关闭旧进程。
+- 新版原生代码改变会更新格式 2 构建身份，旧构建 checkpoint 仍按 P6.1 规则拒绝自动加载；不等于旧封装 JSON 格式不能读取。
+
+专项回归（隔离工作树）：
+```bash
+python tools/content/build.py examples/content/nameless_banner --runtime
+godot --headless --path . --editor --import
+godot --headless --path . res://tests/content/test_content_session_conflicts.tscn
+godot --headless --path . --fixed-fps 60 --audio-driver Dummy res://tests/content/test_campaign_session_conflicts.tscn
+godot --headless --path . res://tests/content/test_content_save_recovery.tscn
+```
+Store 套件包含独立 Godot 子进程的真实交错写入，控制器套件使用原生标题及恢复确认界面和章末结算回调，不需要同时装配两个共用同一进程原生全局状态的战局。

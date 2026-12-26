@@ -11,9 +11,10 @@ var pending_envelope: Dictionary
 var restore_failed := false
 
 
-func configure(owner: Node, selected_pack: String, selected_chapter: String, envelope: Dictionary, for_test := false) -> void:
+func configure(owner: Node, selected_pack: String, selected_chapter: String, envelope: Dictionary, for_test := false, verified_identity := "") -> void:
 	controller = owner
 	campaign_identity = str(owner.campaign_identity)
+	_verified_native_identity = verified_identity
 	campaign_mode = true
 	pack_id = selected_pack
 	chapter_id = selected_chapter
@@ -110,7 +111,9 @@ func _setup_system_ui() -> void:
 
 
 func _campaign_save() -> void:
-	var saved: bool = controller.save_level(self)
+	var saved: bool = await controller.save_level(self)
+	if not is_inside_tree() or is_queued_for_deletion():
+		return
 	var notice := "战役进度已保存。" if saved else "保存失败或当前不是可保存的状态。"
 	if not saved and not str(controller.last_error).is_empty():
 		notice = str(controller.last_error)

@@ -17,6 +17,9 @@ var campaign_recruited_ids: Array = []
 var generated_dir := GENERATED
 var descriptor_path := DESCRIPTOR
 var _build_hashes: Dictionary = {}
+# One operation-scoped handoff from the campaign controller after its worker
+# has verified this exact marker. Standalone preview/probes do not set it.
+var _verified_native_identity := ""
 var chapter_data: Dictionary
 var result := 0
 var automated_test := false
@@ -120,6 +123,7 @@ static func _native_hashes_current(hashes: Variant) -> bool:
 	var hash_pattern := RegEx.create_from_string("^[0-9a-f]{64}$")
 	var unsafe_pattern := RegEx.create_from_string("[\\x00-\\x1f\\x7f]")
 	var checked_dirs := {}
+	var open_dirs := {}
 	for relative in hashes:
 		if not relative is String or relative.is_empty() or relative.length() > 300 or relative.simplify_path() != relative or relative.contains("\\") or relative.contains(":") or unsafe_pattern.search(relative) != null:
 			return false
@@ -138,8 +142,13 @@ static func _native_hashes_current(hashes: Variant) -> bool:
 		for i in parts.size():
 			var child := directory.path_join(parts[i])
 			if not checked_dirs.has(child):
-				var parent := DirAccess.open(directory)
-				if parent == null or parent.is_link(parts[i]):
+				var parent: DirAccess = open_dirs.get(directory)
+				if parent == null:
+					parent = DirAccess.open(directory)
+					if parent == null:
+						return false
+					open_dirs[directory] = parent
+				if parent.is_link(parts[i]):
 					return false
 				if i < parts.size() - 1:
 					checked_dirs[child] = true
@@ -149,27 +158,49 @@ static func _native_hashes_current(hashes: Variant) -> bool:
 	return true
 
 
-static func native_dependencies_current(marker_path: String) -> bool:
+# Worker-safe: operates only on local FileAccess/DirAccess/JSON values, no
+# SceneTree, Resources or global gameplay state. The exact file bytes are
+# checked on every operation; never reuse a timestamp-based cache.
+static func _read_marker(marker_path: String, expected_identity := "") -> Variant:
 	var file := FileAccess.open(marker_path, FileAccess.READ)
 	if file == null or file.get_length() > 1024 * 1024:
-		return false
-	var parsed: Variant = JSON.parse_string(file.get_as_text())
+		return null
+	var size := file.get_length()
+	var bytes := file.get_buffer(size)
 	file.close()
-	return parsed is Dictionary and parsed.get("format") == 2 and _native_hashes_current(parsed.get("native_sha256"))
+	if bytes.size() != size:
+		return null
+	if not expected_identity.is_empty():
+		var digest := HashingContext.new()
+		if digest.start(HashingContext.HASH_SHA256) != OK or digest.update(bytes) != OK or digest.finish().hex_encode() != expected_identity:
+			return null
+	return JSON.parse_string(bytes.get_string_from_utf8())
+
+
+static func native_dependencies_current(marker_path: String, expected_identity := "") -> bool:
+	var parsed: Variant = _read_marker(marker_path, expected_identity)
+	return parsed is Dictionary and parsed.get("format") == 2 and _native_hashes_current(parsed.get("native_sha256")) and (expected_identity.is_empty() or FileAccess.get_sha256(marker_path) == expected_identity)
 
 
 func _load_build_marker() -> bool:
 	# Build ownership hashes are a consistency check, not a signature. The
 	# preview command still validates and checks the entire trusted output.
-	var file := FileAccess.open(build_marker_path(), FileAccess.READ)
-	if file == null or file.get_length() > 1024 * 1024:
-		return false
-	var parsed: Variant = JSON.parse_string(file.get_as_text())
-	file.close()
+	# Consume the one-shot verification handoff. Bind it to the exact
+	# bytes parsed here, not merely a second read of the marker path.
+	var verified_identity := _verified_native_identity
+	_verified_native_identity = ""
+	var parsed: Variant = _read_marker(build_marker_path(), verified_identity)
 	if not parsed is Dictionary or parsed.get("pack_id") != pack_id or parsed.get("format") != (2 if campaign_mode else 1) or not parsed.get("sha256") is Dictionary or parsed.sha256.size() > 2048:
 		return false
-	if campaign_mode and not _native_hashes_current(parsed.get("native_sha256")):
-		return false
+	if campaign_mode:
+		# The controller already performed a full scan for this imminent
+		# assembly. Verify the pinned marker again, without repeating IO on
+		# every native file on the main thread. Consume the handoff.
+		if verified_identity.is_empty():
+			if not _native_hashes_current(parsed.get("native_sha256")):
+				return false
+		elif FileAccess.get_sha256(build_marker_path()) != verified_identity:
+			return false
 	_build_hashes = parsed.sha256
 	for relative in _build_hashes:
 		if not relative is String or _verified_generated_path(relative).is_empty():

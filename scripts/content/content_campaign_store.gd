@@ -28,6 +28,16 @@ var storage_root: String
 var last_error := ""
 var recovered_backup := false
 var recovered_interrupted := false
+## A slot lock prevents simultaneous IO, not stale sessions. Observe the
+## committed bytes at load/write and compare again while owning that lock.
+## Archive confirmations take a separate, full observation; inspecting a
+## slot for New Game never authorizes a stale battle to save.
+var slot_conflict := false
+var observed_occupied := false
+var _loaded_revisions: Dictionary = {}
+var _archive_revisions: Dictionary = {}
+const SLOT_SUFFIXES := ["", ".bak", ".tmp", ".bak.tmp"]
+const CONFLICT := "checkpoint changed since this session read it; reload the latest checkpoint"
 
 func _init(p_pack_id: String = "", p_identity: String = "", p_chapters: Array = [], p_storage_root: String = ROOT) -> void:
 	pack_id = p_pack_id
@@ -374,7 +384,10 @@ func _read(path: String, slot: int) -> Dictionary:
 		last_error = "checkpoint malformed"
 		return {}
 	var wrapper: Variant = parser.data
-	if not exact(wrapper, ["slot", "payload", "sha256"]) or not whole(wrapper.slot, slot, slot) or not wrapper.payload is String or not valid_hash(wrapper.sha256) or wrapper.payload.sha256_text() != wrapper.sha256:
+	# Old wrappers remain readable. A unique revision on every new write
+	# distinguishes identical payloads and prevents ABA through save/restore.
+	var valid_wrapper := exact(wrapper, ["slot", "payload", "sha256"]) or exact(wrapper, ["slot", "payload", "sha256", "revision"]) and valid_hash(wrapper.revision)
+	if not valid_wrapper or not whole(wrapper.slot, slot, slot) or not wrapper.payload is String or not valid_hash(wrapper.sha256) or wrapper.payload.sha256_text() != wrapper.sha256:
 		last_error = "checkpoint malformed or checksum mismatch"
 		return {}
 	var payload_parser := JSON.new()
@@ -484,6 +497,109 @@ func _safe_candidates(path: String) -> bool:
 			return false
 	return true
 
+## The empty string represents absence; an empty dictionary is an IO
+## failure, never a legitimate revision. File digests include the wrapper
+## nonce, malformed bytes and backup bytes, not just a chapter number.
+func _slot_revision(path: String) -> Dictionary:
+	if not _safe_candidates(path):
+		return {}
+	var revision := {}
+	for suffix in SLOT_SUFFIXES:
+		var candidate: String = path + suffix
+		var digest := ""
+		if _exists(candidate):
+			digest = FileAccess.get_sha256(candidate)
+			if digest.is_empty():
+				last_error = "unable to inspect checkpoint revision"
+				return {}
+		revision[suffix] = digest
+	return revision
+
+func _conflict() -> bool:
+	slot_conflict = true
+	last_error = CONFLICT
+	return false
+
+func _remember_loaded(slot: int, revision: Dictionary, include_temporary: bool) -> void:
+	_loaded_revisions[slot] = {"files": revision, "include_temporary": include_temporary}
+	_archive_revisions.erase(slot)
+
+func _matches(expected: Dictionary, actual: Dictionary, include_temporary: bool) -> bool:
+	if expected.is_empty() or actual.is_empty():
+		return false
+	for suffix in SLOT_SUFFIXES if include_temporary else ["", ".bak"]:
+		if expected[suffix] != actual[suffix]:
+			return false
+	return true
+
+func _verify_save_revision(path: String, slot: int, revision: Dictionary) -> bool:
+	if revision.is_empty():
+		return false
+	if _loaded_revisions.has(slot):
+		var observed: Dictionary = _loaded_revisions[slot]
+		if not _matches(observed.files, revision, observed.include_temporary):
+			return _conflict()
+		return true
+	# A fresh writer may create an empty slot (including incomplete
+	# first-write residue), but cannot blindly replace existing progress.
+	if not revision[""].is_empty() or not revision[".bak"].is_empty():
+		return _conflict()
+	if not revision[".tmp"].is_empty() or not revision[".bak.tmp"].is_empty():
+		var available := _read_available(path, slot)
+		if not available.is_empty() or _incompatible(last_error):
+			return _conflict()
+	last_error = ""
+	return true
+
+## Deliberately inspect the exact bytes that a player is about to approve
+## archiving. This permits explicit New even over malformed or incompatible
+## saves, without granting permission for ordinary save_slot overwrites.
+func observe_slot(slot: int) -> bool:
+	last_error = ""
+	slot_conflict = false
+	observed_occupied = false
+	_archive_revisions.erase(slot)
+	if not _valid_context(slot):
+		return false
+	var directory := _directory(true)
+	if directory.is_empty():
+		return false
+	var path := directory.path_join("slot_%d.json" % slot)
+	var claim := _claim(path)
+	if claim.is_empty():
+		return false
+	var revision := _slot_revision(path)
+	_release(claim)
+	if revision.is_empty():
+		return false
+	_archive_revisions[slot] = revision
+	for digest in revision.values():
+		if not digest.is_empty():
+			observed_occupied = true
+	return true
+
+## Revalidate the read-only recovery offer at the confirmation boundary;
+## another process may have saved while the prompt was visible.
+func verify_loaded_slot(slot: int) -> bool:
+	last_error = ""
+	slot_conflict = false
+	if not _valid_context(slot) or not _loaded_revisions.has(slot):
+		return _conflict()
+	var directory := _directory(false)
+	if directory.is_empty():
+		return false
+	var path := directory.path_join("slot_%d.json" % slot)
+	var claim := _claim(path)
+	if claim.is_empty():
+		return false
+	var revision := _slot_revision(path)
+	var observed: Dictionary = _loaded_revisions[slot]
+	var current := not revision.is_empty() and _matches(observed.files, revision, true)
+	if not revision.is_empty() and not current:
+		_conflict()
+	_release(claim)
+	return current
+
 func _incompatible(error: String) -> bool:
 	return ("mismatch" in error and not "checksum" in error) or "incompatible" in error
 
@@ -520,6 +636,7 @@ func _read_available(path: String, slot: int) -> Dictionary:
 
 func load_slot(slot: int) -> Dictionary:
 	last_error = ""
+	slot_conflict = false
 	recovered_backup = false
 	recovered_interrupted = false
 	if not _valid_context(slot):
@@ -531,7 +648,10 @@ func load_slot(slot: int) -> Dictionary:
 	var claim := _claim(path)
 	if claim.is_empty():
 		return {}
-	var data := _read_available(path, slot)
+	var revision := _slot_revision(path)
+	var data := _read_available(path, slot) if not revision.is_empty() else {}
+	if not data.is_empty():
+		_remember_loaded(slot, revision, recovered_backup or recovered_interrupted)
 	_release(claim)
 	return data
 
@@ -646,19 +766,39 @@ func _save_locked(path: String, slot: int, text: String) -> bool:
 	last_error = ""
 	return true
 
+func _envelope_text(slot: int, envelope: Dictionary) -> String:
+	last_error = validate_envelope(envelope)
+	if not last_error.is_empty():
+		return ""
+	var payload := JSON.stringify(envelope)
+	var revision := Crypto.new().generate_random_bytes(32).hex_encode()
+	if not valid_hash(revision):
+		last_error = "unable to generate checkpoint revision"
+		return ""
+	var text := JSON.stringify({"slot": slot, "payload": payload, "sha256": payload.sha256_text(), "revision": revision}, "  ")
+	if text.to_utf8_buffer().size() > MAX_BYTES:
+		last_error = "checkpoint exceeds size limit"
+		return ""
+	return text
+
+func _remember_write(slot: int, path: String) -> void:
+	# Called under the claim, after the actual commit. If fingerprinting
+	# fails, never refresh to an unobserved revision on the next save.
+	var revision := _slot_revision(path)
+	if revision.is_empty():
+		_remember_loaded(slot, {}, true)
+	else:
+		_remember_loaded(slot, revision, false)
+
 func save_slot(slot: int, envelope: Dictionary) -> bool:
 	last_error = ""
+	slot_conflict = false
 	recovered_backup = false
 	recovered_interrupted = false
 	if not _valid_context(slot):
 		return false
-	last_error = validate_envelope(envelope)
-	if not last_error.is_empty():
-		return false
-	var payload := JSON.stringify(envelope)
-	var text := JSON.stringify({"slot": slot, "payload": payload, "sha256": payload.sha256_text()}, "  ")
-	if text.to_utf8_buffer().size() > MAX_BYTES:
-		last_error = "checkpoint exceeds size limit"
+	var text := _envelope_text(slot, envelope)
+	if text.is_empty():
 		return false
 	var directory := _directory(true)
 	if directory.is_empty():
@@ -667,7 +807,45 @@ func save_slot(slot: int, envelope: Dictionary) -> bool:
 	var claim := _claim(path)
 	if claim.is_empty():
 		return false
-	var saved := _save_locked(path, slot, text)
+	var revision := _slot_revision(path)
+	var saved := _verify_save_revision(path, slot, revision) and _save_locked(path, slot, text)
+	if saved:
+		_remember_write(slot, path)
+	_release(claim)
+	return saved
+
+## Confirmed New Game is a single slot transaction: compare the exact
+## observation made before the prompt, preserve the prior files, and
+## commit the new first checkpoint without a lock-free empty-slot gap.
+func replace_slot(slot: int, envelope: Dictionary) -> bool:
+	last_error = ""
+	slot_conflict = false
+	recovered_backup = false
+	recovered_interrupted = false
+	if not _valid_context(slot):
+		return false
+	if not _archive_revisions.has(slot):
+		return _conflict()
+	var text := _envelope_text(slot, envelope)
+	if text.is_empty():
+		return false
+	var directory := _directory(true)
+	if directory.is_empty():
+		return false
+	var path := directory.path_join("slot_%d.json" % slot)
+	var claim := _claim(path)
+	if claim.is_empty():
+		return false
+	var revision := _slot_revision(path)
+	var saved := false
+	if not revision.is_empty():
+		if not _matches(_archive_revisions[slot], revision, true):
+			_conflict()
+		elif _archive_locked(path):
+			_archive_revisions.erase(slot)
+			saved = _save_locked(path, slot, text)
+			if saved:
+				_remember_write(slot, path)
 	_release(claim)
 	return saved
 
@@ -710,6 +888,7 @@ func _archive_locked(path: String) -> bool:
 ## Preserve bytes of the previous primary/backup/temporary files, even if incompatible/corrupt.
 func archive_slot(slot: int) -> bool:
 	last_error = ""
+	slot_conflict = false
 	if not _valid_context(slot):
 		return false
 	var directory := _directory(false)
@@ -719,6 +898,15 @@ func archive_slot(slot: int) -> bool:
 	var claim := _claim(path)
 	if claim.is_empty():
 		return false
-	var archived := _archive_locked(path)
+	var revision := _slot_revision(path)
+	var observed: Dictionary = _archive_revisions.get(slot, _loaded_revisions.get(slot, {}).get("files", {}))
+	var archived := false
+	if not revision.is_empty():
+		if not _matches(observed, revision, true):
+			_conflict()
+		else:
+			archived = _archive_locked(path)
+			if archived:
+				_remember_write(slot, path)
 	_release(claim)
 	return archived

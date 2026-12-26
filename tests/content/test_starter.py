@@ -51,7 +51,9 @@ class StarterTests(unittest.TestCase):
             scene.touch()
             with patch("tools.content.campaign.shutil.which", return_value="/fake/godot"):
                 command_line = command("godot", repo, "fresh_campaign", smoke_frames=180)
-                self.assertEqual(command_line[-2:], ["--", "--content-pack=fresh_campaign"])
+                self.assertEqual(command_line[-3:], ["--", "--content-pack=fresh_campaign", "--content-smoke-frames=180"])
+                self.assertNotIn("--quit-after", command_line)
+                self.assertEqual(command("godot", repo, "fresh_campaign")[-2:], ["--", "--content-pack=fresh_campaign"])
                 self.assertIn("--headless", command_line)
                 with self.assertRaises(ValueError):
                     command("godot", repo, "../escape")

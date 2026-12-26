@@ -47,6 +47,16 @@ func _wait_until(predicate: Callable, frames := 2400, skip := true) -> bool:
 		elif bm != null and bm.state == BattleManager.State.CANTO_MOVING:
 			# Choose to finish the optional native post-action movement.
 			_press(bm, &"no")
+		# With --fixed-fps the main loop can advance thousands of virtual
+		# frames before a real filesystem worker completes. During the
+		# worker only, wait 2ms and use a separate elapsed-time watchdog.
+		if is_instance_valid(controller) and controller._scan_thread != null:
+			var deadline := Time.get_ticks_msec() + 30000
+			while controller._scan_thread != null and Time.get_ticks_msec() < deadline:
+				await get_tree().process_frame
+				OS.delay_msec(2)
+			if controller._scan_thread != null:
+				return false
 		await get_tree().process_frame
 	return false
 
@@ -82,7 +92,7 @@ func _press(bm: BattleManager, action: StringName) -> void:
 
 func _cursor_ready() -> bool:
 	var bm := _bm()
-	return is_instance_valid(bm) and bm.phase == 0 and bm.state == BattleManager.State.CURSOR and not bm.battle_over
+	return is_instance_valid(bm) and not controller._operation_busy and bm.phase == 0 and bm.state == BattleManager.State.CURSOR and not bm.battle_over
 
 
 func _playing(chapter: String) -> bool:
@@ -279,7 +289,7 @@ func _settle_phase() -> bool:
 	var bm := _bm()
 	if bm == null:
 		return false
-	if bm.phase != 0 or bm.state != BattleManager.State.CURSOR:
+	if controller._operation_busy or bm.phase != 0 or bm.state != BattleManager.State.CURSOR:
 		return await _wait_until(func(): return controller.state != "playing" or _cursor_ready(), 4200)
 	return true
 

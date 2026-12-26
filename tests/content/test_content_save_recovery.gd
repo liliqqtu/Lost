@@ -83,7 +83,7 @@ func _run() -> void:
 	check(primary.save_slot(1, _envelope(12)), "P1-02 save with orphaned temporary files")
 	check(primary.load_slot(1).get("gold") == 12 and _preserved(path, "interrupted primary") and _preserved(path, "interrupted backup"), "P1-02 recover main and preserve orphan bytes")
 	_write(path + ".tmp", "archive interrupted")
-	check(primary.archive_slot(1) and not primary.has_slot(1) and _preserved(path, "archive interrupted"), "P1-02 archive with orphaned temporary file")
+	check(primary.observe_slot(1) and primary.archive_slot(1) and not primary.has_slot(1) and _preserved(path, "archive interrupted"), "P1-02 archive with orphaned temporary file")
 
 	var first := _new_store("first_write")
 	path = _path(first)
