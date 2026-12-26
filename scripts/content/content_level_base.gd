@@ -109,6 +109,55 @@ func build_marker_path() -> String:
 	return generated_dir + ("content_build_manifest.json" if campaign_mode else ".lost-content-build.json")
 
 
+# Campaign v2 binds saved native item/resource references to the entire
+# gameplay source set fingerprinted by tools/content/native_identity.py.
+# Keep the legacy, isolated chapter-preview marker at v1.
+static func _native_hashes_current(hashes: Variant) -> bool:
+	if not hashes is Dictionary or hashes.is_empty() or hashes.size() > 4096:
+		return false
+	var roots := ["assets", "data", "scene", "scripts", "themes"]
+	var extensions := ["gd", "gdshader", "gdshaderinc", "tscn", "tres", "res", "scn", "json", "cfg"]
+	var hash_pattern := RegEx.create_from_string("^[0-9a-f]{64}$")
+	var unsafe_pattern := RegEx.create_from_string("[\\x00-\\x1f\\x7f]")
+	var checked_dirs := {}
+	for relative in hashes:
+		if not relative is String or relative.is_empty() or relative.length() > 300 or relative.simplify_path() != relative or relative.contains("\\") or relative.contains(":") or unsafe_pattern.search(relative) != null:
+			return false
+		var parts: PackedStringArray = relative.split("/")
+		if relative not in ["Global.gd", "default_bus_layout.tres"] and (parts.size() < 2 or parts[0] not in roots or relative.get_extension() not in extensions):
+			return false
+		for part in parts:
+			if part.is_empty() or part.begins_with("."):
+				return false
+		var expected: Variant = hashes[relative]
+		if not expected is String or expected.length() != 64 or hash_pattern.search(expected) == null:
+			return false
+		# Reject symlink paths in an unpacked editor project. PCK files lack
+		# symbolic links; source-tree validation also rejects junctions.
+		var directory := "res://"
+		for i in parts.size():
+			var child := directory.path_join(parts[i])
+			if not checked_dirs.has(child):
+				var parent := DirAccess.open(directory)
+				if parent == null or parent.is_link(parts[i]):
+					return false
+				if i < parts.size() - 1:
+					checked_dirs[child] = true
+			directory = child
+		if not FileAccess.file_exists(directory) or FileAccess.get_sha256(directory) != expected:
+			return false
+	return true
+
+
+static func native_dependencies_current(marker_path: String) -> bool:
+	var file := FileAccess.open(marker_path, FileAccess.READ)
+	if file == null or file.get_length() > 1024 * 1024:
+		return false
+	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	file.close()
+	return parsed is Dictionary and parsed.get("format") == 2 and _native_hashes_current(parsed.get("native_sha256"))
+
+
 func _load_build_marker() -> bool:
 	# Build ownership hashes are a consistency check, not a signature. The
 	# preview command still validates and checks the entire trusted output.
@@ -117,7 +166,9 @@ func _load_build_marker() -> bool:
 		return false
 	var parsed: Variant = JSON.parse_string(file.get_as_text())
 	file.close()
-	if not parsed is Dictionary or parsed.get("pack_id") != pack_id or parsed.get("format") != 1 or not parsed.get("sha256") is Dictionary or parsed.sha256.size() > 2048:
+	if not parsed is Dictionary or parsed.get("pack_id") != pack_id or parsed.get("format") != (2 if campaign_mode else 1) or not parsed.get("sha256") is Dictionary or parsed.sha256.size() > 2048:
+		return false
+	if campaign_mode and not _native_hashes_current(parsed.get("native_sha256")):
 		return false
 	_build_hashes = parsed.sha256
 	for relative in _build_hashes:

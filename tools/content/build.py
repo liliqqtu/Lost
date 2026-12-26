@@ -19,14 +19,17 @@ import tempfile
 
 if __package__:
     from .validate import ID_RE, InputError, RESOURCE_RULES, _path_parts, _safe_file, validate_pack
+    from .native_identity import native_dependencies
 else:
     from validate import ID_RE, InputError, RESOURCE_RULES, _path_parts, _safe_file, validate_pack
+    from native_identity import native_dependencies
 
 OUTPUT_PREFIX = Path("tests/.runtime_saves/content_build")
 RUNTIME_OUTPUT_PREFIX = Path("content_runtime")
 MARKER = ".lost-content-build.json"
 RUNTIME_MARKER = "content_build_manifest.json"
 FORMAT_VERSION = 1
+RUNTIME_FORMAT_VERSION = 2
 STAT_KEYS = ("max_hp", "str", "mag", "skl", "spd", "def_h", "res", "luk", "con", "move")
 CAP_KEYS = ("hp", "str", "mag", "skl", "spd", "def_h", "res", "luk", "con", "move")
 GROWTH_KEYS = ("hp", "str", "mag", "skl", "spd", "def_h", "res", "luk")
@@ -323,12 +326,15 @@ def _hash(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def _marker(pack_id: str, files: dict[str, bytes]) -> bytes:
+def _marker(pack_id: str, files: dict[str, bytes], *, native: dict[str, str] | None = None) -> bytes:
     payload = {
         "format": FORMAT_VERSION,
         "pack_id": pack_id,
         "sha256": {path: _hash(data) for path, data in sorted(files.items())},
     }
+    if native is not None:
+        payload["format"] = RUNTIME_FORMAT_VERSION
+        payload["native_sha256"] = native
     return (json.dumps(payload, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
 
 
@@ -361,7 +367,11 @@ def render_pack(capture: dict, repo_root: Path | None = None, *, runtime: bool =
     if campaign is not None:
         descriptor = {"id": pack_id, "name": capture["manifest"]["name"], "chapters": list(campaign["chapters"])}
         files["campaign.json"] = (json.dumps(descriptor, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
-    files[RUNTIME_MARKER if runtime else MARKER] = _marker(pack_id, files)
+    try:
+        native = native_dependencies(root) if runtime else None
+    except ValueError as exc:
+        raise BuildError(str(exc)) from exc
+    files[RUNTIME_MARKER if runtime else MARKER] = _marker(pack_id, files, native=native)
     return files
 
 
@@ -416,7 +426,16 @@ def _read_owned(directory: Path, pack_id: str, *, marker_name: str = MARKER) -> 
         marker = json.loads(marker_path.read_text(encoding="utf-8"))
     except (ValueError, UnicodeError) as exc:
         raise BuildError("invalid output ownership marker") from exc
-    if not isinstance(marker, dict) or set(marker) != {"format", "pack_id", "sha256"} or marker["format"] != FORMAT_VERSION or marker["pack_id"] != pack_id:
+    # A v1 runtime marker remains valid ownership evidence for safe rebuild
+    # after this identity-format upgrade. It is not a playable v2 marker.
+    fields = {"format", "pack_id", "sha256"}
+    if not isinstance(marker, dict) or marker.get("pack_id") != pack_id:
+        raise BuildError("output ownership marker does not identify this pack/compiler")
+    legacy = set(marker) == fields and marker.get("format") == FORMAT_VERSION
+    current = (marker_name == RUNTIME_MARKER and set(marker) == fields | {"native_sha256"}
+               and marker.get("format") == RUNTIME_FORMAT_VERSION
+               and isinstance(marker.get("native_sha256"), dict))
+    if not (legacy or current):
         raise BuildError("output ownership marker does not identify this pack/compiler")
     hashes = marker["sha256"]
     if not isinstance(hashes, dict) or len(hashes) > 2049:

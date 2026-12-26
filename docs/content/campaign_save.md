@@ -2,6 +2,14 @@
 
 使用独立 `ContentCampaignStore` / `ContentCampaignSnapshot`，不写 Lost 主线槽位，不依赖主线章节目录或按回合事件排列下标。普通目录 `user://lost_content/<pack_id>/slot_<n>.json`，每包独立 1–10 槽；测试仅允许 `res://tests/.runtime_saves/<ascii_id>/` 的隔离目录。内容编译器所有拥有权标记字节的 SHA-256 作为战役身份；不兼容的新构建显式拒绝旧档，不能悄悄恢复不同内容或覆盖旧文件。
 
+## P6.1 原生玩法依赖身份
+
+独立战役的 `content_build_manifest.json` 由格式 1 升级为格式 2：除生成内容的 `sha256`，还记录 `native_sha256`。采用保守失效策略：编译器对可信仓库 `assets/`、`data/`、`scene/`、`scripts/`、`themes/` 下所有原生代码、资源和配置数据（`.gd`、`.gdshader`、`.gdshaderinc`、`.tscn`、`.tres`、`.res`、`.scn`、`.json`、`.cfg`）及根目录 `Global.gd`、`default_bus_layout.tres` 的精确文件字节求 SHA-256。以固定路径和排序输出，既覆盖内容包直接引用的物品、地图资源，也覆盖其传递脚本、原生战斗行为、动态查找的数据；即使生成资源字节不变，原生玩法变化也会更换战役身份。不是原生依赖的精确最小图，因此即使改动某个未使用的原生资源、注释或换行，也可能使存档不兼容。Git 的 `.gitattributes` 已要求文本 LF；手动转换 CRLF 仍按精确字节处理。图片/字体/音频的导入字节、Godot 缓存/工程配置、引擎二进制不包含在此身份中，目标不是完整发行包签名；涉及玩法的配置或引擎版本变动应由作者明确换包或版本迁移。
+
+正常用 `campaign.py` 启动会重新生成、检查全部原生依赖。直接打开旧标题时，原生依赖哈希不匹配则拒绝加载；战役启动后每次进度写入/载入也核对原生依赖。重新编译后旧 checkpoint 因构建身份不同而拒绝继续和覆盖，文件仍保留。P6 的格式 1 编译标记可以作为旧输出拥有权证据安全地升级重建，但不可直接加载为 P6.1 战役；升级后旧 P6 存档也不会自动迁移，即使内容未调整。单章测试预览仍保留原格式 1，不共享真实战役存档。
+
+`stage.py` 对复制后的原生依赖逐项比较，拒绝不一致的暂存工程。私下导出保留文本资源和 GDScript 源文件，用于 PCK 中同样的精确字节校验，不将其转换成二进制/压缩脚本。这并非加密或版权授权；不要把含第三方素材的私有测试包作为公共发行物。
+
 ## 接口
 
 - `ContentCampaignStore.new(pack_id, campaign_identity, chapter_ids, storage_root)`：`load_slot(slot)` 返回校验后的封套，否则空字典及 `last_error`；可恢复有效备份（`recovered_backup`）或完整且校验通过的中断临时档（`recovered_interrupted`）。读取不会覆盖原档，继续/重试时先告知玩家并由其确认恢复。`save_slot(slot, envelope)` 不修改传入对象；先验证再写临时文件，同时旋转有效备份，并原子替换主文件。已有不兼容档拒绝覆盖，损坏档必须存在兼容的可校验恢复来源才允许再次保存。玩家明确确认新建后可调用 `archive_slot(slot)`，旧文件改名保留。

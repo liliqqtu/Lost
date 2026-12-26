@@ -15,6 +15,7 @@ from tools.content.new import create_pack
 from tools.content.campaign import command, prepare, smoke_ok
 from tools.content.validate import validate_pack
 from tools.content.stage import project_config, export_presets, stage, SOURCE_DIRS, SOURCE_FILES
+from tools.content.native_identity import native_dependencies
 
 
 class StarterTests(unittest.TestCase):
@@ -75,6 +76,8 @@ class StarterTests(unittest.TestCase):
             generated = repo / "content_runtime/fresh_campaign"
             generated.mkdir(parents=True)
             (generated / "campaign.json").write_text('{"id":"fresh_campaign"}')
+            (generated / "content_build_manifest.json").write_text(
+                json.dumps({"format": 2, "native_sha256": native_dependencies(repo)}), encoding="utf-8")
             original = '[application]\nconfig/name="Legacy"\nrun/main_scene="res://legacy.tscn"\n'
             (repo / "project.godot").write_text(original)
             target = base / "staged"
@@ -88,6 +91,13 @@ class StarterTests(unittest.TestCase):
                 self.assertTrue((target / "content_runtime/fresh_campaign/campaign.json").is_file())
                 self.assertFalse((target / "tests").exists())
                 self.assertIn("content_runtime/*/*/*.json", (target / "export_presets.cfg").read_text())
+                self.assertIn("script_export_mode=0", (target / "export_presets.cfg").read_text())
+                # Even a successful prepare cannot authorize a stage with mismatched
+                # resource bytes (e.g. if the trusted checkout changes during copy).
+                (repo / SOURCE_FILES[0]).write_text("changed after prepare", encoding="utf-8")
+                with self.assertRaisesRegex(RuntimeError, "staged native gameplay dependencies"):
+                    stage(repo, repo / "unused", base / "stale_stage")
+                self.assertFalse((base / "stale_stage").exists())
                 with self.assertRaises(FileExistsError):
                     stage(repo, repo / "unused", target)
                 with self.assertRaises(ValueError):

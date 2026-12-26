@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/content/test_native_identity.gd" id="1"]
+
+[node name="ContentNativeIdentity" type="Node"]
+script = ExtResource("1")

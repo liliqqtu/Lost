@@ -17,11 +17,13 @@ import tempfile
 
 if __package__:
     from .campaign import prepare, RUNTIME_ROOT, SCENE
-    from .build import BuildError
+    from .build import BuildError, RUNTIME_MARKER
+    from .native_identity import native_dependencies
     from .validate import InputError
 else:
     from campaign import prepare, RUNTIME_ROOT, SCENE
-    from build import BuildError
+    from build import BuildError, RUNTIME_MARKER
+    from native_identity import native_dependencies
     from validate import InputError
 
 SOURCE_DIRS = ("assets", "data", "scene", "scripts", "themes")
@@ -81,13 +83,15 @@ runnable=true
 dedicated_server=false
 custom_features=""
 export_filter="all_resources"
-include_filter="content_runtime/*/*.json,content_runtime/*/*/*.json,themes/*/theme.cfg,assets/fonts/fusion/OFL.txt,assets/fonts/fusion/LICENSES/*/*.txt"
+include_filter="content_runtime/*/*.json,content_runtime/*/*/*.json,themes/*/theme.cfg,assets/*.json,assets/*.cfg,data/*.json,data/*.cfg,scene/*.json,scene/*.cfg,scripts/*.json,scripts/*.cfg,themes/*.json,themes/*.cfg,data/terrain/tileset_catalog.json,assets/audio/audio_index.json,assets/fonts/fusion/OFL.txt,assets/fonts/fusion/LICENSES/*/*.txt"
 exclude_filter="tests/*,tools/*,docs/*,examples/*"
 export_path="local_export{suffix}"
 patches=PackedStringArray()
 encrypt_pck=false
 encrypt_directory=false
-script_export_mode=2
+; Keep exact source bytes for native gameplay integrity checks. This is a
+; local authoring export, not code obfuscation or DRM.
+script_export_mode=0
 
 [preset.{i}.options]
 custom_template/debug=""
@@ -138,6 +142,9 @@ def stage(repo: Path, pack: Path, output: Path, *, linux_template=None, windows_
         generated = payload / RUNTIME_ROOT / pack_id
         generated.parent.mkdir()
         _copy_tree(repo / RUNTIME_ROOT / pack_id, generated)
+        marker = json.loads((generated / RUNTIME_MARKER).read_text(encoding="utf-8"))
+        if marker.get("format") != 2 or marker.get("native_sha256") != native_dependencies(payload):
+            raise BuildError("staged native gameplay dependencies differ from compiled campaign")
         config = (repo / "project.godot").read_text(encoding="utf-8")
         (payload / "project.godot").write_text(project_config(config, pack_id), encoding="utf-8")
         (payload / "export_presets.cfg").write_text(
