@@ -14,3 +14,7 @@
 6. P2–P4 测试见 [编译实验](compiler.md)，通过 `python tools/content/preview.py <pack> <chapter_id> --godot <Godot路径>` 启动独立预览并实际验证地图和支持的回合事件。报告：校验、编译、实际加载、操作或通关的结果，以及哪些运行时能力尚未验证。禁止把通过 Schema 说成通关。
 
 多个 Agent 协同：分工按文件或功能，指定接口、非目标、测试标准；并行只编辑不同文件，协调者审查冲突、跑完整入口和保留基线。发布不得把未获许可的第三方素材当成自由可再分发内容。
+
+## 独立战役创作
+
+使用 `python tools/content/new.py <id> --name "<标题>"` 创建新包（默认一个可运行的起步章）。阅读 [战役格式](campaign_format.md)，在 manifest 明确列出章节顺序；同一可继承角色跨章使用相同实例 ID 与角色模板。条件部署只允许先前实际招募并保留的角色。关卡开始与结束对白可以引用本章实例；战役目标只用已实现的歼灭、坚守、占领。执行 `python tools/content/campaign.py <pack-dir> --check-only`，再在专属标题入口进行新游戏、存档、继续、跨章通关验收。不要修改生成文件或旧游戏源数据。使用本地发行前先查 [授权边界](release_checklist.md)。

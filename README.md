@@ -66,7 +66,7 @@ Lost/
 
 ## 四、文档导航
 
-[AI 内容创作工具（实验 v1）](docs/content/README.md) · 以 JSON、Schema 和离线校验描述自定义战棋内容；当前不是完整可玩关卡编辑器。
+[AI 内容创作与独立战役模板](docs/content/README.md) · 用 JSON 创作角色、技能、地图和事件，通过校验与编译运行独立战役。当前提供三章原创示例及本地导出流程，公开资源许可仍待核查。
 
 [制作自己的界面主题](docs/ui_themes.md) · 复制 `themes/ember/`，修改配置和图片即可预览。
 

@@ -1,8 +1,28 @@
-# Lost 内容创作工具 · v1 实验阶段
+# Lost 内容创作工具 · v1 独立战役模板
 
 目标：让玩家告诉任意 AI 想做怎样的战棋，AI 能以数据文件表达并自行检查，而不是每个角色、每章都修改引擎。Lost 原作是使用同一套引擎的作品，不是格式规范本身。
 
-## 从这里开始
+## 独立三章战役（P6 本地模板）
+
+完整工作流：
+
+```bash
+python -m pip install -r tools/content/requirements.txt
+python tools/content/new.py my_game --name "我的战棋"
+python tools/content/campaign.py examples/content/my_game --godot godot
+python tools/content/campaign.py examples/content/nameless_banner --godot godot
+```
+
+示例 [《无名之旗》](nameless_banner.md) 有六名可玩角色（含可选招募）、五职业、十技能，歼灭、坚守、占领三章。运行独立标题，新游戏/继续、战斗存档、章节继承及通关记录均与旧 Lost 主线分开。默认创作命令生成一个一章起步包；`--empty` 创建不含战役的空白结构。直接预览单章仍使用旧入口，下方说明不变。
+
+- [战役格式](campaign_format.md)（有序章节、条件部署、招募、胜利条件）。
+- [事件运行时](event_runtime.md)（回合及原生对话招募、稳定 ID）。
+- [战役存档](campaign_save.md)（独立槽位、原生快照、跨章继承）。
+- [本地发行检查](release_checklist.md)（独立项目、导出、资产授权限制）。
+
+**内容编译、真实运行和正式公开发布是不同验收。** 当前源码模板复用已有 Lost 美术和音频，仅用于本地验证；不宣称整套资源已获开源再分发授权。旧主线没有全量迁移。
+
+## 原有独立单章预览
 
 1. 在仓库根目录安装 Python 3.11+ 环境中的校验依赖：
 
@@ -32,6 +52,6 @@
 - [独立关卡原型](experimental_level.md) 与 [声明式事件原型](event_experiment.md)：引擎实际预览及当前限制。
 - [AI 创作指引](ai_authoring.md)：从自然语言到验证成功的操作顺序。
 
-现有主线所有场景、剧情及存档保持原状。新内容包引用仓库中已有的美术与物品模板用于本地实验；不意味着这些资源可以任意再发布。正式开源前须梳理引擎许可证、原创素材及第三方授权。
+现有主线所有场景、剧情及旧存档路径保持原状，战役恢复新增可覆写入口，默认行为不变。新内容包引用仓库中已有的美术与物品模板用于本地实验；不意味着这些资源可以任意再发布。正式开源前须梳理引擎许可证、原创素材及第三方授权。
 
 Codex 项目内技能：[lost-content-authoring](../../.agents/skills/lost-content-authoring/SKILL.md)，将任务限制在内容包和独立预览的实际能力内。
