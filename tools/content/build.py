@@ -542,4 +542,10 @@ def main(argv=None) -> int:
 
 
 if __name__ == "__main__":
+    if __package__:
+        from .cli_io import configure_cli_streams
+    else:
+        from cli_io import configure_cli_streams
+
+    configure_cli_streams()
     raise SystemExit(main())

@@ -4,7 +4,7 @@
 
 ## 独立三章战役（P6 本地模板）
 
-完整工作流：
+完整工作流（内容命令重定向到文件或管道时，其标准输出和标准错误固定为 UTF-8；无需设置 `PYTHONUTF8`，Windows 也可按 UTF-8 解码）：
 
 ```bash
 python -m pip install -r tools/content/requirements.txt
