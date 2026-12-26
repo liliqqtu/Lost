@@ -77,7 +77,8 @@ func _run() -> void:
 	file.close()
 	var backup_read := store.load_slot(1)
 	check(backup_read.get("state") == initial.state and backup_read.get("chapter_id") == initial.chapter_id and backup_read.get("gold") == initial.gold and store.recovered_backup, "corrupt primary recovers valid backup without altering corrupt bytes")
-	check(not store.save_slot(1, initial) and FileAccess.get_file_as_string(path) == "{ damaged", "corrupt primary cannot be silently overwritten")
+	check(FileAccess.get_file_as_string(path) == "{ damaged", "read-only backup recovery leaves corrupt primary untouched")
+	check(store.save_slot(1, initial) and not store.load_slot(1).is_empty(), "compatible recovered backup restores writable checkpoint")
 	check(store.archive_slot(1) and not store.has_slot(1) and store.save_slot(1, initial), "explicit archive preserves old checkpoint and frees slot for new game")
 
 	var level = await _fixture()

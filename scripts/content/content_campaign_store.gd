@@ -27,6 +27,7 @@ var chapter_ids: Array
 var storage_root: String
 var last_error := ""
 var recovered_backup := false
+var recovered_interrupted := false
 
 func _init(p_pack_id: String = "", p_identity: String = "", p_chapters: Array = [], p_storage_root: String = ROOT) -> void:
 	pack_id = p_pack_id
@@ -384,31 +385,158 @@ func _read(path: String, slot: int) -> Dictionary:
 	last_error = validate_envelope(data)
 	return data if last_error.is_empty() else {}
 
+## A save/restore/archive is synchronous. Before doing any IO, announce a
+## unique per-slot writer claim with an atomic mkdir, then inspect other
+## claims. Concurrent claimants may both back off, but neither can proceed
+## while the other has an active claim (announce-before-scan).
+## P6.0 did not implement this protocol: close old game instances before
+## upgrading. Their fixed temporary names have no owner and are retained
+## as interrupted files, never deleted.
+func _token() -> String:
+	return "%d-%s" % [OS.get_process_id(), Crypto.new().generate_random_bytes(12).hex_encode()]
+
+func _process_state(pid: int) -> int:
+	# 1 = live, 0 = absent, -1 = unknown. OS.is_process_running() only
+	# checks child processes on Unix, not other game instances.
+	if pid == OS.get_process_id():
+		return 1
+	match OS.get_name():
+		"Linux", "Android":
+			var proc := DirAccess.open("/proc")
+			if proc == null:
+				return -1
+			return 1 if proc.dir_exists(str(pid)) else 0
+		"Windows":
+			# Use a locale-independent numeric sentinel. A denied or
+			# failed lookup is unknown, not proof of a dead process.
+			var output: Array = []
+			var command := "try { $null = [System.Diagnostics.Process]::GetProcessById(%d); [Console]::Write('LIVE') } catch [System.ArgumentException] { [Console]::Write('ABSENT') } catch { exit 2 }" % pid
+			var status := OS.execute("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", command], output)
+			if status == 0 and not output.is_empty():
+				match String(output[0]).strip_edges():
+					"LIVE": return 1
+					"ABSENT": return 0
+			return -1
+		_:
+			# Unknown platform/process status: refuse to steal a claim.
+			return -1
+
+func _release(claim: String) -> void:
+	var dir := DirAccess.open(claim.get_base_dir())
+	if dir != null and not dir.is_link(claim.get_file()) and dir.dir_exists(claim.get_file()):
+		# The claim we created is empty. Never recurse or delete any
+		# unfamiliar directory or file if removal fails.
+		dir.remove(claim.get_file())
+
+func _claim(path: String) -> String:
+	var dir := DirAccess.open(path.get_base_dir())
+	if dir == null:
+		last_error = "checkpoint directory inaccessible"
+		return ""
+	var prefix := path.get_file() + ".writer-"
+	var name := prefix + _token()
+	var claim := path.get_base_dir().path_join(name)
+	if dir.is_link(name) or dir.dir_exists(name) or dir.file_exists(name) or dir.make_dir(name) != OK:
+		last_error = "unable to announce checkpoint transaction"
+		return ""
+	var stale: Array[String] = []
+	var expression := RegEx.create_from_string("^" + prefix.replace(".", "\\.") + "([1-9][0-9]{0,9})-([0-9a-f]{24})(?![\\s\\S])")
+	if dir.list_dir_begin() != OK:
+		_release(claim)
+		last_error = "unable to inspect checkpoint transactions"
+		return ""
+	while true:
+		var candidate := dir.get_next()
+		if candidate.is_empty():
+			break
+		if candidate == name or not candidate.begins_with(prefix):
+			continue
+		var parsed := expression.search(candidate)
+		if parsed == null or dir.is_link(candidate) or not dir.current_is_dir() or int(parsed.get_string(1)) > 2147483647:
+			last_error = "unsafe checkpoint transaction claim"
+			break
+		if _process_state(int(parsed.get_string(1))) != 0:
+			last_error = "another checkpoint transaction is active or its owner cannot be verified"
+			break
+		stale.append(candidate)
+	dir.list_dir_end()
+	if not last_error.is_empty():
+		_release(claim)
+		return ""
+	# Only after owning the slot, preserve dead writer markers under
+	# unique forensic names. PID reuse is treated as live, fail closed.
+	for candidate in stale:
+		var retired := path.get_file() + ".abandoned-" + _token()
+		if dir.is_link(candidate) or not dir.dir_exists(candidate) or dir.is_link(retired) or dir.dir_exists(retired) or dir.file_exists(retired) or dir.rename(candidate, retired) != OK:
+			_release(claim)
+			last_error = "unable to preserve abandoned checkpoint transaction"
+			return ""
+	return claim
+
+func _exists(path: String) -> bool:
+	var dir := DirAccess.open(path.get_base_dir())
+	return dir != null and (dir.is_link(path.get_file()) or dir.dir_exists(path.get_file()) or dir.file_exists(path.get_file()))
+
+func _safe_candidates(path: String) -> bool:
+	for candidate in [path, path + ".bak", path + ".tmp", path + ".bak.tmp"]:
+		if not _file_safe(candidate):
+			last_error = "unsafe checkpoint destination"
+			return false
+	return true
+
+func _incompatible(error: String) -> bool:
+	return ("mismatch" in error and not "checksum" in error) or "incompatible" in error
+
+func _read_available(path: String, slot: int) -> Dictionary:
+	if not _safe_candidates(path):
+		return {}
+	var data := _read(path, slot)
+	if not data.is_empty():
+		return data
+	var original_error := last_error
+	# A valid but incompatible committed file is never masked by an
+	# older compatible backup or an uncommitted temporary checkpoint.
+	if _incompatible(original_error):
+		return {}
+	data = _read(path + ".bak", slot)
+	if not data.is_empty():
+		recovered_backup = true
+		return data
+	if _incompatible(last_error):
+		return {}
+	# Interrupted *first* write may leave a fully written, checksummed
+	# compatible temporary file. Only consult it when neither committed
+	# file can be read. Keep the bytes even after a subsequent save.
+	for candidate in [path + ".bak.tmp", path + ".tmp"]:
+		if _exists(candidate):
+			data = _read(candidate, slot)
+			if not data.is_empty():
+				recovered_interrupted = true
+				return data
+			if _incompatible(last_error):
+				return {}
+	last_error = original_error
+	return {}
+
 func load_slot(slot: int) -> Dictionary:
 	last_error = ""
 	recovered_backup = false
+	recovered_interrupted = false
 	if not _valid_context(slot):
 		return {}
 	var directory := _directory(false)
 	if directory.is_empty():
 		return {}
 	var path := directory.path_join("slot_%d.json" % slot)
-	var data := _read(path, slot)
-	if not data.is_empty():
-		return data
-	var original_error := last_error
-	# Never mask incompatible content with a checkpoint of another version.
-	if "mismatch" in original_error and not "checksum" in original_error or "incompatible" in original_error:
+	var claim := _claim(path)
+	if claim.is_empty():
 		return {}
-	data = _read(path + ".bak", slot)
-	if not data.is_empty():
-		recovered_backup = true
-		return data
-	last_error = original_error
-	return {}
+	var data := _read_available(path, slot)
+	_release(claim)
+	return data
 
 func _write_temp(path: String, text: String) -> bool:
-	if not _file_safe(path) or FileAccess.file_exists(path):
+	if not _file_safe(path) or _exists(path):
 		last_error = "temporary checkpoint already exists or unsafe"
 		return false
 	var file := FileAccess.open(path, FileAccess.WRITE)
@@ -420,13 +548,108 @@ func _write_temp(path: String, text: String) -> bool:
 	var error := file.get_error()
 	file.close()
 	if error != OK:
-		DirAccess.remove_absolute(path)
+		# Preserve even a partial write for diagnosis; it now belongs to
+		# this slot and will be quarantined by the next transaction.
 		last_error = "checkpoint write failed"
 		return false
 	return true
 
+func _preserve(path: String, kind: String) -> bool:
+	if not _file_safe(path):
+		last_error = "unsafe checkpoint preservation source"
+		return false
+	if not _exists(path):
+		return true
+	var archive := path + "." + kind + "-" + _token()
+	if not _file_safe(archive) or _exists(archive) or DirAccess.rename_absolute(path, archive) != OK:
+		last_error = "unable to preserve checkpoint file"
+		return false
+	return true
+
+func _copy_safe(source: String, destination: String) -> bool:
+	# Copy bytes, not parsed/re-encoded JSON. No replacement of a
+	# destination; leave both source and any partial copy on failure.
+	if not _file_safe(source) or not FileAccess.file_exists(source) or not _file_safe(destination) or _exists(destination):
+		last_error = "unsafe checkpoint copy"
+		return false
+	var digest := FileAccess.get_sha256(source)
+	if digest.is_empty() or DirAccess.copy_absolute(source, destination) != OK or digest != FileAccess.get_sha256(destination):
+		last_error = "unable to preserve checkpoint copy"
+		return false
+	return true
+
+func _save_locked(path: String, slot: int, text: String) -> bool:
+	if not _safe_candidates(path):
+		return false
+	var previous := ""
+	var primary_exists := _exists(path)
+	var backup_exists := _exists(path + ".bak")
+	if primary_exists:
+		var primary := _read(path, slot)
+		if not primary.is_empty():
+			previous = FileAccess.get_file_as_string(path)
+		elif _incompatible(last_error):
+			return false
+	# Without a valid primary, only overwrite a damaged committed file
+	# when we have a verified, compatible fallback to retain. An
+	# interrupted first write with no committed checkpoint may be
+	# replaced, but even its incomplete bytes are archived.
+	if previous.is_empty():
+		var available := _read_available(path, slot)
+		if available.is_empty() and (primary_exists or backup_exists or _incompatible(last_error)):
+			return false
+		if recovered_backup:
+			# Retain the recovery source even after future healthy
+			# rotations replace the live .bak.
+			if not _copy_safe(path + ".bak", path + ".bak.recovered-" + _token()):
+				return false
+		elif recovered_interrupted:
+			# Promote a complete interrupted checkpoint to a verified
+			# fallback before quarantining temporary names. If another
+			# crash hits before new primary replacement, Continue still
+			# has an active, compatible backup to recover.
+			var source := ""
+			for suffix in [".bak.tmp", ".tmp"]:
+				if not _read(path + suffix, slot).is_empty():
+					source = path + suffix
+					break
+			if source.is_empty():
+				last_error = "interrupted checkpoint no longer readable"
+				return false
+			if backup_exists and not _preserve(path + ".bak", "damaged"):
+				return false
+			if not _copy_safe(source, path + ".bak") or _read(path + ".bak", slot).is_empty():
+				return false
+	last_error = ""
+	for suffix in [".tmp", ".bak.tmp"]:
+		if not _preserve(path + suffix, "interrupted"):
+			return false
+	if not _write_temp(path + ".tmp", text):
+		return false
+	if not previous.is_empty():
+		# Healthy main: rotate to backup; preserve any malformed or
+		# incompatible prior backup rather than replacing unknown bytes.
+		if backup_exists and _read(path + ".bak", slot).is_empty():
+			if not _preserve(path + ".bak", "damaged"):
+				return false
+		last_error = ""
+		if not _write_temp(path + ".bak.tmp", previous):
+			return false
+		if not _file_safe(path + ".bak") or DirAccess.rename_absolute(path + ".bak.tmp", path + ".bak") != OK:
+			last_error = "backup rotation failed"
+			return false
+	elif primary_exists and not _preserve(path, "damaged"):
+		return false
+	if not _file_safe(path) or DirAccess.rename_absolute(path + ".tmp", path) != OK:
+		last_error = "checkpoint replacement failed"
+		return false
+	last_error = ""
+	return true
+
 func save_slot(slot: int, envelope: Dictionary) -> bool:
 	last_error = ""
+	recovered_backup = false
+	recovered_interrupted = false
 	if not _valid_context(slot):
 		return false
 	last_error = validate_envelope(envelope)
@@ -441,32 +664,12 @@ func save_slot(slot: int, envelope: Dictionary) -> bool:
 	if directory.is_empty():
 		return false
 	var path := directory.path_join("slot_%d.json" % slot)
-	for candidate in [path, path + ".bak", path + ".tmp", path + ".bak.tmp"]:
-		if not _file_safe(candidate):
-			last_error = "unsafe checkpoint destination"
-			return false
-	# Never overwrite a corrupt, incompatible or unrecognized existing file.
-	var previous := ""
-	if FileAccess.file_exists(path):
-		if _read(path, slot).is_empty():
-			return false
-		previous = FileAccess.get_file_as_string(path)
-	if not _write_temp(path + ".tmp", text):
+	var claim := _claim(path)
+	if claim.is_empty():
 		return false
-	if not previous.is_empty():
-		if not _write_temp(path + ".bak.tmp", previous):
-			DirAccess.remove_absolute(path + ".tmp")
-			return false
-		if DirAccess.rename_absolute(path + ".bak.tmp", path + ".bak") != OK:
-			DirAccess.remove_absolute(path + ".bak.tmp")
-			DirAccess.remove_absolute(path + ".tmp")
-			last_error = "backup rotation failed"
-			return false
-	if DirAccess.rename_absolute(path + ".tmp", path) != OK:
-		DirAccess.remove_absolute(path + ".tmp")
-		last_error = "checkpoint replacement failed"
-		return false
-	return true
+	var saved := _save_locked(path, slot, text)
+	_release(claim)
+	return saved
 
 func has_slot(slot: int) -> bool:
 	last_error = ""
@@ -476,10 +679,35 @@ func has_slot(slot: int) -> bool:
 	if directory.is_empty():
 		return false
 	var path := directory.path_join("slot_%d.json" % slot)
-	return FileAccess.file_exists(path) or FileAccess.file_exists(path + ".bak")
+	for suffix in ["", ".bak", ".tmp", ".bak.tmp"]:
+		if _exists(path + suffix):
+			return true
+	return false
+
+func _archive_locked(path: String) -> bool:
+	if not _safe_candidates(path):
+		return false
+	var archive := path + ".retired-" + _token()
+	var moved := []
+	for suffix in ["", ".bak", ".tmp", ".bak.tmp"]:
+		var src := path + String(suffix)
+		var dst := archive + String(suffix)
+		if not _exists(src):
+			continue
+		if not _file_safe(src) or not _file_safe(dst) or _exists(dst) or DirAccess.rename_absolute(src, dst) != OK:
+			# Roll back only exact files moved by this operation, without
+			# overwriting any unexpectedly reappearing source.
+			moved.reverse()
+			for row in moved:
+				if _file_safe(row[0]) and not _exists(row[0]) and _file_safe(row[1]):
+					DirAccess.rename_absolute(row[1], row[0])
+			last_error = "unable to archive old checkpoint"
+			return false
+		moved.append([src, dst])
+	return true
 
 ## Only call after explicit user confirmation of New Game over an occupied slot.
-## Preserve bytes of the previous primary/backup, even if incompatible/corrupt.
+## Preserve bytes of the previous primary/backup/temporary files, even if incompatible/corrupt.
 func archive_slot(slot: int) -> bool:
 	last_error = ""
 	if not _valid_context(slot):
@@ -488,24 +716,9 @@ func archive_slot(slot: int) -> bool:
 	if directory.is_empty():
 		return false
 	var path := directory.path_join("slot_%d.json" % slot)
-	var archive := path + ".retired-%d-%d" % [int(Time.get_unix_time_from_system()), Time.get_ticks_usec()]
-	for candidate in [path, path + ".bak", archive, archive + ".bak", path + ".tmp", path + ".bak.tmp"]:
-		if not _file_safe(candidate):
-			last_error = "unsafe checkpoint archive path"
-			return false
-	if FileAccess.file_exists(archive) or FileAccess.file_exists(archive + ".bak") or FileAccess.file_exists(path + ".tmp") or FileAccess.file_exists(path + ".bak.tmp"):
-		last_error = "archive destination or temporary checkpoint already exists"
+	var claim := _claim(path)
+	if claim.is_empty():
 		return false
-	var moved := false
-	if FileAccess.file_exists(path):
-		if DirAccess.rename_absolute(path, archive) != OK:
-			last_error = "unable to archive old checkpoint"
-			return false
-		moved = true
-	if FileAccess.file_exists(path + ".bak"):
-		if DirAccess.rename_absolute(path + ".bak", archive + ".bak") != OK:
-			if moved:
-				DirAccess.rename_absolute(archive, path)
-			last_error = "unable to archive previous backup"
-			return false
-	return true
+	var archived := _archive_locked(path)
+	_release(claim)
+	return archived

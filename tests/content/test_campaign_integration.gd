@@ -20,6 +20,7 @@ var legacy_sentinel: String
 var legacy_original_root: String
 var earned_xp_actor := ""
 var deterministic_fixture := true
+var recovery_fixture := false
 
 
 func _ready() -> void:
@@ -369,7 +370,22 @@ func _combat_then_save() -> bool:
 	var on_disk: Variant = JSON.parse_string(wrapper.payload)
 	if not check(on_disk is Dictionary and on_disk.get("state") == "battle" and on_disk.get("chapter_id") == CH1 and on_disk.get("event_status") == before_events, "disk payload contains current chapter and stable event IDs"):
 		return false
-	if not await _restart_and_continue(CH1):
+	var recovery_backup_bytes := ""
+	if recovery_fixture:
+		# A second native Save rotates the exact current battle into the
+		# backup. Simulate interrupted IO only in the isolated test slot.
+		if not check(_map_menu_index(1) and await _wait_until(func(): return _cursor_ready()), "P1-01 second native Save creates recoverable battle backup"):
+			return false
+		recovery_backup_bytes = FileAccess.get_file_as_string(save_path + ".bak")
+		if not check(not recovery_backup_bytes.is_empty(), "P1-01 compatible battle backup exists"):
+			return false
+		for record in [[save_path, "{P61 damaged primary"], [save_path + ".tmp", "P61 interrupted primary"], [save_path + ".bak.tmp", "P61 interrupted backup"]]:
+			var interrupted := FileAccess.open(record[0], FileAccess.WRITE)
+			if interrupted == null:
+				return false
+			interrupted.store_string(record[1])
+			interrupted.close()
+	if not await _restart_and_continue(CH1, recovery_fixture):
 		return false
 	var restored := _battle_signature()
 	if not check(_bm().turn == before_turn and restored == before and restored.has(actor_id), "fresh controller Continue restores turn, units, HP/XP, acted state, equipment, durability and weapon XP exactly"):
@@ -377,18 +393,53 @@ func _combat_then_save() -> bool:
 	var level = _level()
 	if not check(level.event_status == before_events and level.story_event_flags == before_flags and level.chapter_event_flags == before_chapter_flags, "stable event IDs and chapter/story flags restore exactly"):
 		return false
+	if recovery_fixture:
+		if not check(_map_menu_index(1) and await _wait_until(func(): return _cursor_ready()), "P1-01 restored campaign accepts actual map Save"):
+			return false
+		var saved_after_recovery: Dictionary = controller.store.load_slot(1)
+		if not check(saved_after_recovery.get("state") == "battle" and not controller.store.recovered_backup and FileAccess.get_file_as_string(save_path + ".bak") == recovery_backup_bytes, "P1-01 primary now readable and original recovery backup retained"):
+			return false
+		var retained: Array[String] = []
+		for file_name in DirAccess.get_files_at(save_path.get_base_dir()):
+			if file_name.begins_with(save_path.get_file() + ".") and file_name not in [save_path.get_file() + ".tmp", save_path.get_file() + ".bak.tmp"]:
+				retained.append(FileAccess.get_file_as_string(save_path.get_base_dir().path_join(file_name)))
+		if not check("{P61 damaged primary" in retained and "P61 interrupted primary" in retained and "P61 interrupted backup" in retained, "P1-01/02 preserve all damaged/interrupted writes byte for byte"):
+			return false
+		if not await _restart_and_continue(CH1):
+			return false
+		if not check(_battle_signature() == before and _bm().turn == before_turn, "P1-01 second restart reads recovered primary battle exactly"):
+			return false
+		level = _level()
 	var count := _bm().units.size()
 	var bag := _actor("he_xiu").inventory.size()
 	await _bm().phases._run_map_events()
-	return check(_bm().units.size() == count and _actor("he_xiu").inventory.size() == bag and level.event_status == before_events, "same-turn event recheck after reload does not duplicate reinforcement/reward")
+	if not check(_bm().units.size() == count and _actor("he_xiu").inventory.size() == bag and level.event_status == before_events, "same-turn event recheck after reload does not duplicate reinforcement/reward"):
+		return false
+	if recovery_fixture:
+		# Exercise chapter completion as the *first* write following
+		# recovery. The following native rout must persist chapter two
+		# rather than entering the controller's save-error menu.
+		var damaged_again := FileAccess.open(save_path, FileAccess.WRITE)
+		if damaged_again == null:
+			return false
+		damaged_again.store_string("{P61 damage before chapter clear")
+		damaged_again.close()
+		if not await _restart_and_continue(CH1, true):
+			return false
+		if not check(_battle_signature() == before and controller.store.recovered_backup, "P1-01 recovered battle will progress directly via chapter victory, without manual Save"):
+			return false
+	return true
 
 
-func _restart_and_continue(chapter: String) -> bool:
+func _restart_and_continue(chapter: String, expect_recovery := false) -> bool:
 	await _dispose_controller()
 	if not check(await _new_controller(), "fresh authored title/controller after scene disposal"):
 		return false
 	if not check(_title_button("继续"), "title Continue button selects standalone persisted campaign"):
 		return false
+	if expect_recovery:
+		if not check(controller.state == "confirm_recovery" and controller.store.recovered_backup and _title_button("继续恢复"), "P1-01 title warns of fallback and user confirms recovery"):
+			return false
 	return check(await _wait_until(func(): return _playing(chapter), 4200), "Continue restores requested authored chapter")
 
 
@@ -515,7 +566,10 @@ func _seize() -> bool:
 
 
 func _run() -> void:
-	seed(20261226)
+	var test_seed := int(OS.get_environment("LOST_QA_SEED")) if OS.get_environment("LOST_QA_SEED").is_valid_int() else 20261226
+	seed(test_seed)
+	recovery_fixture = OS.get_environment("LOST_QA_RECOVERY") == "1"
+	print("CONTENT CAMPAIGN INTEGRATION SEED: ", test_seed, " recovery=", recovery_fixture)
 	deterministic_fixture = OS.get_environment("LOST_QA_NATURAL") != "1"
 	print("CONTENT CAMPAIGN INTEGRATION MODE: ", "lifecycle fixture" if deterministic_fixture else "natural legal move/combat policy (no hit/HP override)")
 	Engine.time_scale = 6.0

@@ -164,6 +164,28 @@ func continue_game() -> bool:
 	if envelope.is_empty():
 		show_title("无法继续：" + str(store.last_error))
 		return false
+	return _offer_recovered_checkpoint(envelope)
+
+
+func _offer_recovered_checkpoint(envelope: Dictionary) -> bool:
+	# Loading is read-only. Tell the player if Continue or Retry used a
+	# fallback before entering the level. The next successful checkpoint
+	# write archives malformed/interrupted files and leaves the backup.
+	if store.recovered_backup or store.recovered_interrupted:
+		state = "confirm_recovery"
+		var notice := "主存档损坏或缺失，已读取有效备份。" if store.recovered_backup else "发现可恢复的中断存档，已读取完整临时进度。"
+		_show_menu("恢复存档", notice + "\n再次保存时将保留旧档。", [
+			{"text": "继续恢复", "action": func(): _resume_checkpoint(envelope)},
+			{"text": "返回标题", "action": show_title},
+		])
+		return true
+	return _resume_checkpoint(envelope)
+
+
+func _resume_checkpoint(envelope: Dictionary) -> bool:
+	if not _build_is_current():
+		show_title(last_error)
+		return false
 	if envelope.get("state") == "cleared":
 		current_envelope = envelope
 		state = "cleared"
@@ -280,7 +302,7 @@ func retry_level() -> bool:
 	if saved.is_empty():
 		show_title("无法重试：" + str(store.last_error))
 		return false
-	return _load_envelope(saved)
+	return _offer_recovered_checkpoint(saved)
 
 
 func request_return_to_title(level: Node) -> void:
