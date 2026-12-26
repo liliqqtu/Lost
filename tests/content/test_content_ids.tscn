@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/content/test_content_ids.gd" id="1"]
+
+[node name="ContentIds" type="Node"]
+script = ExtResource("1")

@@ -16,7 +16,7 @@ CLI = ROOT / "tools/content/validate.py"
 
 # Support unittest discovery launched from another working directory.
 sys.path.insert(0, str(ROOT))
-from tools.content.validate import validate_pack
+from tools.content.validate import ID_RE, validate_pack
 
 
 MANIFEST = "manifest.json"
@@ -161,6 +161,69 @@ class ValidateContentTests(unittest.TestCase):
     def test_trailing_newline_id_rejected(self):
         self.change(CHARACTER, ["id"], "lin\n")
         self.assert_issue("E_SCHEMA", CHARACTER, "/id")
+
+    def test_p61_portable_ids_agree_in_every_schema_and_python(self):
+        from jsonschema import Draft202012Validator
+
+        invalid = ["con", "prn", "aux", "nul", *[f"com{i}" for i in range(1, 10)],
+                   *[f"lpt{i}" for i in range(1, 10)], "Upper", "a\n", "a b", "a" * 65]
+        valid = ["a", "a" * 64, "aux_", "conrad", "com0", "com10", "lpt10"]
+        for value in invalid + valid:
+            with self.subTest(python=value):
+                self.assertEqual(bool(ID_RE.fullmatch(value)), value in valid)
+
+        def id_patterns(node):
+            if isinstance(node, dict):
+                pattern = node.get("pattern", "")
+                if "[a-z][a-z0-9_]" in pattern:
+                    yield pattern
+                for child in node.values():
+                    yield from id_patterns(child)
+            elif isinstance(node, list):
+                for child in node:
+                    yield from id_patterns(child)
+
+        for schema_path in sorted((ROOT / "schemas").glob("*.schema.json")):
+            schema = json.loads(schema_path.read_text(encoding="utf-8"))
+            patterns = list(id_patterns(schema))
+            self.assertTrue(patterns, schema_path.name)
+            for pattern in patterns:
+                validator = Draft202012Validator({"type": "string", "pattern": pattern})
+                for value in invalid + valid:
+                    with self.subTest(schema=schema_path.name, value=value):
+                        self.assertEqual(validator.is_valid(value), value in valid)
+
+    def test_p61_aux_visible_enemy_fails_before_campaign_build(self):
+        manifest = self.read(MANIFEST)
+        manifest["campaign"] = {"chapters": ["first_watch"]}
+        self.write(MANIFEST, manifest)
+        self.change(CHAPTER, ["units", 1, "id"], "aux")
+        self.assert_issue("E_SCHEMA", CHAPTER, "/units/1/id")
+
+    def test_p61_reserved_pack_alias_and_event_flag_rejected(self):
+        cases = [
+            (MANIFEST, ["id"], "con"),
+            (MANIFEST, ["resources", "items"], {"nul": "data/items/weapon_iron_sword.tres"}),
+            (EVENT, ["actions", 3, "flag"], "lpt9"),
+            (EVENT, ["conditions"], [{"type": "flag_equals", "scope": "story", "flag": "com1", "value": False}]),
+        ]
+        for file, path, value in cases:
+            original = self.read(file)
+            try:
+                with self.subTest(file=file, path=path):
+                    self.change(file, path, value)
+                    self.assert_issue("E_SCHEMA", file)
+            finally:
+                self.write(file, original)
+
+    def test_p61_nonreserved_near_matches_remain_valid_authoring_ids(self):
+        manifest = self.read(MANIFEST)
+        manifest["id"] = "conrad"
+        manifest["campaign"] = {"chapters": ["first_watch"]}
+        self.write(MANIFEST, manifest)
+        self.change(CHAPTER, ["units", 1, "id"], "aux_")
+        self.change(EVENT, ["actions", 3, "flag"], "lpt10")
+        self.assertEqual(self.issues(), [])
 
     def test_integral_float_coordinate_rejected(self):
         self.change(CHAPTER, ["units", 0, "cell", 0], 0.0)

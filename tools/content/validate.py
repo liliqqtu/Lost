@@ -27,7 +27,10 @@ MAX_CONTAINER_ITEMS = 2048
 MAX_SCHEMA_ERRORS_PER_FILE = 50
 MAX_DIAGNOSTICS = 500
 MAX_DIAGNOSTIC_LENGTH = 500
-ID_RE = re.compile(r"[a-z][a-z0-9_]{0,63}", re.ASCII)
+# Portable for every authored ID, even references/state that never become a
+# filename: persistence and native runtime must accept exactly the same set.
+# This pattern is also present in all eight standalone JSON Schemas.
+ID_RE = re.compile(r"^(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$)[a-z][a-z0-9_]{0,63}$(?![\s\S])", re.ASCII)
 RESOURCE_RULES = {
     "items": ((("data", "items"),), ".tres"),
     "tilesets": ((("data", "Tilesets"), ("data", "terrain")), ".tres"),
@@ -157,10 +160,6 @@ def _get_validator(repo_root: Path, schema_name: str):
                     not isinstance(child, str) or not child.startswith("#")
                 ):
                     raise InputError("schema references must stay within the same schema")
-                if name == "pattern" and child == "^[a-z][a-z0-9_]{0,63}$":
-                    # Dollar alone also matches before a final newline.
-                    # Negative lookahead for any character forces end-of-input.
-                    value[name] = r"^[a-z][a-z0-9_]{0,63}$(?![\s\S])"
                 check_refs(child)
         elif isinstance(value, list):
             for child in value:

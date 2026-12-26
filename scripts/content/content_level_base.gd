@@ -17,7 +17,6 @@ var campaign_recruited_ids: Array = []
 var generated_dir := GENERATED
 var descriptor_path := DESCRIPTOR
 var _build_hashes: Dictionary = {}
-var _preview_id_re := RegEx.create_from_string("^[a-z][a-z0-9_]{0,63}(?![\\s\\S])")
 var chapter_data: Dictionary
 var result := 0
 var automated_test := false
@@ -62,14 +61,7 @@ func _whole_number(value: Variant, low: int, high: int) -> bool:
 
 
 func _valid_preview_id(value: Variant) -> bool:
-	if not value is String or _preview_id_re.search(value) == null:
-		return false
-	# Match portable compiler path policy, including Windows device names.
-	if value in ["con", "prn", "aux", "nul"]:
-		return false
-	if value.length() == 4 and (value.begins_with("com") or value.begins_with("lpt")) and value.right(1) in ["1", "2", "3", "4", "5", "6", "7", "8", "9"]:
-		return false
-	return true
+	return preload("res://scripts/content/content_id.gd").valid(value)
 
 
 func _select_generated_pack() -> bool:
@@ -199,7 +191,7 @@ func _load_generated_data() -> bool:
 	var cells := {}
 	var teams := {}
 	for placement in chapter_data["units"]:
-		if not placement is Dictionary or not placement.get("id") is String or placement.id.is_empty() or ids.has(placement.id) or not placement.get("hidden") is bool:
+		if not placement is Dictionary or not _valid_preview_id(placement.get("id")) or placement.id == "narrator" or ids.has(placement.id) or not placement.get("hidden") is bool:
 			return false
 		if not _whole_number(placement.get("team"), 0, 2) or not placement.get("cell") is Array or placement.cell.size() != 2 or not _whole_number(placement.cell[0], 0, width - 1) or not _whole_number(placement.cell[1], 0, chapter_data.cells.size() - 1):
 			return false

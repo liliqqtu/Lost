@@ -28,7 +28,7 @@ pack/
   dialogues/*.json
 ```
 
-清单必填 `schema_version: 1`、`id`、`name`、`content`、`resources`。七个 content kind 都列出 JSON 相对路径，允许空列表。ID 是 1–64 位 ASCII 小写字母、数字、下划线，以字母开头；文件 basename 必须等于定义 ID。引用按**类型**解析，关卡内 roster 实例 ID 独立于角色模板 ID。允许同一角色模板出现多个实例。V1 只验证单包，不合并其他包，也不充当原游戏全局 ID 注册表。
+清单必填 `schema_version: 1`、`id`、`name`、`content`、`resources`。七个 content kind 都列出 JSON 相对路径，允许空列表。ID 是 1–64 位 ASCII 小写字母、数字、下划线，以字母开头；全类型（包、记录、资源别名、章内实例、事件旗标及引用等）统一排除 Windows 设备名 `con`、`prn`、`aux`、`nul`、`com1`–`com9`、`lpt1`–`lpt9`。例如 `aux_` 和 `com10` 仍合法。文件 basename 必须等于定义 ID。Schema、Python 与 Godot（包括存档）采用同一规则。引用按**类型**解析，关卡内 roster 实例 ID 独立于角色模板 ID。允许同一角色模板出现多个实例。V1 只验证单包，不合并其他包，也不充当原游戏全局 ID 注册表。
 
 `resources.items`、`resources.tilesets`（必填）和 `resources.icons`（可选）使用 ID→仓库内明确的相对 POSIX 路径，受目录和后缀白名单限制。其余定义只能引用 ID，不可加载任意文件、运行 GDScript、指定脚本路径或网络地址。清单中的资源由本地已有仓库提供，离线校验不执行资源。P2 原型假设**引擎仓库本身可信**，不把此工具当作完整安全沙箱。
 

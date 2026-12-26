@@ -7,7 +7,7 @@
   "properties": {
     "id": {
       "type": "string",
-      "pattern": "^[a-z][a-z0-9_]{0,63}$(?![\\s\\S])"
+      "pattern": "^(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$)[a-z][a-z0-9_]{0,63}$(?![\\s\\S])"
     },
     "name": {
       "type": "string",
@@ -146,7 +146,7 @@
       "type": "array",
       "items": {
         "type": "string",
-        "pattern": "^[a-z][a-z0-9_]{0,63}$(?![\\s\\S])"
+        "pattern": "^(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$)[a-z][a-z0-9_]{0,63}$(?![\\s\\S])"
       },
       "uniqueItems": true
     },

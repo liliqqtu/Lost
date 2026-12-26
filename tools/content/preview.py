@@ -8,6 +8,7 @@ the existing campaign and the player's save slots are never opened.
 from __future__ import annotations
 
 import argparse
+import json
 import os
 from pathlib import Path
 import re
@@ -30,9 +31,20 @@ P4_SCENE = "res://tests/content/content_event_experiment_level.tscn"
 
 def _portable_id(value: str) -> str:
     if not ID_RE.fullmatch(value):
-        raise InputError("pack and chapter IDs must match [a-z][a-z0-9_]{0,63}")
+        raise InputError("pack and chapter IDs must be portable lower-case IDs (Windows device names forbidden)")
     _path_parts(value)
     return value
+
+
+def _require_rout_preview(objective: dict) -> None:
+    # The isolated P3/P4 scenes, unlike the campaign runtime, intentionally
+    # have no survive/seize lifecycle. Do not report READY for such chapters,
+    # including when --check-only or --no-events avoids actual assembly.
+    if objective != {"victory": "rout", "defeat": "loss_all_players"}:
+        raise BuildError(
+            f"single-chapter preview does not support {objective.get('victory', 'unknown')!r}; "
+            "preview.py supports only 'rout'. Declare an ordered manifest campaign and use campaign.py."
+        )
 
 
 def prepare_preview(pack_dir: Path, chapter: str, repo_root: Path) -> str:
@@ -48,12 +60,24 @@ def prepare_preview(pack_dir: Path, chapter: str, repo_root: Path) -> str:
     if chapter not in capture["registry"]["chapters"]:
         available = ", ".join(sorted(capture["registry"]["chapters"])) or "(none)"
         raise InputError(f"unknown chapter {chapter!r}; available: {available}")
+    _require_rout_preview(capture["registry"]["chapters"][chapter]["objectives"])
     output, _, _ = compile_pack(pack_dir, repo_root)
     if output != repo_root / OUTPUT_PREFIX / pack_id:
         raise BuildError("pack changed during preview setup; retry after saving your changes")
     checked_output, _, _ = compile_pack(pack_dir, repo_root, check=True)
-    if checked_output != output or not (output / "chapters" / f"{chapter}.json").is_file():
+    descriptor = output / "chapters" / f"{chapter}.json"
+    if checked_output != output or not descriptor.is_file():
         raise BuildError("selected chapter changed during preview setup")
+    # Compile/check re-read source data. Recheck the verified descriptor so an
+    # intervening author edit from rout to another objective cannot slip by.
+    try:
+        compiled = json.loads(descriptor.read_text(encoding="utf-8"))
+        objective = compiled["objectives"]
+        if not isinstance(objective, dict):
+            raise ValueError("invalid compiled objective")
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise BuildError(f"selected chapter descriptor changed during preview setup: {exc}") from exc
+    _require_rout_preview(objective)
     return pack_id
 
 

@@ -117,6 +117,51 @@ class PreviewTests(unittest.TestCase):
         self.assertIn(f"CONTENT PREVIEW READY: {PACK_ID}/{CHAPTER}", stdout)
         self.assertTrue((self.output / "chapters" / f"{CHAPTER}.json").is_file())
 
+    def test_p61_check_only_rejects_non_rout_objectives_before_ready_or_build(self):
+        chapter_path = self.pack / "chapters" / f"{CHAPTER}.json"
+        record = json.loads(chapter_path.read_text(encoding="utf-8"))
+        modes = (
+            {"victory": "survive", "defeat": "loss_all_players", "rounds": 3},
+            {"victory": "seize", "defeat": "loss_all_players", "cell": [0, 2]},
+        )
+        for objective in modes:
+            record["objectives"] = objective
+            chapter_path.write_text(json.dumps(record, ensure_ascii=False), encoding="utf-8")
+            for flags in ((), ("--no-events",)):
+                with self.subTest(victory=objective["victory"], flags=flags):
+                    with patch.object(preview.subprocess, "run") as run:
+                        code, stdout, stderr = self.main("--check-only", *flags)
+                    run.assert_not_called()
+                    self.assertEqual(code, 1, stdout)
+                    self.assertNotIn("CONTENT PREVIEW READY", stdout)
+                    self.assertIn(objective["victory"], stderr)
+                    self.assertIn("campaign.py", stderr)
+                    self.assertFalse((self.repo / OUTPUT_PREFIX).exists())
+
+    def test_p61_rout_check_only_remains_ready_in_both_preview_modes(self):
+        for flags in ((), ("--no-events",)):
+            with self.subTest(flags=flags):
+                code, stdout, stderr = self.main("--check-only", *flags)
+                self.assertEqual(code, 0, stderr)
+                self.assertIn("CONTENT PREVIEW READY", stdout)
+
+    def test_p61_objective_change_during_build_cannot_report_ready(self):
+        chapter_path = self.pack / "chapters" / f"{CHAPTER}.json"
+        record = json.loads(chapter_path.read_text(encoding="utf-8"))
+        original_compile = preview.compile_pack
+
+        def mutate_before_compile(*args, **kwargs):
+            if not kwargs.get("check"):
+                record["objectives"] = {"victory": "survive", "defeat": "loss_all_players", "rounds": 3}
+                chapter_path.write_text(json.dumps(record, ensure_ascii=False), encoding="utf-8")
+            return original_compile(*args, **kwargs)
+
+        with patch.object(preview, "compile_pack", side_effect=mutate_before_compile):
+            code, stdout, stderr = self.main("--check-only")
+        self.assertEqual(code, 1, stdout)
+        self.assertNotIn("CONTENT PREVIEW READY", stdout)
+        self.assertIn("survive", stderr)
+
     def test_isolated_env_does_not_mutate_parent_environment(self):
         keys = ("XDG_DATA_HOME", "XDG_CONFIG_HOME", "XDG_CACHE_HOME",
                 "APPDATA", "LOCALAPPDATA")

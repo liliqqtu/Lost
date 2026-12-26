@@ -24,6 +24,8 @@ python tools/content/campaign.py examples/content/nameless_banner --godot godot
 
 ## 原有独立单章预览
 
+旧 P3/P4 单章预览（`preview.py`，含 `--check-only` 与 `--no-events`）仅支持歼灭 `rout` 目标。坚守 `survive` 和占领 `seize` 会在编译/启动预览前明确拒绝，不会显示 READY；若需体验这两种目标，请在 manifest 声明有序 campaign，并使用上面的 `campaign.py` 独立战役入口（可只声明一章）。
+
 1. 在仓库根目录安装 Python 3.11+ 环境中的校验依赖：
 
    ```bash

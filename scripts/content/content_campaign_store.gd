@@ -35,11 +35,7 @@ func _init(p_pack_id: String = "", p_identity: String = "", p_chapters: Array = 
 	storage_root = p_storage_root
 
 static func valid_id(value: Variant) -> bool:
-	if not value is String or RegEx.create_from_string("^[a-z][a-z0-9_]{0,63}(?![\\s\\S])").search(value) == null:
-		return false
-	if value in ["con", "prn", "aux", "nul"]:
-		return false
-	return not (value.length() == 4 and (value.begins_with("com") or value.begins_with("lpt")) and value.right(1) in ["1","2","3","4","5","6","7","8","9"])
+	return preload("res://scripts/content/content_id.gd").valid(value)
 
 static func valid_hash(value: Variant) -> bool:
 	return value is String and RegEx.create_from_string("^[0-9a-f]{64}(?![\\s\\S])").search(value) != null

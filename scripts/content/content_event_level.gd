@@ -17,11 +17,10 @@ const EVENT_SNAPSHOT := preload("res://scripts/campaign_snapshot.gd")
 const TERMINAL_STATUSES := ["unattempted", "skipped_conditions", "blocked", "completed", "failed"]
 var _event_ids_by_instance: Dictionary = {}
 var _dispatching := false
-var _id_pattern := RegEx.create_from_string("^[a-z][a-z0-9_]{0,63}(?![\\s\\S])")
 
 
 func _valid_id(value: Variant) -> bool:
-	return value is String and _id_pattern.search(value) != null
+	return _valid_preview_id(value)
 
 
 func _exact(value: Variant, keys: Array) -> bool:

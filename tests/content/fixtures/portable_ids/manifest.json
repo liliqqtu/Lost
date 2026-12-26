@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "conrad",
+  "name": "P6.1 test: portable IDs",
+  "content": {
+    "characters": [
+      "characters/lin.json",
+      "characters/guard.json"
+    ],
+    "classes": [
+      "classes/road_warden.json"
+    ],
+    "skills": [
+      "skills/resolve.json"
+    ],
+    "maps": [
+      "maps/roadside.json"
+    ],
+    "chapters": [
+      "chapters/lpt10.json"
+    ],
+    "events": [
+      "events/watch_reinforcement.json"
+    ],
+    "dialogues": [
+      "dialogues/watch_warning.json"
+    ]
+  },
+  "resources": {
+    "items": {
+      "legacy_iron_sword": "data/items/weapon_iron_sword.tres",
+      "vulnerary": "data/items/fe8/vulnerary.tres"
+    },
+    "tilesets": {
+      "fort": "data/terrain/chapter_2_tileset.tres"
+    }
+  },
+  "campaign": {
+    "chapters": [
+      "lpt10"
+    ]
+  }
+}
