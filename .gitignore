@@ -20,3 +20,6 @@ tools/raw_assets/
 tools/*Trim.mp4
 
 !/.agents/skills/lost-content-authoring/SKILL.md
+
+# Reproducible content campaign builds (author JSON is tracked).
+/content_runtime/
