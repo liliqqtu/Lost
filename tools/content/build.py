@@ -23,7 +23,9 @@ else:
     from validate import ID_RE, InputError, RESOURCE_RULES, _path_parts, _safe_file, validate_pack
 
 OUTPUT_PREFIX = Path("tests/.runtime_saves/content_build")
+RUNTIME_OUTPUT_PREFIX = Path("content_runtime")
 MARKER = ".lost-content-build.json"
+RUNTIME_MARKER = "content_build_manifest.json"
 FORMAT_VERSION = 1
 STAT_KEYS = ("max_hp", "str", "mag", "skl", "spd", "def_h", "res", "luk", "con", "move")
 CAP_KEYS = ("hp", "str", "mag", "skl", "spd", "def_h", "res", "luk", "con", "move")
@@ -247,7 +249,7 @@ def _atlas_catalog(repo_root: Path, relative: str) -> dict[str, list[int]]:
     return catalog
 
 
-def _chapter(record, registry, resources, output: Path, repo_root: Path, atlases: dict) -> bytes:
+def _chapter(record, registry, resources, output: Path, repo_root: Path, atlases: dict, *, campaign: bool = False) -> bytes:
     map_record = registry["maps"][record["map"]]
     tileset = resources["tilesets"][map_record["tileset"]]
     if tileset not in atlases:
@@ -257,16 +259,21 @@ def _chapter(record, registry, resources, output: Path, repo_root: Path, atlases
         cells = [[catalog[tile_id] for tile_id in row] for row in map_record["rows"]]
     except KeyError as exc:
         raise BuildError(f"validated tile ID no longer resolves in {tileset}: {exc}") from exc
-    units = [
-        {
+    units = []
+    for unit in record["units"]:
+        placement = {
             "id": unit["id"],
             "scene_path": "res://" + (output / "characters" / f"{unit['character']}.tscn").as_posix(),
             "team": TEAM_IDS[unit["team"]],
             "cell": [int(x) for x in unit["cell"]],
             "hidden": unit.get("hidden", False),
         }
-        for unit in record["units"]
-    ]
+        # Standalone v1 packs retain the exact historical descriptor bytes.
+        if campaign:
+            placement["character"] = unit["character"]
+        if "requires_recruited" in unit:
+            placement["requires_recruited"] = unit["requires_recruited"]
+        units.append(placement)
     descriptor = {
         "id": record["id"],
         "name": record["name"],
@@ -276,6 +283,9 @@ def _chapter(record, registry, resources, output: Path, repo_root: Path, atlases
         "events": list(record["events"]),
         "objectives": dict(record["objectives"]),
     }
+    for field in ("opening_dialogue", "ending_dialogue"):
+        if field in record:
+            descriptor[field] = record[field]
     return (json.dumps(descriptor, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
 
 
@@ -291,10 +301,13 @@ def _event(record, resources) -> bytes:
             alias = action.pop("item")
             action["item_path"] = "res://" + resources["items"][alias]
         actions.append(action)
+    trigger = dict(record["trigger"])
+    if trigger["type"] == "turn_start":
+        trigger["turn"] = int(trigger["turn"])
     descriptor = {
         "id": record["id"],
         "once": record["once"],
-        "trigger": {"type": record["trigger"]["type"], "turn": int(record["trigger"]["turn"])},
+        "trigger": trigger,
         "conditions": list(record["conditions"]),
         "actions": actions,
     }
@@ -319,13 +332,16 @@ def _marker(pack_id: str, files: dict[str, bytes]) -> bytes:
     return (json.dumps(payload, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
 
 
-def render_pack(capture: dict, repo_root: Path | None = None) -> dict[str, bytes]:
+def render_pack(capture: dict, repo_root: Path | None = None, *, runtime: bool = False) -> dict[str, bytes]:
     """Return exact bytes from the validated snapshot, before touching outputs."""
     pack_id = capture["manifest"]["id"]
     if not ID_RE.fullmatch(pack_id):
         raise BuildError("invalid pack ID")
     _path_parts(pack_id)  # Also rules out Windows device names.
-    output = OUTPUT_PREFIX / pack_id
+    campaign = capture["manifest"].get("campaign")
+    if runtime and campaign is None:
+        raise BuildError("runtime build requires a manifest campaign")
+    output = (RUNTIME_OUTPUT_PREFIX if runtime else OUTPUT_PREFIX) / pack_id
     resources, registry = capture["resources"], capture["registry"]
     files = {}
     for ident, rec in sorted(registry["skills"].items()):
@@ -337,12 +353,15 @@ def render_pack(capture: dict, repo_root: Path | None = None) -> dict[str, bytes
     atlases = {}
     root = repo_root if repo_root is not None else Path(__file__).resolve().parents[2]
     for ident, rec in sorted(registry["chapters"].items()):
-        files[f"chapters/{ident}.json"] = _chapter(rec, registry, resources, output, root, atlases)
+        files[f"chapters/{ident}.json"] = _chapter(rec, registry, resources, output, root, atlases, campaign=campaign is not None)
     for ident, rec in sorted(registry["events"].items()):
         files[f"events/{ident}.json"] = _event(rec, resources)
     for ident, rec in sorted(registry["dialogues"].items()):
         files[f"dialogues/{ident}.json"] = _dialogue(rec)
-    files[MARKER] = _marker(pack_id, files)
+    if campaign is not None:
+        descriptor = {"id": pack_id, "name": capture["manifest"]["name"], "chapters": list(campaign["chapters"])}
+        files["campaign.json"] = (json.dumps(descriptor, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
+    files[RUNTIME_MARKER if runtime else MARKER] = _marker(pack_id, files)
     return files
 
 
@@ -361,18 +380,19 @@ def _checked_kind(path: Path) -> str:
     raise BuildError(f"unsafe nonregular path: {path}")
 
 
-def _parent(repo_root: Path, *, create: bool) -> Path | None:
+def _parent(repo_root: Path, *, create: bool, runtime: bool = False) -> Path | None:
     current = repo_root
     if _checked_kind(current) != "directory":
         raise BuildError("project root must be a real directory")
-    for i, part in enumerate(OUTPUT_PREFIX.parts):
+    prefix = RUNTIME_OUTPUT_PREFIX if runtime else OUTPUT_PREFIX
+    for i, part in enumerate(prefix.parts):
         current /= part
         kind = _checked_kind(current)
         if kind == "missing":
             if not create:
                 return None
             # tests/ must already belong to the repository.
-            if i == 0:
+            if i == 0 and not runtime:
                 raise BuildError("project is missing its tests directory")
             current.mkdir()
         elif kind != "directory":
@@ -380,14 +400,14 @@ def _parent(repo_root: Path, *, create: bool) -> Path | None:
     return current
 
 
-def _read_owned(directory: Path, pack_id: str) -> dict[str, bytes] | None:
+def _read_owned(directory: Path, pack_id: str, *, marker_name: str = MARKER) -> dict[str, bytes] | None:
     """Check marker and every existing path before permitting replacement."""
     kind = _checked_kind(directory)
     if kind == "missing":
         return None
     if kind != "directory":
         raise BuildError("output exists but is not a directory")
-    marker_path = directory / MARKER
+    marker_path = directory / marker_name
     if _checked_kind(marker_path) != "file":
         raise BuildError(f"output directory is not owned by this compiler: {directory}")
     if marker_path.stat().st_size > 1024 * 1024:
@@ -399,16 +419,17 @@ def _read_owned(directory: Path, pack_id: str) -> dict[str, bytes] | None:
     if not isinstance(marker, dict) or set(marker) != {"format", "pack_id", "sha256"} or marker["format"] != FORMAT_VERSION or marker["pack_id"] != pack_id:
         raise BuildError("output ownership marker does not identify this pack/compiler")
     hashes = marker["sha256"]
-    if not isinstance(hashes, dict) or len(hashes) > 2048:
+    if not isinstance(hashes, dict) or len(hashes) > 2049:
         raise BuildError("invalid output ownership file list")
     files = {}
-    expected = {MARKER}
+    expected = {marker_name}
     expected_dirs = set()
     for relative, digest in hashes.items():
-        if not re.fullmatch(r"(?:skills|classes)/[a-z][a-z0-9_]{0,63}\.tres|characters/[a-z][a-z0-9_]{0,63}\.tscn|(?:chapters|events|dialogues)/[a-z][a-z0-9_]{0,63}\.json", relative) or not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
+        if not re.fullmatch(r"(?:skills|classes)/[a-z][a-z0-9_]{0,63}\.tres|characters/[a-z][a-z0-9_]{0,63}\.tscn|(?:chapters|events|dialogues)/[a-z][a-z0-9_]{0,63}\.json|campaign\.json", relative) or not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
             raise BuildError("unexpected output ownership file entry")
         expected.add(relative)
-        expected_dirs.add(relative.split("/")[0])
+        if "/" in relative:
+            expected_dirs.add(relative.split("/")[0])
     # Traverse only these known, flat generated subdirectories.
     for child in directory.iterdir():
         entry_kind = _checked_kind(child)
@@ -421,8 +442,10 @@ def _read_owned(directory: Path, pack_id: str) -> dict[str, bytes] | None:
                 if generated.stat().st_size > 4 * 1024 * 1024:
                     raise BuildError(f"oversized output file: {name}")
                 files[name] = generated.read_bytes()
-        elif entry_kind == "file" and relative == MARKER:
-            files[MARKER] = child.read_bytes()
+        elif entry_kind == "file" and relative in expected and relative in (marker_name, "campaign.json"):
+            if child.stat().st_size > 4 * 1024 * 1024:
+                raise BuildError(f"oversized output file: {relative}")
+            files[relative] = child.read_bytes()
         else:
             raise BuildError(f"unknown output path; refusing to overwrite: {relative}")
     if set(files) != expected or any(_hash(files[name]) != digest for name, digest in hashes.items()):
@@ -430,7 +453,7 @@ def _read_owned(directory: Path, pack_id: str) -> dict[str, bytes] | None:
     return files
 
 
-def _publish(parent: Path, pack_id: str, files: dict[str, bytes]) -> bool:
+def _publish(parent: Path, pack_id: str, files: dict[str, bytes], *, marker_name: str = MARKER) -> bool:
     output = parent / pack_id
     lock = parent / f".{pack_id}.lock"
     # Serialize cooperating compiler invocations. Never remove a lock we
@@ -442,7 +465,7 @@ def _publish(parent: Path, pack_id: str, files: dict[str, bytes]) -> bool:
     stage = None
     preserve_backup = False
     try:
-        previous = _read_owned(output, pack_id)
+        previous = _read_owned(output, pack_id, marker_name=marker_name)
         if previous == files:
             return False
         stage = Path(tempfile.mkdtemp(prefix=f".{pack_id}.stage-", dir=str(parent)))
@@ -479,22 +502,23 @@ def _publish(parent: Path, pack_id: str, files: dict[str, bytes]) -> bool:
         lock.rmdir()
 
 
-def compile_pack(pack_dir: Path, repo_root: Path, *, check: bool = False) -> tuple[Path, int, bool]:
+def compile_pack(pack_dir: Path, repo_root: Path, *, check: bool = False, runtime: bool = False) -> tuple[Path, int, bool]:
     """Return (output dir, count of resources, changed). Raises on problems."""
     capture = {}
     issues = validate_pack(pack_dir, repo_root, capture=capture)
     if issues:
         lines = [f"{issue.code} {issue.file}#{issue.path or '/'}: {issue.message}" for issue in issues]
         raise BuildError("CONTENT VALIDATION FAILED\n" + "\n".join(lines))
-    files = render_pack(capture, repo_root)
+    files = render_pack(capture, repo_root, runtime=runtime)
     pack_id = capture["manifest"]["id"]
-    output = repo_root / OUTPUT_PREFIX / pack_id
-    parent = _parent(repo_root, create=not check)
+    output = repo_root / (RUNTIME_OUTPUT_PREFIX if runtime else OUTPUT_PREFIX) / pack_id
+    parent = _parent(repo_root, create=not check, runtime=runtime)
+    marker_name = RUNTIME_MARKER if runtime else MARKER
     if check:
-        if parent is None or _read_owned(output, pack_id) != files:
+        if parent is None or _read_owned(output, pack_id, marker_name=marker_name) != files:
             raise BuildError("generated build missing or stale; run build.py without --check")
         return output, len(files) - 1, False
-    return output, len(files) - 1, _publish(parent, pack_id, files)
+    return output, len(files) - 1, _publish(parent, pack_id, files, marker_name=marker_name)
 
 
 def main(argv=None) -> int:
@@ -502,9 +526,10 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pack", nargs="?", type=Path, default=repo_root / "examples/content/first_pack")
     parser.add_argument("--check", action="store_true", help="Compare generated bytes against owned output without writing")
+    parser.add_argument("--runtime", action="store_true", help="Build campaign under content_runtime/<pack_id> (requires manifest campaign)")
     args = parser.parse_args(argv)
     try:
-        output, count, changed = compile_pack(args.pack, repo_root, check=args.check)
+        output, count, changed = compile_pack(args.pack, repo_root, check=args.check, runtime=args.runtime)
     except (BuildError, InputError, OSError, UnicodeError) as exc:
         line = str(exc)
         if sys.stderr.encoding:

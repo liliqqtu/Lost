@@ -57,7 +57,7 @@ def _tiles(text: str) -> dict[str, str]:
 
 
 def validate_semantics(registry: dict[str, dict[str, dict]],
-                       resources: dict[str, dict[str, str]], repo_root: Path) -> list[Issue]:
+                       resources: dict[str, dict[str, str]], repo_root: Path, *, manifest: dict | None = None) -> list[Issue]:
     issues: list[Issue] = []
 
     def issue(kind, ident, path, code, message):
@@ -168,7 +168,19 @@ def validate_semantics(registry: dict[str, dict[str, dict]],
                     if tile not in tiles:
                         issue("maps", ident, f"/rows/{y}/{x}", "E_TILE", f"unknown tile ID {tile!r}")
 
+    campaign = (manifest or {}).get("campaign")
     owners = defaultdict(list)
+    referenced_dialogues = set()
+
+    def dialogue_ref(kind, identifier, path, dialogue_id, chapter_id, units):
+        if ref(kind, identifier, path, "dialogues", dialogue_id):
+            referenced_dialogues.add(dialogue_id)
+            if units is not None:
+                for j, line in enumerate(registry["dialogues"][dialogue_id]["lines"]):
+                    if line["speaker"] != "narrator" and line["speaker"] not in units:
+                        issue("dialogues", dialogue_id, f"/lines/{j}/speaker", "E_SPEAKER",
+                              f"unknown speaker in chapter {chapter_id!r}")
+
     for ident, chapter in registry["chapters"].items():
         map_ok = ref("chapters", ident, "/map", "maps", chapter["map"])
         m = registry["maps"].get(chapter["map"], {})
@@ -184,7 +196,11 @@ def validate_semantics(registry: dict[str, dict[str, dict]],
             unit_ids[uid] = unit
             valid_character = ref("chapters", ident, path+"/character", "characters", unit["character"])
             x, y = unit["cell"]
-            if not unit.get("hidden", False):
+            conditional = unit.get("requires_recruited", False)
+            if conditional and (campaign is None or unit["team"] != "player" or unit.get("hidden", False)):
+                issue("chapters", ident, path+"/requires_recruited", "E_RECRUIT_GATE",
+                      "conditional deployment requires a visible player instance in a campaign")
+            if not unit.get("hidden", False) and not conditional:
                 visible_teams.add(unit["team"])
             # v1 rejects even hidden overlaps; later wave policies can relax this.
             if (x, y) in used_cells:
@@ -202,18 +218,52 @@ def validate_semantics(registry: dict[str, dict[str, dict]],
                     if terrain not in allowed:
                         issue("chapters", ident, path+"/cell", "E_TERRAIN", f"spawn terrain {terrain!r} not permitted")
         if not {"player", "enemy"} <= visible_teams:
-            issue("chapters", ident, "/units", "E_TEAMS", "rout chapter needs visible player and enemy units")
+            issue("chapters", ident, "/units", "E_TEAMS", "chapter needs an unconditional visible player and a visible enemy unit")
+        for field in ("opening_dialogue", "ending_dialogue"):
+            if field in chapter:
+                dialogue_ref("chapters", ident, "/"+field, chapter[field], ident, unit_ids)
+        if chapter["objectives"]["victory"] == "seize" and map_ok:
+            x, y = chapter["objectives"]["cell"]
+            rows = m["rows"]
+            if y >= len(rows) or x >= len(rows[y]):
+                issue("chapters", ident, "/objectives/cell", "E_BOUNDS", f"seize cell ({x},{y}) outside map")
+            elif rows[y][x] in tiles and tiles[rows[y][x]] not in GROUND_PASSABLE:
+                issue("chapters", ident, "/objectives/cell", "E_TERRAIN", "seize cell must be ground-passable")
         for i, event in enumerate(chapter["events"]):
             if ref("chapters", ident, f"/events/{i}", "events", event):
                 owners[event].append((ident, unit_ids))
 
-    referenced_dialogues = set()
     for ident, event in registry["events"].items():
         owner = owners[ident]
         if len(owner) != 1:
             issue("events", ident, "/id", "E_OWNER", "event must belong to exactly one chapter")
         # Ref checks independent of owner; chapter-local checks only with a unique owner.
         units = owner[0][1] if len(owner) == 1 else None
+        trigger = event["trigger"]
+        if trigger["type"] == "talk":
+            if units is not None:
+                for key in ("actor", "target"):
+                    uid = trigger[key]
+                    if uid not in units:
+                        issue("events", ident, "/trigger/"+key, "E_UNIT", f"unknown chapter instance {uid!r}")
+                    elif units[uid].get("hidden", False) or ((units[uid]["team"] == "player") != (key == "actor")):
+                        issue("events", ident, "/trigger/"+key, "E_TALK_TEAM",
+                              "talk requires a visible player actor and visible nonplayer target")
+            actions = event["actions"]
+            if actions[0]["type"] != "dialogue":
+                issue("events", ident, "/actions/0", "E_TALK_ORDER", "talk must begin with at least one dialogue action")
+            state_action = False
+            recruited = []
+            for i, action in enumerate(actions):
+                if action["type"] == "dialogue":
+                    if state_action:
+                        issue("events", ident, f"/actions/{i}", "E_TALK_ORDER", "talk dialogue must precede all state actions")
+                else:
+                    state_action = True
+                if action["type"] == "recruit":
+                    recruited.append(action["unit"])
+            if recruited != [trigger["target"]]:
+                issue("events", ident, "/actions", "E_TALK_RECRUIT", "talk must recruit exactly its target once")
         for group in ("conditions", "actions"):
             for i, op in enumerate(event[group]):
                 path = f"/{group}/{i}"
@@ -223,25 +273,93 @@ def validate_semantics(registry: dict[str, dict[str, dict]],
                         issue("events", ident, path+"/unit", "E_UNIT", f"unknown chapter instance {uid!r}")
                     elif op["type"] == "reinforce" and not units[uid].get("hidden", False):
                         issue("events", ident, path+"/unit", "E_REINFORCE", "reinforcement must be hidden")
+                    elif op["type"] == "recruit" and (units[uid]["team"] == "player" or units[uid].get("hidden", False)):
+                        issue("events", ident, path+"/unit", "E_RECRUIT_TARGET", "recruit requires an initially visible nonplayer instance")
                 if op["type"] == "give_item":
                     alias("events", ident, path+"/item", "items", op["item"])
-                if op["type"] == "dialogue" and ref("events", ident, path+"/dialogue", "dialogues", op["dialogue"]):
-                    d = op["dialogue"]
-                    referenced_dialogues.add(d)
-                    if units is not None:
-                        for j, line in enumerate(registry["dialogues"][d]["lines"]):
-                            if line["speaker"] != "narrator" and line["speaker"] not in units:
-                                issue("dialogues", d, f"/lines/{j}/speaker", "E_SPEAKER",
-                                      f"unknown speaker in chapter {owner[0][0]!r}")
+                if op["type"] == "dialogue":
+                    dialogue_ref("events", ident, path+"/dialogue", op["dialogue"],
+                                 owner[0][0] if len(owner) == 1 else "", units)
     for d in sorted(registry["dialogues"].keys() - referenced_dialogues):
-        issue("dialogues", d, "/id", "E_OWNER", "dialogue must be referenced by at least one event")
+        issue("dialogues", d, "/id", "E_OWNER", "dialogue must be referenced by a chapter opening/ending or event")
+    recruit_targets = defaultdict(set)
     for chapter_id, chapter in registry["chapters"].items():
         spawned = set()
+        talked = set()
         for eid in chapter["events"]:
-            for i, op in enumerate(registry["events"].get(eid, {}).get("actions", [])):
+            event = registry["events"].get(eid, {})
+            trigger = event.get("trigger", {})
+            if trigger.get("type") == "talk":
+                pair = (trigger["actor"], trigger["target"])
+                if pair in talked:
+                    issue("events", eid, "/trigger", "E_TALK_DUPLICATE", "only one authored talk event per actor and target")
+                talked.add(pair)
+            for i, op in enumerate(event.get("actions", [])):
                 if op["type"] == "reinforce":
                     if op["unit"] in spawned:
                         issue("events", eid, f"/actions/{i}/unit", "E_REINFORCE",
                               "v1 permits one reinforcement action per hidden instance")
                     spawned.add(op["unit"])
+                if op["type"] == "recruit":
+                    uid = op["unit"]
+                    if uid in recruit_targets[chapter_id]:
+                        issue("events", eid, f"/actions/{i}/unit", "E_RECRUIT_DUPLICATE",
+                              "only one recruitment action per chapter instance")
+                    recruit_targets[chapter_id].add(uid)
+
+    if campaign is not None:
+        ordered = campaign["chapters"]
+        for i, chapter_id in enumerate(ordered):
+            if chapter_id not in registry["chapters"]:
+                issues.append(Issue("manifest.json", f"/campaign/chapters/{i}", "E_CAMPAIGN_REF",
+                                    f"unknown campaign chapter ID {chapter_id!r}"))
+        missing = set(registry["chapters"]) - set(ordered)
+        for chapter_id in sorted(missing):
+            issues.append(Issue("manifest.json", "/campaign/chapters", "E_CAMPAIGN_ORDER",
+                                f"campaign does not include declared chapter {chapter_id!r}"))
+        if not missing and all(cid in registry["chapters"] for cid in ordered):
+            # Persistent identity is the placement ID, NOT the reusable
+            # template ID. Generic enemies may reuse a template; a persistent
+            # party/recruit identity may never change template or turn hostile.
+            party_ids = {unit["id"] for cid in ordered
+                         for unit in registry["chapters"][cid]["units"]
+                         if unit["team"] == "player" or unit["id"] in recruit_targets[cid]}
+            templates = {}
+            prior_nonplayers = set()
+            prior_players = set()
+            prior_recruits = {}
+            for chapter_id in ordered:
+                chapter = registry["chapters"][chapter_id]
+                for i, unit in enumerate(chapter["units"]):
+                    uid = unit["id"]
+                    path = f"/units/{i}"
+                    if uid not in party_ids:
+                        continue
+                    template = unit["character"]
+                    before = templates.setdefault(uid, template)
+                    if before != template:
+                        issue("chapters", chapter_id, path+"/character", "E_PARTY_TEMPLATE",
+                              f"persistent instance {uid!r} changed template from {before!r} to {template!r}")
+                    conditional = unit.get("requires_recruited", False)
+                    if unit["team"] != "player":
+                        if uid in prior_players or uid in prior_recruits:
+                            issue("chapters", chapter_id, path+"/team", "E_PARTY_TEAM",
+                                  "a prior player/recruit instance cannot become nonplayer in a later chapter")
+                    elif conditional:
+                        if prior_recruits.get(uid) != template:
+                            issue("chapters", chapter_id, path+"/requires_recruited", "E_RECRUIT_GATE",
+                                  "conditional deployment needs earlier recruitment of the same stable instance/template")
+                    elif uid in prior_nonplayers or uid in prior_recruits:
+                        issue("chapters", chapter_id, path+"/requires_recruited", "E_RECRUIT_GATE",
+                              "an earlier nonplayer/recruit instance must be conditional on recruitment")
+                for unit in chapter["units"]:
+                    uid = unit["id"]
+                    if uid not in party_ids:
+                        continue
+                    if unit["team"] == "player":
+                        prior_players.add(uid)
+                    else:
+                        prior_nonplayers.add(uid)
+                        if uid in recruit_targets[chapter_id] and not unit.get("hidden", False):
+                            prior_recruits[uid] = unit["character"]
     return sorted(set(issues))

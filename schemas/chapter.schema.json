@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://lost.local/schemas/chapter.schema.json",
   "title": "Lost authoring chapter v1",
-  "description": "Standalone authoring chapter, not an existing story campaign scene definition.",
+  "description": "Standalone authoring chapter; optional campaign lifecycle dialogue and conditional recruited-character placement.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -50,12 +50,76 @@
       ],
       "properties": {
         "victory": {
-          "const": "rout"
+          "enum": [
+            "rout",
+            "survive",
+            "seize"
+          ]
         },
         "defeat": {
           "const": "loss_all_players"
+        },
+        "rounds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 99
+        },
+        "cell": {
+          "$ref": "#/$defs/cell"
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "victory": {
+                "const": "survive"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "rounds"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "rounds"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "victory": {
+                "const": "seize"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "cell"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "cell"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "opening_dialogue": {
+      "$ref": "#/$defs/id",
+      "description": "Optional dialogue ID, interpreted in this chapter context."
+    },
+    "ending_dialogue": {
+      "$ref": "#/$defs/id",
+      "description": "Optional dialogue ID, interpreted in this chapter context."
     }
   },
   "$defs": {
@@ -103,7 +167,12 @@
         "hidden": {
           "type": "boolean",
           "default": false,
-          "description": "Optional initial visibility. P1 does not implement reveal/activation; at least one player and enemy must initially be visible."
+          "description": "Optional initial visibility; hidden instances are reserved for reinforcement actions. A campaign chapter must have an unconditional visible player and a visible enemy."
+        },
+        "requires_recruited": {
+          "type": "boolean",
+          "default": false,
+          "description": "Conditional player deployment: this stable instance ID must have been recruitable as the same nonplayer character template in an earlier campaign chapter."
         }
       }
     }

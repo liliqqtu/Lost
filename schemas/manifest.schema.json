@@ -78,6 +78,25 @@
           "$ref": "#/$defs/resources"
         }
       }
+    },
+    "campaign": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "chapters"
+      ],
+      "properties": {
+        "chapters": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 512,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "description": "Ordered chapter IDs. Must contain every declared chapter exactly once."
+        }
+      }
     }
   },
   "$defs": {

@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://lost.local/schemas/event.schema.json",
-  "title": "Lost content event v1 (validation only)",
-  "description": "An ordered, single-use player-turn event. It describes proposed content, not a currently executable runtime event.",
+  "title": "Lost content event v1",
+  "description": "Ordered, single-use authored event. Player turn start or explicit player-to-nonplayer talk; runtime availability depends on the selected isolated campaign runner.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -20,7 +20,14 @@
       "const": true
     },
     "trigger": {
-      "$ref": "#/$defs/turnStart"
+      "oneOf": [
+        {
+          "$ref": "#/$defs/turnStart"
+        },
+        {
+          "$ref": "#/$defs/talk"
+        }
+      ]
     },
     "conditions": {
       "type": "array",
@@ -53,6 +60,9 @@
           },
           {
             "$ref": "#/$defs/setFlag"
+          },
+          {
+            "$ref": "#/$defs/recruit"
           }
         ]
       }
@@ -200,6 +210,42 @@
         },
         "value": {
           "type": "boolean"
+        }
+      }
+    },
+    "talk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "actor",
+        "target"
+      ],
+      "properties": {
+        "type": {
+          "const": "talk"
+        },
+        "actor": {
+          "$ref": "#/$defs/id"
+        },
+        "target": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "recruit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "unit"
+      ],
+      "properties": {
+        "type": {
+          "const": "recruit"
+        },
+        "unit": {
+          "$ref": "#/$defs/id"
         }
       }
     }

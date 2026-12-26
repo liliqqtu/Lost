@@ -312,7 +312,7 @@ def validate_pack(pack_dir: Path, repo_root: Path, *, capture: dict | None = Non
                 raise
         else:
             try:
-                issues.extend(semantic.validate_semantics(registry, resources, repo_root))
+                issues.extend(semantic.validate_semantics(registry, resources, repo_root, manifest=manifest))
             except (OSError, UnicodeError, ValueError, RecursionError) as exc:
                 issues.append(Issue(manifest_name, "", "E_SEMANTIC_INPUT", _bounded_message(str(exc))))
     if not issues and capture is not None:

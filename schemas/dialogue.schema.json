@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://lost.local/schemas/dialogue.schema.json",
-  "title": "Lost content dialogue v1 (validation only)",
-  "description": "Ordered dialogue text for an authored chapter. The speaker is a chapter unit instance ID or the reserved literal narrator.",
+  "title": "Lost content dialogue v1",
+  "description": "Ordered dialogue text used by an event or chapter opening/ending. The speaker is a chapter unit instance ID or the reserved literal narrator.",
   "type": "object",
   "additionalProperties": false,
   "required": [
