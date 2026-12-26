@@ -23,3 +23,14 @@ LOST_QA_NATURAL=1 godot --headless --path . --fixed-fps 60 --audio-driver Dummy 
 ```
 
 Windows PowerShell 将 `LOST_QA_NATURAL=1` 换成 `$env:LOST_QA_NATURAL = "1"`，`godot` 替换本机控制台 EXE。运行测试最好使用隔离的 OS 用户数据目录；测试存档使用试验路径，不读取或覆盖原 Lost 战役槽位。
+
+## 独立导出的真实验证
+
+官方 Godot 4.8 release export templates 下载并通过 ZIP 完整性检查，取 Linux x86_64 与 Windows x86_64 release 模板。使用 `stage.py` 在原项目外创建本地独立项目，首次资源导入退出码 0；原 project.godot、原导出配置未改。随后同步最终代码、重新导入并：
+
+- Linux：真实 `--export-release "Content Linux"` 退出码 0，产出 ELF 与 PCK。运行导出后的独立 Linux 二进制 `--headless --quit-after 180`，退出码 0、输出 `CONTENT CAMPAIGN TITLE: nameless_banner`；标题加载验证通过，包含全部编译资源的原始哈希检查。
+- Windows：真实 `--export-release "Content Windows"` 退出码 0，生成 PE32+ x86-64 EXE 与 PCK。Linux Godot 4.8 以 `--main-pack <Windows PCK> --headless --quit-after 180` 启动，退出码 0、同样命中标题标记。**Windows EXE 未在真实 Windows 系统执行**；Linux/PCK 测的是导出启动和资源完整性，不是全部三章导出后的实机通关。
+- 新手模板：实际执行 `new.py starter_verification` 创作另一个独立内容包，`campaign.py --smoke-frames 180` 成功生成编译资源并启动名为 `starter_verification` 的独立标题，退出码 0。
+- 图形界面盲玩、Android 实机及发布签名未验证。Linux/Windows 导出产物仅保存在私有测试环境，不随源代码补丁分发；仍需解决原有图像、音乐和社区素材的再分发权限。
+
+编译标记、JSON 文件与原生文本资源均成功打入导出 PCK，验证了可见 marker 和关闭 text-resource binary conversion 的独立 staging 方案，不需要修改原项目。
