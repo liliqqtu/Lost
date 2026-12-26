@@ -1,0 +1,53 @@
+# P2 原型：从创作数据生成 Godot 资源
+
+P1 校验器与 P2 编译器是不同的工具。编译器只负责已验证的数据格式到现有引擎资源的转换，不引入第二套战斗规则。
+
+## 使用
+
+在仓库根目录执行（需 Python 3.11+ 和 P1 依赖）：
+
+```sh
+python -m pip install -r tools/content/requirements.txt
+python tools/content/validate.py examples/content/first_pack
+python tools/content/build.py examples/content/first_pack
+python tools/content/build.py examples/content/first_pack --check
+```
+
+省略内容包目录时使用 `examples/content/first_pack`。校验通过之后，编译器直接使用校验器捕获的已验证数据，不从输入文件重新读取另一套内容。先在内存生成全部字节，再写入输出。失败时打印诊断，退出码非 0；`--check` 仅比较生成结果与磁盘，不创建、不更新任何输出。内容不变时重复构建不重写文件。
+
+固定输出目录：`tests/.runtime_saves/content_build/<pack_id>/`。例如：
+
+```text
+tests/.runtime_saves/content_build/nameless_banner_demo/
+  .lost-content-build.json
+  skills/
+    resolve.tres
+  classes/
+    road_warden.tres
+  characters/
+    guard.tscn
+    lin.tscn
+```
+
+路径也是 Godot 项目内的 `res://tests/.runtime_saves/content_build/...`。所有新资源从同一个包 ID 和内容 ID 计算得到，不依赖时间戳或机器路径。该目录已被 Git 忽略；应提交/保存创作数据与编译器，而不是这些临时产物。没有 `--output` 选项，不会写回现有 `scene/`、`data/` 或玩家存档。
+
+## 映射
+
+- **技能：**生成引用现有 `scripts/skill.gd` 的 `Skill` 资源；使用 `skill_id`、`display_name`、能力修正字典、触发枚举、光环和打击效果等既有字段。图标仅引用已验证的 manifest 别名路径。
+- **职业：**生成引用现有 `scripts/class_data.gd` 的 `ClassData` 资源；能力上限、成长率、职业强度、上位职业、骑乘、地图行为和职业标签按原字段映射。同一技能 ID 只生成一份固定路径的 `.tres`，职业及个人技能的外部引用指向同一路径。注意当前引擎在 `ClassData.has_trait()` 中还会依据职业名、资源路径关键词及骑乘类型判定隐藏兼容特征；编译器保留这个既有行为。如果包或职业 ID 含 `knight`、`general`、`pegasus` 等关键词，应在运行验证中检查实际特征。
+- **角色：**生成继承现有 `scene/character/units/enemy/myrmidon_m.tscn` 的场景，借用现成的地图精灵、战斗帧和血条，**只作为 P2 测试外观**。显式覆盖 ID、名字、简介、职业、基础属性、等级、HP、EXP、个人技能及背包。武器熟练上限转换为 Native `WeaponRank` 枚举；累计熟练经验使用整数武器类型键。可用武器类型未填写 XP 时从 E（1 XP）开始。不可用类型仅标为 `UNUSABLE`，没有 XP；装备引用留空，由既有 `Unit._own_inventory()` 初始化时复制背包中的资源、选取第一件合法武器。重复的物品引用保持输入次序和数量，不把共享模板误当作多个独立运行时物品。所有角色场景初始 HP 满、EXP 为零、阵营为玩家（模板状态）；不会从原敌军外观场景继承敌军阵营。地图上的阵营、坐标、AI、Boss、章内实例身份等由后续关卡构建阶段决定。
+
+资源使用原生 Godot 文本格式，所有来自 JSON 的字符串都作为带引号的 Variant 字符串写入，包含中文、引号、反斜杠或换行的文字不会被当成资源节或字段。编译器不调用 `eval`、不执行 Godot、脚本或外部命令。
+
+## 输出安全
+
+- 输出父目录必须是普通目录，不接受符号链接、Windows 重解析点或其他特殊路径。
+- `.lost-content-build.json` 记录编译器格式、包 ID 与所有生成文件 SHA-256。替换仅在旧目录及全部内容与该标记一致时允许。不覆盖没有标记的目录、手工修改文件或未知子文件，即使目录名相同。
+- 每次构建使用独立暂存目录和包级别目录锁。全部文件写入成功后，旧的已识别产物移至暂存备份，再将新目录整体重命名至最终路径。发布失败时尽量回滚；无法回滚时保留旧备份并报告位置。并发的编译器进程不能同时覆盖同一包；请勿在构建期间手工操作该输出目录。进程强制中断可能留下锁或暂存目录，需先确认没有构建在运行、保全旧备份之后再处理。此标记是误覆盖防护，不是对恶意本机用户的签名认证，也不承诺断电级事务。
+- 使用 `--check` 可以确认输出与当前输入完全一致。检查过期的已识别输出会失败，需重新构建；手工修改或新增不明文件会拒绝构建，避免数据丢失。若需保留修改，先将整个旧输出目录移出编译器的工作空间，再重新构建。
+
+## 验收与边界
+
+本阶段只保证编译器生成原生资源文本，并允许单独加载生成的角色场景测试。验证应继续使用项目真实入口中的 Unit、BattleCalculator、BattleCombat 和 SaveCodec；检查技能 HP 阈值，真实武器耐久以及跨单位模板隔离，验证存读档资源仍指向正确的固定项目路径。只有在 Godot 实际装配、运行并完成相应检查后，才可以声称通过引擎集成验收。
+
+以下未在 P2 编译：地形地图、章节、章内单位放置、事件、对白、剧情分支、人物独立美术、转职树和新的技能规则。本工具不会生成一章完整可玩的游戏，也不会自动改写 Lost 第一章等旧内容。后续逐步完成 P3 地图/章节、P4 事件、P5 创作端到端闭环。
