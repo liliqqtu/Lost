@@ -82,11 +82,16 @@ enum EnemyObjective { NONE, RAID_VILLAGE, LOOT_CHEST }
 @export_group("克制特征标签")
 ## 职业特效标签：armor / cavalry / flier / dragon / monster / swordsman；留空时按职业名与骑乘类型自动兜底。
 @export var class_traits: Array[StringName] = []
+## 新内容编译器使用显式特征，避免包名或职业显示名意外触发旧资源的命名兜底。
+## 默认关闭，旧职业资源与既有存档保持原来的行为。
+@export var explicit_traits_only: bool = false
 
 
 func has_trait(trait_name: StringName) -> bool:
 	if class_traits.has(trait_name):
 		return true
+	if explicit_traits_only:
+		return false
 	var path := resource_path.to_lower()
 	match trait_name:
 		&"armor":

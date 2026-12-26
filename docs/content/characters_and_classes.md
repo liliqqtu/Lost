@@ -80,7 +80,7 @@
 1. 现有 21 个玩家角色场景在 `scene/character/units/player_team/<id>/<id>.tscn`，职业资源在 `data/class_data/`，技能 `data/skills/`，物品 `data/items/`。保留场景、资源路径及稳定 `unit_id`。存档 `scripts/save_codec.gd:93–118` 记录完整单位字段、物品实例属性、装备槽位和动画资源路径，不能把新的定义直接当作存档。
 2. 现有 154 个物品资源中有 5 个重复原生 `item_id`（brave_bow、iron_bow、iron_sword、fire、chest_key）。同 ID 差异包括旧铁弓耐久 40、FE8 铁弓 45；旧火炎威力/命中 7/95、FE8 火炎 5/90；旧宝箱钥匙是 Key、FE8 版本为 Item。P1 manifest 的物品别名显式绑定确切资源路径，不按文件名或原生 ID 猜测。旧关卡 `ChapterRoster._set_inventory()` 的优先顺序是 fe8、普通、weapon_ 前缀，仅保留旧行为，不用它定义新包的资源绑定。
 3. 职业肖像、地图精灵与战斗 SpriteFrames、Affinity 需要独立可验证的资产绑定，P1 角色/职业 Schema 不接收路径或任意脚本。现有 ClassData.class_card 常直接使用角色肖像，因此通用职业视觉层不得无条件覆盖旧资源。
-4. `ClassData.has_trait()` 当前仍根据职业显示名与资源路径兜底（`scripts/class_data.gd:87–111`）；未来转换新职业时须对齐明确标签，不能假设改名等价。`UnitPromotion`（`scripts/unit_promotion.gd:19–92,250–266`）现为忒专属剧情分支及按角色 ID 定义的转职道具表，不支持任意职业树 JSON。
+4. `ClassData.has_trait()` 对旧职业仍按职业显示名与资源路径兜底；P2/P3 生成的新职业显式启用 `explicit_traits_only`，只读取明确标签，避免因命名产生隐藏克制/飞行特征。骑乘类型仍独立影响救援；需要骑兵/飞行标签应明确声明。`UnitPromotion`（`scripts/unit_promotion.gd:19–92,250–266`）现为忒专属剧情分支及按角色 ID 定义的转职道具表，不支持任意职业树 JSON。
 5. `Unit.talk`、支援关系与既有剧情对白仍有按显示名匹配的接口（`unit.gd:91–92`、`scripts/support_pair.gd:10–17`、`scripts/support_store.gd:50–54`）。迁移时不能只保留 ID 而随意改现有中文名。
 6. P1 不迁移成长/数值、战斗规则、职业救援逻辑、剧情或存档，不改变旧章节。
 

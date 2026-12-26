@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Compile validated Lost v1 characters, classes and skills into isolated test resources.
+"""Compile validated Lost v1 data into resources and normalized descriptors.
 
-This prototype emits text only. It never executes Godot or compiles maps,
-chapters, events or dialogues. Existing game resources stay untouched.
+This prototype emits text only. It never executes Godot, events or dialogues.
+Chapter, event and dialogue descriptors are for an isolated runtime runner;
+existing game resources stay untouched.
 """
 from __future__ import annotations
 
@@ -17,9 +18,9 @@ import sys
 import tempfile
 
 if __package__:
-    from .validate import ID_RE, InputError, _path_parts, validate_pack
+    from .validate import ID_RE, InputError, RESOURCE_RULES, _path_parts, _safe_file, validate_pack
 else:
-    from validate import ID_RE, InputError, _path_parts, validate_pack
+    from validate import ID_RE, InputError, RESOURCE_RULES, _path_parts, _safe_file, validate_pack
 
 OUTPUT_PREFIX = Path("tests/.runtime_saves/content_build")
 MARKER = ".lost-content-build.json"
@@ -33,6 +34,8 @@ TRIGGERS = {trigger: index for index, trigger in enumerate(("passive", "post_act
 STRIKE_EFFECTS = {effect: index for index, effect in enumerate(("none", "sol", "lethality", "astra"))}
 MOUNT_TYPES = {"foot": 0, "mounted_male": 1, "mounted_female": 2}
 ENEMY_OBJECTIVES = {"none": 0, "raid_village": 1, "loot_chest": 2}
+TEAM_IDS = {"player": 0, "enemy": 1, "ally": 2}
+MAX_TILESET_BYTES = 4 * 1024 * 1024
 SHELL = "scene/character/units/enemy/myrmidon_m.tscn"
 SKILL_SCRIPT = "scripts/skill.gd"
 CLASS_SCRIPT = "scripts/class_data.gd"
@@ -140,6 +143,9 @@ def _class(record, output: Path) -> bytes:
     out.field("mount_type", str(MOUNT_TYPES[record.get("mount_type", "foot")]))
     out.field("enemy_objective", str(ENEMY_OBJECTIVES[record.get("enemy_objective", "none")]))
     out.field("class_traits", _typed_array("StringName", (_string_name(t) for t in record.get("class_traits", []))))
+    # Authored classes must not infer combat traits from the package path or
+    # display name. Existing native classes retain compatibility behavior.
+    out.field("explicit_traits_only", "true")
     return out.render("[resource]")
 
 
@@ -186,6 +192,120 @@ def _character(record, resources, output: Path) -> bytes:
     return out.render(f"[node name={_quoted(record['id'])} instance={shell}]")
 
 
+
+def _atlas_catalog(repo_root: Path, relative: str) -> dict[str, list[int]]:
+    """Resolve stable 图块ID metadata from one real atlas/source binding.
+
+    This is a deliberately narrow reader of repository-owned literal native
+    TileSet text, not a general .tres parser. No resource or script loads.
+    """
+    prefixes, suffix = RESOURCE_RULES["tilesets"]
+    parts = _path_parts(relative)
+    prefix = next((p for p in prefixes if parts[:len(p)] == p), None)
+    if prefix is None:
+        raise BuildError("chapter TileSet outside the permitted resource directories")
+    path = _safe_file(repo_root, relative, suffix=suffix, prefix=prefix)
+    with path.open("rb") as handle:
+        raw = handle.read(MAX_TILESET_BYTES + 1)
+    if len(raw) > MAX_TILESET_BYTES:
+        raise BuildError(f"chapter TileSet too large: {relative}")
+    text = raw.decode("utf-8").replace("\r\n", "\n")
+    if not text.startswith('[gd_resource type="TileSet"') or text.count("\n[resource]\n") != 1:
+        raise BuildError(f"unsupported TileSet text: {relative}")
+    before, top = text.split("\n[resource]\n")
+    atlas_heads = list(re.finditer(r'^\[sub_resource type="TileSetAtlasSource" id="([^"\n]+)"\]$', before, re.M))
+    sources = list(re.finditer(r'^sources/.*$', top, re.M))
+    source = re.fullmatch(r'sources/(\d+) = SubResource\("([^"\n]+)"\)', sources[0].group()) if len(sources) == 1 else None
+    if len(atlas_heads) != 1 or source is None or atlas_heads[0].group(1) != source.group(2):
+        raise BuildError(f"chapter TileSet must bind exactly one literal atlas source: {relative}")
+    source_id = int(source.group(1))
+    stable_layers = re.findall(r'^custom_data_layer_(\d+)/name = "图块ID"$', top, re.M)
+    if len(stable_layers) != 1:
+        raise BuildError(f"chapter TileSet needs one 图块ID layer: {relative}")
+    layer = int(stable_layers[0])
+    # Only read atlas-local properties, not arbitrary other subresources.
+    atlas = before[atlas_heads[0].end():].split("\n[", 1)[0]
+    slots = set(re.findall(r'^(\d+:\d+/\d+) = \d+$', atlas, re.M))
+    catalog = {}
+    for slot, x, y, alternative, literal in re.findall(
+        rf'^((\d+):(\d+)/(\d+))/custom_data_{layer} = ("(?:[^"\\]|\\.)*")$', atlas, re.M
+    ):
+        try:
+            tile_id = json.loads(literal)
+        except ValueError as exc:
+            raise BuildError(f"invalid tile ID literal in {relative}") from exc
+        if not tile_id:
+            continue
+        if slot not in slots or tile_id in catalog:
+            raise BuildError(f"unbound or ambiguous tile ID {tile_id!r} in {relative}")
+        tile = [source_id, int(x), int(y), int(alternative)]
+        if any(value > 2147483647 for value in tile):
+            raise BuildError(f"tile coordinate or source exceeds native integer range: {tile_id!r}")
+        catalog[tile_id] = tile
+    if not catalog:
+        raise BuildError(f"chapter TileSet contains no resolved stable tile IDs: {relative}")
+    return catalog
+
+
+def _chapter(record, registry, resources, output: Path, repo_root: Path, atlases: dict) -> bytes:
+    map_record = registry["maps"][record["map"]]
+    tileset = resources["tilesets"][map_record["tileset"]]
+    if tileset not in atlases:
+        atlases[tileset] = _atlas_catalog(repo_root, tileset)
+    catalog = atlases[tileset]
+    try:
+        cells = [[catalog[tile_id] for tile_id in row] for row in map_record["rows"]]
+    except KeyError as exc:
+        raise BuildError(f"validated tile ID no longer resolves in {tileset}: {exc}") from exc
+    units = [
+        {
+            "id": unit["id"],
+            "scene_path": "res://" + (output / "characters" / f"{unit['character']}.tscn").as_posix(),
+            "team": TEAM_IDS[unit["team"]],
+            "cell": [int(x) for x in unit["cell"]],
+            "hidden": unit.get("hidden", False),
+        }
+        for unit in record["units"]
+    ]
+    descriptor = {
+        "id": record["id"],
+        "name": record["name"],
+        "tileset": "res://" + tileset,
+        "cells": cells,
+        "units": units,
+        "events": list(record["events"]),
+        "objectives": dict(record["objectives"]),
+    }
+    return (json.dumps(descriptor, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
+
+
+
+def _event(record, resources) -> bytes:
+    # New dictionaries keep the validated snapshot immutable. The runtime
+    # receives no author-provided paths; only a manifest item alias becomes
+    # the validated project-local template path.
+    actions = []
+    for original in record["actions"]:
+        action = dict(original)
+        if action["type"] == "give_item":
+            alias = action.pop("item")
+            action["item_path"] = "res://" + resources["items"][alias]
+        actions.append(action)
+    descriptor = {
+        "id": record["id"],
+        "once": record["once"],
+        "trigger": {"type": record["trigger"]["type"], "turn": int(record["trigger"]["turn"])},
+        "conditions": list(record["conditions"]),
+        "actions": actions,
+    }
+    return (json.dumps(descriptor, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
+
+
+def _dialogue(record) -> bytes:
+    # Preserve line order, speakers, and exact Unicode text, including escapes.
+    return (json.dumps(record, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
+
+
 def _hash(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -199,7 +319,7 @@ def _marker(pack_id: str, files: dict[str, bytes]) -> bytes:
     return (json.dumps(payload, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
 
 
-def render_pack(capture: dict) -> dict[str, bytes]:
+def render_pack(capture: dict, repo_root: Path | None = None) -> dict[str, bytes]:
     """Return exact bytes from the validated snapshot, before touching outputs."""
     pack_id = capture["manifest"]["id"]
     if not ID_RE.fullmatch(pack_id):
@@ -214,6 +334,14 @@ def render_pack(capture: dict) -> dict[str, bytes]:
         files[f"classes/{ident}.tres"] = _class(rec, output)
     for ident, rec in sorted(registry["characters"].items()):
         files[f"characters/{ident}.tscn"] = _character(rec, resources, output)
+    atlases = {}
+    root = repo_root if repo_root is not None else Path(__file__).resolve().parents[2]
+    for ident, rec in sorted(registry["chapters"].items()):
+        files[f"chapters/{ident}.json"] = _chapter(rec, registry, resources, output, root, atlases)
+    for ident, rec in sorted(registry["events"].items()):
+        files[f"events/{ident}.json"] = _event(rec, resources)
+    for ident, rec in sorted(registry["dialogues"].items()):
+        files[f"dialogues/{ident}.json"] = _dialogue(rec)
     files[MARKER] = _marker(pack_id, files)
     return files
 
@@ -277,7 +405,7 @@ def _read_owned(directory: Path, pack_id: str) -> dict[str, bytes] | None:
     expected = {MARKER}
     expected_dirs = set()
     for relative, digest in hashes.items():
-        if not re.fullmatch(r"(?:skills|classes)/[a-z][a-z0-9_]{0,63}\.tres|characters/[a-z][a-z0-9_]{0,63}\.tscn", relative) or not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
+        if not re.fullmatch(r"(?:skills|classes)/[a-z][a-z0-9_]{0,63}\.tres|characters/[a-z][a-z0-9_]{0,63}\.tscn|(?:chapters|events|dialogues)/[a-z][a-z0-9_]{0,63}\.json", relative) or not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
             raise BuildError("unexpected output ownership file entry")
         expected.add(relative)
         expected_dirs.add(relative.split("/")[0])
@@ -358,7 +486,7 @@ def compile_pack(pack_dir: Path, repo_root: Path, *, check: bool = False) -> tup
     if issues:
         lines = [f"{issue.code} {issue.file}#{issue.path or '/'}: {issue.message}" for issue in issues]
         raise BuildError("CONTENT VALIDATION FAILED\n" + "\n".join(lines))
-    files = render_pack(capture)
+    files = render_pack(capture, repo_root)
     pack_id = capture["manifest"]["id"]
     output = repo_root / OUTPUT_PREFIX / pack_id
     parent = _parent(repo_root, create=not check)
