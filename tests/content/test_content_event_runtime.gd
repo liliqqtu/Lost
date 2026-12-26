@@ -5,6 +5,7 @@ extends "res://tests/test_case.gd"
 ## exercise the new native runtime boundary before full campaign integration.
 const SCENE := preload("res://tests/content/content_event_experiment_level.tscn")
 const SNAPSHOT := preload("res://scripts/campaign_snapshot.gd")
+const CONTENT_RULES := preload("res://scripts/content/content_chapter_rules.gd")
 const EVENT := "watch_reinforcement"
 const GIFT := "res://data/items/fe8/vulnerary.tres"
 var checks := 0
@@ -177,10 +178,67 @@ func _stable_turn_restore() -> void:
 	await _dispose(level)
 
 
+# P6.1 regression: use the existing compiled preview fixture, attach the real
+# authored chapter objective adapter and replace only its in-memory events
+# during the opening phase banner. The native begin_battle and later
+# start_player_phase entry points dispatch the events without manual calls.
+func _turn_start_rout(with_reinforcement: bool, event_turn := 1) -> void:
+	var level = SCENE.instantiate()
+	level.automated_test = true
+	add_child(level)
+	var bm: BattleManager = level.battle_manager
+	var suffix := "T%d %s" % [event_turn, "later reinforcement" if with_reinforcement else "last enemy recruit"]
+	check(bm != null and bm.state == BattleManager.State.EVENT and bm.turn == 1, suffix + ": native opening phase awaits event batch")
+	if bm == null:
+		await _dispose(level)
+		return
+	bm.chapter_rules = CONTENT_RULES.new(level, level.chapter_data.objectives)
+	var guard: Unit = level.actors.guard_1
+	var hidden: Unit = level.actors.guard_2
+	check(bm.chapter_rules.outcome() == 0 and bm.units.has(guard) and not bm.units.has(hidden), suffix + ": exactly one active red unit before event")
+	var recruit := {"id": "first_recruit", "once": true,
+		"trigger": {"type": "turn_start", "turn": event_turn}, "conditions": [],
+		"actions": [{"type": "recruit", "unit": "guard_1"}, {"type": "dialogue", "dialogue": "watch_warning"}]}
+	var followup := {"id": "later_event", "once": true,
+		"trigger": {"type": "turn_start", "turn": event_turn}, "conditions": [],
+		"actions": [{"type": "set_flag", "scope": "chapter", "flag": "batch_finished", "value": true}]}
+	if with_reinforcement:
+		followup.actions.append({"type": "reinforce", "unit": "guard_2"})
+	level.event_records = {"first_recruit": recruit, "later_event": followup}
+	level.event_status = {"first_recruit": "unattempted", "later_event": "unattempted"}
+	level.chapter_data.events = ["first_recruit", "later_event"]
+	level._setup_map_events()
+	var published: Array[int] = []
+	bm.victory_achieved.connect(func(): published.append(bm.turn))
+	if event_turn > 1:
+		check(await _until(func(): return bm.state == BattleManager.State.CURSOR), suffix + ": first turn hands control to player")
+		bm.phases.start_player_phase()
+	check(await _until(func(): return bm.state == BattleManager.State.DIALOGUE), suffix + ": awaited dialogue after recruiting last red")
+	check(bm.chapter_rules.outcome() == 1 and not bm.battle_over and not bm.cursor.is_processing() and published.is_empty(), suffix + ": no settlement or control handover during event dialogue")
+	check(level.event_status.first_recruit == "executing" and level.event_status.later_event == "unattempted" and not level.chapter_event_flags.has("batch_finished"), suffix + ": subsequent event not executed before dialogue finishes")
+	if bm.state == BattleManager.State.DIALOGUE:
+		_press(bm, &"start")
+	check(await _until(func(): return level.event_status.later_event == "completed" and (bm.battle_over or bm.state == BattleManager.State.CURSOR)), suffix + ": native batch completes in order")
+	check(guard.team == 0 and level.recruited_ids == ["guard_1"] and level.event_status.first_recruit == "completed" and level.chapter_event_flags.get("batch_finished", false), suffix + ": recruitment and later flag committed")
+	if with_reinforcement:
+		check(bm.units.has(hidden) and hidden.visible and bm.chapter_rules.outcome() == 0, suffix + ": reinforcement restored a red unit before objective settlement")
+		check(not bm.battle_over and published.is_empty() and bm.state == BattleManager.State.CURSOR and bm.cursor.is_processing(), suffix + ": reinforcement prevents premature victory and returns player control")
+	else:
+		check(bm.chapter_rules.outcome() == 1 and bm.battle_over and level.result == 1 and published == [event_turn], suffix + ": native victory emitted once immediately after batch")
+		check(bm.state != BattleManager.State.CURSOR and not bm.cursor.is_processing(), suffix + ": no player control after event-batch victory")
+		check(not level.capture_event_state().is_empty(), suffix + ": terminal event state can be captured for chapter progression")
+		bm.check_battle_end()
+		check(published == [event_turn], suffix + ": repeated objective check does not publish victory again")
+	await _dispose(level)
+
+
 func _run() -> void:
 	Engine.time_scale = 6.0
 	await _talk()
 	await _stable_turn_restore()
+	await _turn_start_rout(false)
+	await _turn_start_rout(true)
+	await _turn_start_rout(false, 2)
 	print("CONTENT EVENT RUNTIME CHECKS: ", checks)
 	print("CONTENT EVENT RUNTIME ALL PASSED" if failures == 0 else "CONTENT EVENT RUNTIME FAILED: %d" % failures)
 	quit(0 if failures == 0 else 1)

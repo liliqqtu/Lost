@@ -221,8 +221,8 @@ func get_boss_defeat_dialogue(boss: Unit, killer: Unit) -> Dictionary:
 	return boss_defeat_dialogue_provider.call(boss, killer)
 
 ##设置地图事件与执行器（阶段五 5E）：runner 签名 func(event: MapEvent) -> void（可 async）
-func set_map_events(events: Array[MapEvent], runner: Callable) -> void:
-	phases.set_map_events(events, runner)
+func set_map_events(events: Array[MapEvent], runner: Callable, settle_after_batch := false) -> void:
+	phases.set_map_events(events, runner, settle_after_batch)
 
 ##战斗开始：广播玩家回合（播放开局横幅），横幅后检查回合事件（阶段五 5E）
 func begin_battle() -> void:

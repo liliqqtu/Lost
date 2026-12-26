@@ -12,12 +12,14 @@ var bm: BattleManager
 ##地图事件列表与关卡侧执行器（阶段五 5E；runner 为关卡脚本的 async 回调）
 var map_events: Array[MapEvent] = []
 var _event_runner: Callable
+var _settle_after_event_batch := false
 
 
 ##设置地图事件与执行器（阶段五 5E）：runner 签名 func(event: MapEvent) -> void（可 async）
-func set_map_events(events: Array[MapEvent], runner: Callable) -> void:
+func set_map_events(events: Array[MapEvent], runner: Callable, settle_after_batch := false) -> void:
 	map_events = events
 	_event_runner = runner
+	_settle_after_event_batch = settle_after_batch
 
 
 ##战斗开始：广播玩家回合（播放开局横幅），横幅后检查回合事件（阶段五 5E）
@@ -181,6 +183,7 @@ func _is_fort(cell: Vector2i) -> bool:
 
 ##检查并依次执行本回合触发的地图事件（5E）：EVENT 状态阻塞输入，执行器为关卡侧回调
 func _run_map_events() -> void:
+	var dispatched := false
 	for e in map_events:
 		if e.done:
 			continue
@@ -190,8 +193,15 @@ func _run_map_events() -> void:
 			e.done = true
 		bm.state = BattleManager.State.EVENT
 		bm.cursor.set_process(false)
+		dispatched = true
 		await _event_runner.call(e)
-	if bm.phase == 0 and bm.state == BattleManager.State.EVENT:
+	# Authored state-only events can change the last enemy's team without
+	# passing through native combat/action settlement. Check once after all
+	# awaited events, since a later same-turn event can add enemy units.
+	# Legacy scripted map-event timing remains unchanged unless opted in.
+	if _settle_after_event_batch and dispatched and bm.phase == 0 and bm.state == BattleManager.State.EVENT:
+		bm.check_battle_end()
+	if not bm.battle_over and bm.phase == 0 and bm.state == BattleManager.State.EVENT:
 		bm.state = BattleManager.State.CURSOR
 		bm.cursor.set_process(true)
 

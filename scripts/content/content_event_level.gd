@@ -254,7 +254,7 @@ func _setup_map_events() -> void:
 		evt.once = true
 		events.append(evt)
 		_event_ids_by_instance[evt.get_instance_id()] = ident
-	battle_manager.set_map_events(events, _dispatch_event)
+	battle_manager.set_map_events(events, _dispatch_event, true)
 
 
 func _start_level_flow() -> void:
