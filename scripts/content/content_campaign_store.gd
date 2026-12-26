@@ -698,7 +698,57 @@ func _copy_safe(source: String, destination: String) -> bool:
 		return false
 	return true
 
-func _save_locked(path: String, slot: int, text: String) -> bool:
+## A verified transaction can leave its own residue even when it did not
+## commit the primary. Track only the active-name changes made by its IO
+## operations. Never use an arbitrary post-failure observation as authority.
+func _track_created_file(path: String, suffix: String, expected: Dictionary, intended: PackedByteArray) -> void:
+	var candidate := path + suffix
+	if expected.get(suffix) != "" or not _file_safe(candidate):
+		expected.clear()
+		return
+	if not _exists(candidate):
+		return
+	var file := FileAccess.open(candidate, FileAccess.READ)
+	if file == null or file.get_length() > intended.size():
+		expected.clear()
+		return
+	var bytes := file.get_buffer(file.get_length())
+	var complete := bytes.size() == file.get_length()
+	file.close()
+	# A failed write/copy may have left a prefix (including zero bytes).
+	# Unrelated or unreadable bytes are not a proven self-mutation.
+	if not complete or bytes != intended.slice(0, bytes.size()):
+		expected.clear()
+		return
+	var hasher := HashingContext.new()
+	if hasher.start(HashingContext.HASH_SHA256) != OK or (not bytes.is_empty() and hasher.update(bytes) != OK):
+		expected.clear()
+		return
+	expected[suffix] = hasher.finish().hex_encode()
+
+func _tracked_write(path: String, suffix: String, text: String, expected: Dictionary) -> bool:
+	var candidate := path + suffix
+	var digest := text.sha256_text()
+	if _write_temp(candidate, text):
+		if FileAccess.get_sha256(candidate) == digest:
+			expected[suffix] = digest
+			return true
+		last_error = "temporary checkpoint verification failed"
+	_track_created_file(path, suffix, expected, text.to_utf8_buffer())
+	return false
+
+func _tracked_preserve(path: String, suffix: String, kind: String, expected: Dictionary) -> bool:
+	if not _preserve(path + suffix, kind):
+		return false
+	expected[suffix] = ""
+	return true
+
+## Separated so fault-injection regressions can exercise the same commit
+## failure on Linux where an ordinary read handle does not block rename.
+func _replace_file(source: String, destination: String) -> bool:
+	return _file_safe(source) and _file_safe(destination) and DirAccess.rename_absolute(source, destination) == OK
+
+func _save_locked(path: String, slot: int, text: String, expected: Dictionary) -> bool:
 	if not _safe_candidates(path):
 		return false
 	var previous := ""
@@ -736,33 +786,44 @@ func _save_locked(path: String, slot: int, text: String) -> bool:
 			if source.is_empty():
 				last_error = "interrupted checkpoint no longer readable"
 				return false
-			if backup_exists and not _preserve(path + ".bak", "damaged"):
+			if backup_exists and not _tracked_preserve(path, ".bak", "damaged", expected):
 				return false
-			if not _copy_safe(source, path + ".bak") or _read(path + ".bak", slot).is_empty():
+			# Read the already validated source bytes before attempting copy.
+			# A partial copy must not authorize arbitrary backup bytes.
+			var source_bytes := FileAccess.get_file_as_bytes(source)
+			if not _copy_safe(source, path + ".bak"):
+				_track_created_file(path, ".bak", expected, source_bytes)
+				return false
+			expected[".bak"] = expected[source.trim_prefix(path)]
+			if _read(path + ".bak", slot).is_empty():
 				return false
 	last_error = ""
 	for suffix in [".tmp", ".bak.tmp"]:
-		if not _preserve(path + suffix, "interrupted"):
+		if not _tracked_preserve(path, suffix, "interrupted", expected):
 			return false
-	if not _write_temp(path + ".tmp", text):
+	if not _tracked_write(path, ".tmp", text, expected):
 		return false
 	if not previous.is_empty():
 		# Healthy main: rotate to backup; preserve any malformed or
 		# incompatible prior backup rather than replacing unknown bytes.
 		if backup_exists and _read(path + ".bak", slot).is_empty():
-			if not _preserve(path + ".bak", "damaged"):
+			if not _tracked_preserve(path, ".bak", "damaged", expected):
 				return false
 		last_error = ""
-		if not _write_temp(path + ".bak.tmp", previous):
+		if not _tracked_write(path, ".bak.tmp", previous, expected):
 			return false
-		if not _file_safe(path + ".bak") or DirAccess.rename_absolute(path + ".bak.tmp", path + ".bak") != OK:
+		if not _replace_file(path + ".bak.tmp", path + ".bak"):
 			last_error = "backup rotation failed"
 			return false
-	elif primary_exists and not _preserve(path, "damaged"):
+		expected[".bak"] = expected[".bak.tmp"]
+		expected[".bak.tmp"] = ""
+	elif primary_exists and not _tracked_preserve(path, "", "damaged", expected):
 		return false
-	if not _file_safe(path) or DirAccess.rename_absolute(path + ".tmp", path) != OK:
+	if not _replace_file(path + ".tmp", path):
 		last_error = "checkpoint replacement failed"
 		return false
+	expected[""] = expected[".tmp"]
+	expected[".tmp"] = ""
 	last_error = ""
 	return true
 
@@ -808,9 +869,25 @@ func save_slot(slot: int, envelope: Dictionary) -> bool:
 	if claim.is_empty():
 		return false
 	var revision := _slot_revision(path)
-	var saved := _verify_save_revision(path, slot, revision) and _save_locked(path, slot, text)
-	if saved:
-		_remember_write(slot, path)
+	var saved := false
+	if _verify_save_revision(path, slot, revision):
+		var expected := revision.duplicate()
+		saved = _save_locked(path, slot, text, expected)
+		if saved:
+			_remember_write(slot, path)
+		else:
+			# Still under the same claim, compare all four names against
+			# the predicted self-mutations. Preserve the original IO error
+			# and pin the full resulting revision for a later retry.
+			var io_error := last_error
+			if _matches(expected, _slot_revision(path), true):
+				_remember_loaded(slot, expected, true)
+				last_error = io_error
+			else:
+				# Unknown changes/failed inspection must never rebase this
+				# stale in-memory battle onto unverified on-disk progress.
+				_remember_loaded(slot, {}, true)
+				_conflict()
 	_release(claim)
 	return saved
 
@@ -841,11 +918,30 @@ func replace_slot(slot: int, envelope: Dictionary) -> bool:
 	if not revision.is_empty():
 		if not _matches(_archive_revisions[slot], revision, true):
 			_conflict()
-		elif _archive_locked(path):
-			_archive_revisions.erase(slot)
-			saved = _save_locked(path, slot, text)
-			if saved:
-				_remember_write(slot, path)
+		else:
+			# Do not move the existing active files before the new bytes
+			# have been fully written to a unique staging name. The staging
+			# file is not an active recovery candidate.
+			var staged := path + ".new-" + _token()
+			if _write_temp(staged, text):
+				if FileAccess.get_sha256(staged) != text.sha256_text():
+					last_error = "new checkpoint staging verification failed"
+				else:
+					var moved := []
+					if _archive_locked(path, moved):
+						if _replace_file(staged, path):
+							saved = true
+							_remember_write(slot, path)
+						else:
+							_restore_archive(moved)
+							last_error = "checkpoint replacement failed"
+			if not saved:
+				var io_error := last_error
+				if _matches(revision, _slot_revision(path), true):
+					last_error = io_error
+				else:
+					_archive_revisions.erase(slot)
+					_conflict()
 	_release(claim)
 	return saved
 
@@ -862,26 +958,29 @@ func has_slot(slot: int) -> bool:
 			return true
 	return false
 
-func _archive_locked(path: String) -> bool:
+## Restore only the exact original archived bytes, without replacing an
+## unexpectedly reappearing active file. The caller verifies the result.
+func _restore_archive(moved: Array) -> void:
+	for i in range(moved.size() - 1, -1, -1):
+		var row: Array = moved[i]
+		if _file_safe(row[0]) and not _exists(row[0]) and _file_safe(row[1]) and FileAccess.get_sha256(row[1]) == row[2]:
+			DirAccess.rename_absolute(row[1], row[0])
+
+func _archive_locked(path: String, moved: Array) -> bool:
 	if not _safe_candidates(path):
 		return false
 	var archive := path + ".retired-" + _token()
-	var moved := []
 	for suffix in ["", ".bak", ".tmp", ".bak.tmp"]:
 		var src := path + String(suffix)
 		var dst := archive + String(suffix)
 		if not _exists(src):
 			continue
-		if not _file_safe(src) or not _file_safe(dst) or _exists(dst) or DirAccess.rename_absolute(src, dst) != OK:
-			# Roll back only exact files moved by this operation, without
-			# overwriting any unexpectedly reappearing source.
-			moved.reverse()
-			for row in moved:
-				if _file_safe(row[0]) and not _exists(row[0]) and _file_safe(row[1]):
-					DirAccess.rename_absolute(row[1], row[0])
+		var digest := FileAccess.get_sha256(src) if _file_safe(src) else ""
+		if digest.is_empty() or not _file_safe(dst) or _exists(dst) or DirAccess.rename_absolute(src, dst) != OK:
+			_restore_archive(moved)
 			last_error = "unable to archive old checkpoint"
 			return false
-		moved.append([src, dst])
+		moved.append([src, dst, digest])
 	return true
 
 ## Only call after explicit user confirmation of New Game over an occupied slot.
@@ -905,7 +1004,7 @@ func archive_slot(slot: int) -> bool:
 		if not _matches(observed, revision, true):
 			_conflict()
 		else:
-			archived = _archive_locked(path)
+			archived = _archive_locked(path, [])
 			if archived:
 				_remember_write(slot, path)
 	_release(claim)
