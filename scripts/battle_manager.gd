@@ -46,6 +46,8 @@ var phase := 0
 var turn := 1
 ##战斗是否结束（一方全灭）
 var battle_over := false
+## 独立内容关卡的共用运输队：任意蓝军可访问；旧战役默认仍按单位标记。
+var shared_convoy_access := false
 ##敌方回合当前行动单位（相机跟随用）
 var current_ai_unit: Unit = null
 

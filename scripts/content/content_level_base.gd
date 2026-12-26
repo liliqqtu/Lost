@@ -239,6 +239,9 @@ func _include_placement(placement: Dictionary) -> bool:
 
 
 func _setup_units() -> void:
+	# Generated content skips preparations; keep overflow rewards reachable even
+	# if every character resource has has_convoy=false or a new ally joins.
+	battle_manager.shared_convoy_access = true
 	var first_player: Unit
 	for placement in chapter_data["units"]:
 		# P3 is a rout-only experiment. Hidden/wave units are not spawned.
