@@ -6,18 +6,26 @@ const SNAPSHOT := preload("res://scripts/content/content_campaign_snapshot.gd")
 const RULES := preload("res://scripts/content/content_chapter_rules.gd")
 
 var controller: Node
+var campaign_identity := ""
 var pending_envelope: Dictionary
 var restore_failed := false
 
 
 func configure(owner: Node, selected_pack: String, selected_chapter: String, envelope: Dictionary, for_test := false) -> void:
 	controller = owner
+	campaign_identity = str(owner.campaign_identity)
 	campaign_mode = true
 	pack_id = selected_pack
 	chapter_id = selected_chapter
 	pending_envelope = envelope.duplicate(true)
 	campaign_recruited_ids = pending_envelope.get("recruited", []).duplicate()
 	automated_test = for_test
+
+
+func _load_build_marker() -> bool:
+	# Reject recompilation while a campaign is active; a save/next chapter
+	# must never silently mix a new build with an old-version session.
+	return super._load_build_marker() and FileAccess.get_sha256(build_marker_path()) == campaign_identity
 
 
 func _setup_units() -> void:
@@ -105,6 +113,10 @@ func _campaign_save() -> void:
 	var saved: bool = controller.save_level(self)
 	var notice := "战役进度已保存。" if saved else "保存失败或当前不是可保存的状态。"
 	await battle_manager.open_dialogue("", [notice] as Array[String])
+
+
+func _weather_not_supported() -> void:
+	await battle_manager.open_dialogue("", ["独立战役不会修改全局天气偏好。"] as Array[String])
 
 
 func _campaign_return() -> void:
