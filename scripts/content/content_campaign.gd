@@ -96,6 +96,9 @@ func _build_is_current() -> bool:
 	if _pinned_marker_path.is_empty() or not FileAccess.file_exists(_pinned_marker_path) or FileAccess.get_sha256(_pinned_marker_path) != campaign_identity:
 		last_error = "战役构建已变化或缺失；请退出并重新启动。旧存档保留。"
 		return false
+	if not BASE.native_dependencies_current(_pinned_marker_path):
+		last_error = "原生玩法依赖已变化；请退出重新编译并启动。旧存档保留。"
+		return false
 	return true
 
 
