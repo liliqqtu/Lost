@@ -66,6 +66,8 @@ Lost/
 
 ## 四、文档导航
 
+[AI 内容创作工具（实验 v1）](docs/content/README.md) · 以 JSON、Schema 和离线校验描述自定义战棋内容；当前不是完整可玩关卡编辑器。
+
 [制作自己的界面主题](docs/ui_themes.md) · 复制 `themes/ember/`，修改配置和图片即可预览。
 
 - [项目总览与改动定位](docs/project_overview.md) · [协作约定](AGENTS.md) · [工作看板](docs/issue.md)

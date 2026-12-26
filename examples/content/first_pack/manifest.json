@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "nameless_banner_demo",
+  "name": "无名之旗 · 格式样例",
+  "content": {
+    "characters": [
+      "characters/lin.json",
+      "characters/guard.json"
+    ],
+    "classes": [
+      "classes/road_warden.json"
+    ],
+    "skills": [
+      "skills/resolve.json"
+    ],
+    "maps": [
+      "maps/roadside.json"
+    ],
+    "chapters": [
+      "chapters/first_watch.json"
+    ],
+    "events": [
+      "events/watch_reinforcement.json"
+    ],
+    "dialogues": [
+      "dialogues/watch_warning.json"
+    ]
+  },
+  "resources": {
+    "items": {
+      "legacy_iron_sword": "data/items/weapon_iron_sword.tres",
+      "vulnerary": "data/items/fe8/vulnerary.tres"
+    },
+    "tilesets": {
+      "fort": "data/terrain/chapter_2_tileset.tres"
+    }
+  }
+}

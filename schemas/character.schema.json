@@ -1,0 +1,275 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lost.local/schemas/character.schema.json",
+  "title": "Lost character definition",
+  "description": "Version 1 static initial character definition; encounter placement and saved state are not character definitions.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$(?![\\s\\S])"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "class": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$(?![\\s\\S])"
+    },
+    "level": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20
+    },
+    "stats": {
+      "type": "object",
+      "properties": {
+        "max_hp": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 999
+        },
+        "str": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999
+        },
+        "mag": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999
+        },
+        "skl": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999
+        },
+        "spd": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999
+        },
+        "def_h": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999
+        },
+        "res": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999
+        },
+        "luk": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999
+        },
+        "con": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 99
+        },
+        "move": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 99
+        }
+      },
+      "required": [
+        "max_hp",
+        "str",
+        "mag",
+        "skl",
+        "spd",
+        "def_h",
+        "res",
+        "luk",
+        "con",
+        "move"
+      ],
+      "additionalProperties": false
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,63}$(?![\\s\\S])"
+      },
+      "uniqueItems": true
+    },
+    "inventory": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,63}$(?![\\s\\S])"
+      },
+      "maxItems": 5
+    },
+    "weapon_ranks": {
+      "type": "object",
+      "properties": {
+        "sword": {
+          "type": "string",
+          "enum": [
+            "unusable",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A",
+            "S"
+          ]
+        },
+        "lance": {
+          "type": "string",
+          "enum": [
+            "unusable",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A",
+            "S"
+          ]
+        },
+        "axe": {
+          "type": "string",
+          "enum": [
+            "unusable",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A",
+            "S"
+          ]
+        },
+        "bow": {
+          "type": "string",
+          "enum": [
+            "unusable",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A",
+            "S"
+          ]
+        },
+        "anima": {
+          "type": "string",
+          "enum": [
+            "unusable",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A",
+            "S"
+          ]
+        },
+        "dark": {
+          "type": "string",
+          "enum": [
+            "unusable",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A",
+            "S"
+          ]
+        },
+        "light": {
+          "type": "string",
+          "enum": [
+            "unusable",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A",
+            "S"
+          ]
+        },
+        "staff": {
+          "type": "string",
+          "enum": [
+            "unusable",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A",
+            "S"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "weapon_xp": {
+      "type": "object",
+      "properties": {
+        "sword": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 251
+        },
+        "lance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 251
+        },
+        "axe": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 251
+        },
+        "bow": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 251
+        },
+        "anima": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 251
+        },
+        "dark": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 251
+        },
+        "light": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 251
+        },
+        "staff": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 251
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "class",
+    "level",
+    "stats",
+    "skills",
+    "inventory"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lost:content:manifest:1",
+  "title": "Lost content pack manifest (v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "content",
+    "resources"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "characters",
+        "classes",
+        "skills",
+        "maps",
+        "chapters",
+        "events",
+        "dialogues"
+      ],
+      "properties": {
+        "characters": {
+          "$ref": "#/$defs/files"
+        },
+        "classes": {
+          "$ref": "#/$defs/files"
+        },
+        "skills": {
+          "$ref": "#/$defs/files"
+        },
+        "maps": {
+          "$ref": "#/$defs/files"
+        },
+        "chapters": {
+          "$ref": "#/$defs/files"
+        },
+        "events": {
+          "$ref": "#/$defs/files"
+        },
+        "dialogues": {
+          "$ref": "#/$defs/files"
+        }
+      }
+    },
+    "resources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "items",
+        "tilesets"
+      ],
+      "properties": {
+        "items": {
+          "$ref": "#/$defs/resources"
+        },
+        "tilesets": {
+          "$ref": "#/$defs/resources"
+        },
+        "icons": {
+          "$ref": "#/$defs/resources"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$(?![\\s\\S])"
+    },
+    "files": {
+      "type": "array",
+      "maxItems": 512,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240,
+        "pattern": "\\.json$"
+      }
+    },
+    "resources": {
+      "type": "object",
+      "maxProperties": 512,
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+      }
+    }
+  }
+}

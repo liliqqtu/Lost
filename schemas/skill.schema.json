@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lost.local/schemas/skill.schema.json",
+  "title": "Lost v1 authoring skill",
+  "description": "Declarative subset of the existing Skill Resource. This schema does not implement new battle rules.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "description"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$(?![\\s\\S])",
+      "description": "Stable skill ID; uniqueness and reserved legacy IDs are checked by the content validator."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Display name, not an effect selector; legacy special names are reserved."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable tooltip. Text never creates a mechanic."
+    },
+    "icon": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$(?![\\s\\S])",
+      "description": "Optional logical icon alias. Manifest resources.icons maps it to an existing project-relative PNG under assets/graphics/skill; path and file checks are semantic."
+    },
+    "trigger": {
+      "type": "string",
+      "enum": [
+        "passive",
+        "post_action_no_attack",
+        "post_action_all",
+        "act_again"
+      ],
+      "default": "passive",
+      "description": "Existing SkillTrigger: passive, canto after non-attack actions, canto after an action, or one extra player action after attacking per turn."
+    },
+    "min_range_delta": {
+      "$ref": "#/$defs/rangeDelta",
+      "default": 0,
+      "description": "Signed change applied to the equipped or candidate weapon's minimum attack range."
+    },
+    "max_range_delta": {
+      "$ref": "#/$defs/rangeDelta",
+      "default": 0,
+      "description": "Signed change applied to the equipped or candidate weapon's maximum attack range."
+    },
+    "hp_threshold_percent": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "default": 0,
+      "description": "Skill active at or below this percentage of its holder's HP. Zero means always active."
+    },
+    "stat_modifiers": {
+      "type": "object",
+      "additionalProperties": false,
+      "default": {},
+      "properties": {
+        "str": {
+          "$ref": "#/$defs/statModifier"
+        },
+        "mag": {
+          "$ref": "#/$defs/statModifier"
+        },
+        "skl": {
+          "$ref": "#/$defs/statModifier"
+        },
+        "spd": {
+          "$ref": "#/$defs/statModifier"
+        },
+        "def_h": {
+          "$ref": "#/$defs/statModifier"
+        },
+        "res": {
+          "$ref": "#/$defs/statModifier"
+        },
+        "luk": {
+          "$ref": "#/$defs/statModifier"
+        },
+        "con": {
+          "$ref": "#/$defs/statModifier"
+        },
+        "move": {
+          "$ref": "#/$defs/statModifier"
+        }
+      },
+      "description": "Signed effective-stat modifiers. The engine's defense key is def_h, not def or defense."
+    },
+    "aura_range": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 32,
+      "default": 0,
+      "description": "Stat modifiers apply to self if zero; otherwise to other units of the exact same team within Manhattan distance, not to the holder."
+    },
+    "strike_effect": {
+      "type": "string",
+      "enum": [
+        "none",
+        "sol",
+        "lethality",
+        "astra"
+      ],
+      "default": "none",
+      "description": "Existing on-hit effect. SOL heals actual damage dealt; LETHALITY uses remaining target HP, subject to protection; ASTRA replaces the original strike with up to five half-damage hits, subject to durability and survival."
+    },
+    "strike_chance_per_skl": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "default": 1,
+      "description": "Floor(effective SKL times this multiplier), clamped to 0..100 percent; only used for non-none strike effects."
+    }
+  },
+  "$defs": {
+    "rangeDelta": {
+      "type": "integer",
+      "minimum": -32,
+      "maximum": 32
+    },
+    "statModifier": {
+      "type": "integer",
+      "minimum": -999,
+      "maximum": 999
+    }
+  }
+}

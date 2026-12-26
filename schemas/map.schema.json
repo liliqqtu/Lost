@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lost.local/schemas/map.schema.json",
+  "title": "Lost authoring map v1",
+  "description": "Authoring-only tile grid using stable tile IDs from one supported TileSet. Rectangularity and tile membership are checked semantically.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "tileset",
+    "rows"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "tileset": {
+      "$ref": "#/$defs/id",
+      "description": "Manifest resources.tilesets alias; the manifest maps it to an allowlisted, existing repository-relative TileSet resource."
+    },
+    "rows": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 100,
+        "items": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "description": "Rows are ordered north to south; row entries are ordered west to east. Cell [x,y] indexes rows[y][x]. Values are 图块ID, not 地形ID."
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$(?![\\s\\S])"
+    }
+  }
+}

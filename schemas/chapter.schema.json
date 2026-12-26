@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lost.local/schemas/chapter.schema.json",
+  "title": "Lost authoring chapter v1",
+  "description": "Standalone authoring chapter, not an existing story campaign scene definition.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "map",
+    "units",
+    "events",
+    "objectives"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "map": {
+      "$ref": "#/$defs/id"
+    },
+    "units": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "$ref": "#/$defs/unit"
+      },
+      "description": "Unit instance IDs must be unique within the chapter. Bounds, passability, duplicate cells, visible player/enemy presence and character references are semantic checks."
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "uniqueItems": true,
+      "description": "Event IDs, ordered as intended to be registered. P1 only validates references; no runtime event execution is implied."
+    },
+    "objectives": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "victory",
+        "defeat"
+      ],
+      "properties": {
+        "victory": {
+          "const": "rout"
+        },
+        "defeat": {
+          "const": "loss_all_players"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$(?![\\s\\S])"
+    },
+    "cell": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 99
+      }
+    },
+    "unit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "character",
+        "team",
+        "cell"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id",
+          "description": "Chapter-local instance ID, separate from reusable character template ID."
+        },
+        "character": {
+          "$ref": "#/$defs/id"
+        },
+        "team": {
+          "enum": [
+            "player",
+            "enemy",
+            "ally"
+          ]
+        },
+        "cell": {
+          "$ref": "#/$defs/cell"
+        },
+        "hidden": {
+          "type": "boolean",
+          "default": false,
+          "description": "Optional initial visibility. P1 does not implement reveal/activation; at least one player and enemy must initially be visible."
+        }
+      }
+    }
+  }
+}

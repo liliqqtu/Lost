@@ -1,0 +1,31 @@
+{
+  "id": "lin",
+  "name": "林",
+  "class": "road_warden",
+  "level": 1,
+  "stats": {
+    "max_hp": 20,
+    "str": 6,
+    "mag": 0,
+    "skl": 6,
+    "spd": 7,
+    "def_h": 4,
+    "res": 2,
+    "luk": 3,
+    "con": 6,
+    "move": 5
+  },
+  "skills": [
+    "resolve"
+  ],
+  "inventory": [
+    "legacy_iron_sword",
+    "vulnerary"
+  ],
+  "weapon_ranks": {
+    "sword": "A"
+  },
+  "weapon_xp": {
+    "sword": 1
+  }
+}
