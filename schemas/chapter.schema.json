@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lost.local/schemas/chapter.schema.json",
+  "title": "Lost authoring chapter v1",
+  "description": "Standalone authoring chapter; optional campaign lifecycle dialogue and conditional recruited-character placement.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "map",
+    "units",
+    "events",
+    "objectives"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "map": {
+      "$ref": "#/$defs/id"
+    },
+    "units": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "$ref": "#/$defs/unit"
+      },
+      "description": "Unit instance IDs must be unique within the chapter. Bounds, passability, duplicate cells, visible player/enemy presence and character references are semantic checks."
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "uniqueItems": true,
+      "description": "Event IDs, ordered as intended to be registered. P1 only validates references; no runtime event execution is implied."
+    },
+    "objectives": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "victory",
+        "defeat"
+      ],
+      "properties": {
+        "victory": {
+          "enum": [
+            "rout",
+            "survive",
+            "seize"
+          ]
+        },
+        "defeat": {
+          "const": "loss_all_players"
+        },
+        "rounds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 99
+        },
+        "cell": {
+          "$ref": "#/$defs/cell"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "victory": {
+                "const": "survive"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "rounds"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "rounds"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "victory": {
+                "const": "seize"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "cell"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "cell"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "opening_dialogue": {
+      "$ref": "#/$defs/id",
+      "description": "Optional dialogue ID, interpreted in this chapter context."
+    },
+    "ending_dialogue": {
+      "$ref": "#/$defs/id",
+      "description": "Optional dialogue ID, interpreted in this chapter context."
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$)[a-z][a-z0-9_]{0,63}$(?![\\s\\S])"
+    },
+    "cell": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 99
+      }
+    },
+    "unit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "character",
+        "team",
+        "cell"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id",
+          "description": "Chapter-local instance ID, separate from reusable character template ID."
+        },
+        "character": {
+          "$ref": "#/$defs/id"
+        },
+        "team": {
+          "enum": [
+            "player",
+            "enemy",
+            "ally"
+          ]
+        },
+        "cell": {
+          "$ref": "#/$defs/cell"
+        },
+        "hidden": {
+          "type": "boolean",
+          "default": false,
+          "description": "Optional initial visibility; hidden instances are reserved for reinforcement actions. A campaign chapter must have an unconditional visible player and a visible enemy."
+        },
+        "requires_recruited": {
+          "type": "boolean",
+          "default": false,
+          "description": "Conditional player deployment: this stable instance ID must have been recruitable as the same nonplayer character template in an earlier campaign chapter."
+        }
+      }
+    }
+  }
+}

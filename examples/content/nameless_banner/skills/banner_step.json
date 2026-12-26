@@ -1,0 +1,6 @@
+{
+  "id": "banner_step",
+  "name": "风里行路",
+  "description": "非攻击行动后，可以消耗剩余移动点再次移动。",
+  "trigger": "post_action_no_attack"
+}

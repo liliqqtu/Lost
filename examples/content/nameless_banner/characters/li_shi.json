@@ -1,0 +1,32 @@
+{
+  "id": "li_shi",
+  "name": "砺石",
+  "description": "修桥工人，见过过多坍塌的房屋；宁愿把手中的斧头用在开路上。",
+  "class": "trail_hand",
+  "level": 3,
+  "stats": {
+    "max_hp": 27,
+    "str": 10,
+    "mag": 0,
+    "skl": 7,
+    "spd": 7,
+    "def_h": 7,
+    "res": 2,
+    "luk": 6,
+    "con": 10,
+    "move": 4
+  },
+  "skills": [
+    "spring_in_stone"
+  ],
+  "inventory": [
+    "iron_axe",
+    "medicine"
+  ],
+  "weapon_ranks": {
+    "axe": "A"
+  },
+  "weapon_xp": {
+    "axe": 31
+  }
+}

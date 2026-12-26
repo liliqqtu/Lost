@@ -1,0 +1,41 @@
+{
+  "id": "hidden_wayfarer",
+  "once": true,
+  "trigger": {
+    "type": "turn_start",
+    "turn": 2
+  },
+  "conditions": [
+    {
+      "type": "unit_alive",
+      "unit": "postman"
+    },
+    {
+      "type": "flag_equals",
+      "scope": "chapter",
+      "flag": "wet_pocket_found",
+      "value": false
+    }
+  ],
+  "actions": [
+    {
+      "type": "dialogue",
+      "dialogue": "wet_pocket"
+    },
+    {
+      "type": "give_item",
+      "unit": "postman",
+      "item": "medicine"
+    },
+    {
+      "type": "reinforce",
+      "unit": "late_watch"
+    },
+    {
+      "type": "set_flag",
+      "scope": "chapter",
+      "flag": "wet_pocket_found",
+      "value": true
+    }
+  ]
+}

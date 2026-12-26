@@ -1,0 +1,29 @@
+{
+  "id": "ridge_lookout",
+  "name": "岭上望兵",
+  "description": "从远处盯住路口和桥边的弓手。",
+  "class": "watch_archer",
+  "level": 1,
+  "stats": {
+    "max_hp": 16,
+    "str": 5,
+    "mag": 0,
+    "skl": 5,
+    "spd": 5,
+    "def_h": 3,
+    "res": 1,
+    "luk": 1,
+    "con": 7,
+    "move": 3
+  },
+  "skills": [],
+  "inventory": [
+    "iron_bow"
+  ],
+  "weapon_ranks": {
+    "bow": "D"
+  },
+  "weapon_xp": {
+    "bow": 1
+  }
+}

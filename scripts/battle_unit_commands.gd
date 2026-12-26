@@ -98,13 +98,21 @@ func set_info_viewer(viewer: Node) -> void:
 		unit_info_panel.set_info_viewer(viewer)
 
 
+## 菜单显示与实际确认共用同一权限判断。独立内容关卡没有整备阶段，
+## 允许所有蓝军（包括增援、招募及跨章继承）在原生行动菜单管理运输队。
+func _can_access_convoy() -> bool:
+	var actor := bm.selected_unit
+	return is_instance_valid(actor) and actor.team == 0 and convoy_panel != null \
+		and (actor.has_convoy or bm.shared_convoy_access)
+
+
 ##显示行动菜单（5E：探测脚下瓦片村庄/宝箱 + 邻接对话目标；5A：攻击也作为动态附加项；5G：邻接支援目标）
 ##动态项顺序：攻击 → 访问 → 开启 → 对话 → 支援 → 救援 → 放下 → 交接 → 交换；固定项：物品 / 待机 / 运输队
 ##注意："攻击"由 _menu_attack_ready 单独传给 action_menu.open，不放进 extras
 func show_action_menu() -> void:
 	bm.state = BattleManager.State.ACTION_MENU
 	bm.cursor.set_process(false)
-	var has_convoy := bm.selected_unit != null and bm.selected_unit.has_convoy
+	var has_convoy := _can_access_convoy()
 
 	_menu_attack_ready = _has_enemy_in_attack_range()
 	_extra_actions.clear()
@@ -212,7 +220,7 @@ func _on_menu_confirmed(index: int) -> void:
 				bm.tactical_skills.arm_hold_string(bm.selected_unit, bm._pre_move_cell)
 			bm.end_action(false)
 		2:
-			if bm.selected_unit != null and bm.selected_unit.has_convoy and convoy_panel != null:
+			if _can_access_convoy():
 				AudioManager.play_se(AudioCatalog.UI_CONFIRM)
 				action_menu.close()
 				convoy_panel.show_panel(bm.selected_unit)

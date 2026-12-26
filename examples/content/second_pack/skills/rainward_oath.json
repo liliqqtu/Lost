@@ -1,0 +1,10 @@
+{
+  "id": "rainward_oath",
+  "name": "守信",
+  "description": "自身生命值不高于60%时，守备提高2点。",
+  "trigger": "passive",
+  "hp_threshold_percent": 60,
+  "stat_modifiers": {
+    "def_h": 2
+  }
+}

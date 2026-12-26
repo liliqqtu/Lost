@@ -1,0 +1,32 @@
+{
+  "id": "sang_tang",
+  "name": "桑棠",
+  "description": "会辨认山间回声的弓手，从不对尚未看清的人放箭。",
+  "class": "watch_archer",
+  "level": 2,
+  "stats": {
+    "max_hp": 22,
+    "str": 7,
+    "mag": 0,
+    "skl": 8,
+    "spd": 8,
+    "def_h": 4,
+    "res": 3,
+    "luk": 6,
+    "con": 6,
+    "move": 4
+  },
+  "skills": [
+    "far_lantern"
+  ],
+  "inventory": [
+    "iron_bow",
+    "medicine"
+  ],
+  "weapon_ranks": {
+    "bow": "A"
+  },
+  "weapon_xp": {
+    "bow": 31
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "first_watch",
+  "name": "第一哨",
+  "map": "roadside",
+  "units": [
+    {
+      "id": "lin_1",
+      "character": "lin",
+      "team": "player",
+      "cell": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "guard_1",
+      "character": "guard",
+      "team": "enemy",
+      "cell": [
+        4,
+        2
+      ]
+    },
+    {
+      "id": "guard_2",
+      "character": "guard",
+      "team": "enemy",
+      "cell": [
+        4,
+        4
+      ],
+      "hidden": true
+    }
+  ],
+  "events": [
+    "watch_reinforcement"
+  ],
+  "objectives": {
+    "victory": "rout",
+    "defeat": "loss_all_players"
+  }
+}

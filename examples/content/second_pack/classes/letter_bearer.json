@@ -1,0 +1,32 @@
+{
+  "id": "letter_bearer",
+  "name": "送信人",
+  "description": "走惯了山路的短剑信使。",
+  "caps": {
+    "hp": 40,
+    "str": 22,
+    "mag": 16,
+    "skl": 25,
+    "spd": 25,
+    "def_h": 20,
+    "res": 20,
+    "luk": 20,
+    "con": 20,
+    "move": 10
+  },
+  "growths": {
+    "hp": 75,
+    "str": 45,
+    "mag": 5,
+    "skl": 50,
+    "spd": 50,
+    "def_h": 35,
+    "res": 20,
+    "luk": 40
+  },
+  "skills": [],
+  "mount_type": "foot",
+  "class_traits": [
+    "swordsman"
+  ]
+}

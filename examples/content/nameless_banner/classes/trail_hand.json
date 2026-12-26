@@ -1,0 +1,32 @@
+{
+  "id": "trail_hand",
+  "name": "开道工",
+  "description": "修路与搬石的熟手，在危急时能稳住脚下。",
+  "caps": {
+    "hp": 55,
+    "str": 27,
+    "mag": 15,
+    "skl": 24,
+    "spd": 22,
+    "def_h": 25,
+    "res": 19,
+    "luk": 23,
+    "con": 25,
+    "move": 10
+  },
+  "growths": {
+    "hp": 85,
+    "str": 55,
+    "mag": 0,
+    "skl": 40,
+    "spd": 35,
+    "def_h": 45,
+    "res": 20,
+    "luk": 30
+  },
+  "skills": [
+    "last_brace"
+  ],
+  "mount_type": "foot",
+  "class_traits": []
+}

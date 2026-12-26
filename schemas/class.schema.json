@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lost.local/schemas/class.schema.json",
+  "title": "Lost class definition",
+  "description": "Version 1 ClassData authoring subset; no generic promotion tree or unsupported movement mechanics.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$)[a-z][a-z0-9_]{0,63}$(?![\\s\\S])"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "caps": {
+      "type": "object",
+      "properties": {
+        "hp": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 999
+        },
+        "str": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999
+        },
+        "mag": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999
+        },
+        "skl": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999
+        },
+        "spd": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999
+        },
+        "def_h": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999
+        },
+        "res": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999
+        },
+        "luk": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999
+        },
+        "con": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 99
+        },
+        "move": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 99
+        }
+      },
+      "required": [
+        "hp",
+        "str",
+        "mag",
+        "skl",
+        "spd",
+        "def_h",
+        "res",
+        "luk",
+        "con",
+        "move"
+      ],
+      "additionalProperties": false
+    },
+    "growths": {
+      "type": "object",
+      "properties": {
+        "hp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "str": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "mag": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "skl": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "spd": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "def_h": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "res": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "luk": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "hp",
+        "str",
+        "mag",
+        "skl",
+        "spd",
+        "def_h",
+        "res",
+        "luk"
+      ],
+      "additionalProperties": false
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$)[a-z][a-z0-9_]{0,63}$(?![\\s\\S])"
+      },
+      "uniqueItems": true
+    },
+    "class_power": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 999,
+      "default": 3
+    },
+    "is_promoted": {
+      "type": "boolean",
+      "default": false
+    },
+    "mount_type": {
+      "type": "string",
+      "enum": [
+        "foot",
+        "mounted_male",
+        "mounted_female"
+      ],
+      "default": "foot"
+    },
+    "class_traits": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "armor",
+          "cavalry",
+          "flier",
+          "dragon",
+          "monster",
+          "swordsman"
+        ]
+      },
+      "uniqueItems": true,
+      "default": []
+    },
+    "enemy_objective": {
+      "type": "string",
+      "enum": [
+        "none",
+        "raid_village",
+        "loot_chest"
+      ],
+      "default": "none"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "caps",
+    "growths",
+    "skills"
+  ],
+  "additionalProperties": false
+}

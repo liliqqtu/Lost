@@ -1,0 +1,4 @@
+[gd_scene load_steps=2 format=3]
+[ext_resource type="Script" path="res://tests/content/test_content_session_conflicts.gd" id="1"]
+[node name="ContentSessionConflicts" type="Node"]
+script = ExtResource("1")

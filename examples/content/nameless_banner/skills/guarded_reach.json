@@ -1,0 +1,9 @@
+{
+  "id": "guarded_reach",
+  "name": "稳握",
+  "description": "体格提高2点，用于抵消武器重量。",
+  "trigger": "passive",
+  "stat_modifiers": {
+    "con": 2
+  }
+}

@@ -1,0 +1,39 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://tests/content/content_experiment_level.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/graphics/UI/maphighlight.png" id="highlight_texture"]
+[ext_resource type="PackedScene" path="res://scene/ui/camera.tscn" id="camera"]
+[ext_resource type="PackedScene" path="res://scene/ui/cursor.tscn" id="cursor"]
+
+[sub_resource type="TileSetAtlasSource" id="highlight_atlas"]
+texture = ExtResource("highlight_texture")
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+
+[sub_resource type="TileSet" id="highlight_tiles"]
+sources/0 = SubResource("highlight_atlas")
+
+[node name="ContentExperiment" type="Node2D"]
+script = ExtResource("script")
+play_chapter_title_on_start = false
+skip_preparations = true
+
+[node name="Camera" parent="." instance=ExtResource("camera")]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+
+[node name="HighLightMapLayer" type="TileMapLayer" parent="."]
+tile_set = SubResource("highlight_tiles")
+
+[node name="Units" type="Node2D" parent="."]
+
+[node name="Enemy" type="Node2D" parent="Units"]
+
+[node name="Cursor" parent="." instance=ExtResource("cursor")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Phase Switch" type="TextureRect" parent="CanvasLayer"]
+visible = false
+mouse_filter = 2

@@ -1,0 +1,9 @@
+{
+  "id": "camp_guide",
+  "name": "识径",
+  "description": "移动力提高1点。",
+  "trigger": "passive",
+  "stat_modifiers": {
+    "move": 1
+  }
+}

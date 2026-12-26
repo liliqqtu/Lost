@@ -1,0 +1,32 @@
+{
+  "id": "jin_chuan",
+  "name": "槿川",
+  "description": "曾为封山的人传递消息。如今知道另一条路，却仍不肯保证相信谁。",
+  "class": "field_guide",
+  "level": 2,
+  "stats": {
+    "max_hp": 28,
+    "str": 7,
+    "mag": 0,
+    "skl": 8,
+    "spd": 10,
+    "def_h": 7,
+    "res": 3,
+    "luk": 5,
+    "con": 7,
+    "move": 4
+  },
+  "skills": [
+    "borrowed_breath"
+  ],
+  "inventory": [
+    "travel_sword",
+    "medicine"
+  ],
+  "weapon_ranks": {
+    "sword": "A"
+  },
+  "weapon_xp": {
+    "sword": 31
+  }
+}

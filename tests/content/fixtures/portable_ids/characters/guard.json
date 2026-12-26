@@ -1,0 +1,28 @@
+{
+  "id": "guard",
+  "name": "巡卫",
+  "class": "road_warden",
+  "level": 1,
+  "stats": {
+    "max_hp": 17,
+    "str": 6,
+    "mag": 0,
+    "skl": 6,
+    "spd": 5,
+    "def_h": 4,
+    "res": 2,
+    "luk": 3,
+    "con": 6,
+    "move": 5
+  },
+  "skills": [],
+  "inventory": [
+    "legacy_iron_sword"
+  ],
+  "weapon_ranks": {
+    "sword": "C"
+  },
+  "weapon_xp": {
+    "sword": 1
+  }
+}

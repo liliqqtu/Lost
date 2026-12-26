@@ -1,0 +1,32 @@
+{
+  "id": "he_xiu",
+  "name": "禾岫",
+  "description": "带着一面空白旗帜离开故乡，试图为没有姓名的人留下能够回家的路。",
+  "class": "banner_runner",
+  "level": 2,
+  "stats": {
+    "max_hp": 25,
+    "str": 8,
+    "mag": 0,
+    "skl": 9,
+    "spd": 9,
+    "def_h": 6,
+    "res": 4,
+    "luk": 7,
+    "con": 7,
+    "move": 4
+  },
+  "skills": [
+    "tethered_hope"
+  ],
+  "inventory": [
+    "travel_sword",
+    "medicine"
+  ],
+  "weapon_ranks": {
+    "sword": "A"
+  },
+  "weapon_xp": {
+    "sword": 31
+  }
+}

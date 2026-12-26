@@ -1,0 +1,34 @@
+{
+  "id": "field_guide",
+  "name": "识径人",
+  "description": "懂得穿过岔路和被遗忘的小径。",
+  "caps": {
+    "hp": 43,
+    "str": 23,
+    "mag": 20,
+    "skl": 25,
+    "spd": 28,
+    "def_h": 23,
+    "res": 24,
+    "luk": 25,
+    "con": 20,
+    "move": 10
+  },
+  "growths": {
+    "hp": 75,
+    "str": 40,
+    "mag": 10,
+    "skl": 50,
+    "spd": 60,
+    "def_h": 30,
+    "res": 35,
+    "luk": 55
+  },
+  "skills": [
+    "camp_guide"
+  ],
+  "mount_type": "foot",
+  "class_traits": [
+    "swordsman"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "roadside",
+  "name": "路边哨所",
+  "tileset": "fort",
+  "rows": [
+    [
+      "fe8_fort_06_00",
+      "fe8_fort_06_00",
+      "fe8_fort_06_00",
+      "fe8_fort_06_00",
+      "fe8_fort_06_00"
+    ],
+    [
+      "fe8_fort_06_00",
+      "fe8_fort_00_08",
+      "fe8_fort_06_00",
+      "fe8_fort_00_08",
+      "fe8_fort_06_00"
+    ],
+    [
+      "fe8_fort_06_00",
+      "fe8_fort_06_00",
+      "fe8_fort_06_00",
+      "fe8_fort_06_00",
+      "fe8_fort_06_00"
+    ],
+    [
+      "fe8_fort_06_00",
+      "fe8_fort_00_08",
+      "fe8_fort_06_00",
+      "fe8_fort_00_08",
+      "fe8_fort_06_00"
+    ],
+    [
+      "fe8_fort_06_00",
+      "fe8_fort_06_00",
+      "fe8_fort_06_00",
+      "fe8_fort_06_00",
+      "fe8_fort_06_00"
+    ]
+  ]
+}

@@ -66,6 +66,8 @@ Lost/
 
 ## 四、文档导航
 
+[AI 内容创作与独立战役模板](docs/content/README.md) · 用 JSON 创作角色、技能、地图和事件，通过校验与编译运行独立战役。当前提供三章原创示例及本地导出流程，公开资源许可仍待核查。
+
 [制作自己的界面主题](docs/ui_themes.md) · 复制 `themes/ember/`，修改配置和图片即可预览。
 
 - [项目总览与改动定位](docs/project_overview.md) · [协作约定](AGENTS.md) · [工作看板](docs/issue.md)

@@ -1,0 +1,30 @@
+{
+  "id": "watch_reinforcement",
+  "once": true,
+  "trigger": {
+    "type": "turn_start",
+    "turn": 2
+  },
+  "conditions": [],
+  "actions": [
+    {
+      "type": "dialogue",
+      "dialogue": "watch_warning"
+    },
+    {
+      "type": "reinforce",
+      "unit": "guard_2"
+    },
+    {
+      "type": "give_item",
+      "item": "vulnerary",
+      "unit": "lin_1"
+    },
+    {
+      "type": "set_flag",
+      "scope": "chapter",
+      "flag": "watch_arrived",
+      "value": true
+    }
+  ]
+}

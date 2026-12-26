@@ -17,6 +17,7 @@ Lost 是用 Godot 4.8 和 GDScript 开发的回合制战棋。以 GBA《圣魔�
 - 个人、职业、武器技能统一用 `Skill`。战斗、预报、AI 和面板共用 Unit 的 `get_all_active_skills()`、`get_effective_*()`、`get_weapon_ranges()` 与 `get_attack_range(tile_map, cells)`，不另算一套。
 - [界面](docs/ui_and_interaction.md)保持 240×160 逻辑视口、3∶2 与 `keep`。`InfoViewer` 通过 `get_info() -> String` 读取说明，不按对象类型分支，不遮挡当前行和手光标。剧情框跟随说话方，说话者肖像在前，最多三行、逐行滚动。
 - [关卡](docs/level_scene_spec.md)预摆单位的坐标只取 `level_*.tscn`，按 `unit_id` 绑定、16 像素对齐。阵容表管理名单、难度与增援。改预摆后运行 `python tools/scripts/sync_level_units.py --check` 和 `level_scenes`。
+- [AI 内容创作与独立战役](docs/content/README.md)：新内容包的 JSON 是唯一创作源，`content_runtime/` 与测试编译输出均为生成物；旧 Lost 战役仍以原场景/章节装配为权威。不要用生成器改写旧关卡、旧存档或原主场景。
 - **对白迁移中**。新版章号与运行场景、段落名尚未完全对齐。写回前查[迁移对照表](docs/story/worldstory.md#对白迁移)，禁止直接全量覆盖 `data/story/`。
 
 ## 验收

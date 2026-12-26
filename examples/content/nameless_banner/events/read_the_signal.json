@@ -1,0 +1,31 @@
+{
+  "id": "read_the_signal",
+  "once": true,
+  "trigger": {
+    "type": "turn_start",
+    "turn": 1
+  },
+  "conditions": [
+    {
+      "type": "flag_equals",
+      "scope": "story",
+      "flag": "watch_signal",
+      "value": true
+    },
+    {
+      "type": "unit_alive",
+      "unit": "nan_ruo"
+    }
+  ],
+  "actions": [
+    {
+      "type": "dialogue",
+      "dialogue": "signal_read"
+    },
+    {
+      "type": "give_item",
+      "unit": "nan_ruo",
+      "item": "medicine"
+    }
+  ]
+}

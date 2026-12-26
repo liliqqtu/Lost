@@ -95,13 +95,18 @@ func _ready() -> void:
 	battle_manager.victory_achieved.connect(_on_battle_victory)
 	battle_manager.defeat_occurred.connect(system_ui.prompt_defeat)
 	add_child(battle_manager)
-	var resumed := SaveManager.restore_level(self)
+	var resumed := _restore_level()
 	if resumed:
 		level_audio.play_phase_music(battle_manager.phase)
 	else:
 		if SaveManager.last_restore_kind != "prep":
 			_prepare_chapter_start()
 		_start_level_flow()
+
+
+## 默认沿用 Lost 战役存档；独立内容战役可在单位和事件装配后接入自己的恢复器。
+func _restore_level() -> bool:
+	return SaveManager.restore_level(self)
 
 
 ## 剧情或回合事件可请求天气渐变。玩家选择固定模式或关闭时优先保留其偏好。

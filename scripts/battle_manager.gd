@@ -46,6 +46,8 @@ var phase := 0
 var turn := 1
 ##战斗是否结束（一方全灭）
 var battle_over := false
+## 独立内容关卡的共用运输队：任意蓝军可访问；旧战役默认仍按单位标记。
+var shared_convoy_access := false
 ##敌方回合当前行动单位（相机跟随用）
 var current_ai_unit: Unit = null
 
@@ -221,8 +223,8 @@ func get_boss_defeat_dialogue(boss: Unit, killer: Unit) -> Dictionary:
 	return boss_defeat_dialogue_provider.call(boss, killer)
 
 ##设置地图事件与执行器（阶段五 5E）：runner 签名 func(event: MapEvent) -> void（可 async）
-func set_map_events(events: Array[MapEvent], runner: Callable) -> void:
-	phases.set_map_events(events, runner)
+func set_map_events(events: Array[MapEvent], runner: Callable, settle_after_batch := false) -> void:
+	phases.set_map_events(events, runner, settle_after_batch)
 
 ##战斗开始：广播玩家回合（播放开局横幅），横幅后检查回合事件（阶段五 5E）
 func begin_battle() -> void:

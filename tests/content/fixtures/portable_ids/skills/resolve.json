@@ -1,0 +1,10 @@
+{
+  "id": "resolve",
+  "name": "坚意",
+  "description": "生命值不高于一半时，守备提高2点。",
+  "trigger": "passive",
+  "hp_threshold_percent": 50,
+  "stat_modifiers": {
+    "def_h": 2
+  }
+}

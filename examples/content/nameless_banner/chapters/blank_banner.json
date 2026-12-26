@@ -1,0 +1,81 @@
+{
+  "id": "blank_banner",
+  "name": "第一章　空旗",
+  "map": "quiet_pass",
+  "units": [
+    {
+      "id": "he_xiu",
+      "character": "he_xiu",
+      "team": "player",
+      "cell": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "mu_yan",
+      "character": "mu_yan",
+      "team": "player",
+      "cell": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "sang_tang",
+      "character": "sang_tang",
+      "team": "player",
+      "cell": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "jin_chuan",
+      "character": "jin_chuan",
+      "team": "ally",
+      "cell": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "blocker_a",
+      "character": "ridge_blocker",
+      "team": "enemy",
+      "cell": [
+        7,
+        2
+      ]
+    },
+    {
+      "id": "lookout_a",
+      "character": "ridge_lookout",
+      "team": "enemy",
+      "cell": [
+        7,
+        1
+      ]
+    },
+    {
+      "id": "relay_a",
+      "character": "ridge_blocker",
+      "team": "enemy",
+      "cell": [
+        7,
+        4
+      ],
+      "hidden": true
+    }
+  ],
+  "events": [
+    "offer_the_road",
+    "find_the_banner"
+  ],
+  "objectives": {
+    "victory": "rout",
+    "defeat": "loss_all_players"
+  },
+  "opening_dialogue": "blank_banner_open",
+  "ending_dialogue": "blank_banner_end"
+}

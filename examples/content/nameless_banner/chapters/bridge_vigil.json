@@ -1,0 +1,101 @@
+{
+  "id": "bridge_vigil",
+  "name": "第二章　桥火",
+  "map": "embers_bridge",
+  "units": [
+    {
+      "id": "he_xiu",
+      "character": "he_xiu",
+      "team": "player",
+      "cell": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "mu_yan",
+      "character": "mu_yan",
+      "team": "player",
+      "cell": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "sang_tang",
+      "character": "sang_tang",
+      "team": "player",
+      "cell": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "jin_chuan",
+      "character": "jin_chuan",
+      "team": "player",
+      "cell": [
+        1,
+        3
+      ],
+      "requires_recruited": true
+    },
+    {
+      "id": "li_shi",
+      "character": "li_shi",
+      "team": "player",
+      "cell": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "blocker_b",
+      "character": "ridge_blocker",
+      "team": "enemy",
+      "cell": [
+        7,
+        2
+      ]
+    },
+    {
+      "id": "lookout_b",
+      "character": "ridge_lookout",
+      "team": "enemy",
+      "cell": [
+        6,
+        1
+      ]
+    },
+    {
+      "id": "guard_b",
+      "character": "seal_guard",
+      "team": "enemy",
+      "cell": [
+        7,
+        4
+      ]
+    },
+    {
+      "id": "relay_b",
+      "character": "ridge_blocker",
+      "team": "enemy",
+      "cell": [
+        7,
+        5
+      ],
+      "hidden": true
+    }
+  ],
+  "events": [
+    "carry_the_banner",
+    "watch_the_embers"
+  ],
+  "objectives": {
+    "victory": "survive",
+    "defeat": "loss_all_players",
+    "rounds": 3
+  },
+  "opening_dialogue": "bridge_vigil_open",
+  "ending_dialogue": "bridge_vigil_end"
+}
