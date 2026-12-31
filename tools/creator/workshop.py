@@ -15,6 +15,7 @@ import time
 
 from tools.content import campaign, media
 from tools.content.new import create_pack
+from tools.creator.sources import duplicate_campaign
 from tools.content.preview import _isolated_env
 from tools.content.validate import ID_RE, _read_json, _safe_file, validate_pack
 
@@ -132,7 +133,7 @@ class Workshop:
             raise ValueError("找不到所选战役，请刷新列表。")
         return self.root / folder
 
-    def create(self, title, key):
+    def create(self, title, key, *, copy_from=None):
         key = key or "campaign_" + secrets.token_hex(4)
         if not ID_RE.fullmatch(key):
             raise ValueError("ID 须以小写英文字母开头，仅使用小写字母、数字和下划线，最多 64 位，避开系统保留名。")
@@ -140,6 +141,8 @@ class Workshop:
             raise ValueError("请输入 1 到 120 个可见字符作为战役名称。")
         if any(key in (p["folder"], p["id"]) for p in self.library(True)) or (self.repo / "content_runtime" / key).exists():
             raise ValueError("这个 ID 已存在，请换一个或留空自动生成。")
+        if copy_from is not None:
+            return duplicate_campaign(self.repo, self.source(copy_from), key, title.strip())
         return create_pack(self.repo, self.root, key, title.strip())
 
     def status(self):
@@ -153,7 +156,7 @@ class Workshop:
     def start(self, op, folder="", title="", key="", chapter=""):
         if self.authoring_only and op in {"play", "trial"}:
             raise ValueError("独立创作版不含游戏引擎，请在完整工程试玩。")
-        if op not in {"play", "test", "create", "trial"}:
+        if op not in {"play", "test", "create", "trial", "clone"}:
             raise ValueError("未知操作")
         if op == "trial" and not ID_RE.fullmatch(chapter):
             raise ValueError("请选择要试玩的章节。")
@@ -168,8 +171,8 @@ class Workshop:
     def _run(self, op, folder, title, key, chapter=""):
         try:
             with exclusive(self.repo):
-                if op == "create":
-                    new = self.create(title, key)
+                if op in {"create", "clone"}:
+                    new = self.create(title, key, copy_from=folder if op == "clone" else None)
                     self.update(folder=new.name, log=f"已创建 {new}")
                 elif self.authoring_only:
                     issues = validate_pack(self.source(folder), self.repo)

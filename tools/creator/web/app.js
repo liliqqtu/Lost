@@ -3,7 +3,7 @@ const $ = selector => document.querySelector(selector);
 const token = $('meta[name=lost]').content;
 let packs = [], current, job = {}, repo, timer, toastTimer, pending = false;
 let authoringOnly = false;
-const actions = {create: "新建战役", test: "一键测试", play: "启动战役", trial: "章节试玩"};
+const actions = {create: "新建战役", clone: "复制战役", test: "一键测试", play: "启动战役", trial: "章节试玩"};
 const goals = {rout: "全歼敌军", seize: "占领目标", survive: "坚守阵地"};
 
 function toast(message) {
@@ -70,7 +70,7 @@ function show(pack) {
 function render() {
   const busy = job.running || pending;
   for (const id of ["create","refresh","engine"]) $("#"+id).disabled = busy;
-  for (const id of ["play","test","edit","assets"]) $("#"+id).disabled = !current || busy;
+  for (const id of ["play","test","edit","assets","clone"]) $("#"+id).disabled = !current || busy;
   $("#edit").disabled ||= !current?.chapters.length;
   for (const button of document.querySelectorAll("#chapters button")) button.disabled = busy;
   for (const id of ["open","copy"]) $("#"+id).disabled = !current;
@@ -83,12 +83,13 @@ function render() {
   $("#status").textContent = task.op ? label + " · " + state : authoringOnly ? "独立创作版" : "测试流程";
   $("#status").className = failed ? "fail" : task.ok ? "done" : "";
   const chapterName = current?.chapters.find(ch => ch.id === task.chapter)?.name || task.chapter;
-  const labels = task.op === "create" && !task.ok ? ["生成并校验首章"] :
+  const labels = task.op === "clone" ? ["复制章节和已绑定素材，校验新战役"] :
+    task.op === "create" ? ["生成并校验首章"] :
     authoringOnly ? ["校验格式、引用、地形和已绑定的素材"] :
     ["校验内容并编译战役","检查 Godot 与项目资源",task.op === "play" ? "进入战役标题" :
       task.op === "trial" ? "临时试玩 · "+chapterName : "进入首章，保存后重新读档"];
   $("#steps").replaceChildren(...labels.map((label,i) => {
-    const done = task.op === "create" && task.ok ? false : task.ok || task.live || i < task.stage;
+    const done = task.ok || task.live || i < task.stage;
     const now = !done && !task.ok && i === task.stage;
     const row = element("div", "", "step " + (done ? "done" : now ? failed ? "fail" : "active" : ""));
     row.append(element("span", done ? "✓" : now ? failed ? "!" : "◈" : "○"),label);
@@ -100,6 +101,7 @@ function render() {
     task.detail+" · 任务已用时 "+Math.floor(elapsed/60)+" 分 "+elapsed%60+" 秒。首次导入可能需要几分钟，请保留启动窗口。" : "";
   $("#detail").textContent = task.error?.split("\n")[0] || importing || task.detail ||
     (task.running ? "已用时 " + elapsed + " 秒，请稍候…" :
+      task.ok && task.op === "clone" ? "已选中新副本，原战役和存档保持不变。" :
       authoringOnly ? "使用精简资源目录和色块地图。请将战役文件夹复制到完整工程的 examples/content 目录后试玩。" :
       task.ok && task.op === "create" ? "首章已就绪，可以启动或测试。" :
       task.ok ? "用时 " + Math.round(task.end-task.start)+" 秒" : "测试使用临时存档，不影响你的游戏进度。");
@@ -113,7 +115,6 @@ async function refresh(folder) {
     $("#play").hidden = true;
     $("#engine").hidden = true;
     $("#test").textContent = "◇　校验内容";
-    $("#new p").textContent = "从一章示例开始，随时修改标题、地图和剧情。";
     $(".brand div div").textContent = "独立创作版";
   }
   repo = data.root;
@@ -145,16 +146,31 @@ async function run(action, fields) {
   clearTimeout(timer);
   try {
     await api(action, {folder:current?.folder || "", ...fields});
-    await refresh(action === "create" ? undefined : current?.folder);
+    await refresh(["create","clone"].includes(action) ? undefined : current?.folder);
   } catch(e) { toast(e.message); }
   finally { pending = false; render(); schedule(); }
 }
-$("#create").onclick = () => { $("form").reset(); $("#new").showModal(); };
-$("form").onsubmit = event => {
-  event.preventDefault();
-  $("#new").close();
-  run("create", Object.fromEntries(new FormData(event.target)));
-};
+function campaignForm(original=null) {
+  const form=$("#new form");
+  form.reset();
+  $("#new h2").textContent=original ? "复制为新战役" : "新建战役";
+  $("#new p").textContent=original ?
+    "从《"+original.name+"》复制 "+original.chapters.length+" 章、清单内的内容和已绑定素材。使用新的战役 ID，不复制存档和其他文件。" :
+    authoringOnly ? "从一章示例开始，随时修改标题、地图和剧情。" : "从可玩的第一章开始。你可以随时修改标题、地图和剧情。";
+  $("#new .primary").textContent=original ? "创建副本" : "创建战役";
+  if(original)form.elements.title.value=original.name.slice(0,115)+" · 副本";
+  form.onsubmit=event=>{
+    event.preventDefault();
+    $("#new").close();
+    const fields=Object.fromEntries(new FormData(form));
+    if(original)fields.folder=original.folder;
+    run(original?"clone":"create",fields);
+  };
+  $("#new").showModal();
+  form.elements.title.select();
+}
+$("#create").onclick=()=>campaignForm();
+$("#clone").onclick=()=>campaignForm(current);
 for (const button of document.querySelectorAll(".cancel")) button.onclick = () => button.closest("dialog").close();
 for (const action of ["play","test"]) $("#"+action).onclick = () => run(action);
 $("#refresh").onclick = () => refresh(current?.folder).catch(e => toast(e.message));

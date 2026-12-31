@@ -23,7 +23,7 @@ FILES = (
     *(f"tools/content/{name}.py" for name in
       ("build", "campaign", "cli_io", "media", "native_identity", "new", "preview", "registry", "semantic", "validate")),
     "tools/content/requirements.txt",
-    *(f"tools/creator/{name}.py" for name in ("app", "assets", "editor", "workshop")),
+    *(f"tools/creator/{name}.py" for name in ("app", "assets", "editor", "sources", "workshop")),
     *(f"tools/creator/web/{name}" for name in
       ("index.html", "app.js", "style.css", "editor.css", "seize.js", "editor.js", "media.css", "media.js", "ridge.svg")),
 )

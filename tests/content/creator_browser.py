@@ -103,8 +103,22 @@ def exercise(browser, url, repo):
     expect(right.get_by_label("触发回合 watch_reinforcement")).to_have_value("4")
     event = repo / "examples/content/demo/events/watch_reinforcement.json"
     assert json.loads(event.read_bytes())["trigger"]["turn"] == 3
+    left.locator("#back").click()
+    left.locator("#clone").click()
+    expect(left.locator("#new h2")).to_have_text("复制为新战役")
+    left.locator('input[name="title"]').fill("渡口副本")
+    left.locator('input[name="key"]').fill("demo_copy")
+    left.locator("#new .primary").click()
+    expect(left.locator("#key")).to_have_text("demo_copy", timeout=15000)
+    expect(left.locator("h1")).to_have_text("渡口副本")
+    expect(left.locator("#status")).to_have_text("复制战役 · 完成")
+    assert (repo / "examples/content/demo_copy/events/watch_reinforcement.json").read_bytes() == event.read_bytes()
+    left.locator("#create").click()
+    expect(left.locator("#new h2")).to_have_text("新建战役")
+    expect(left.locator('input[name="title"]')).to_have_value("")
+    left.locator("#new .cancel").click()
     assert not errors, errors
-    print("CREATOR BROWSER PASSED: dialogue, terrain connectivity, two-window merge, undo, redo, explicit save, conflict")
+    print("CREATOR BROWSER PASSED: dialogue, terrain connectivity, merge, undo/redo, conflict, clone")
 
 
 def main():

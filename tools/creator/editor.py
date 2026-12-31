@@ -11,40 +11,14 @@ import tempfile
 
 from tools.content.build import _atlas_catalog
 from tools.content import media
-from tools.content.registry import KINDS
 from tools.content.semantic import _tiles, GROUND_PASSABLE, FLIER_EXTRA
-from tools.content.validate import (ID_RE, MAX_CONTENT_FILES, MAX_JSON_BYTES, MAX_TOTAL_JSON_BYTES,
-                                    _read_json, _safe_file, validate_pack)
+from tools.content.validate import ID_RE, _safe_file, validate_pack
+from tools.creator.sources import CONFLICT, snapshot
 from tools.creator.workshop import exclusive
-
-CONFLICT = "源文件已被其他窗口或 AI 修改。未覆盖新内容，请重新加载后再编辑。"
 
 
 class StaleDraft(ValueError):
     """Only a pre-write revision mismatch offers a draft merge."""
-
-
-def snapshot(pack):
-    """Only manifest-listed JSON, never a recursive copy of a user directory."""
-    path = _safe_file(pack, "manifest.json", suffix=".json")
-    manifest = _read_json(path)
-    content = manifest["content"]
-    files = {"manifest.json": path.read_bytes()}
-    if json.loads(files["manifest.json"]) != manifest:
-        raise ValueError(CONFLICT)
-    size = len(files["manifest.json"])
-    for kind in KINDS:
-        for relative in content[kind]:
-            if len(files) > MAX_CONTENT_FILES or relative in files:
-                raise ValueError("清单重复或文件数量超限")
-            source = _safe_file(pack, relative, suffix=".json", prefix=(kind,))
-            with source.open("rb") as stream:
-                body = stream.read(MAX_JSON_BYTES + 1)
-            size += len(body)
-            if len(body) > MAX_JSON_BYTES or size > MAX_TOTAL_JSON_BYTES:
-                raise ValueError("战役文件过大")
-            files[relative] = body
-    return files
 
 
 def revision(files):
