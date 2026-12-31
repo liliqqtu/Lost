@@ -19,6 +19,11 @@ func draw_attack_range(cells: Array, layer: TileMapLayer) -> void:
 		layer.set_cell(cell, SOURCE_ID, ATTACK_TILE)
 
 
+## 治疗范围复用绿色高亮，与红色攻击范围区分。
+func draw_support_range(cells: Array, layer: TileMapLayer) -> void:
+	draw_path(cells, layer)
+
+
 func draw_path(cells: Array, layer: TileMapLayer) -> void:
 	for cell in cells:
 		layer.set_cell(cell, SOURCE_ID, PATH_TILE)

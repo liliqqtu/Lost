@@ -7,6 +7,9 @@ extends Node
 
 ##换位时与屏幕左右边缘保留的间距
 const UI := preload("res://scene/ui/skin/pixel_ui.gd")
+const HEAL_FORECAST := preload("res://scripts/heal_forecast.gd")
+var _heal_card: HEAL_FORECAST
+var _hidden_for_heal: Array[CanvasItem] = []
 var _weapon_title: Label
 const PANEL_MARGIN := 2.0
 
@@ -77,11 +80,36 @@ func setup(panel: TextureRect = null) -> void:
 		_chase.visible = false
 
 
+## 两种预览共用同一个定位和显隐入口。只恢复切换之前可见的战斗控件。
+func show_heal_forecast(caster: Unit, staff: Weapon, target: Unit, amount: int, index: int, count: int) -> void:
+	if _heal_card == null:
+		_heal_card = HEAL_FORECAST.new()
+		add_child(_heal_card)
+	_update_chase(0, 0)
+	for child in get_children():
+		if child is CanvasItem and child != _heal_card and child.visible:
+			_hidden_for_heal.append(child)
+			child.hide()
+	_heal_card.refresh(caster, staff, target, amount, index, count)
+	_heal_card.show()
+	self.visible = true
+
+
+func _restore_combat_layout() -> void:
+	if _heal_card == null or not _heal_card.visible:
+		return
+	_heal_card.hide()
+	for item in _hidden_for_heal:
+		item.show()
+	_hidden_for_heal.clear()
+
+
 ##显示预览：attacker 为玩家操作单位，sequence 由 BattleCalculator 生成
 func show_forecast(attacker: Unit, sequence: Array[Dictionary]) -> void:
 	if sequence.is_empty():
 		hide_forecast()
 		return
+	_restore_combat_layout()
 	var defender: Unit = sequence[0]["defender"]
 
 	var player_strikes := _count_strikes(sequence, attacker)
@@ -101,6 +129,7 @@ func show_forecast(attacker: Unit, sequence: Array[Dictionary]) -> void:
 
 
 func show_wall_forecast(attacker: Unit, hp: int, damage: int) -> void:
+	_restore_combat_layout()
 	set_player_name(attacker)
 	set_player_dph({"damage": damage, "hit": 100, "crit": 0}, attacker, false)
 	set_player_weapon(attacker)
@@ -113,6 +142,7 @@ func show_wall_forecast(attacker: Unit, hp: int, damage: int) -> void:
 
 ##隐藏预览面板
 func hide_forecast() -> void:
+	_restore_combat_layout()
 	if _chase_sprite != null and _chase_sprite.has_method("stop_animation"):
 		_chase_sprite.stop_animation()
 	if _chase != null:

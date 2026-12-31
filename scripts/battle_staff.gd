@@ -105,7 +105,7 @@ func enter_select(unit: Unit) -> void:
 	# 绘制绿色/高亮治疗射程
 	bm.range_drawer.clear_all(bm.high_light_layer)
 	var range_cells := get_staff_range_cells(unit, current_staff)
-	bm.range_drawer.draw_attack_range(range_cells, bm.high_light_layer)
+	bm.range_drawer.draw_support_range(range_cells, bm.high_light_layer)
 
 	# 光标跳到首个目标
 	bm.cursor.set_cell(_target_list[0].cell)
@@ -142,18 +142,14 @@ func _update_heal_forecast() -> void:
 	var target := _target_list[_target_index]
 	var caster := bm.selected_unit
 	var heal_val := calculate_heal_amount(caster, current_staff)
-	# 构造虚拟单一结算序列用于展示
-	var dummy_sequence: Array[Dictionary] = [{
-		"attacker": caster,
-		"defender": target,
-		"hit": 100,
-		"damage": heal_val,
-		"crit": 0,
-		"is_counter": false,
-		"is_double": false
-	}]
-	bm.commands.forecast_panel.show_forecast(caster, dummy_sequence)
-	bm.commands.forecast_panel.update_side(caster, bm.camera)
+	bm.commands.forecast_panel.show_heal_forecast(caster, current_staff, target,
+		_effective_heal(target, heal_val), _target_index, _target_list.size())
+	bm.commands.forecast_panel.update_side(target, bm.camera)
+
+
+## 预览与实际演出按相同的缺血量封顶。
+func _effective_heal(target: Unit, amount: int) -> int:
+	return mini(target.max_hp - target.hp, amount)
 
 
 ## 计算治愈量：staff.might + caster.mag
@@ -180,7 +176,7 @@ func execute_heal(caster: Unit, target: Unit, staff: Weapon) -> void:
 	if staff == null or staff.durability <= 0 or not caster.equip_item(staff):
 		return
 	var heal_val := calculate_heal_amount(caster, staff)
-	var actual_heal := mini(target.max_hp - target.hp, heal_val)
+	var actual_heal := _effective_heal(target, heal_val)
 
 	print("=== 法杖发动 ===")
 	print("%s 对 %s 使用 %s，预估治愈 %d (实际 +%d HP)" % [
@@ -229,4 +225,5 @@ func _cancel_select() -> void:
 	_is_staff_selecting = false
 	bm.commands.hide_forecast()
 	bm.range_drawer.clear_all(bm.high_light_layer)
+	bm.cursor.set_cell(bm.selected_unit.cell)
 	bm.commands.show_action_menu()

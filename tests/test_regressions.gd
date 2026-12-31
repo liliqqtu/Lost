@@ -25,12 +25,8 @@ func _ready() -> void:
 	vera.lv = Unit.LEVEL_CAP
 	te.hp = te.max_hp - 10
 	bm.selected_unit = vera
-	bm.state = BattleManager.State.TARGET_SELECT
-	bm.staff_mgr.current_staff = vera.current_weapon
-	bm.staff_mgr._target_list = [te]
 	var durability := vera.current_weapon.durability
-	bm.staff_mgr._update_heal_forecast()
-	check(bm.commands.forecast_panel.visible, "real healing forecast accepts typed sequence")
+	_test_heal_preview(level, bm, vera, te)
 	await bm.staff_mgr._confirm_heal()
 	check(te.hp == te.max_hp and vera.current_weapon.durability == durability - 1, "real animated staff action heals HP and consumes one use")
 	var battle_view := bm.combat.battle_scene
@@ -306,3 +302,31 @@ func _press(bm: BattleManager, action: StringName) -> void:
 	event.action = action
 	event.pressed = true
 	bm.handle_input(event)
+
+
+func _test_heal_preview(level: Level, bm: BattleManager, vera: Unit, te: Unit) -> void:
+	var isar: Unit = level.get_node("Units/Isar")
+	isar.cell = vera.cell + Vector2i.RIGHT
+	isar.hp = isar.max_hp - 1
+	var durability := vera.current_weapon.durability
+	bm.staff_mgr.enter_select(vera)
+	var panel := bm.commands.forecast_panel
+	var card = panel._heal_card
+	check(panel.visible and card.visible and not panel._enemy_name.visible
+		and card._recipient.text == te.unit_name and card._gain.text == "+10",
+		"healing forecast shows the capped gain instead of an opponent")
+	_press(bm, "ui_right")
+	check(card._recipient.text == isar.unit_name and card._gain.text == "+1"
+		and card._after.text == "%d/%d" % [isar.max_hp, isar.max_hp] and card._index.text == "2/2",
+		"cycling the staff target updates HP and recipient together")
+	_press(bm, "no")
+	check(not panel.visible and not card.visible and bm.cursor.cell == vera.cell and bm.state == BattleManager.State.ACTION_MENU
+		and isar.hp == isar.max_hp - 1 and te.hp == te.max_hp - 10 and vera.current_weapon.durability == durability,
+		"cancel does not consume HP or staff uses")
+	panel.show_wall_forecast(te, 20, 4)
+	check(panel._enemy_name.visible and panel._enemy_name.text == "墙壁" and not card.visible,
+		"wall forecast restores the combat layout")
+	panel.hide_forecast()
+	isar.hp = isar.max_hp
+	bm.staff_mgr.enter_select(vera)
+	check(card._index.text == "" and card._uses.text == str(durability), "one target hides the selector and shows staff uses")
