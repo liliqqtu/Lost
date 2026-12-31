@@ -28,7 +28,7 @@ func layout(panel: Control, labels: Array[Label], width: int) -> void:
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		label.custom_minimum_size = Vector2(width - 22, _stride)
 	panel.size = Vector2(width, MARGIN * 2 + _stride * labels.size())
-	_strip.size.y = _stride
+	_strip.size = Vector2(width - 18, _stride)
 
 
 ## 文字颜色、底纹和手光标共用同一个索引，保证首帧和移项后对齐。

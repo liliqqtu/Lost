@@ -34,6 +34,7 @@ enum State {
 	SHOP,
 	PROMOTION,
 	PREPARATIONS,
+	TALK_SELECT,
 }
 
 var state := State.CURSOR
@@ -255,6 +256,8 @@ func handle_input(event: InputEvent) -> void:
 			commands.handle_target_select_input(event)
 		State.ACTION_MENU:
 			commands.handle_action_menu_input(event)
+		State.TALK_SELECT:
+			interaction.handle_talk_input(event)
 		State.ENEMY_TURN:
 			pass
 		State.BATTLE_ANIM:

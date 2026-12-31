@@ -24,6 +24,7 @@ var talk_scene: Node = null
 var talk_provider: Callable
 var village_dialogue_provider: Callable
 var shop_opener: Callable
+var _talk_targets: Array[Unit] = []
 
 
 ##行动菜单附加项探测：脚下村庄/宝箱（宝箱需背包有对应钥匙）+ 邻接对话目标 + 邻接支援目标
@@ -42,7 +43,7 @@ func gather_menu_extras(unit: Unit) -> Array[String]:
 		elif object.kind == Interactable.Kind.SHOP and shop_opener.is_valid():
 			extras.append(ShopCatalog.TITLES[object.shop_type])
 	##对话目标按 talk 字段互指
-	if _adjacent_talk_target(unit) != null:
+	if not _adjacent_talk_targets(unit).is_empty():
 		extras.append("对话")
 	##支援目标（5G）：邻接同队、支援表登记、支援值达下一级门槛
 	if _adjacent_support_target(unit) != null:
@@ -110,18 +111,28 @@ func execute_enemy_interaction(actor: Unit, object: Interactable) -> void:
 
 
 ## 四邻接查找，talk 名字匹配且本章确有台词时才显示指令。
-func _adjacent_talk_target(unit: Unit) -> Unit:
-	if unit == null or not talk_provider.is_valid():
-		return null
-	for d in Global.directions:
-		var other := bm.get_unit_at(unit.cell + d)
-		if other == null or other == unit:
-			continue
-		var marked := (unit.talk != "" and unit.talk == other.unit_name) or (other.talk != "" and other.talk == unit.unit_name)
-		var data: Dictionary = talk_provider.call(unit, other)
-		if (marked or data.get("unlisted", false)) and not data.get("lines", []).is_empty():
-			return other
-	return null
+func _adjacent_talk_targets(unit: Unit) -> Array[Unit]:
+	var targets: Array[Unit] = []
+	if is_instance_valid(unit):
+		for d in Global.directions:
+			var other := bm.get_unit_at(unit.cell + d)
+			if not _talk_data(unit, other).is_empty():
+				targets.append(other)
+	return targets
+
+
+func _talk_data(actor: Unit, other: Unit) -> Dictionary:
+	if not is_instance_valid(actor) or not is_instance_valid(other) or not talk_provider.is_valid():
+		return {}
+	if other.cell - actor.cell not in Global.directions or bm.get_unit_at(other.cell) != other:
+		return {}
+	if bm.fog != null and not bm.fog.is_unit_visible(other):
+		return {}
+	var marked := (actor.talk != "" and actor.talk == other.unit_name) or (other.talk != "" and other.talk == actor.unit_name)
+	var data: Dictionary = talk_provider.call(actor, other)
+	if (marked or data.get("unlisted", false)) and not data.get("lines", []).is_empty():
+		return data
+	return {}
 
 
 ##四邻接查找可支援单位（5G）：同队 + 支援表登记 + 支援值达下一级门槛（SupportStore 查表）
@@ -247,14 +258,69 @@ func attack_wall(unit: Unit, wall: Interactable) -> void:
 	bm.end_action()
 
 
-## 有焕发且有剩余移动力时，完成对话后进入非攻击再移动。
+## 唯一对象直接对话。多人时保留单位引用，不能按姓名或方向顺序替玩家决定招募谁。
 func do_talk() -> void:
 	var actor := bm.selected_unit
-	var target := _adjacent_talk_target(actor)
-	if target == null:
+	var targets := _adjacent_talk_targets(actor)
+	if targets.is_empty():
 		bm.commands.show_action_menu()
 		return
-	var data: Dictionary = talk_provider.call(actor, target)
+	if targets.size() == 1:
+		await _talk_to(targets[0])
+		return
+	_talk_targets = targets
+	var names: Array[String] = []
+	var sides := {Vector2i.UP: "上", Vector2i.DOWN: "下", Vector2i.LEFT: "左", Vector2i.RIGHT: "右"}
+	for target in targets:
+		var title := target.unit_name.replace("\n", " ").replace("\r", " ")
+		names.append("%s  %s" % [sides[target.cell - actor.cell], title])
+	bm.state = BattleManager.State.TALK_SELECT
+	bm.commands.action_menu.open_targets(names)
+	bm.commands.action_menu.update_side(actor, bm.camera)
+	bm.cursor.set_cell(targets[0].cell)
+
+
+func handle_talk_input(event: InputEvent) -> void:
+	var menu := bm.commands.action_menu
+	if event.is_action_pressed("no"):
+		AudioManager.play_se(AudioCatalog.UI_CANCEL)
+		_cancel_talk_selection()
+		return
+	if event.is_action_pressed("ui_up") or event.is_action_pressed("ui_left"):
+		menu.move_selection(-1)
+	elif event.is_action_pressed("ui_down") or event.is_action_pressed("ui_right"):
+		menu.move_selection(1)
+	elif not event.is_action_pressed("yes"):
+		return
+	var index: int = menu.get_selected()
+	if index < 0 or index >= _talk_targets.size():
+		_cancel_talk_selection()
+		return
+	var target := _talk_targets[index]
+	if not is_instance_valid(target):
+		_cancel_talk_selection()
+	elif event.is_action_pressed("yes"):
+		AudioManager.play_se(AudioCatalog.UI_CONFIRM)
+		_talk_targets.clear()
+		bm.cursor.set_cell(bm.selected_unit.cell)
+		await _talk_to(target)
+	else:
+		bm.cursor.set_cell(target.cell)
+
+
+func _cancel_talk_selection() -> void:
+	_talk_targets.clear()
+	bm.cursor.set_cell(bm.selected_unit.cell)
+	bm.commands.show_action_menu()
+
+
+## 确认时重新取台词和回调。完成对话后，有焕发且有剩余移动力时进入非攻击再移动。
+func _talk_to(target: Unit) -> void:
+	var actor := bm.selected_unit
+	var data := _talk_data(actor, target)
+	if data.is_empty():
+		bm.commands.show_action_menu()
+		return
 	bm.commands.action_menu.close()
 	await _play_dialogue_bundle(data)
 	if actor.talk == target.unit_name:

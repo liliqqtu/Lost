@@ -246,9 +246,6 @@ func _test_story_dialogue_layout(talk: Node) -> void:
 func _test_chapter_one_recruit_and_heal() -> void:
 	var level: Level = load("res://scene/level/level_1/level_1.tscn").instantiate()
 	level.set_script(FIXTURES.QuietChapter)
-	# 给招募测试留出北侧站位。真实关卡可以在这一格配置马车。
-	var wagon := level.get_node("Units/ConvoyC") as Unit
-	wagon.position = Vector2(9, 7) * Global.TILE_SIZE
 	add_child(level)
 	var bm := level.battle_manager
 	# QuietChapter 跳过了雷恩反击。按开场脚本的收尾清走西侧山贼，再验证招募和治疗。
@@ -260,24 +257,36 @@ func _test_chapter_one_recruit_and_heal() -> void:
 	check(reyn.hp == reyn.max_hp / 2 and reyn.get_effective_skl() == reyn.skl + 5
 		and reyn.get_effective_spd() == reyn.spd + 3, "Reyn activates Blood Boil when he lands at half HP")
 
-	var talk_cell := reyn.cell + Vector2i.UP
+	# 北侧仍由马车占据。东侧同时邻接加尔和雷恩，西侧留给薇拉。
+	var garr: Unit = bm.chapter_rules.unit("garr")
+	var talk_cell := reyn.cell + Vector2i.RIGHT
 	bm._select_unit(te)
 	check(bm.move_range.has(talk_cell) and Pathfinder.can_stop_at(te, talk_cell, bm.units),
 		"Te can stop beside Reyn on turn one in the recruitment fixture")
-	await bm.move_unit(te, talk_cell)
+	await bm.movement._start_move(talk_cell)
 	var dialogue: Dictionary = level.get_talk_dialogue(te, reyn)
 	check(dialogue.lines.any(func(line): return line.speaker == "薇拉"), "Reyn's recruitment plays Vera's dialogue")
-	bm.commands.show_action_menu()
-	await bm.interaction.do_talk()
+	var menu := bm.commands.action_menu
+	check(te.cell == talk_cell and "对话" in bm.commands._extra_actions, "Te's actual move offers Talk east of Reyn")
+	bm.commands._on_menu_confirmed(bm.commands._extra_actions.find("对话"))
+	check(bm.state == BattleManager.State.TALK_SELECT and bm.cursor.cell == garr.cell
+		and menu.get_selected_text().contains("加尔"), "Talk previews Garr without recruiting him")
+	_press(bm, "no")
+	check(bm.state == BattleManager.State.ACTION_MENU and bm.cursor.cell == te.cell
+		and not bm.is_action_spent() and garr.team == 2 and reyn.team == 2, "cancel returns to actions without spending Talk")
+	bm.commands._on_menu_confirmed(bm.commands._extra_actions.find("对话"))
+	_press(bm, "ui_down")
+	check(bm.cursor.cell == reyn.cell and menu.get_selected_text().contains("雷恩"), "next Talk target is Reyn")
+	_press(bm, "yes")
+	check(garr.team == 2 and bm.is_action_spent(), "the other adjacent recruit remains available")
 	check(reyn.team == 0 and vera.team == 0 and not vera.has_acted and bm.turn == 1,
 		"one Talk command recruits both units and leaves Vera ready to act on turn one")
-	bm.end_action(false)
+	_press(bm, "no")
 
 	var heal_cell := reyn.cell + Vector2i.LEFT
 	bm._select_unit(vera)
-	check(bm.move_range.has(heal_cell), "Vera can reach Reyn's west side on turn one")
-	await bm.move_unit(vera, heal_cell)
-	bm.commands.show_action_menu()
+	check(not bm.movement.plan_move(vera, heal_cell).is_empty(), "Vera can reach Reyn's west side on turn one")
+	await bm.movement._start_move(heal_cell)
 	check("杖" in bm.staff_mgr.gather_menu_extras(vera), "Vera's staff command is available beside wounded Reyn")
 	bm.staff_mgr.enter_select(vera)
 	check(bm.staff_mgr._target_list == [reyn], "the staff command can select wounded Reyn")
@@ -288,4 +297,12 @@ func _test_chapter_one_recruit_and_heal() -> void:
 	Global.map_battle_enabled = was_map_battle
 	check(reyn.hp == reyn.max_hp and reyn.get_effective_skl() == reyn.skl and reyn.get_effective_spd() == reyn.spd,
 		"Vera heals Reyn on turn one and Blood Boil immediately stops adding stats")
-	level.free()
+	level.queue_free()
+	await get_tree().process_frame
+
+
+func _press(bm: BattleManager, action: StringName) -> void:
+	var event := InputEventAction.new()
+	event.action = action
+	event.pressed = true
+	bm.handle_input(event)

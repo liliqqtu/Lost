@@ -56,14 +56,26 @@ func open(attack_enabled: bool, convoy_enabled: bool = false, extra_items: Array
 	_convoy_enabled = convoy_enabled
 	_selected = 0
 	## 隐藏或显示"运输队"选项（固定项索引 2：物品=0 待机=1 运输队=2）
-	if _labels.size() >= 3:
-		_labels[2].visible = convoy_enabled
+	for i in _labels.size():
+		_labels[i].visible = i != 2 or convoy_enabled
 	## 组装完整动态项：攻击（若可用） + 附加项，索引 0 起
 	var full_extras: Array[String] = []
 	if attack_enabled:
 		full_extras.append("攻击")
 	for item in extra_items:
 		full_extras.append(item)
+	_show_items(full_extras, PANEL_WIDTH)
+
+
+## 二级选择菜单只显示候选人。复用手光标和选中条，不暴露物品、待机等指令。
+func open_targets(names: Array[String]) -> void:
+	_selected = 0
+	for label in _labels:
+		label.hide()
+	_show_items(names, 84)
+
+
+func _show_items(full_extras: Array[String], width: int) -> void:
 	## 附加项 Label：不足则创建，多余则隐藏
 	var vbox: VBoxContainer = _panel.get_node("VBox")
 	while _extra_labels.size() < full_extras.size():
@@ -74,10 +86,13 @@ func open(attack_enabled: bool, convoy_enabled: bool = false, extra_items: Array
 		_extra_labels[i].visible = i < full_extras.size()
 		if i < full_extras.size():
 			_extra_labels[i].text = full_extras[i]
+			_extra_labels[i].clip_text = width != PANEL_WIDTH
+			_extra_labels[i].text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS if width != PANEL_WIDTH else TextServer.OVERRUN_NO_TRIMMING
 	## 动态项排到固定项之上：按顺序插到 VBox 顶部
 	for i in full_extras.size():
 		vbox.move_child(_extra_labels[i], i)
-	_style.layout(_panel, _visible_labels(), PANEL_WIDTH)
+	_style.layout(_panel, _visible_labels(), width)
+	vbox.reset_size()
 	_panel.position.y = minf(MENU_Y, 158 - _panel.size.y)
 	_refresh()
 	_panel.visible = true
@@ -143,7 +158,7 @@ func update_side(unit: Unit, camera: Camera2D) -> void:
 	var view_width: float = _panel.get_viewport().get_visible_rect().size.x
 	var screen_x: float = unit.global_position.x - camera.get_screen_center_position().x + view_width * 0.5
 	if screen_x < view_width * 0.5:
-		_panel.position.x = view_width - PANEL_WIDTH - PANEL_MARGIN
+		_panel.position.x = view_width - _panel.size.x - PANEL_MARGIN
 	else:
 		_panel.position.x = PANEL_MARGIN
 
