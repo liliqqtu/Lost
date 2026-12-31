@@ -78,8 +78,11 @@ function render() {
     return row;
   }));
   $("#detail").className = failed ? "fail" : "";
-  $("#detail").textContent = task.error?.split("\n")[0] || task.detail ||
-    (task.running ? "已用时 " + Math.max(0, Math.floor(Date.now()/1000-task.start)) + " 秒，请稍候…" :
+  const elapsed = task.running ? Math.max(0, Math.floor(Date.now()/1000-task.start)) : 0;
+  const importing = task.running && task.importing ?
+    task.detail+" · 任务已用时 "+Math.floor(elapsed/60)+" 分 "+elapsed%60+" 秒。首次导入可能需要几分钟，请保留启动窗口。" : "";
+  $("#detail").textContent = task.error?.split("\n")[0] || importing || task.detail ||
+    (task.running ? "已用时 " + elapsed + " 秒，请稍候…" :
       authoringOnly ? "使用精简资源目录和色块地图。请将战役文件夹复制到完整工程的 examples/content 目录后试玩。" :
       task.ok && task.op === "create" ? "首章已就绪，可以启动或测试。" :
       task.ok ? "用时 " + Math.round(task.end-task.start)+" 秒" : "测试使用临时存档，不影响你的游戏进度。");

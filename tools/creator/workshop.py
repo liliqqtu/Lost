@@ -4,6 +4,7 @@ from __future__ import annotations
 import contextlib
 import os
 from pathlib import Path
+import re
 import secrets
 import shutil
 import subprocess
@@ -170,6 +171,43 @@ class Workshop:
             self.update(ok=False, running=False, live=False, end=time.time(),
                         error=str(exc)[:16000] or type(exc).__name__)
 
+    def _ensure_imported(self):
+        # Godot creates both imported/ and the script class cache *before* it
+        # processes thousands of textures. Remember an interrupted Creator run
+        # even if this was an incremental import with an older UID cache.
+        cache = self.repo / ".godot"
+        pending = self.repo / "tests/.runtime_saves/creator-import.pending"
+
+        def ready():
+            return ((cache / "global_script_class_cache.cfg").is_file() and
+                    (cache / "uid_cache.bin").is_file() and (cache / "imported").is_dir())
+
+        fresh = not ready()
+        if not pending.exists() and not fresh:
+            return
+        self.update(detail="正在继续导入项目资源" if pending.exists() else "正在导入项目资源",
+                    importing=True)
+        if not pending.exists():
+            pending.touch(exist_ok=False)
+        for attempt in range(2):
+            try:
+                result = subprocess.run([self.engine, "--headless", "--path", str(self.repo), "--import"],
+                                        cwd=self.repo, timeout=1200, **PROCESSES)
+            except subprocess.TimeoutExpired as exc:
+                raise RuntimeError("资源导入超过 20 分钟。请确认 Godot 已退出，再重试以继续导入。") from exc
+            # A clean checkout can report preload errors before processing
+            # assets. Require a separate clean import before running the game.
+            output = re.sub(r"\x1b\[[0-9;]*m", "", result.stdout)
+            error = re.search(r"^(?:SCRIPT ERROR|ERROR):", output, re.MULTILINE)
+            if not result.returncode and ready() and not error:
+                pending.unlink()
+                return
+            details = output[error.start():error.start() + 8000] if error else output[-8000:]
+            if attempt or not fresh or not ready() or result.returncode or not error:
+                raise RuntimeError("资源导入未完成。请检查日志后重试，工坊会继续导入。\n" + details)
+            self.update(detail="缓存已生成，正在重新检查首次导入的错误",
+                        log=self.status().get("log", "") + "首次导入异常，自动复查一次。\n" + details[:1200] + "\n")
+
     def _launch(self, op, folder):
         source = self.source(folder)
         key = metadata(source)["id"]
@@ -182,14 +220,8 @@ class Workshop:
         version = subprocess.run([self.engine, "--version"], cwd=self.repo, timeout=15, **PROCESSES)
         if version.returncode or not version.stdout.strip().startswith("4.8."):
             raise ValueError("请选择 Godot 4.8 可执行文件。\n" + version.stdout[:200])
-        cache = self.repo / ".godot"
-        if not (cache / "global_script_class_cache.cfg").is_file() or not (cache / "imported").is_dir():
-            self.update(detail="首次导入项目资源，可能需要几分钟…")
-            result = subprocess.run([self.engine, "--headless", "--path", str(self.repo), "--import"],
-                                    cwd=self.repo, timeout=1200, **PROCESSES)
-            if result.returncode or "SCRIPT ERROR" in result.stdout:
-                raise RuntimeError("资源导入失败\n" + result.stdout[-8000:])
-        self.update(stage=2, detail="", log=self.status()["log"] + version.stdout)
+        self._ensure_imported()
+        self.update(stage=2, importing=False, detail="", log=self.status()["log"] + version.stdout)
         with media.staged(source, self.repo, pack_id) as bundle:
             self._run_engine(op, pack_id, bundle)
 

@@ -96,6 +96,55 @@ class CreatorTests(unittest.TestCase):
             self.assertTrue(env["LOST_CREATOR_SLOT"].startswith("p8_"))
             self.assertFalse(Path(env["APPDATA"]).exists())
 
+    @patch("tools.creator.workshop.subprocess.run")
+    def test_partial_import_retries_until_success(self, run):
+        cache = self.repo / ".godot"
+        (cache / "imported").mkdir(parents=True)
+        (cache / "global_script_class_cache.cfg").touch()
+        with exclusive(self.repo):
+            run.return_value = subprocess.CompletedProcess([], 0, "")
+            with self.assertRaisesRegex(RuntimeError, "导入未完成"):
+                self.app._ensure_imported()
+            (cache / "uid_cache.bin").touch()
+            run.side_effect = subprocess.TimeoutExpired("godot", 1200)
+            with self.assertRaisesRegex(RuntimeError, "超过 20 分钟"):
+                self.app._ensure_imported()
+            run.side_effect = None
+            run.return_value = subprocess.CompletedProcess([], 0, "SCRIPT ERROR: broken")
+            with self.assertRaisesRegex(RuntimeError, "broken"):
+                self.app._ensure_imported()
+            run.return_value = subprocess.CompletedProcess([], 0, "")
+            self.app._ensure_imported()
+            self.assertIn("继续导入", self.app.status()["detail"])
+            self.app._ensure_imported()
+            self.assertEqual(run.call_count, 4)
+            self.assertIn("--import", run.call_args.args[0])
+
+    @patch("tools.creator.workshop.subprocess.run")
+    def test_fresh_import_rechecks_and_keeps_first_error(self, run):
+        def initial_import(*args, **kwargs):
+            cache = self.repo / ".godot"
+            (cache / "imported").mkdir(parents=True, exist_ok=True)
+            (cache / "global_script_class_cache.cfg").touch()
+            (cache / "uid_cache.bin").touch()
+            run.side_effect = None
+            output = "\x1b[31mSCRIPT ERROR: missing preload\x1b[0m\n" + "progress\n" * 1500
+            return subprocess.CompletedProcess([], 0, output)
+
+        with exclusive(self.repo):
+            run.side_effect = initial_import
+            run.return_value = subprocess.CompletedProcess([], 0, "done")
+            self.app._ensure_imported()
+            self.assertEqual(run.call_count, 2)
+            self.assertIn("missing preload", self.app.status()["log"])
+            self.assertNotIn("\x1b", self.app.status()["log"])
+            (self.repo / ".godot/uid_cache.bin").unlink()
+            run.side_effect = initial_import
+            run.return_value = subprocess.CompletedProcess([], 0, "ERROR: still broken\n" + "ok\n" * 4000)
+            with self.assertRaisesRegex(RuntimeError, "still broken"):
+                self.app._ensure_imported()
+            self.assertEqual(run.call_count, 4)
+
     def test_local_api(self):
         with LocalServer(self.app) as server:
             thread = threading.Thread(target=server.serve_forever, daemon=True)
