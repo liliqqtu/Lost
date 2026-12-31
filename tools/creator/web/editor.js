@@ -312,6 +312,52 @@ const mapEditor = (() => {
       default:return a.type;
     }
   }
+  function locateEventUnit(unit,event=null) {
+    pieces=true;marking=false;eventFocus=event;selected=event ? null : unit.id;
+    const marker=$("#goalMarker");
+    if(marker){
+      marker.classList.remove("chosen");
+      marker.textContent="移动占领点 · "+keyOf(draft.objective.cell);
+    }
+    for (const b of panel.querySelectorAll(".dialogue button"))
+      b.setAttribute("aria-pressed",b.dataset.speaker===selected);
+    $("#hint").textContent=(event?"事件 · "+event:"说话人")+" · "+actor(unit).name+" ["+keyOf(unit.cell)+"] · "+unit.id;
+    center(unit.cell);refreshMap();
+  }
+  // Load one referenced dialogue on demand. A chapter can contain many long
+  // scripts, and the map editor only needs the script currently being read.
+  function dialogueBlock(id,label="对白") {
+    const details=element("details","","dialogue");
+    const body=element("div","");
+    details.append(element("summary",label+" · "+id),body);
+    let loaded=false;
+    details.ontoggle=async()=>{
+      if (!details.open || loaded) return;
+      loaded=true;
+      body.textContent="读取对白…";
+      try {
+        const data=await api("read_dialogue",{folder:pack.folder,chapter,revision:source.revision,dialogue:id});
+        if (!details.isConnected) return;
+        body.replaceChildren(element("small",data.file+" · "+data.lines.length+" 句"));
+        for (const {speaker,text} of data.lines) {
+          const unit=speaker==="narrator" ? null : person(speaker);
+          if (unit) {
+            const name=actor(unit).name+" ["+keyOf(unit.cell)+"]";
+            const locateSpeaker=button(name,()=>locateEventUnit(unit),"team-"+unit.team);
+            locateSpeaker.dataset.speaker=speaker;
+            locateSpeaker.title="定位 "+speaker+" 的部署格";
+            locateSpeaker.setAttribute("aria-pressed",selected===speaker);
+            body.append(locateSpeaker);
+          } else body.append(element("small",speaker==="narrator" ? "旁白" : speaker+" · 已移出草稿"));
+          body.append(element("p",text));
+        }
+      } catch(e) {
+        loaded=false;
+        body.textContent=e.message+" 收起再展开可重试。";
+      }
+    };
+    return details;
+  }
   function eventsPanel() {
     const goal=draft.objective;
     panel.append(element("h3","胜利条件"));
@@ -327,10 +373,14 @@ const mapEditor = (() => {
       remember();
     },"胜利条件");
     panel.append(line(select,element("small","全军覆没则失败")));
-    if(goal.victory==="seize")panel.append(button((marking?"点地图更改":"移动占领点")+" · "+keyOf(goal.cell),()=>{
-      marking=!marking;refreshUI(true);
-    },"wide"+(marking?" chosen":"")));
+    if(goal.victory==="seize"){
+      const marker=button((marking?"点地图更改":"移动占领点")+" · "+keyOf(goal.cell),()=>{
+        marking=!marking;refreshUI(true);
+      },"wide"+(marking?" chosen":""));
+      marker.id="goalMarker";panel.append(marker);
+    }
     if(goal.victory==="survive")panel.append(line("坚守回合",number(goal.rounds,99,"坚守回合",v=>{goal.rounds=v;remember();})));
+    if(source.chapter.opening_dialogue)panel.append(dialogueBlock(source.chapter.opening_dialogue,"开场对白"));
     panel.append(element("h3","章节事件 · "+source.events.length));
     if(!source.events.length)panel.append(element("p","本章尚未配置事件。"));
     for(const e of source.events){
@@ -341,18 +391,19 @@ const mapEditor = (() => {
         if(goal.rounds && draft.turns[e.id]>goal.rounds)card.append(element("p","该事件晚于坚守目标。","warn"));
       } else card.append(element("p",unitName(t.actor)+" → "+unitName(t.target)+" · 对话"));
       for(const c of e.conditions)card.append(element("small","条件 · "+(c.type==="unit_alive"?unitName(c.unit)+" 存活":c.flag+" = "+c.value)));
-      for(const a of e.actions)card.append(element("div",actionText(a)));
+      for(const a of e.actions)card.append(a.type==="dialogue" ? dialogueBlock(a.dialogue) : element("div",actionText(a)));
       const unit=e.actions.find(a=>a.type==="reinforce");
       if(unit || t.actor)card.append(button("在地图上定位",()=>{
         const u=person(unit?.unit || t.actor);
         if(!u)return;
-        pieces=true;eventFocus=e.id;marking=false;center(u.cell);refreshUI(true);
+        locateEventUnit(u,e.id);
       },"wide"));
       if(unit)card.append(button("调整增援位置",()=>{
         setMode("deploy");selected=unit.unit;center(person(unit.unit).cell);refreshUI();
       },"wide"));
       panel.append(card);
     }
+    if(source.chapter.ending_dialogue)panel.append(dialogueBlock(source.chapter.ending_dialogue,"结束对白"));
   }
   function previewPanel(){
     panel.append(element("h3","第 "+turn+" 回合 · 计划预览"),
@@ -384,7 +435,7 @@ const mapEditor = (() => {
     if(draft.objective.cell && !allowed(draft.objective.cell))panel.prepend(element("p","占领点需要可步行地形。","warn"));
     panel.scrollTop=keep?old:0;
     for(const b of document.querySelectorAll("[data-mode]"))b.setAttribute("aria-pressed",!preview && mode===b.dataset.mode);
-    for(const [id,on] of Object.entries({grid,pieces,preview}))$("#"+id).setAttribute("aria-pressed",on);
+    $("#preview").setAttribute("aria-pressed",preview);
     $("#preview").textContent=preview?"结束预览":"▷　回合预览";
     $("#timeline").max=Math.max(5,draft.objective.rounds||1,...Object.values(draft.turns),turn);
     $("#turn").value=$("#timeline").value=turn;
@@ -395,10 +446,16 @@ const mapEditor = (() => {
     $("#saveState").classList.toggle("dirty",dirty());
     $("#hint").textContent=preview?"计划预览 · 仅查看":marking?"点击格子设置占领点":placing?"点空格部署 "+source.characters[placing.character].name:
       mode==="paint"?"拖动绘制 · 右键吸取":mode==="events"?"选择事件，定位出场单位":selected?"点空格移动 "+unitName(selected):"拖动单位或点选部署";
+    refreshMap();
+  }
+  function refreshMap(){
+    $("#grid").setAttribute("aria-pressed",grid);
+    $("#pieces").setAttribute("aria-pressed",pieces);
     readout();draw();
   }
 
   function center([x,y]){
+    $(".editBody").scrollTop=0;
     const area=$("#viewport");
     area.scrollTo({left:(x+.5)*size-area.clientWidth/2,top:(y+.5)*size-area.clientHeight/2});
   }
@@ -499,8 +556,8 @@ const mapEditor = (() => {
   $("#preview").onclick=()=>{if(preview){preview=false;eventFocus=null;refreshUI();}else setTurn(turn);};
   $("#turn").onchange=e=>setTurn(+e.target.value);
   $("#timeline").oninput=e=>setTurn(+e.target.value);
-  $("#grid").onclick=()=>{grid=!grid;refreshUI(true);};
-  $("#pieces").onclick=()=>{pieces=!pieces;refreshUI(true);};
+  $("#grid").onclick=()=>{grid=!grid;refreshMap();};
+  $("#pieces").onclick=()=>{pieces=!pieces;refreshMap();};
   $("#fit").onclick=fit;
   for (const [id,d] of [["plus",8],["minus",-8]])$("#"+id).onclick=()=>{
     autoFit=false;size=Math.max(12,Math.min(96,Math.floor(4096/Math.max(width(),height())),size+d));draw();

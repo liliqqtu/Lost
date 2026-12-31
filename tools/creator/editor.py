@@ -265,14 +265,32 @@ def publish(repo, pack, before, after):
     return changed
 
 
+def read_dialogue(graph, chapter_id, dialogue_id):
+    """Return only a script referenced by this chapter, never a client-supplied path."""
+    reg = graph["registry"]
+    if chapter_id not in graph["manifest"]["campaign"]["chapters"]:
+        raise ValueError("章节与战役不匹配")
+    chapter = reg["chapters"][chapter_id]
+    allowed = {chapter.get("opening_dialogue"), chapter.get("ending_dialogue")}
+    for event_id in chapter["events"]:
+        allowed.update(a["dialogue"] for a in reg["events"][event_id]["actions"] if a["type"] == "dialogue")
+    if not dialogue_id or dialogue_id not in allowed:
+        raise ValueError("对白不属于当前章节")
+    return dict(file=reg.files["dialogues"][dialogue_id], lines=reg["dialogues"][dialogue_id]["lines"])
+
+
 def edit(app, data):
     with exclusive(app.repo):
         pack = app.source(data["folder"])
         files = snapshot(pack)
         chapter = data["chapter"]
-        if data["action"] == "save_map" and revision(files) != data["revision"]:
+        if data["action"] in {"save_map", "read_dialogue"} and revision(files) != data["revision"]:
+            if data["action"] == "read_dialogue":
+                raise ValueError("源文件已变化。请先保存并合并草稿，或重新加载最新章节后再查看。")
             raise StaleDraft(CONFLICT)
         graph = validate_snapshot(app.repo, files)
+        if data["action"] == "read_dialogue":
+            return read_dialogue(graph, chapter, data["dialogue"])
         if data["action"] in {"map", "merge_map"}:
             result = view(app.repo, files, graph, chapter)
             if data["action"] == "merge_map":

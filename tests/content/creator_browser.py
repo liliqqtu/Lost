@@ -47,6 +47,17 @@ def exercise(browser, url, repo):
         turn.press("Tab")
 
     path = repo / "examples/content/demo/maps/roadside.json"
+    left.locator('[data-mode="events"]').click()
+    left.locator(".dialogue summary").click()
+    expect(left.locator(".dialogue")).to_contain_text("旁白")
+    expect(left.locator(".dialogue")).to_contain_text("别慌，守住这条路。")
+    left.locator("#grid").click()
+    left.locator("#pieces").click()
+    left.locator('[data-speaker="lin_1"]').click()
+    expect(left.locator("#pieces")).to_have_attribute("aria-pressed", "true")
+    expect(left.locator("#hint")).to_contain_text("林 [0,2] · lin_1")
+    expect(left.locator("#save")).to_be_disabled()
+    left.locator('[data-mode="paint"]').click()
     paint(left, 0)
     paint(right, 1)
     save(left)
@@ -73,7 +84,7 @@ def exercise(browser, url, repo):
     event = repo / "examples/content/demo/events/watch_reinforcement.json"
     assert json.loads(event.read_bytes())["trigger"]["turn"] == 3
     assert not errors, errors
-    print("CREATOR BROWSER PASSED: two-window merge, undo, redo, explicit save, conflict")
+    print("CREATOR BROWSER PASSED: dialogue and speaker lookup, two-window merge, undo, redo, explicit save, conflict")
 
 
 def main():

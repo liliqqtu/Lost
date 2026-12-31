@@ -115,7 +115,7 @@ class Handler(BaseHTTPRequestHandler):
             return app.status()
         if action in {"media", "get_media", "reset_media", "export_media"}:
             return assets.update(app, data)
-        if action in {"map", "save_map", "merge_map"}:
+        if action in {"map", "save_map", "merge_map", "read_dialogue"}:
             return edit(app, data)
         if action == "open":
             path = app.source(folder)

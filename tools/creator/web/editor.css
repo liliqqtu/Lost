@@ -61,3 +61,12 @@ body.editing{display:block}
 #toast{z-index:3}
 @media(max-width:1000px){.editBody{grid-template-columns:minmax(0,1fr) 290px}#campaignName{display:none}#panel{padding:12px}.tools,#readout,.editHead,.rehearsal{padding:9px}}
 @media(max-width:760px){.editBody{display:flex;flex-direction:column;overflow:auto}.desk{flex:0 0 max(490px,65vh)}.inspector{flex:0 0 auto;display:block}.tabs{position:sticky;top:0;background:#172230;z-index:1}.editHead{gap:6px}#editor #chapter{min-width:110px;max-width:50vw}#boardName{max-width:45vw}#editor .editHead button{padding:6px}#saveState{margin-left:0}}
+
+#panel .dialogue{margin:10px 0;background:#0d1824;border:1px solid var(--line);border-radius:7px}
+.dialogue summary{cursor:pointer;padding:9px 10px;color:var(--gold);font-size:14px}
+.dialogue[open] summary{border-bottom:1px solid var(--line)}
+.dialogue>div{padding:10px 12px;font-size:14px}
+#panel .dialogue small{display:block;font-size:12px;margin-bottom:6px}
+#panel .dialogue p{white-space:pre-wrap;font-size:14px;line-height:1.65;color:#ebeff6;margin:5px 0 14px}
+#panel .dialogue p:last-child{margin-bottom:0}
+#editor .dialogue button{padding:3px 7px;font-size:13px;max-width:100%;white-space:normal}

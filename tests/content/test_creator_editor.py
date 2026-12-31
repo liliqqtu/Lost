@@ -47,6 +47,31 @@ class MapEditorTests(unittest.TestCase):
         self.assertFalse(self.save()["changed"])
         self.assertEqual(self.before, editor.snapshot(self.pack))
 
+    def test_read_only_dialogue_requires_current_chapter_and_revision(self):
+        request = dict(self.request, action="read_dialogue", dialogue="watch_warning",
+                       revision=self.view["revision"])
+        script = editor.edit(self.app, request)
+        self.assertEqual(script["file"], "dialogues/watch_warning.json")
+        self.assertEqual(script["lines"], json.loads(self.before[script["file"]])["lines"])
+        for dialogue in ("../other", "not_referenced"):
+            with self.assertRaisesRegex(ValueError, "不属于"):
+                editor.edit(self.app, dict(request, dialogue=dialogue))
+        self.assertEqual(editor.snapshot(self.pack), self.before)
+        with self.assertRaisesRegex(ValueError, "源文件已变化"):
+            editor.edit(self.app, dict(request, revision="old"))
+
+    def test_opening_and_ending_dialogue_are_chapter_scoped(self):
+        graph = editor.validate_snapshot(REPO, self.before)
+        chapter = graph["registry"]["chapters"]["first_watch"]
+        chapter["events"] = []
+        with self.assertRaisesRegex(ValueError, "不属于"):
+            editor.read_dialogue(graph, "first_watch", "watch_warning")
+        for key in ("opening_dialogue", "ending_dialogue"):
+            chapter[key] = "watch_warning"
+            self.assertEqual(editor.read_dialogue(graph, "first_watch", "watch_warning")["lines"][0]["speaker"],
+                             "narrator")
+            del chapter[key]
+
     def test_round_trip(self):
         self.data["rows"][0][0] = "fe8_fort_00_08"
         self.data["rows"].append(self.data["rows"][-1][:])
