@@ -70,3 +70,10 @@ body.editing{display:block}
 #panel .dialogue p{white-space:pre-wrap;font-size:14px;line-height:1.65;color:#ebeff6;margin:5px 0 14px}
 #panel .dialogue p:last-child{margin-bottom:0}
 #editor .dialogue button{padding:3px 7px;font-size:13px;max-width:100%;white-space:normal}
+
+.routeInfo{margin:0 0 14px;padding:10px 12px;border:1px solid #3b686a;border-radius:8px;background:#132a34}
+.routeInfo strong{font-size:14px;color:var(--green)}
+.routeInfo.caution{background:#392c22;border-color:#896440}
+.routeInfo.caution strong{color:var(--gold)}
+#panel .routeInfo p{margin:6px 0 0}
+#editor #routeToggle{padding:5px 8px}

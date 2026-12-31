@@ -29,6 +29,7 @@ from tools.content.media import MAX_ARCHIVE
 
 STATIC = {"/": ("index.html", "text/html"), "/style.css": ("style.css", "text/css"),
           "/media.css": ("media.css", "text/css"), "/media.js": ("media.js", "text/javascript"),
+          "/seize.js": ("seize.js", "text/javascript"),
           "/editor.css": ("editor.css", "text/css"), "/editor.js": ("editor.js", "text/javascript"),
           "/app.js": ("app.js", "text/javascript"), "/ridge.svg": ("ridge.svg", "image/svg+xml")}
 

@@ -38,3 +38,4 @@ jobs:
       - name: Check workshop JavaScript
         run: |
           for file in tools/creator/web/*.js; do node --check "$file"; done
+          node --test tests/content/test_seize.js

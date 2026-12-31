@@ -6,6 +6,7 @@ const mapEditor = (() => {
   const teams = {player:"我军", enemy:"敌军", ally:"友军"};
   const colors = {player:"#225db2", enemy:"#b33b37", ally:"#20785a"};
   let source, draft, image, pack, chapter, mode, brush, selected, placing, marking;
+  let route, showRoute=false;
   let history, future, saved, committed, stroke, hover, eventFocus;
   let size, autoFit, grid=true, pieces=true, preview, turn, locked=false, filter;
   const keyOf = cell => cell.join(",");
@@ -93,7 +94,7 @@ const mapEditor = (() => {
         if (dirty()) history.push(saved);
         toast(dirty() ? "已合并到草稿，尚未写入。请核对后保存。撤销可查看磁盘版本。" : "两边修改一致，已同步。");
       }
-      mode="paint";filter="used";brush=draft.rows[0][0];
+      mode="paint";filter="used";brush=draft.rows[0][0];showRoute=false;
       selected=placing=marking=eventFocus=stroke=hover=null;
       $("#campaignName").textContent=pack.name;
       $("#chapter").replaceChildren(...pack.chapters.map(c=>new Option(c.id===id ? data.chapter.name : c.name,c.id)));
@@ -172,6 +173,21 @@ const mapEditor = (() => {
     const ctx=c.getContext("2d");ctx.imageSmoothingEnabled=false;
     paintTile(ctx,id,0,0,n);return c;
   }
+  function drawRoute(ctx,s) {
+    if (!showRoute || !route || stroke) return;
+    ctx.save();
+    if(route.kind==="blocked") {
+      ctx.fillStyle="rgba(0,175,141,.4)";
+      for(const [x,y] of route.region)ctx.fillRect(x*s,y*s,s,s);
+    } else if(route.kind==="route") {
+      ctx.lineJoin=ctx.lineCap="round";
+      ctx.beginPath();
+      for(const [x,y] of route.path)ctx.lineTo((x+.5)*s,(y+.5)*s);
+      ctx.strokeStyle="#102538";ctx.lineWidth=Math.max(4,s*.2);ctx.stroke();
+      ctx.strokeStyle="#61ffdc";ctx.lineWidth=Math.max(2,s*.1);ctx.stroke();
+    }
+    ctx.restore();
+  }
   function draw() {
     if(!draft || !size || root.hidden)return;
     const s=size, w=width()*s,h=height()*s;
@@ -190,6 +206,7 @@ const mapEditor = (() => {
       for(let x=1;x<width();x++)ctx.fillRect(x*s,0,1,h);
       for(let y=1;y<height();y++)ctx.fillRect(0,y*s,w,1);
     }
+    drawRoute(ctx,s);
     if(draft.objective.cell) {
       outline(draft.objective.cell,"#ffd45c",3);
       const [x,y]=draft.objective.cell;
@@ -422,6 +439,36 @@ const mapEditor = (() => {
     }
     panel.append(button("返回编辑",()=>{preview=false;eventFocus=null;refreshUI();},"wide"));
   }
+  function routePanel() {
+    const box=element("section","","routeInfo");
+    const summary=element("strong","");
+    const detail=element("p","");
+    box.append(summary,detail);
+    if(route.kind==="empty") {
+      summary.textContent="暂无我军首发单位";
+      detail.textContent="添加我军部署后可检查占领路线。";
+    } else {
+      const blocked=route.kind==="blocked";
+      const method=route.flying?"飞行":"地面";
+      summary.textContent=blocked ? "首发我军与占领点不连通" :
+        (route.conditional?"仅条件出场可达 · ":"")+actor(route.unit).name+" · "+method+" "+(route.path.length-1)+" 格";
+      if(blocked || route.conditional)box.classList.add("caution");
+      detail.textContent=(blocked ? "绿色标出占领点一侧的"+method+"连通区域。可尝试打通缺口。":
+        "按相邻格数画出一条路线。")+"仅检查地形，不计移动消耗、单位阻挡和事件。";
+      const toggle=button("",()=>{
+        showRoute=!showRoute;
+        update();draw();
+      },"wide");
+      function update(){
+        toggle.textContent=(showRoute?"隐藏":"显示")+(blocked?"连通区域":"占领路线");
+        toggle.setAttribute("aria-pressed",showRoute);
+        detail.hidden=!showRoute;
+      }
+      toggle.id="routeToggle";
+      update();box.append(toggle);
+    }
+    panel.prepend(box);
+  }
   function refreshUI(keep=false) {
     $("#boardName").textContent=source.board.name+"  ·  "+width()+" × "+height();
     const old=panel.scrollTop;
@@ -430,6 +477,9 @@ const mapEditor = (() => {
     else if(mode==="paint")terrainPanel();
     else if(mode==="deploy")deployPanel();
     else eventsPanel();
+    route=analyzeSeizeTerrain(draft,source);
+    if(route)routePanel();
+    else showRoute=false;
     const bad=draft.units.filter(u=>!allowed(u.cell,actor(u).flies));
     if(bad.length)panel.prepend(element("p","无法部署在此地形 · "+bad.map(u=>actor(u).name+" ["+keyOf(u.cell)+"]").join("、"),"warn"));
     if(draft.objective.cell && !allowed(draft.objective.cell))panel.prepend(element("p","占领点需要可步行地形。","warn"));

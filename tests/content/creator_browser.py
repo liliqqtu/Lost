@@ -58,7 +58,26 @@ def exercise(browser, url, repo):
     expect(left.locator("#pieces")).to_have_attribute("aria-pressed", "true")
     expect(left.locator("#hint")).to_contain_text("林 [0,2] · lin_1")
     expect(left.locator("#save")).to_be_disabled()
+    # Check the overlay against the actual saved palette, then undo both
+    # operations. A full-height wall separates the two sides of this map.
+    left.get_by_label("胜利条件").select_option("seize")
+    expect(left.locator(".routeInfo")).to_contain_text("地面 4 格")
+    left.locator("#routeToggle").click()
     left.locator('[data-mode="paint"]').click()
+    left.locator("#filter").select_option("all")
+    left.locator('[data-id="fe8_fort_03_13"]').click()
+    rect = left.locator("#map").bounding_box()
+    size = rect["width"] / 5
+    left.mouse.move(rect["x"] + 2.5 * size, rect["y"] + 0.5 * size)
+    left.mouse.down()
+    left.mouse.move(rect["x"] + 2.5 * size, rect["y"] + 4.5 * size)
+    left.mouse.up()
+    expect(left.locator(".routeInfo")).to_contain_text("不连通")
+    left.locator("#undo").click()
+    expect(left.locator(".routeInfo")).to_contain_text("地面 4 格")
+    left.locator("#undo").click()
+    expect(left.locator(".routeInfo")).to_have_count(0)
+    expect(left.locator("#save")).to_be_disabled()
     paint(left, 0)
     paint(right, 1)
     save(left)
@@ -85,7 +104,7 @@ def exercise(browser, url, repo):
     event = repo / "examples/content/demo/events/watch_reinforcement.json"
     assert json.loads(event.read_bytes())["trigger"]["turn"] == 3
     assert not errors, errors
-    print("CREATOR BROWSER PASSED: dialogue and speaker lookup, two-window merge, undo, redo, explicit save, conflict")
+    print("CREATOR BROWSER PASSED: dialogue, terrain connectivity, two-window merge, undo, redo, explicit save, conflict")
 
 
 def main():

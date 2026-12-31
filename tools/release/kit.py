@@ -25,7 +25,7 @@ FILES = (
     "tools/content/requirements.txt",
     *(f"tools/creator/{name}.py" for name in ("app", "assets", "editor", "workshop")),
     *(f"tools/creator/web/{name}" for name in
-      ("index.html", "app.js", "style.css", "editor.css", "editor.js", "media.css", "media.js", "ridge.svg")),
+      ("index.html", "app.js", "style.css", "editor.css", "seize.js", "editor.js", "media.css", "media.js", "ridge.svg")),
 )
 FIRST = "examples/content/first_pack/"
 EXAMPLE = ("manifest", "characters/guard", "characters/lin", "classes/road_warden", "skills/resolve",
