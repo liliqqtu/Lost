@@ -67,6 +67,26 @@ func _trace(text: String) -> void:
 	print("PLAY ", text)
 
 
+func _inspect_knight(joined: bool) -> bool:
+	var knight := _actor(knight_id)
+	var speaker := _actor(speaker_id)
+	var card = _level().get_node("CanvasLayer/ContentUnitCard")
+	var bm := _bm()
+	var before := _snapshot()
+	bm.cursor.set_cell(knight.cell)
+	for frame in 3:
+		await get_tree().process_frame
+	await _photo("knight_blue" if joined else "knight_red")
+	if not check(card.visible and card._name_label.text == knight.unit_name and card._team.text == ("我军" if joined else "敌军")
+			and card._hp.text == "HP %d/%d" % [knight.hp, knight.max_hp], "cursor identifies the knight and live HP"):
+		return false
+	if not check(card._hint.text == ("" if joined else "相邻对话 " + speaker.unit_name), "talk hint reflects current recruitment status"):
+		return false
+	if not joined and not check(_level().get_talk_dialogue(speaker, knight).is_empty(), "hint does not enable a remote conversation"):
+		return false
+	return check(before == _snapshot(), "inspecting a unit does not mutate campaign state")
+
+
 func _speak() -> bool:
 	var actor := _actor(speaker_id)
 	var target := _actor(knight_id)
@@ -77,7 +97,10 @@ func _speak() -> bool:
 			continue
 		if not await _native_move(actor, cell):
 			return false
+		await get_tree().process_frame
 		await _photo("talk_menu")
+		if not check(not _level().get_node("CanvasLayer/ContentUnitCard").visible, "action menu hides the unit card"):
+			return false
 		if not check(_command("对话"), "player chooses Talk beside the red knight"):
 			return false
 		if not await _wait_until(func(): return _bm().state == BattleManager.State.ACTION_MENU or _cursor_ready()):
@@ -154,6 +177,8 @@ func _chapter(index: int) -> bool:
 				break
 		if not check(speaker_id == "saida" and knight_id == "dorin" and _actor(knight_id) != null and _actor(knight_id).team == 1, "chapter two begins with an enemy knight"):
 			return false
+		if not await _inspect_knight(false):
+			return false
 		if recruit and not await _speak():
 			return false
 		if not await _save_and_resume():
@@ -161,6 +186,8 @@ func _chapter(index: int) -> bool:
 		level = _level()
 		bm = _bm()
 		if not check(_level().story_event_flags.get("blue_thread", false) == recruit and _actor(knight_id) != null and _actor(knight_id).team == (0 if recruit else 1), "knight allegiance after Continue"):
+			return false
+		if not await _inspect_knight(recruit):
 			return false
 	elif index == 3:
 		if not check(objective.victory == "survive" and int(objective.rounds) == 5, "gate defense uses complete rounds"):

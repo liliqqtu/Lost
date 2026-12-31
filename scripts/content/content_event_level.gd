@@ -426,7 +426,7 @@ func _execute_state_action(op: Dictionary) -> bool:
 	return false
 
 
-func _talk_pair_valid(record: Dictionary, actor: Unit, target: Unit) -> bool:
+func _talk_participants_valid(record: Dictionary, actor: Unit, target: Unit) -> bool:
 	if not is_instance_valid(actor) or not is_instance_valid(target) or actor == target:
 		return false
 	if record.trigger.type != "talk" or record.trigger.actor != str(actor.unit_id) or record.trigger.target != str(target.unit_id):
@@ -434,7 +434,11 @@ func _talk_pair_valid(record: Dictionary, actor: Unit, target: Unit) -> bool:
 	return _live_actor(str(actor.unit_id)) == actor and _live_actor(str(target.unit_id)) == target \
 		and battle_manager.units.has(actor) and battle_manager.units.has(target) \
 		and actor.team == 0 and actor.carried_by == null and actor.visible \
-		and _can_recruit(target, str(target.unit_id), battle_manager.units) \
+		and _can_recruit(target, str(target.unit_id), battle_manager.units)
+
+
+func _talk_pair_valid(record: Dictionary, actor: Unit, target: Unit) -> bool:
+	return _talk_participants_valid(record, actor, target) \
 		and absi(actor.cell.x - target.cell.x) + absi(actor.cell.y - target.cell.y) == 1
 
 

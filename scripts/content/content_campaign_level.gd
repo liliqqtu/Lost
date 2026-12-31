@@ -98,8 +98,34 @@ func _start_level_flow() -> void:
 	battle_manager.begin_battle()
 
 
+## Describe a possible conversation before the player moves. Do not reveal
+## hidden actors, event outcomes or dialogue, or relax the menu's range check.
+func _talk_hint(unit: Unit) -> String:
+	if _dispatching:
+		return ""
+	for ident in chapter_data["events"]:
+		var record: Dictionary = event_records[ident]
+		if record.trigger.type != "talk" or event_status.get(ident) != "unattempted":
+			continue
+		var actor := _live_actor(record.trigger.actor)
+		var target := _live_actor(record.trigger.target)
+		if unit != actor and unit != target:
+			continue
+		if not _talk_participants_valid(record, actor, target) or actor.has_acted:
+			continue
+		var partner := target if unit == actor else actor
+		if not partner.is_visible_in_tree() or not battle_manager.fog.is_unit_visible(partner):
+			continue
+		if _conditions_pass(record.conditions) and _preflight(record.actions).is_empty():
+			return "相邻对话 " + partner.unit_name
+	return ""
+
+
 func _setup_system_ui() -> void:
 	super._setup_system_ui()
+	var card := preload("res://scripts/content/content_unit_card.gd").new()
+	card.setup(battle_manager, _talk_hint)
+	$CanvasLayer.add_child(card)
 	battle_manager.save_requested.disconnect(_save_not_supported)
 	system_ui.map_menu.save_selected.disconnect(_save_not_supported)
 	battle_manager.return_to_title_requested.disconnect(_exit_preview)
