@@ -1,7 +1,7 @@
 extends "res://tests/content/test_campaign_integration.gd"
 
 ## Creator smoke test. Use real title and map menu actions on an untouched
-## first chapter, then discard the controller before reading the saved battle.
+## first chapter or isolated chapter trial, then reload the saved battle.
 func _new_controller() -> bool:
 	var scene := CAMPAIGN if OS.get_environment("LOST_MEDIA_ARCHIVE").is_empty() else "res://addons/lost_media/campaign.tscn"
 	controller = load(scene).instantiate()
@@ -27,12 +27,25 @@ func _dispose_controller() -> void:
 
 
 func _exercise() -> bool:
-	if not check(await _new_controller(), "战役标题加载成功"):
-		return false
-	var chapter := str(controller.chapter_ids[0])
-	if not check(_title_button("新游戏") and await _wait_until(func(): return _playing(chapter), 4200),
-			"首章进入玩家回合 · " + chapter):
-		return false
+	var chapter := OS.get_environment("LOST_CREATOR_CHAPTER")
+	if chapter.is_empty():
+		if not check(await _new_controller(), "战役标题加载成功"):
+			return false
+		chapter = str(controller.chapter_ids[0])
+		if not check(_title_button("新游戏") and await _wait_until(func(): return _playing(chapter), 4200),
+				"首章进入玩家回合 · " + chapter):
+			return false
+	else:
+		var trial = load("res://addons/lost_creator/chapter_preview.tscn").instantiate()
+		trial.automated_test = true
+		add_child(trial)
+		controller = trial.controller
+		if not check(await _wait_until(func(): return _playing(chapter), 4200), "临时试玩进入玩家回合 · " + chapter):
+			return false
+		if not check(controller.storage_root == storage_root and controller.current_envelope.recruited.is_empty()
+				and controller.current_envelope.roster.is_empty() and controller.current_envelope.story_flags.is_empty(),
+				"独立临时目录，无前章继承"):
+			return false
 	var before := _snapshot()
 	if not check(_map_menu_index(1) and await _wait_until(_cursor_ready), "地图菜单保存"):
 		return false

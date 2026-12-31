@@ -91,6 +91,13 @@
   <p>用小写字母开头，可加数字和下划线。ID 用于目录和存档。</p>
   <div class="actions"><button type="button" class="cancel">取消</button><button class="primary">创建战役</button></div>
 </form></dialog>
+<dialog id="trial" aria-labelledby="trialTitle">
+  <h2 id="trialTitle">从本章试玩</h2>
+  <b id="trialChapter"></b>
+  <p>按磁盘上的章节配置和角色初始数值开局。不会继承之前的成长、招募或剧情选择，部分条件单位可能不会出场。</p>
+  <p>本次可以保存和继续，关掉游戏后临时进度清除。正式战役的存档不受影响。</p>
+  <div class="actions"><button class="cancel">取消</button><button id="trialStart" class="primary">开始临时试玩</button></div>
+</dialog>
 <dialog id="logs"><h2>运行日志</h2><pre></pre><div class="actions"><button id="copylog">复制日志</button><button class="cancel">关闭</button></div></dialog>
 <div role="alert" id="toast" hidden></div>
 </body></html>

@@ -135,7 +135,7 @@ class Handler(BaseHTTPRequestHandler):
                     console = path.with_name(path.stem + "_console.exe")
                     app.engine = str(console if console.is_file() else path)
         else:
-            app.start(action, folder, data.get("title", ""), data.get("key", ""))
+            app.start(action, folder, data.get("title", ""), data.get("key", ""), data.get("chapter", ""))
         return {}
 
 

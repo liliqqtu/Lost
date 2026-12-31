@@ -9,7 +9,7 @@ import unittest
 from unittest.mock import patch
 
 from tools.creator.app import LocalServer
-from tools.creator.workshop import Workshop, exclusive, smoke
+from tools.creator.workshop import Workshop, exclusive, isolated_session, smoke
 
 
 class CreatorTests(unittest.TestCase):
@@ -72,6 +72,44 @@ class CreatorTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "重复"):
             self.app._launch("play", "snow")
         prepare.assert_not_called()
+
+    def test_trial_requires_an_existing_chapter_in_full_project(self):
+        self.pack()
+        for op, chapter in (("trial", ""), ("trial", "../x"), ("play", "a"), ("test", "a")):
+            with self.assertRaises(ValueError):
+                self.app.start(op, "snow", chapter=chapter)
+        with self.assertRaisesRegex(ValueError, "找不到试玩章节"):
+            self.app._launch("trial", "snow", "missing")
+        self.app.authoring_only = True
+        with self.assertRaisesRegex(ValueError, "独立创作版"):
+            self.app.start("trial", "snow", chapter="a")
+
+    def test_trial_session_scopes_media_and_cleans_on_failure(self):
+        with exclusive(self.repo):
+            with self.assertRaisesRegex(RuntimeError, "quit"):
+                with isolated_session(self.repo, "snow", "media.zip", "b") as env:
+                    root = self.repo / "tests/.runtime_saves" / env["LOST_CREATOR_SLOT"]
+                    self.assertEqual(env["LOST_CREATOR_CHAPTER"], "b")
+                    self.assertEqual(env["LOST_CREATOR_PACK"], "snow")
+                    self.assertEqual(env["LOST_MEDIA_ARCHIVE"], "media.zip")
+                    for key in ("APPDATA", "LOCALAPPDATA"):
+                        self.assertEqual(Path(env[key]).parent, root)
+                    (root / "trial.txt").write_text("temporary")
+                    raise RuntimeError("quit")
+            self.assertFalse(root.exists())
+
+    @patch("tools.creator.workshop.subprocess.Popen")
+    def test_trial_waits_for_selected_chapter_before_reporting_live(self, popen):
+        self.app.update(log="")
+        child = popen.return_value.__enter__.return_value
+        child.wait.return_value = 0
+        marker = "CONTENT CAMPAIGN LOADED: snow/b "
+        child.stdout = ["CONTENT CAMPAIGN TITLE: snow\n", "CONTENT CAMPAIGN LOADED: snow/b2 5x5\n"]
+        with self.assertRaisesRegex(RuntimeError, "未正常启动"):
+            self.app._play(["godot"], {}, marker, trial=True)
+        child.stdout = [marker + "5x5 visible=2\n"]
+        self.app._play(["godot"], {}, marker, trial=True)
+        self.assertFalse(self.app.status()["live"])
 
     def test_competing_instances(self):
         with exclusive(self.repo):

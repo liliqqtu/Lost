@@ -21,6 +21,7 @@ from tools.content.validate import ID_RE, _read_json, _safe_file, validate_pack
 PROCESSES = dict(encoding="utf-8", errors="replace", stdout=subprocess.PIPE,
                  stderr=subprocess.STDOUT, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
 SMOKE = "res://tests/content/test_creator_smoke.tscn"
+TRIAL = "res://addons/lost_creator/chapter_preview.tscn"
 
 
 def directory(path):
@@ -65,11 +66,17 @@ def find_engine(repo):
     return next(filter(None, paths), "")
 
 
-def smoke(repo, engine, pack_id, bundle=""):
-    scratch = repo / "tests/.runtime_saves"
-    with tempfile.TemporaryDirectory(prefix="p8_", dir=scratch) as temp:
+@contextlib.contextmanager
+def isolated_session(repo, pack_id, bundle, chapter=""):
+    """Keep the slot and OS user paths alive only for this child process."""
+    with tempfile.TemporaryDirectory(prefix="p8_", dir=repo / "tests/.runtime_saves") as temp:
         env = media.environment(bundle, _isolated_env(Path(temp)))
-        env.update(LOST_CREATOR_SLOT=Path(temp).name, LOST_CREATOR_PACK=pack_id)
+        env.update(LOST_CREATOR_SLOT=Path(temp).name, LOST_CREATOR_PACK=pack_id, LOST_CREATOR_CHAPTER=chapter)
+        yield env
+
+
+def smoke(repo, engine, pack_id, bundle="", *, chapter=""):
+    with isolated_session(repo, pack_id, bundle, chapter) as env:
         result = subprocess.run([engine, "--headless", "--path", str(repo), "--fixed-fps", "60",
                                  "--quit-after", "60000", SMOKE], cwd=repo, env=env,
                                 timeout=240, **PROCESSES)
@@ -77,7 +84,8 @@ def smoke(repo, engine, pack_id, bundle=""):
     result.stderr = ""
     if (not campaign.smoke_ok(result, pack_id) or f"CREATOR SMOKE PASSED: {pack_id}" not in result.stdout.splitlines()
             or (bundle and f"CONTENT MEDIA READY: {pack_id}" not in result.stdout.splitlines())):
-        raise RuntimeError("首章测试未通过。请检查是否能进入玩家回合并保存。\n" + result.stdout[-12000:])
+        name = chapter or "首章"
+        raise RuntimeError(f"{name} 测试未通过。请检查是否能进入玩家回合并保存。\n" + result.stdout[-12000:])
     return result.stdout
 
 
@@ -142,18 +150,22 @@ class Workshop:
         with self.lock:
             self.job.update(changes)
 
-    def start(self, op, folder="", title="", key=""):
-        if self.authoring_only and op == "play":
+    def start(self, op, folder="", title="", key="", chapter=""):
+        if self.authoring_only and op in {"play", "trial"}:
             raise ValueError("独立创作版不含游戏引擎，请在完整工程试玩。")
-        if op not in {"play", "test", "create"}:
+        if op not in {"play", "test", "create", "trial"}:
             raise ValueError("未知操作")
+        if op == "trial" and not ID_RE.fullmatch(chapter):
+            raise ValueError("请选择要试玩的章节。")
+        if op != "trial" and chapter:
+            raise ValueError("只有临时试玩可以指定章节。")
         with self.lock:
             if self.job.get("running"):
                 raise ValueError("请等待当前任务结束或退出游戏。")
-            self.job = dict(op=op, folder=folder, running=True, stage=0, log="", start=time.time())
-        threading.Thread(target=self._run, args=(op, folder, title, key), daemon=True).start()
+            self.job = dict(op=op, folder=folder, chapter=chapter, running=True, stage=0, log="", start=time.time())
+        threading.Thread(target=self._run, args=(op, folder, title, key, chapter), daemon=True).start()
 
-    def _run(self, op, folder, title, key):
+    def _run(self, op, folder, title, key, chapter=""):
         try:
             with exclusive(self.repo):
                 if op == "create":
@@ -165,7 +177,7 @@ class Workshop:
                         raise ValueError("\n".join(f"{i.code} {i.file}#{i.path or '/'}: {i.message}" for i in issues))
                     self.update(log="内容校验通过。独立创作版未运行 Godot、战斗或存读档。")
                 else:
-                    self._launch(op, folder)
+                    self._launch(op, folder, chapter)
             self.update(ok=True, running=False, end=time.time())
         except Exception as exc:
             self.update(ok=False, running=False, live=False, end=time.time(),
@@ -208,9 +220,12 @@ class Workshop:
             self.update(detail="缓存已生成，正在重新检查首次导入的错误",
                         log=self.status().get("log", "") + "首次导入异常，自动复查一次。\n" + details[:1200] + "\n")
 
-    def _launch(self, op, folder):
+    def _launch(self, op, folder, chapter=""):
         source = self.source(folder)
-        key = metadata(source)["id"]
+        info = metadata(source)
+        key = info["id"]
+        if op == "trial" and chapter not in [c["id"] for c in info["chapters"]]:
+            raise ValueError("找不到试玩章节，请刷新战役列表。")
         if key and any(p["folder"] != folder and p["id"] == key for p in self.library(True)):
             raise ValueError("战役 ID 重复，会共用存档。请修改 manifest.json 的 id。")
         pack_id = campaign.prepare(source, self.repo)
@@ -223,20 +238,32 @@ class Workshop:
         self._ensure_imported()
         self.update(stage=2, importing=False, detail="", log=self.status()["log"] + version.stdout)
         with media.staged(source, self.repo, pack_id) as bundle:
-            self._run_engine(op, pack_id, bundle)
+            if op == "trial":
+                if not (self.repo / TRIAL.removeprefix("res://")).is_file():
+                    raise ValueError("缺少工坊章节试玩场景。")
+                with isolated_session(self.repo, pack_id, bundle, chapter) as env:
+                    cmd = [self.engine, "--path", str(self.repo), TRIAL]
+                    self._play(cmd, env, f"CONTENT CAMPAIGN LOADED: {pack_id}/{chapter} ", trial=True)
+                self.update(detail="临时试玩已结束，进度已清除。")
+            else:
+                self._run_engine(op, pack_id, bundle)
 
     def _run_engine(self, op, pack_id, bundle):
         if op == "test":
             self.update(log=self.status()["log"] + smoke(self.repo, self.engine, pack_id, bundle))
             return
         cmd = campaign.command(self.engine, self.repo, pack_id, presentation=bool(bundle))
+        self._play(cmd, media.environment(bundle), "CONTENT CAMPAIGN TITLE: " + pack_id)
+
+    def _play(self, cmd, env, marker, *, trial=False):
         cmd[1:1] = ["--resolution", "960x640"]
-        with subprocess.Popen(cmd, cwd=self.repo, env=media.environment(bundle), **PROCESSES) as child:
+        detail = "临时试玩中。关闭游戏后清除进度。" if trial else "游戏运行中，退出游戏后可重新测试。"
+        with subprocess.Popen(cmd, cwd=self.repo, env=env, **PROCESSES) as child:
             ready = False
             for line in child.stdout:
-                if line.strip() == "CONTENT CAMPAIGN TITLE: " + pack_id:
+                if (line.startswith(marker) if trial else line.strip() == marker):
                     ready = True
-                    self.update(detail="游戏运行中，退出游戏后可重新测试。", live=True)
+                    self.update(detail=detail, live=True)
                 self.update(log=(self.status()["log"] + line)[-16000:])
             if child.wait() or not ready:
                 raise RuntimeError("游戏未正常启动或退出，请查看日志。")

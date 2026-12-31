@@ -3,7 +3,7 @@ const $ = selector => document.querySelector(selector);
 const token = $('meta[name=lost]').content;
 let packs = [], current, job = {}, repo, timer, toastTimer, pending = false;
 let authoringOnly = false;
-const actions = {create: "新建战役", test: "一键测试", play: "启动战役"};
+const actions = {create: "新建战役", test: "一键测试", play: "启动战役", trial: "章节试玩"};
 const goals = {rout: "全歼敌军", seize: "占领目标", survive: "坚守阵地"};
 
 function toast(message) {
@@ -46,7 +46,22 @@ function show(pack) {
     row.append(element("span", String(i+1).padStart(2,"0")),element("div", ch.name),element("small", goals[ch.goal] || ch.goal));
     const edit = element("button", "编辑地图");
     edit.onclick = () => mapEditor.open(ch.id);
-    row.append(edit);
+    const buttons = element("div", "", "chapterActions");
+    buttons.append(edit);
+    if (!authoringOnly) {
+      const trial = element("button", "试玩", "trialButton");
+      trial.setAttribute("aria-label", "从本章试玩 · "+ch.name);
+      trial.onclick = () => {
+        $("#trialChapter").textContent = ch.name+" · "+(goals[ch.goal] || ch.goal);
+        $("#trialStart").onclick = () => {
+          $("#trial").close();
+          run("trial", {folder:pack.folder, chapter:ch.id});
+        };
+        $("#trial").showModal();
+      };
+      buttons.append(trial);
+    }
+    row.append(buttons);
     return row;
   }));
   if (pack?.warning) $("#chapters").append(element("p", pack.warning, "fail"));
@@ -67,9 +82,11 @@ function render() {
     task.op === "test" && !task.running ? "上次测试" : actions[task.op];
   $("#status").textContent = task.op ? label + " · " + state : authoringOnly ? "独立创作版" : "测试流程";
   $("#status").className = failed ? "fail" : task.ok ? "done" : "";
+  const chapterName = current?.chapters.find(ch => ch.id === task.chapter)?.name || task.chapter;
   const labels = task.op === "create" && !task.ok ? ["生成并校验首章"] :
     authoringOnly ? ["校验格式、引用、地形和已绑定的素材"] :
-    ["校验内容并编译战役","检查 Godot 与项目资源",task.op === "play" ? "进入战役标题" : "进入首章，保存后重新读档"];
+    ["校验内容并编译战役","检查 Godot 与项目资源",task.op === "play" ? "进入战役标题" :
+      task.op === "trial" ? "临时试玩 · "+chapterName : "进入首章，保存后重新读档"];
   $("#steps").replaceChildren(...labels.map((label,i) => {
     const done = task.op === "create" && task.ok ? false : task.ok || task.live || i < task.stage;
     const now = !done && !task.ok && i === task.stage;

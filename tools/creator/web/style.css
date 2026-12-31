@@ -64,3 +64,13 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:55vh;ba
 #toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);padding:12px 24px;border-radius:10px;background:#39485d;box-shadow:0 5px 25px #0006}
 @media(max-width:980px){body{grid-template-columns:210px 1fr}.columns{grid-template-columns:1fr}.hero{padding:28px}aside{padding:26px 12px}}
 @media(max-width:720px){body{display:block}aside{gap:10px;padding:16px}.brand{margin:0;flex:1}.brand div div,.label,#engine small{display:none}#create{position:absolute;top:18px;right:20px}nav{display:flex;overflow:auto;gap:6px}nav button{min-width:160px}nav button+button{margin:0}#engine{padding:4px}main{padding:16px}.hero{padding:22px 16px;background-position:75% center}button{padding:10px 12px}footer{align-items:start;flex-direction:column}}
+
+#chapters{container-type:inline-size}
+.chapterActions{display:flex;gap:6px;flex-shrink:0}
+.trialButton{color:var(--gold);border-color:#887050}
+#trial p{font-size:15px;margin-top:12px}
+#trial b,#steps{overflow-wrap:anywhere}
+@container (max-width:360px){
+  .row{flex-wrap:wrap;gap:8px}
+  .chapterActions{width:100%;justify-content:flex-end}
+}

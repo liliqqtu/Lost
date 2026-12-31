@@ -25,6 +25,7 @@ def exercise(browser, url, repo):
         page.locator("#edit").click()
         expect(page.locator("#saveState")).to_have_text("已同步")
     left, right = pages
+    expect(left.locator(".trialButton")).to_have_count(0)
 
     def paint(page, x):
         page.locator('[data-id="fe8_fort_00_08"]').click()
