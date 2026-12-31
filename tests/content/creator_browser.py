@@ -1,0 +1,104 @@
+"""Optional real-browser regression. Run from the repo root with Playwright and Chrome."""
+from pathlib import Path
+import argparse
+import json
+import sys
+import tempfile
+import threading
+
+from playwright.sync_api import expect, sync_playwright
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from tools.creator.app import LocalServer
+from tools.creator.workshop import Workshop
+from tools.release.kit import sources
+
+
+def exercise(browser, url, repo):
+    errors = []
+    pages = []
+    for _ in range(2):
+        page = browser.new_page(viewport={"width": 1280, "height": 800})
+        pages.append(page)
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.goto(url)
+        page.locator("#edit").click()
+        expect(page.locator("#saveState")).to_have_text("已同步")
+    left, right = pages
+
+    def paint(page, x):
+        page.locator('[data-id="fe8_fort_00_08"]').click()
+        canvas = page.locator("#map")
+        size = canvas.bounding_box()["width"] / 5
+        canvas.click(position={"x": (x + 0.5) * size, "y": 0.5 * size})
+
+    def save(page):
+        page.locator("#save").click()
+        expect(page.locator("#saveState")).to_have_text("已同步")
+
+    def merge():
+        right.locator("#save").click()
+        right.get_by_role("button", name="合并到草稿").click()
+
+    def change_turn(page, value):
+        page.locator('[data-mode="events"]').click()
+        turn = page.get_by_label("触发回合 watch_reinforcement")
+        turn.fill(str(value))
+        turn.press("Tab")
+
+    path = repo / "examples/content/demo/maps/roadside.json"
+    paint(left, 0)
+    paint(right, 1)
+    save(left)
+    disk = path.read_bytes()
+    merge()
+    expect(right.locator("#saveState")).to_have_text("● 未保存")
+    expect(right.locator("#toast")).to_contain_text("已合并到草稿")
+    right.locator("#undo").click()
+    expect(right.locator("#saveState")).to_have_text("已同步")
+    expect(right.locator("#undo")).to_be_disabled()
+    right.locator("#redo").click()
+    assert path.read_bytes() == disk
+    save(right)
+    assert json.loads(path.read_bytes())["rows"][0][:2] == ["fe8_fort_00_08"] * 2
+
+    left.locator("#reload").click()
+    expect(left.locator("#saveState")).to_have_text("已同步")
+    change_turn(left, 3)
+    change_turn(right, 4)
+    save(left)
+    merge()
+    expect(right.locator("#notice")).to_contain_text("事件 watch_reinforcement 的回合")
+    expect(right.get_by_label("触发回合 watch_reinforcement")).to_have_value("4")
+    event = repo / "examples/content/demo/events/watch_reinforcement.json"
+    assert json.loads(event.read_bytes())["trigger"]["turn"] == 3
+    assert not errors, errors
+    print("CREATOR BROWSER PASSED: two-window merge, undo, redo, explicit save, conflict")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--channel", default="chrome")
+    args = parser.parse_args()
+    with tempfile.TemporaryDirectory(prefix="lost-creator-ui-") as temp:
+        repo = Path(temp)
+        for name, data in sources().items():
+            dest = repo / name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(data)
+        with LocalServer(Workshop(repo)) as server, sync_playwright() as playwright:
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            try:
+                browser = playwright.chromium.launch(channel=args.channel)
+                try:
+                    exercise(browser, f"http://{server.address}/", repo)
+                finally:
+                    browser.close()
+            finally:
+                server.shutdown()
+                thread.join()
+
+
+if __name__ == "__main__":
+    main()

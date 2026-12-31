@@ -18,7 +18,7 @@ async function api(action, fields = {}) {
     body: JSON.stringify({action, ...fields})
   });
   const data = await response.json();
-  if (!response.ok) throw Error(data.error || "请重新打开工坊。");
+  if (!response.ok) throw Object.assign(Error(data.error || "请重新打开工坊。"), {code:data.code});
   return data;
 }
 function element(tag, text, style) {

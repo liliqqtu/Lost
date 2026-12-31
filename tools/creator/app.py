@@ -23,7 +23,7 @@ else:
     sys.path.insert(0, str(REPO))
 
 from tools.creator.workshop import Workshop
-from tools.creator.editor import edit
+from tools.creator.editor import StaleDraft, edit
 from tools.creator import assets
 from tools.content.media import MAX_ARCHIVE
 
@@ -96,6 +96,8 @@ class Handler(BaseHTTPRequestHandler):
                 result = assets.update(self.server.app, data, self.rfile.read(size))
             else:
                 result = self.dispatch(data)
+        except StaleDraft as exc:
+            return self.send_body(dict(error=str(exc), code="stale_map"), status=409)
         except Exception as exc:
             return self.send_body(dict(error=str(exc)), status=400)
         if isinstance(result, bytes):
@@ -113,7 +115,7 @@ class Handler(BaseHTTPRequestHandler):
             return app.status()
         if action in {"media", "get_media", "reset_media", "export_media"}:
             return assets.update(app, data)
-        if action in {"map", "save_map"}:
+        if action in {"map", "save_map", "merge_map"}:
             return edit(app, data)
         if action == "open":
             path = app.source(folder)

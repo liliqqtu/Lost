@@ -1,6 +1,6 @@
 "use strict";
 
-// The editor owns an in-memory draft. Only an explicit Save sends a patch.
+// Draft merges only preview changes. Only an explicit Save publishes them.
 const mapEditor = (() => {
   const root = $("#editor"), canvas = $("#map"), panel = $("#panel");
   const teams = {player:"我军", enemy:"敌军", ally:"友军"};
@@ -65,14 +65,16 @@ const mapEditor = (() => {
   function discard() {
     return !draft || !dirty() || confirm("放弃当前章节尚未保存的更改？");
   }
-  async function open(id) {
-    if (locked || !discard()) { $("#chapter").value=chapter; return; }
-    const target=current;
+  async function open(id, merge=false) {
+    if (locked || stroke || (!merge && !discard())) { $("#chapter").value=chapter; return; }
+    const target=merge ? pack : current;
     root.hidden=false;
     document.body.classList.add("editing");
-    notify();busy("读取并校验战役…");
+    notify();busy(merge ? "合并并校验草稿…" : "读取并校验战役…");
     try {
-      const data=await api("map",{folder:target.folder,chapter:id});
+      const request={folder:target.folder,chapter:id};
+      const data=merge ? await api("merge_map",{...request,base:saved,patch:committed,
+        campaign:source.campaign,board:source.board.id,tileset:source.board.tileset}) : await api("map",request);
       let atlas=null;
       if (data.png) {
         atlas=new Image();
@@ -84,10 +86,17 @@ const mapEditor = (() => {
         turns:Object.fromEntries(data.events.filter(e=>e.trigger.type==="turn_start").map(e=>[e.id,e.trigger.turn]))};
       saved=committed=JSON.stringify(draft);
       history=[];future=[];turn=1;preview=false;autoFit=true;
+      if (merge) {
+        draft=data.merged;
+        committed=JSON.stringify(draft);
+        // Older undo states predate the external edits and could overwrite them.
+        if (dirty()) history.push(saved);
+        toast(dirty() ? "已合并到草稿，尚未写入。请核对后保存。撤销可查看磁盘版本。" : "两边修改一致，已同步。");
+      }
       mode="paint";filter="used";brush=draft.rows[0][0];
       selected=placing=marking=eventFocus=stroke=hover=null;
       $("#campaignName").textContent=pack.name;
-      $("#chapter").replaceChildren(...pack.chapters.map(c=>new Option(c.name,c.id)));
+      $("#chapter").replaceChildren(...pack.chapters.map(c=>new Option(c.id===id ? data.chapter.name : c.name,c.id)));
       $("#chapter").value=id;
       fit();refreshUI();
     } catch(e) {
@@ -95,9 +104,15 @@ const mapEditor = (() => {
         root.hidden=true;document.body.classList.remove("editing");
         $("pre").textContent="无法打开地图\n"+e.message;$("#logs").showModal();
       } else {
-        $("#chapter").value=chapter;notify(e.message);
+        $("#chapter").value=chapter;
+        if (merge) offerMerge("未合并，原草稿和磁盘文件均保留。\n"+e.message);
+        else notify(e.message);
       }
     } finally {busy("");}
+  }
+  function offerMerge(message) {
+    notify(message+"\n合并成功后，撤销历史将从最新磁盘版本开始。");
+    $("#notice").append(element("br",""),button("合并到草稿",()=>open(chapter,true),"primary"));
   }
   async function save() {
     if (locked || !dirty()) return;
@@ -108,7 +123,10 @@ const mapEditor = (() => {
       const result=await api("save_map",{folder:pack.folder,chapter,revision:source.revision,patch:committed});
       saved=committed;source.revision=result.revision;
       toast(result.changed.length ? "已保存，整部战役校验通过" : "文件已是最新版本");
-    } catch(e) { notify("保存失败\n"+e.message); }
+    } catch(e) {
+      if(e.code==="stale_map") offerMerge("其他窗口或 AI 已修改战役。可以先合并，再检查并保存。");
+      else notify("保存失败\n"+e.message);
+    }
     finally {busy("");refreshUI();}
   }
   function remember() {

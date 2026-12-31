@@ -20,6 +20,10 @@ from tools.creator.workshop import exclusive
 CONFLICT = "源文件已被其他窗口或 AI 修改。未覆盖新内容，请重新加载后再编辑。"
 
 
+class StaleDraft(ValueError):
+    """Only a pre-write revision mismatch offers a draft merge."""
+
+
 def snapshot(pack):
     """Only manifest-listed JSON, never a recursive copy of a user directory."""
     path = _safe_file(pack, "manifest.json", suffix=".json")
@@ -99,7 +103,8 @@ def view(repo, files, graph, chapter_id):
         role = reg["classes"][char["class"]]
         characters[key] = dict(name=char["name"], role=role["name"],
                                flies="flier" in role.get("class_traits", []))
-    return dict(revision=revision(files), chapter=chapter, board=board, shared=shared,
+    return dict(revision=revision(files), campaign=graph["manifest"]["id"],
+                chapter=chapter, board=board, shared=shared,
                 events=[reg["events"][key] for key in chapter["events"]],
                 characters=characters, tiles=tiles, png=png)
 
@@ -162,6 +167,57 @@ def apply_patch(graph, files, chapter_id, patch):
     return result
 
 
+def merge_draft(view, base, draft):
+    """Replay local edits on the latest validated view. Never write to disk."""
+    board = view["board"]
+    chapter = view["chapter"]
+    conflicts = []
+
+    def choose(old, local, latest, label):
+        if local == old or local == latest:
+            return latest
+        if latest == old:
+            return local
+        conflicts.append(label)
+        return latest
+
+    def dimensions(rows):
+        return len(rows), len(rows[0])
+
+    old, local, latest = base["rows"], draft["rows"], board["rows"]
+    if dimensions(old) == dimensions(local) == dimensions(latest):
+        rows = [[choose(old[y][x], local[y][x], tile, f"地形 [{x},{y}]")
+                 for x, tile in enumerate(row)] for y, row in enumerate(latest)]
+    else:
+        # A resize may crop a cell edited in the other window.
+        rows = choose(old, local, latest, "地图尺寸与地形")
+
+    def keyed(units):
+        result = {u["id"]: u for u in units}
+        if len(result) != len(units):
+            raise ValueError("草稿中的单位 ID 重复")
+        return result
+
+    previous = keyed(base["units"])
+    mine = keyed(draft["units"])
+    disk = keyed(chapter["units"])
+    units = []
+    # Preserve the current deployment order, then append local additions.
+    for key in dict.fromkeys([*disk, *mine]):
+        unit = choose(previous.get(key), mine.get(key), disk.get(key), f"单位 {key}")
+        if unit is not None:
+            units.append(unit)
+    goal = choose(base["objective"], draft["objective"], chapter["objectives"], "胜利条件")
+    turns = {e["id"]: e["trigger"]["turn"] for e in view["events"] if e["trigger"]["type"] == "turn_start"}
+    for key, turn in draft["turns"].items():
+        value = choose(base["turns"].get(key), turn, turns.get(key), f"事件 {key} 的回合")
+        if value is not None:
+            turns[key] = value
+    if conflicts:
+        raise ValueError(f"有 {len(conflicts)} 处修改冲突，请核对后再试。\n" + "、".join(conflicts[:12]))
+    return dict(rows=rows, units=units, objective=goal, turns=turns)
+
+
 def replace_file(target, body):
     handle = tempfile.NamedTemporaryFile(dir=target.parent, prefix=".lost-map-", delete=False)
     temp = Path(handle.name)
@@ -215,10 +271,18 @@ def edit(app, data):
         files = snapshot(pack)
         chapter = data["chapter"]
         if data["action"] == "save_map" and revision(files) != data["revision"]:
-            raise ValueError(CONFLICT)
+            raise StaleDraft(CONFLICT)
         graph = validate_snapshot(app.repo, files)
-        if data["action"] == "map":
+        if data["action"] in {"map", "merge_map"}:
             result = view(app.repo, files, graph, chapter)
+            if data["action"] == "merge_map":
+                if (data["campaign"], data["board"], data["tileset"]) != (
+                        result["campaign"], result["board"]["id"], result["board"]["tileset"]):
+                    raise ValueError("战役、地图或图集 ID 已更换，无法合并。")
+                merged = merge_draft(result, json.loads(data["base"]), json.loads(data["patch"]))
+                # Individually valid moves may now overlap or point outside a smaller board.
+                validate_snapshot(app.repo, apply_patch(graph, files, chapter, merged))
+                result["merged"] = merged
             if (pack / "media").exists():
                 _, slots = media.catalog(pack, app.repo)
                 index, blobs, _ = media.load(pack, slots)
@@ -228,6 +292,8 @@ def edit(app, data):
                 if binding:
                     result["png"] = base64.b64encode(blobs[binding["file"]]).decode("ascii")
             return result
+        if data["action"] != "save_map":
+            raise ValueError("未知地图操作")
         after = apply_patch(graph, files, chapter, json.loads(data["patch"]))
         validate_snapshot(app.repo, after)
         changed = publish(app.repo, pack, files, after)
