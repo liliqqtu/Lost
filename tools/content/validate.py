@@ -314,6 +314,17 @@ def validate_pack(pack_dir: Path, repo_root: Path, *, capture: dict | None = Non
                 issues.extend(semantic.validate_semantics(registry, resources, repo_root, manifest=manifest))
             except (OSError, UnicodeError, ValueError, RecursionError) as exc:
                 issues.append(Issue(manifest_name, "", "E_SEMANTIC_INPUT", _bounded_message(str(exc))))
+    media_root = pack_dir / "media"
+    if not issues and (media_root.exists() or media_root.is_symlink()):
+        try:
+            if __package__:
+                from . import media
+            else:
+                import media
+            _, slots = media.catalog(pack_dir, repo_root)
+            media.load(pack_dir, slots)
+        except (OSError, ValueError, RuntimeError, KeyError, TypeError, RecursionError) as exc:
+            issues.append(Issue("media/pack.json", "", "E_MEDIA", _bounded_message(str(exc))))
     if not issues and capture is not None:
         capture.update(manifest=manifest, registry=registry, resources=resources)
     return _merge_issues(issues)

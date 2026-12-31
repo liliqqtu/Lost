@@ -1,0 +1,32 @@
+{
+  "id": "hare_hunter",
+  "name": "雪兔猎手",
+  "description": "先用桦枝试风，再放箭。善越过前排远射。",
+  "skills": [
+    "snow_blind"
+  ],
+  "class_traits": [],
+  "mount_type": "foot",
+  "growths": {
+    "hp": 65,
+    "str": 50,
+    "mag": 0,
+    "skl": 65,
+    "spd": 45,
+    "def_h": 20,
+    "res": 35,
+    "luk": 45
+  },
+  "caps": {
+    "hp": 46,
+    "str": 22,
+    "mag": 8,
+    "skl": 25,
+    "spd": 22,
+    "def_h": 15,
+    "res": 18,
+    "luk": 24,
+    "con": 13,
+    "move": 8
+  }
+}

@@ -4,6 +4,10 @@
 
 ## 工程入口
 
+- [P11 发行准备](../docs/release/README.md)使用 [audit.py](release/audit.py) 盘点文件、生成授权台账，使用 [kit.py](release/kit.py) 制作和验证独立工坊源码包。
+
+- [Lost 战役工坊](../docs/content/creator.md) 由 [creator/app.py](creator/app.py) 提供本地界面，复用内容工具链。Windows 用户可双击根目录的 [LostCreator.cmd](../LostCreator.cmd)。
+
 - 测试脚本和预览场景放在 [tests/](../tests/README.md)。地图、素材和资源转换脚本放在本目录。运行下列命令时以项目根目录为工作目录。
 - [关卡检查与单章同步](../docs/level_scene_spec.md)区分只读检查和会写回场景的命令。
 - [剧情对白](../docs/story/worldstory.md#对白迁移)处于章号迁移期。先做只读比较，确认章名、事件和对白键对应，再单独生成目标章节。

@@ -1,0 +1,211 @@
+"""Local creator workflows shared by the web UI and automated tests."""
+from __future__ import annotations
+
+import contextlib
+import os
+from pathlib import Path
+import secrets
+import shutil
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+
+from tools.content import campaign, media
+from tools.content.new import create_pack
+from tools.content.preview import _isolated_env
+from tools.content.validate import ID_RE, _read_json, _safe_file, validate_pack
+
+PROCESSES = dict(encoding="utf-8", errors="replace", stdout=subprocess.PIPE,
+                 stderr=subprocess.STDOUT, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+SMOKE = "res://tests/content/test_creator_smoke.tscn"
+
+
+def directory(path):
+    return path.is_dir() and not path.is_symlink() and not getattr(path.lstat(), "st_file_attributes", 0) & 0x400
+
+
+def metadata(pack):
+    info = dict(folder=pack.name, name=pack.name, id="", chapters=[], characters=0, skills=0)
+    try:
+        doc = _read_json(_safe_file(pack, "manifest.json", suffix=".json"))
+        if not isinstance(doc, dict) or not isinstance(doc.get("id"), str) or not ID_RE.fullmatch(doc["id"]):
+            raise ValueError("manifest.json 缺少合法的战役 ID")
+        info["id"] = doc["id"]
+        if isinstance(doc.get("name"), str):
+            info["name"] = doc["name"]
+        if "campaign" not in doc:
+            info["template"] = True
+            return info
+        data = doc["content"]
+        for key in ("characters", "skills"):
+            info[key] = len(data[key])
+        chapters = {}
+        for filename in data["chapters"]:
+            chapter = _read_json(_safe_file(pack, filename, suffix=".json", prefix=("chapters",)))
+            chapters[chapter["id"]] = dict(id=chapter["id"], name=chapter["name"], goal=chapter["objectives"]["victory"])
+        info["chapters"] = [chapters[key] for key in doc["campaign"]["chapters"]]
+    except (ValueError, OSError, KeyError, AttributeError, TypeError) as exc:
+        info["warning"] = f"无法读取完整信息，请运行测试查看详情。{exc}"
+    return info
+
+
+def find_engine(repo):
+    configured = os.environ.get("GODOT4")
+    if configured:
+        return shutil.which(configured) or ""
+    paths = [shutil.which(name) for name in ("godot4", "godot")]
+    if sys.platform == "win32":
+        for drive in dict.fromkeys([repo.anchor, Path.home().anchor]):
+            base = Path(drive) / "Godot"
+            for pattern in ("Godot*4.8*/*console.exe", "Godot*4.8*/Godot*.exe", "Godot*4.8*.exe"):
+                paths.extend(str(p) for p in sorted(base.glob(pattern)) if p.is_file())
+    return next(filter(None, paths), "")
+
+
+def smoke(repo, engine, pack_id, bundle=""):
+    scratch = repo / "tests/.runtime_saves"
+    with tempfile.TemporaryDirectory(prefix="p8_", dir=scratch) as temp:
+        env = media.environment(bundle, _isolated_env(Path(temp)))
+        env.update(LOST_CREATOR_SLOT=Path(temp).name, LOST_CREATOR_PACK=pack_id)
+        result = subprocess.run([engine, "--headless", "--path", str(repo), "--fixed-fps", "60",
+                                 "--quit-after", "60000", SMOKE], cwd=repo, env=env,
+                                timeout=240, **PROCESSES)
+    # Require both the engine's title marker and the final restore assertion.
+    result.stderr = ""
+    if (not campaign.smoke_ok(result, pack_id) or f"CREATOR SMOKE PASSED: {pack_id}" not in result.stdout.splitlines()
+            or (bundle and f"CONTENT MEDIA READY: {pack_id}" not in result.stdout.splitlines())):
+        raise RuntimeError("首章测试未通过。请检查是否能进入玩家回合并保存。\n" + result.stdout[-12000:])
+    return result.stdout
+
+
+@contextlib.contextmanager
+def exclusive(repo):
+    # Two separate double clicks can create two services. Serialize writes and
+    # keep compiled resources stable while a launched game is using them.
+    scratch = repo / "tests/.runtime_saves"
+    scratch.mkdir(parents=True, exist_ok=True)
+    if not directory(scratch):
+        raise ValueError("测试目录不能是链接")
+    with (scratch / "creator.lock").open("a+b") as lock:
+        try:
+            if os.name == "nt":
+                import msvcrt
+                lock.seek(0)
+                msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as exc:
+            raise ValueError("另一窗口正在创建、测试或游戏中，请先结束该任务。") from exc
+        yield
+
+
+class Workshop:
+    def __init__(self, repo):
+        self.repo = repo
+        self.root = repo / "examples/content"
+        self.authoring_only = (repo / "AUTHORING_ONLY").is_file()
+        self.engine = "" if self.authoring_only else find_engine(repo)
+        self.lock = threading.Lock()
+        self.job = {}
+
+    def library(self, include_templates=False):
+        if not directory(self.root):
+            raise ValueError("找不到 examples/content 创作目录")
+        packs = [metadata(p) for p in sorted(self.root.iterdir())
+                 if not p.name.startswith(".") and directory(p) and (p / "manifest.json").exists()]
+        return [p for p in packs if include_templates or not p.get("template")]
+
+    def source(self, folder):
+        if not any(p["folder"] == folder for p in self.library()):
+            raise ValueError("找不到所选战役，请刷新列表。")
+        return self.root / folder
+
+    def create(self, title, key):
+        key = key or "campaign_" + secrets.token_hex(4)
+        if not ID_RE.fullmatch(key):
+            raise ValueError("ID 须以小写英文字母开头，仅使用小写字母、数字和下划线，最多 64 位，避开系统保留名。")
+        if not 1 <= len(title.strip()) <= 120 or any(not c.isprintable() and c != "　" for c in title):
+            raise ValueError("请输入 1 到 120 个可见字符作为战役名称。")
+        if any(key in (p["folder"], p["id"]) for p in self.library(True)) or (self.repo / "content_runtime" / key).exists():
+            raise ValueError("这个 ID 已存在，请换一个或留空自动生成。")
+        return create_pack(self.repo, self.root, key, title.strip())
+
+    def status(self):
+        with self.lock:
+            return self.job.copy()
+
+    def update(self, **changes):
+        with self.lock:
+            self.job.update(changes)
+
+    def start(self, op, folder="", title="", key=""):
+        if self.authoring_only and op == "play":
+            raise ValueError("独立创作版不含游戏引擎，请在完整工程试玩。")
+        if op not in {"play", "test", "create"}:
+            raise ValueError("未知操作")
+        with self.lock:
+            if self.job.get("running"):
+                raise ValueError("请等待当前任务结束或退出游戏。")
+            self.job = dict(op=op, folder=folder, running=True, stage=0, log="", start=time.time())
+        threading.Thread(target=self._run, args=(op, folder, title, key), daemon=True).start()
+
+    def _run(self, op, folder, title, key):
+        try:
+            with exclusive(self.repo):
+                if op == "create":
+                    new = self.create(title, key)
+                    self.update(folder=new.name, log=f"已创建 {new}")
+                elif self.authoring_only:
+                    issues = validate_pack(self.source(folder), self.repo)
+                    if issues:
+                        raise ValueError("\n".join(f"{i.code} {i.file}#{i.path or '/'}: {i.message}" for i in issues))
+                    self.update(log="内容校验通过。独立创作版未运行 Godot、战斗或存读档。")
+                else:
+                    self._launch(op, folder)
+            self.update(ok=True, running=False, end=time.time())
+        except Exception as exc:
+            self.update(ok=False, running=False, live=False, end=time.time(),
+                        error=str(exc)[:16000] or type(exc).__name__)
+
+    def _launch(self, op, folder):
+        source = self.source(folder)
+        key = metadata(source)["id"]
+        if key and any(p["folder"] != folder and p["id"] == key for p in self.library(True)):
+            raise ValueError("战役 ID 重复，会共用存档。请修改 manifest.json 的 id。")
+        pack_id = campaign.prepare(source, self.repo)
+        self.update(stage=1, log=f"已校验并复核 content_runtime/{pack_id}\n")
+        if not self.engine:
+            raise ValueError("未找到 Godot 4.8。请在左下角选择引擎后重试。")
+        version = subprocess.run([self.engine, "--version"], cwd=self.repo, timeout=15, **PROCESSES)
+        if version.returncode or not version.stdout.strip().startswith("4.8."):
+            raise ValueError("请选择 Godot 4.8 可执行文件。\n" + version.stdout[:200])
+        cache = self.repo / ".godot"
+        if not (cache / "global_script_class_cache.cfg").is_file() or not (cache / "imported").is_dir():
+            self.update(detail="首次导入项目资源，可能需要几分钟…")
+            result = subprocess.run([self.engine, "--headless", "--path", str(self.repo), "--import"],
+                                    cwd=self.repo, timeout=1200, **PROCESSES)
+            if result.returncode or "SCRIPT ERROR" in result.stdout:
+                raise RuntimeError("资源导入失败\n" + result.stdout[-8000:])
+        self.update(stage=2, detail="", log=self.status()["log"] + version.stdout)
+        with media.staged(source, self.repo, pack_id) as bundle:
+            self._run_engine(op, pack_id, bundle)
+
+    def _run_engine(self, op, pack_id, bundle):
+        if op == "test":
+            self.update(log=self.status()["log"] + smoke(self.repo, self.engine, pack_id, bundle))
+            return
+        cmd = campaign.command(self.engine, self.repo, pack_id, presentation=bool(bundle))
+        cmd[1:1] = ["--resolution", "960x640"]
+        with subprocess.Popen(cmd, cwd=self.repo, env=media.environment(bundle), **PROCESSES) as child:
+            ready = False
+            for line in child.stdout:
+                if line.strip() == "CONTENT CAMPAIGN TITLE: " + pack_id:
+                    ready = True
+                    self.update(detail="游戏运行中，退出游戏后可重新测试。", live=True)
+                self.update(log=(self.status()["log"] + line)[-16000:])
+            if child.wait() or not ready:
+                raise RuntimeError("游戏未正常启动或退出，请查看日志。")
+            self.update(detail="", live=False)

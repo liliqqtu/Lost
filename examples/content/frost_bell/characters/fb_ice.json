@@ -1,0 +1,29 @@
+{
+  "id": "fb_ice",
+  "name": "凿冰兵",
+  "description": "河上的短工。斧刃有豁口，别让他带伤反扑。",
+  "class": "ice_cutter",
+  "level": 2,
+  "stats": {
+    "max_hp": 19,
+    "str": 5,
+    "mag": 0,
+    "skl": 5,
+    "spd": 5,
+    "def_h": 3,
+    "res": 1,
+    "luk": 1,
+    "con": 10,
+    "move": 4
+  },
+  "skills": [],
+  "inventory": [
+    "iron_axe"
+  ],
+  "weapon_ranks": {
+    "axe": "A"
+  },
+  "weapon_xp": {
+    "axe": 71
+  }
+}

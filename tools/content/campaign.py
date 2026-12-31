@@ -11,10 +11,12 @@ import sys
 import tempfile
 
 if __package__:
+    from . import media
     from .build import compile_pack, BuildError
     from .validate import validate_pack, InputError, ID_RE, _path_parts
     from .preview import _isolated_env, _print_stream
 else:
+    import media
     from build import compile_pack, BuildError
     from validate import validate_pack, InputError, ID_RE, _path_parts
     from preview import _isolated_env, _print_stream
@@ -42,14 +44,15 @@ def prepare(pack: Path, repo: Path) -> str:
     return pack_id
 
 
-def command(godot: str, repo: Path, pack_id: str, *, smoke_frames: int | None = None) -> list[str]:
+def command(godot: str, repo: Path, pack_id: str, *, smoke_frames: int | None = None, presentation=False) -> list[str]:
     exe = shutil.which(godot)
     if not exe:
         raise InputError(f"Godot executable not found: {godot!r}")
     if not ID_RE.fullmatch(pack_id):
         raise InputError("invalid compiled campaign pack id")
     _path_parts(pack_id)
-    if not (repo / SCENE.removeprefix("res://")).is_file():
+    scene = media.SCENE if presentation else SCENE
+    if not (repo / scene.removeprefix("res://")).is_file():
         raise BuildError("content campaign scene is not installed")
     cmd = [str(Path(exe).absolute()), "--path", str(repo)]
     if smoke_frames is not None:
@@ -60,7 +63,7 @@ def command(godot: str, repo: Path, pack_id: str, *, smoke_frames: int | None = 
         # disk. The scene exits after N verified-title frames; the
         # subprocess timeout still bounds a stuck or failed startup.
         cmd.append("--headless")
-    cmd += [SCENE, "--", f"--content-pack={pack_id}"]
+    cmd += [scene, "--", f"--content-pack={pack_id}"]
     if smoke_frames is not None:
         cmd.append(f"--content-smoke-frames={smoke_frames}")
     return cmd
@@ -88,17 +91,17 @@ def main(argv=None) -> int:
         parser.error("--smoke-frames must be between 1 and 10000")
     try:
         pack_id = prepare(args.pack, repo)
-        print(f"CONTENT CAMPAIGN READY: {pack_id}", flush=True)
-        if args.check_only:
-            return 0
-        cmd = command(args.godot, repo, pack_id, smoke_frames=args.smoke_frames)
-        if args.smoke_frames is None:
-            # Normal launches intentionally preserve independent per-pack user:// slots.
-            return subprocess.run(cmd, cwd=repo, check=False).returncode
-        with tempfile.TemporaryDirectory(prefix="lost-campaign-smoke-") as temp:
-            result = subprocess.run(cmd, cwd=repo, env=_isolated_env(Path(temp)),
-                                    capture_output=True, text=True, encoding="utf-8",
-                                    errors="replace", timeout=120, check=False)
+        with media.staged(args.pack, repo, pack_id) as bundle:
+            print(f"CONTENT CAMPAIGN READY: {pack_id}", flush=True)
+            if args.check_only:
+                return 0
+            cmd = command(args.godot, repo, pack_id, smoke_frames=args.smoke_frames, presentation=bool(bundle))
+            if args.smoke_frames is None:
+                return subprocess.run(cmd, cwd=repo, env=media.environment(bundle), check=False).returncode
+            with tempfile.TemporaryDirectory(prefix="lost-campaign-smoke-") as temp:
+                result = subprocess.run(cmd, cwd=repo, env=media.environment(bundle, _isolated_env(Path(temp))),
+                                        capture_output=True, text=True, encoding="utf-8",
+                                        errors="replace", timeout=120, check=False)
         _print_stream(result.stdout, sys.stdout)
         _print_stream(result.stderr, sys.stderr)
         if not smoke_ok(result, pack_id):

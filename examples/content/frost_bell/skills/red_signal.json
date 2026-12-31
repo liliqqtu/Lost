@@ -1,0 +1,11 @@
+{
+  "id": "red_signal",
+  "name": "赤令",
+  "description": "一格内的其他同阵营单位力量与魔力各＋２。",
+  "icon": "red_signal",
+  "aura_range": 1,
+  "stat_modifiers": {
+    "str": 2,
+    "mag": 2
+  }
+}

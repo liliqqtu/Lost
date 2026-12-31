@@ -1,0 +1,19 @@
+{
+  "id": "west_fire",
+  "once": true,
+  "trigger": {
+    "type": "turn_start",
+    "turn": 3
+  },
+  "conditions": [],
+  "actions": [
+    {
+      "type": "dialogue",
+      "dialogue": "embers"
+    },
+    {
+      "type": "reinforce",
+      "unit": "fire_w"
+    }
+  ]
+}

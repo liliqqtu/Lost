@@ -1,0 +1,29 @@
+{
+  "id": "fb_osrik",
+  "name": "鄂里克",
+  "description": "摄政厅的督军。每年收回关城的户册，先数页，再数人。",
+  "class": "red_marshal",
+  "level": 7,
+  "stats": {
+    "max_hp": 32,
+    "str": 10,
+    "mag": 0,
+    "skl": 10,
+    "spd": 8,
+    "def_h": 9,
+    "res": 4,
+    "luk": 4,
+    "con": 13,
+    "move": 4
+  },
+  "skills": [],
+  "inventory": [
+    "steel_lance"
+  ],
+  "weapon_ranks": {
+    "lance": "A"
+  },
+  "weapon_xp": {
+    "lance": 71
+  }
+}

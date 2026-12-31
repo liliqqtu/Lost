@@ -1,0 +1,98 @@
+{
+  "id": "ash",
+  "name": "一　告示背面",
+  "map": "birch",
+  "objectives": {
+    "victory": "rout",
+    "defeat": "loss_all_players"
+  },
+  "units": [
+    {
+      "id": "saida",
+      "character": "fb_saida",
+      "cell": [
+        2,
+        6
+      ],
+      "team": "player"
+    },
+    {
+      "id": "lir",
+      "character": "fb_lir",
+      "cell": [
+        1,
+        5
+      ],
+      "team": "player"
+    },
+    {
+      "id": "tevo",
+      "character": "fb_tevo",
+      "cell": [
+        3,
+        7
+      ],
+      "team": "player"
+    },
+    {
+      "id": "ash_pick",
+      "character": "fb_ice",
+      "cell": [
+        7,
+        6
+      ],
+      "team": "enemy"
+    },
+    {
+      "id": "ash_archer",
+      "character": "fb_archer",
+      "cell": [
+        9,
+        3
+      ],
+      "team": "enemy"
+    },
+    {
+      "id": "ash_pike",
+      "character": "fb_pike",
+      "cell": [
+        10,
+        7
+      ],
+      "team": "enemy"
+    },
+    {
+      "id": "ash_knife",
+      "character": "fb_knife",
+      "cell": [
+        12,
+        5
+      ],
+      "team": "enemy"
+    },
+    {
+      "id": "ash_post",
+      "character": "fb_ice",
+      "cell": [
+        12,
+        2
+      ],
+      "team": "enemy"
+    },
+    {
+      "id": "ash_trail",
+      "character": "fb_pike",
+      "cell": [
+        14,
+        8
+      ],
+      "team": "enemy",
+      "hidden": true
+    }
+  ],
+  "events": [
+    "ash_tracks"
+  ],
+  "opening_dialogue": "ash_dawn",
+  "ending_dialogue": "ash_dusk"
+}

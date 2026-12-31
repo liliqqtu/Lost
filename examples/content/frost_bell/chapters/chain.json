@@ -1,0 +1,130 @@
+{
+  "id": "chain",
+  "name": "二　末笔的钩",
+  "map": "chain",
+  "objectives": {
+    "victory": "seize",
+    "defeat": "loss_all_players",
+    "cell": [
+      13,
+      5
+    ]
+  },
+  "units": [
+    {
+      "id": "saida",
+      "character": "fb_saida",
+      "cell": [
+        2,
+        4
+      ],
+      "team": "player"
+    },
+    {
+      "id": "lir",
+      "character": "fb_lir",
+      "cell": [
+        1,
+        3
+      ],
+      "team": "player"
+    },
+    {
+      "id": "tevo",
+      "character": "fb_tevo",
+      "cell": [
+        2,
+        6
+      ],
+      "team": "player"
+    },
+    {
+      "id": "mira",
+      "character": "fb_mira",
+      "cell": [
+        1,
+        5
+      ],
+      "team": "player"
+    },
+    {
+      "id": "dorin",
+      "character": "fb_dorin",
+      "cell": [
+        7,
+        4
+      ],
+      "team": "enemy"
+    },
+    {
+      "id": "chain_post",
+      "character": "fb_pike",
+      "cell": [
+        10,
+        4
+      ],
+      "team": "enemy"
+    },
+    {
+      "id": "chain_knife",
+      "character": "fb_knife",
+      "cell": [
+        8,
+        8
+      ],
+      "team": "enemy"
+    },
+    {
+      "id": "chain_ice",
+      "character": "fb_ice",
+      "cell": [
+        11,
+        8
+      ],
+      "team": "enemy"
+    },
+    {
+      "id": "chain_roof",
+      "character": "fb_archer",
+      "cell": [
+        12,
+        5
+      ],
+      "team": "enemy"
+    },
+    {
+      "id": "chain_fire",
+      "character": "fb_ember",
+      "cell": [
+        14,
+        6
+      ],
+      "team": "enemy"
+    },
+    {
+      "id": "chain_warden",
+      "character": "fb_vanguard",
+      "cell": [
+        13,
+        5
+      ],
+      "team": "enemy"
+    },
+    {
+      "id": "chain_trail",
+      "character": "fb_knife",
+      "cell": [
+        0,
+        5
+      ],
+      "team": "enemy",
+      "hidden": true
+    }
+  ],
+  "events": [
+    "chain_oath",
+    "chain_chase"
+  ],
+  "opening_dialogue": "chain_dawn",
+  "ending_dialogue": "chain_dusk"
+}

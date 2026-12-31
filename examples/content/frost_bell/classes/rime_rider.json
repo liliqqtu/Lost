@@ -1,0 +1,34 @@
+{
+  "id": "rime_rider",
+  "name": "霜驿骑士",
+  "description": "轮换驿马，沿边境传递封蜡急令。长于出击后折返。",
+  "skills": [
+    "snow_reins"
+  ],
+  "class_traits": [
+    "cavalry"
+  ],
+  "mount_type": "mounted_male",
+  "growths": {
+    "hp": 80,
+    "str": 50,
+    "mag": 0,
+    "skl": 50,
+    "spd": 45,
+    "def_h": 40,
+    "res": 30,
+    "luk": 40
+  },
+  "caps": {
+    "hp": 55,
+    "str": 24,
+    "mag": 9,
+    "skl": 23,
+    "spd": 21,
+    "def_h": 22,
+    "res": 18,
+    "luk": 21,
+    "con": 18,
+    "move": 9
+  }
+}

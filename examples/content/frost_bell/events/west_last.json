@@ -1,0 +1,15 @@
+{
+  "id": "west_last",
+  "once": true,
+  "trigger": {
+    "type": "turn_start",
+    "turn": 4
+  },
+  "conditions": [],
+  "actions": [
+    {
+      "type": "reinforce",
+      "unit": "late_w"
+    }
+  ]
+}

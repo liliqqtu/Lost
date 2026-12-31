@@ -1,0 +1,7 @@
+{
+  "id": "snow_reins",
+  "name": "回缰",
+  "description": "行动后可用剩余移动力再移动，攻击后也可发动。",
+  "icon": "snow_reins",
+  "trigger": "post_action_all"
+}

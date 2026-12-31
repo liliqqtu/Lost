@@ -1,0 +1,11 @@
+{
+  "id": "bell_call",
+  "name": "应钟",
+  "description": "两格内的其他同阵营单位技术＋３、幸运＋２。",
+  "icon": "bell_call",
+  "aura_range": 2,
+  "stat_modifiers": {
+    "skl": 3,
+    "luk": 2
+  }
+}

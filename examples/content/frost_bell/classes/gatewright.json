@@ -1,0 +1,34 @@
+{
+  "id": "gatewright",
+  "name": "闸匠",
+  "description": "修绞盘的匠人。两丈长的闸杆，既能抵门，也能架枪。",
+  "skills": [
+    "windbreak"
+  ],
+  "class_traits": [
+    "armor"
+  ],
+  "mount_type": "foot",
+  "growths": {
+    "hp": 85,
+    "str": 55,
+    "mag": 0,
+    "skl": 40,
+    "spd": 30,
+    "def_h": 60,
+    "res": 20,
+    "luk": 25
+  },
+  "caps": {
+    "hp": 60,
+    "str": 25,
+    "mag": 6,
+    "skl": 20,
+    "spd": 18,
+    "def_h": 26,
+    "res": 13,
+    "luk": 20,
+    "con": 20,
+    "move": 7
+  }
+}

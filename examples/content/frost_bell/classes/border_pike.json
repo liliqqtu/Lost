@@ -1,0 +1,30 @@
+{
+  "id": "border_pike",
+  "name": "封路兵",
+  "description": "沿驿道列阵封锁关卡，有人用枪，有人用短剑。",
+  "skills": [],
+  "class_traits": [],
+  "mount_type": "foot",
+  "growths": {
+    "hp": 75,
+    "str": 40,
+    "mag": 0,
+    "skl": 40,
+    "spd": 40,
+    "def_h": 40,
+    "res": 15,
+    "luk": 25
+  },
+  "caps": {
+    "hp": 52,
+    "str": 20,
+    "mag": 8,
+    "skl": 20,
+    "spd": 20,
+    "def_h": 20,
+    "res": 14,
+    "luk": 18,
+    "con": 17,
+    "move": 7
+  }
+}

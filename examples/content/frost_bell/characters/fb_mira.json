@@ -1,0 +1,35 @@
+{
+  "id": "fb_mira",
+  "name": "米珥",
+  "description": "炉堂的年轻医士。记人先记病历，再记人名。",
+  "class": "hospice",
+  "level": 4,
+  "stats": {
+    "max_hp": 22,
+    "str": 0,
+    "mag": 7,
+    "skl": 8,
+    "spd": 8,
+    "def_h": 4,
+    "res": 9,
+    "luk": 5,
+    "con": 6,
+    "move": 5
+  },
+  "skills": [
+    "sundog"
+  ],
+  "inventory": [
+    "lightning",
+    "heal",
+    "vulnerary"
+  ],
+  "weapon_ranks": {
+    "light": "A",
+    "staff": "A"
+  },
+  "weapon_xp": {
+    "light": 71,
+    "staff": 71
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "red_marshal",
+  "name": "赤绶督军",
+  "description": "红绶带指到哪里，身边的人就得往哪里拼命。",
+  "skills": [
+    "red_signal"
+  ],
+  "class_traits": [
+    "armor"
+  ],
+  "mount_type": "foot",
+  "growths": {
+    "hp": 80,
+    "str": 50,
+    "mag": 15,
+    "skl": 45,
+    "spd": 35,
+    "def_h": 45,
+    "res": 30,
+    "luk": 35
+  },
+  "caps": {
+    "hp": 56,
+    "str": 24,
+    "mag": 13,
+    "skl": 22,
+    "spd": 19,
+    "def_h": 22,
+    "res": 18,
+    "luk": 20,
+    "con": 17,
+    "move": 8
+  }
+}

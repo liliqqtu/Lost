@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "id": "frost_bell",
+  "name": "雪线下的钟声",
+  "content": {
+    "characters": [
+      "characters/fb_saida.json",
+      "characters/fb_lir.json",
+      "characters/fb_tevo.json",
+      "characters/fb_mira.json",
+      "characters/fb_dorin.json",
+      "characters/fb_ice.json",
+      "characters/fb_pike.json",
+      "characters/fb_knife.json",
+      "characters/fb_archer.json",
+      "characters/fb_ember.json",
+      "characters/fb_vanguard.json",
+      "characters/fb_osrik.json"
+    ],
+    "classes": [
+      "classes/bell_heir.json",
+      "classes/hare_hunter.json",
+      "classes/gatewright.json",
+      "classes/hospice.json",
+      "classes/rime_rider.json",
+      "classes/ice_cutter.json",
+      "classes/border_pike.json",
+      "classes/watcher.json",
+      "classes/coal_reader.json",
+      "classes/red_marshal.json"
+    ],
+    "skills": [
+      "skills/bell_call.json",
+      "skills/whiteout.json",
+      "skills/snow_blind.json",
+      "skills/cold_fingers.json",
+      "skills/windbreak.json",
+      "skills/doorbrace.json",
+      "skills/hearth.json",
+      "skills/sundog.json",
+      "skills/snow_reins.json",
+      "skills/red_signal.json",
+      "skills/ice_pick.json"
+    ],
+    "maps": [
+      "maps/birch.json",
+      "maps/chain.json",
+      "maps/threshold.json"
+    ],
+    "chapters": [
+      "chapters/ash.json",
+      "chapters/chain.json",
+      "chapters/gate.json"
+    ],
+    "events": [
+      "events/ash_tracks.json",
+      "events/chain_oath.json",
+      "events/chain_chase.json",
+      "events/count_blue.json",
+      "events/count_ash.json",
+      "events/west_flank.json",
+      "events/east_flank.json",
+      "events/gate_medicine.json",
+      "events/west_fire.json",
+      "events/east_fire.json",
+      "events/west_last.json",
+      "events/east_last.json",
+      "events/one_left.json"
+    ],
+    "dialogues": [
+      "dialogues/ash_dawn.json",
+      "dialogues/tracks.json",
+      "dialogues/ash_dusk.json",
+      "dialogues/chain_dawn.json",
+      "dialogues/oath.json",
+      "dialogues/back_riders.json",
+      "dialogues/chain_dusk.json",
+      "dialogues/gate_dawn.json",
+      "dialogues/blue.json",
+      "dialogues/charcoal.json",
+      "dialogues/sides.json",
+      "dialogues/warmth.json",
+      "dialogues/embers.json",
+      "dialogues/hush.json",
+      "dialogues/gate_dusk.json"
+    ]
+  },
+  "resources": {
+    "items": {
+      "iron_sword": "data/items/fe8/iron_sword.tres",
+      "steel_sword": "data/items/fe8/steel_sword.tres",
+      "vulnerary": "data/items/fe8/vulnerary.tres",
+      "iron_bow": "data/items/fe8/iron_bow.tres",
+      "iron_lance": "data/items/fe8/iron_lance.tres",
+      "javelin": "data/items/fe8/javelin.tres",
+      "lightning": "data/items/fe8/lightning.tres",
+      "heal": "data/items/fe8/heal.tres",
+      "iron_axe": "data/items/fe8/iron_axe.tres",
+      "fire": "data/items/fe8/fire.tres",
+      "steel_lance": "data/items/fe8/steel_lance.tres",
+      "elixir": "data/items/fe8/elixir.tres"
+    },
+    "tilesets": {
+      "winter": "data/terrain/chapter_20_tileset.tres"
+    },
+    "icons": {
+      "bell_call": "assets/graphics/skill/递令.png",
+      "whiteout": "assets/graphics/skill/明鉴.png",
+      "snow_blind": "assets/graphics/skill/留弦.png",
+      "cold_fingers": "assets/graphics/skill/存锋.png",
+      "windbreak": "assets/graphics/skill/固槛.png",
+      "doorbrace": "assets/graphics/skill/稳阵.png",
+      "hearth": "assets/graphics/skill/同潮.png",
+      "sundog": "assets/graphics/skill/日耀.png",
+      "snow_reins": "assets/graphics/skill/回索.png",
+      "red_signal": "assets/graphics/skill/热血重燃.png",
+      "ice_pick": "assets/graphics/skill/笃行.png"
+    }
+  },
+  "campaign": {
+    "chapters": [
+      "ash",
+      "chain",
+      "gate"
+    ]
+  }
+}

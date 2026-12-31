@@ -1,0 +1,33 @@
+{
+  "id": "fb_tevo",
+  "name": "特沃",
+  "description": "十六岁就来修关闸。只有忙得两手腾不开的时候，才肯让人叫一声师傅。",
+  "class": "gatewright",
+  "level": 4,
+  "stats": {
+    "max_hp": 29,
+    "str": 8,
+    "mag": 0,
+    "skl": 8,
+    "spd": 6,
+    "def_h": 9,
+    "res": 2,
+    "luk": 4,
+    "con": 12,
+    "move": 4
+  },
+  "skills": [
+    "doorbrace"
+  ],
+  "inventory": [
+    "iron_lance",
+    "javelin",
+    "vulnerary"
+  ],
+  "weapon_ranks": {
+    "lance": "A"
+  },
+  "weapon_xp": {
+    "lance": 71
+  }
+}

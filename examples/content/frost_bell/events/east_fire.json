@@ -1,0 +1,15 @@
+{
+  "id": "east_fire",
+  "once": true,
+  "trigger": {
+    "type": "turn_start",
+    "turn": 3
+  },
+  "conditions": [],
+  "actions": [
+    {
+      "type": "reinforce",
+      "unit": "fire_e"
+    }
+  ]
+}

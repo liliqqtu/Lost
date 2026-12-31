@@ -1,0 +1,32 @@
+{
+  "id": "hospice",
+  "name": "炉堂医士",
+  "description": "给雪路上的伤员烤干里衣，兼习治疗杖与光魔法。",
+  "skills": [
+    "hearth"
+  ],
+  "class_traits": [],
+  "mount_type": "foot",
+  "growths": {
+    "hp": 60,
+    "str": 0,
+    "mag": 60,
+    "skl": 45,
+    "spd": 45,
+    "def_h": 20,
+    "res": 65,
+    "luk": 45
+  },
+  "caps": {
+    "hp": 44,
+    "str": 8,
+    "mag": 24,
+    "skl": 22,
+    "spd": 21,
+    "def_h": 13,
+    "res": 26,
+    "luk": 22,
+    "con": 12,
+    "move": 7
+  }
+}

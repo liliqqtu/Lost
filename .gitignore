@@ -10,6 +10,8 @@ tests/.runtime_saves/
 !/.agents/skills/lost-character-portrait/SKILL.md
 !/.agents/skills/lost-character-portrait/references/*.md
 !README.md
+!/LICENSING.md
+!/CONTRIBUTING.md
 !gemini.md
 !docs/**
 !问题.md
@@ -23,3 +25,6 @@ tools/*Trim.mp4
 
 # Reproducible content campaign builds (author JSON is tracked).
 /content_runtime/
+
+# Local Windows creator launcher
+/game/LostCreator.exe

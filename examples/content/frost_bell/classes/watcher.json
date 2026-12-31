@@ -1,0 +1,30 @@
+{
+  "id": "watcher",
+  "name": "望烽手",
+  "description": "守烽火台的弓手。箭道短，能从侧面射穿薄甲。",
+  "skills": [],
+  "class_traits": [],
+  "mount_type": "foot",
+  "growths": {
+    "hp": 65,
+    "str": 40,
+    "mag": 0,
+    "skl": 50,
+    "spd": 40,
+    "def_h": 25,
+    "res": 25,
+    "luk": 30
+  },
+  "caps": {
+    "hp": 47,
+    "str": 20,
+    "mag": 8,
+    "skl": 22,
+    "spd": 21,
+    "def_h": 16,
+    "res": 15,
+    "luk": 19,
+    "con": 14,
+    "move": 7
+  }
+}

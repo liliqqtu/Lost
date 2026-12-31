@@ -1,0 +1,29 @@
+{
+  "id": "fb_knife",
+  "name": "缉逃剑兵",
+  "description": "认得公主的脸。手上一直攥着悬赏令。",
+  "class": "border_pike",
+  "level": 3,
+  "stats": {
+    "max_hp": 19,
+    "str": 6,
+    "mag": 0,
+    "skl": 7,
+    "spd": 8,
+    "def_h": 4,
+    "res": 2,
+    "luk": 2,
+    "con": 7,
+    "move": 5
+  },
+  "skills": [],
+  "inventory": [
+    "iron_sword"
+  ],
+  "weapon_ranks": {
+    "sword": "A"
+  },
+  "weapon_xp": {
+    "sword": 71
+  }
+}

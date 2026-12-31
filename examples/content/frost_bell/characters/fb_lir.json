@@ -1,0 +1,32 @@
+{
+  "id": "fb_lir",
+  "name": "栗子",
+  "description": "桦谷的猎手。知道每家每户的烟囱上，哪一只乌鸦最不怕人。",
+  "class": "hare_hunter",
+  "level": 3,
+  "stats": {
+    "max_hp": 21,
+    "str": 8,
+    "mag": 0,
+    "skl": 10,
+    "spd": 9,
+    "def_h": 4,
+    "res": 4,
+    "luk": 6,
+    "con": 7,
+    "move": 5
+  },
+  "skills": [
+    "cold_fingers"
+  ],
+  "inventory": [
+    "iron_bow",
+    "vulnerary"
+  ],
+  "weapon_ranks": {
+    "bow": "A"
+  },
+  "weapon_xp": {
+    "bow": 71
+  }
+}

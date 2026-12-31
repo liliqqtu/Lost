@@ -1,0 +1,19 @@
+{
+  "id": "west_flank",
+  "once": true,
+  "trigger": {
+    "type": "turn_start",
+    "turn": 2
+  },
+  "conditions": [],
+  "actions": [
+    {
+      "type": "dialogue",
+      "dialogue": "sides"
+    },
+    {
+      "type": "reinforce",
+      "unit": "flank_w"
+    }
+  ]
+}

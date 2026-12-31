@@ -1,0 +1,8 @@
+{
+  "id": "sundog",
+  "name": "幻日",
+  "description": "命中时有技术×２％的几率，按实际伤害恢复生命。",
+  "icon": "sundog",
+  "strike_effect": "sol",
+  "strike_chance_per_skl": 2
+}

@@ -1,0 +1,15 @@
+{
+  "id": "east_flank",
+  "once": true,
+  "trigger": {
+    "type": "turn_start",
+    "turn": 2
+  },
+  "conditions": [],
+  "actions": [
+    {
+      "type": "reinforce",
+      "unit": "flank_e"
+    }
+  ]
+}

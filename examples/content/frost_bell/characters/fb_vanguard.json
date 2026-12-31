@@ -1,0 +1,29 @@
+{
+  "id": "fb_vanguard",
+  "name": "赤绶前锋",
+  "description": "专拣旧墙的裂缝下手。投枪能打到两格外。",
+  "class": "border_pike",
+  "level": 5,
+  "stats": {
+    "max_hp": 22,
+    "str": 8,
+    "mag": 0,
+    "skl": 9,
+    "spd": 8,
+    "def_h": 6,
+    "res": 3,
+    "luk": 2,
+    "con": 11,
+    "move": 5
+  },
+  "skills": [],
+  "inventory": [
+    "javelin"
+  ],
+  "weapon_ranks": {
+    "lance": "A"
+  },
+  "weapon_xp": {
+    "lance": 71
+  }
+}

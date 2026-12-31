@@ -1,0 +1,11 @@
+{
+  "id": "hearth",
+  "name": "暖手",
+  "description": "相邻的其他同阵营单位魔防＋３、速度＋１。",
+  "icon": "hearth",
+  "aura_range": 1,
+  "stat_modifiers": {
+    "res": 3,
+    "spd": 1
+  }
+}

@@ -1,5 +1,9 @@
 # Lost
 
+> **发行状态**　自有代码已选 MIT，版权署名和非代码授权待确认。当前完整工程含待核素材。请先看[授权范围](LICENSING.md)、[独立工坊审阅包与发行流程](docs/release/README.md)及[贡献指南](CONTRIBUTING.md)。
+
+**想用 AI 制作自己的战棋？** 在 Windows 双击 [LostCreator.cmd](LostCreator.cmd)，新建战役后即可绘制地图、调整部署、预览增援、[更换美术和音频](docs/content/media.md)、测试或试玩。见[战役工坊入门与环境准备](docs/content/creator.md)。
+
 Lost 是一款使用 **Godot 4.8 和 GDScript** 开发的像素战棋。战斗以《圣魔之光石》（FE8）的回合制规则为基础，角色、章节、关卡目标与故事由项目独立设计。玩家将在战场上营救同伴、分配有限的行动，并承担选择的后果。
 
 ---

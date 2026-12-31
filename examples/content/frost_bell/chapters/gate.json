@@ -1,0 +1,186 @@
+{
+  "id": "gate",
+  "name": "三　第一百零九人",
+  "map": "threshold",
+  "objectives": {
+    "victory": "survive",
+    "defeat": "loss_all_players",
+    "rounds": 5
+  },
+  "units": [
+    {
+      "id": "saida",
+      "character": "fb_saida",
+      "cell": [
+        8,
+        3
+      ],
+      "team": "player"
+    },
+    {
+      "id": "lir",
+      "character": "fb_lir",
+      "cell": [
+        7,
+        2
+      ],
+      "team": "player"
+    },
+    {
+      "id": "tevo",
+      "character": "fb_tevo",
+      "cell": [
+        7,
+        4
+      ],
+      "team": "player"
+    },
+    {
+      "id": "mira",
+      "character": "fb_mira",
+      "cell": [
+        9,
+        2
+      ],
+      "team": "player"
+    },
+    {
+      "id": "dorin",
+      "character": "fb_dorin",
+      "cell": [
+        9,
+        4
+      ],
+      "team": "player",
+      "requires_recruited": true
+    },
+    {
+      "id": "gate_w",
+      "character": "fb_ice",
+      "cell": [
+        5,
+        7
+      ],
+      "team": "enemy"
+    },
+    {
+      "id": "gate_e",
+      "character": "fb_pike",
+      "cell": [
+        11,
+        7
+      ],
+      "team": "enemy"
+    },
+    {
+      "id": "gate_mid",
+      "character": "fb_vanguard",
+      "cell": [
+        8,
+        8
+      ],
+      "team": "enemy"
+    },
+    {
+      "id": "gate_ar",
+      "character": "fb_archer",
+      "cell": [
+        3,
+        8
+      ],
+      "team": "enemy"
+    },
+    {
+      "id": "gate_fire",
+      "character": "fb_ember",
+      "cell": [
+        13,
+        8
+      ],
+      "team": "enemy"
+    },
+    {
+      "id": "osrik",
+      "character": "fb_osrik",
+      "cell": [
+        8,
+        12
+      ],
+      "team": "enemy"
+    },
+    {
+      "id": "flank_w",
+      "character": "fb_knife",
+      "cell": [
+        0,
+        6
+      ],
+      "team": "enemy",
+      "hidden": true
+    },
+    {
+      "id": "flank_e",
+      "character": "fb_knife",
+      "cell": [
+        16,
+        6
+      ],
+      "team": "enemy",
+      "hidden": true
+    },
+    {
+      "id": "fire_w",
+      "character": "fb_ember",
+      "cell": [
+        4,
+        8
+      ],
+      "team": "enemy",
+      "hidden": true
+    },
+    {
+      "id": "fire_e",
+      "character": "fb_ember",
+      "cell": [
+        12,
+        8
+      ],
+      "team": "enemy",
+      "hidden": true
+    },
+    {
+      "id": "late_w",
+      "character": "fb_vanguard",
+      "cell": [
+        1,
+        5
+      ],
+      "team": "enemy",
+      "hidden": true
+    },
+    {
+      "id": "late_e",
+      "character": "fb_ice",
+      "cell": [
+        15,
+        5
+      ],
+      "team": "enemy",
+      "hidden": true
+    }
+  ],
+  "events": [
+    "count_blue",
+    "count_ash",
+    "west_flank",
+    "east_flank",
+    "gate_medicine",
+    "west_fire",
+    "east_fire",
+    "west_last",
+    "east_last",
+    "one_left"
+  ],
+  "opening_dialogue": "gate_dawn",
+  "ending_dialogue": "gate_dusk"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "count_blue",
+  "once": true,
+  "trigger": {
+    "type": "turn_start",
+    "turn": 1
+  },
+  "conditions": [
+    {
+      "type": "flag_equals",
+      "scope": "story",
+      "flag": "blue_thread",
+      "value": true
+    },
+    {
+      "type": "unit_alive",
+      "unit": "dorin"
+    }
+  ],
+  "actions": [
+    {
+      "type": "dialogue",
+      "dialogue": "blue"
+    }
+  ]
+}

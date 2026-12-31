@@ -1,0 +1,32 @@
+{
+  "id": "ice_cutter",
+  "name": "破冰队",
+  "description": "从凿河道的役工里征来的斧兵，负伤时尤其难缠。",
+  "skills": [
+    "ice_pick"
+  ],
+  "class_traits": [],
+  "mount_type": "foot",
+  "growths": {
+    "hp": 80,
+    "str": 55,
+    "mag": 0,
+    "skl": 35,
+    "spd": 35,
+    "def_h": 30,
+    "res": 10,
+    "luk": 20
+  },
+  "caps": {
+    "hp": 55,
+    "str": 23,
+    "mag": 5,
+    "skl": 18,
+    "spd": 18,
+    "def_h": 19,
+    "res": 12,
+    "luk": 18,
+    "con": 18,
+    "move": 7
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "whiteout",
+  "name": "辨雪",
+  "description": "自身生命不超过一半时，速度＋２、守备与魔防各＋３。",
+  "icon": "whiteout",
+  "hp_threshold_percent": 50,
+  "stat_modifiers": {
+    "spd": 2,
+    "def_h": 3,
+    "res": 3
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "coal_reader",
+  "name": "验炭官",
+  "description": "替摄政厅清点冬炭，擅长用火焰逼退铁甲。",
+  "skills": [],
+  "class_traits": [],
+  "mount_type": "foot",
+  "growths": {
+    "hp": 60,
+    "str": 0,
+    "mag": 55,
+    "skl": 45,
+    "spd": 35,
+    "def_h": 20,
+    "res": 50,
+    "luk": 30
+  },
+  "caps": {
+    "hp": 43,
+    "str": 8,
+    "mag": 23,
+    "skl": 21,
+    "spd": 20,
+    "def_h": 15,
+    "res": 23,
+    "luk": 20,
+    "con": 13,
+    "move": 7
+  }
+}

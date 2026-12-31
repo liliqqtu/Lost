@@ -1,0 +1,29 @@
+{
+  "id": "fb_pike",
+  "name": "封路枪兵",
+  "description": "接到命令，要把越界的脚印全铲平。",
+  "class": "border_pike",
+  "level": 2,
+  "stats": {
+    "max_hp": 18,
+    "str": 5,
+    "mag": 0,
+    "skl": 6,
+    "spd": 5,
+    "def_h": 4,
+    "res": 1,
+    "luk": 2,
+    "con": 9,
+    "move": 4
+  },
+  "skills": [],
+  "inventory": [
+    "iron_lance"
+  ],
+  "weapon_ranks": {
+    "lance": "A"
+  },
+  "weapon_xp": {
+    "lance": 71
+  }
+}

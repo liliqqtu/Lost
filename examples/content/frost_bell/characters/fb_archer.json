@@ -1,0 +1,29 @@
+{
+  "id": "fb_archer",
+  "name": "烽台弓兵",
+  "description": "朝旧门靠拢的射手。近身无法还击。",
+  "class": "watcher",
+  "level": 3,
+  "stats": {
+    "max_hp": 17,
+    "str": 6,
+    "mag": 0,
+    "skl": 7,
+    "spd": 6,
+    "def_h": 3,
+    "res": 1,
+    "luk": 3,
+    "con": 6,
+    "move": 4
+  },
+  "skills": [],
+  "inventory": [
+    "iron_bow"
+  ],
+  "weapon_ranks": {
+    "bow": "A"
+  },
+  "weapon_xp": {
+    "bow": 71
+  }
+}

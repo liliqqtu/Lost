@@ -1,0 +1,12 @@
+{
+  "items": {
+    "weapon_iron_sword": "Weapon",
+    "consumable_potion": "Consumable"
+  },
+  "tiles": {
+    "06_00": "平原",
+    "00_08": "森林",
+    "03_13": "墙壁",
+    "25_25": "地板"
+  }
+}

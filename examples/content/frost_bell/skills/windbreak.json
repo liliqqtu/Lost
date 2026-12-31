@@ -1,0 +1,10 @@
+{
+  "id": "windbreak",
+  "name": "挡风",
+  "description": "相邻的其他同阵营单位守备＋２。",
+  "icon": "windbreak",
+  "aura_range": 1,
+  "stat_modifiers": {
+    "def_h": 2
+  }
+}

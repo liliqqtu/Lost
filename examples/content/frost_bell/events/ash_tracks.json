@@ -1,0 +1,19 @@
+{
+  "id": "ash_tracks",
+  "once": true,
+  "trigger": {
+    "type": "turn_start",
+    "turn": 2
+  },
+  "conditions": [],
+  "actions": [
+    {
+      "type": "dialogue",
+      "dialogue": "tracks"
+    },
+    {
+      "type": "reinforce",
+      "unit": "ash_trail"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "count_ash",
+  "once": true,
+  "trigger": {
+    "type": "turn_start",
+    "turn": 1
+  },
+  "conditions": [
+    {
+      "type": "flag_equals",
+      "scope": "story",
+      "flag": "blue_thread",
+      "value": false
+    }
+  ],
+  "actions": [
+    {
+      "type": "dialogue",
+      "dialogue": "charcoal"
+    }
+  ]
+}

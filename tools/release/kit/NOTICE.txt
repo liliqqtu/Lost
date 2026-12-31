@@ -1,0 +1,9 @@
+Lost Creator · 独立创作版
+
+代码范围包括此包内的 Python、JavaScript、HTML、CSS、CMD 与 schemas 中的格式规范。示例、插图、文档及用户自行导入的素材不随代码自动获得同一授权。详见本文件末尾的发行状态。
+
+依赖由本机安装。此包没有内置 Python、jsonschema 或其依赖的发行文件。
+Python  https://www.python.org/psf/license/
+jsonschema  https://github.com/python-jsonschema/jsonschema
+Godot  https://godotengine.org/license/ （本包不含该引擎）
+地图使用少量兼容标识和抽象色块，未包含现有游戏图块、音频、战斗帧或字体文件。

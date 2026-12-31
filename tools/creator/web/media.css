@@ -1,0 +1,41 @@
+#assets{margin-left:auto;white-space:nowrap;font-size:14px;padding:6px 13px;color:var(--gold)}
+#media{width:min(936px,96vw);max-height:94dvh;padding:0;overflow:auto}
+#media[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.media-head,.media-meta{display:flex;align-items:center;gap:10px}
+.media-head,.media-foot{padding:16px 22px;border-bottom:1px solid var(--line)}
+.media-head div{margin-right:auto;min-width:0}
+#mediaCampaign,#fileName{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#media h2,#media h3{margin:0;font-size:18px}
+#media button{font-size:14px;padding:8px 14px;white-space:nowrap}
+#media #closeMedia{background:none;border:0;font-size:24px;padding:0 6px}
+.media-body{display:grid;grid-template-columns:240px 1fr;min-height:0}
+#slots{background:#101923;border-right:1px solid var(--line);padding:12px;overflow:auto;scrollbar-width:thin}
+#slots h4{color:var(--muted);font-weight:400;font-size:13px;letter-spacing:.07em;margin:16px 12px 6px}
+#slots h4:first-child{margin-top:2px}
+#media #slots button{display:flex;align-items:center;width:100%;gap:10px;text-align:left;background:none;border-color:transparent;padding:8px 11px;white-space:normal;overflow-wrap:anywhere}
+#media #slots button:hover{background:#213049}
+#media #slots button[aria-pressed=true]{color:var(--gold);border-color:#816947;background:#393332}
+#slots button:before{content:"";width:6px;height:6px;flex-shrink:0;border-radius:50%;background:#45526a}
+#slots button.bound:before{background:var(--green)}
+#binding{padding:20px 26px;overflow:auto;min-width:0}
+#binding input{padding:8px 11px;font-size:14px}
+#binding label{font-size:14px;margin-top:13px}
+#sample{margin-top:14px;min-height:145px;height:clamp(155px,31vh,320px);border-radius:7px;background:#101926;display:flex;justify-content:center;align-items:center;flex-direction:column;gap:12px;color:#93a2b8;font-size:14px;border:1px dashed #364860}
+#sample.art{background:repeating-conic-gradient(#263548 0 25%,#1f2a3c 0 50%) 0 0/24px 24px;border:0}
+#sample img{display:block;object-fit:contain;image-rendering:pixelated;width:100%;height:100%}
+#sample audio{width:85%}
+#media [hidden]{display:none}
+#slotSpec,#applyMedia,#usage{margin-left:auto;white-space:nowrap}
+#slotHint{margin:10px 0 15px}
+#fileName{font:13px/1.4 Consolas,monospace;color:#c9d7e9}
+#media .media-foot{border-top:1px solid var(--line);border-bottom:0;font-size:13px;color:var(--green);min-height:52px}
+#mediaStatus{overflow-wrap:anywhere}
+#binding .media-meta:last-child{margin-top:18px}
+@media(max-width:720px){
+  #media[open]{height:94dvh}.media-body{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .media-head{flex-wrap:wrap;padding:10px 12px}#media button{padding:7px 9px}
+  #slots{display:flex;gap:4px}#slots h4{display:none}#media #slots button{white-space:nowrap;width:auto}
+  #binding{padding:14px}#sample{height:190px}#mediaCampaign{max-width:105px}
+  #media .media-foot{flex-wrap:wrap;padding:10px 14px}#slotSpec{font-size:11px}
+  header span,header #crumb{display:none}
+}

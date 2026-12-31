@@ -1,0 +1,7 @@
+{
+  "id": "snow_blind",
+  "name": "伏林",
+  "description": "弓的最大射程＋１。贴身仍无法还击。",
+  "icon": "snow_blind",
+  "max_range_delta": 1
+}

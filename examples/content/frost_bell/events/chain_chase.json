@@ -1,0 +1,19 @@
+{
+  "id": "chain_chase",
+  "once": true,
+  "trigger": {
+    "type": "turn_start",
+    "turn": 3
+  },
+  "conditions": [],
+  "actions": [
+    {
+      "type": "dialogue",
+      "dialogue": "back_riders"
+    },
+    {
+      "type": "reinforce",
+      "unit": "chain_trail"
+    }
+  ]
+}

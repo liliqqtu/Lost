@@ -1,0 +1,36 @@
+{
+  "id": "chain_oath",
+  "once": true,
+  "trigger": {
+    "type": "talk",
+    "actor": "saida",
+    "target": "dorin"
+  },
+  "conditions": [
+    {
+      "type": "unit_alive",
+      "unit": "dorin"
+    }
+  ],
+  "actions": [
+    {
+      "type": "dialogue",
+      "dialogue": "oath"
+    },
+    {
+      "type": "recruit",
+      "unit": "dorin"
+    },
+    {
+      "type": "give_item",
+      "unit": "dorin",
+      "item": "javelin"
+    },
+    {
+      "type": "set_flag",
+      "scope": "story",
+      "flag": "blue_thread",
+      "value": true
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "fb_saida",
+  "name": "塞妲",
+  "description": "朔弥王国逃亡的公主。写公文时爱把字挤在一起，总说纸贵。",
+  "class": "bell_heir",
+  "level": 4,
+  "stats": {
+    "max_hp": 25,
+    "str": 8,
+    "mag": 1,
+    "skl": 11,
+    "spd": 11,
+    "def_h": 6,
+    "res": 6,
+    "luk": 8,
+    "con": 7,
+    "move": 5
+  },
+  "skills": [
+    "whiteout"
+  ],
+  "inventory": [
+    "iron_sword",
+    "steel_sword",
+    "vulnerary"
+  ],
+  "weapon_ranks": {
+    "sword": "A"
+  },
+  "weapon_xp": {
+    "sword": 71
+  }
+}

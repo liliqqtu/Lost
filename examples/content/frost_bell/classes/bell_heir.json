@@ -1,0 +1,34 @@
+{
+  "id": "bell_heir",
+  "name": "执钟人",
+  "description": "北庭往年派王储轮值边关，学剑，也学听辨风里的回声。",
+  "skills": [
+    "bell_call"
+  ],
+  "class_traits": [
+    "swordsman"
+  ],
+  "mount_type": "foot",
+  "growths": {
+    "hp": 70,
+    "str": 45,
+    "mag": 15,
+    "skl": 55,
+    "spd": 55,
+    "def_h": 35,
+    "res": 40,
+    "luk": 60
+  },
+  "caps": {
+    "hp": 50,
+    "str": 21,
+    "mag": 14,
+    "skl": 24,
+    "spd": 24,
+    "def_h": 19,
+    "res": 20,
+    "luk": 26,
+    "con": 14,
+    "move": 8
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "fb_ember",
+  "name": "验炭官",
+  "description": "提着一盆不肯熄的炭火，专找铁甲下手。",
+  "class": "coal_reader",
+  "level": 4,
+  "stats": {
+    "max_hp": 17,
+    "str": 0,
+    "mag": 6,
+    "skl": 7,
+    "spd": 6,
+    "def_h": 2,
+    "res": 6,
+    "luk": 3,
+    "con": 6,
+    "move": 4
+  },
+  "skills": [],
+  "inventory": [
+    "fire"
+  ],
+  "weapon_ranks": {
+    "anima": "A"
+  },
+  "weapon_xp": {
+    "anima": 71
+  }
+}

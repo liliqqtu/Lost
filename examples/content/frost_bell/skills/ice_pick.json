@@ -1,0 +1,10 @@
+{
+  "id": "ice_pick",
+  "name": "凿冰",
+  "description": "自身生命不超过一半时，力量＋２。",
+  "icon": "ice_pick",
+  "hp_threshold_percent": 50,
+  "stat_modifiers": {
+    "str": 2
+  }
+}

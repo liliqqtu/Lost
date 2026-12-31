@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scene/content/content_campaign_level.tscn" id="base"]
+[ext_resource type="Script" path="res://addons/lost_media/level.gd" id="media"]
+
+[node name="MediaLevel" instance=ExtResource("base")]
+script = ExtResource("media")

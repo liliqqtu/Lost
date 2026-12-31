@@ -1,0 +1,11 @@
+{
+  "id": "cold_fingers",
+  "name": "僵指",
+  "description": "自身生命不超过一半时，力量＋３、技术－２。",
+  "icon": "cold_fingers",
+  "hp_threshold_percent": 50,
+  "stat_modifiers": {
+    "str": 3,
+    "skl": -2
+  }
+}

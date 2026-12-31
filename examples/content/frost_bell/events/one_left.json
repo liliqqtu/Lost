@@ -1,0 +1,15 @@
+{
+  "id": "one_left",
+  "once": true,
+  "trigger": {
+    "type": "turn_start",
+    "turn": 5
+  },
+  "conditions": [],
+  "actions": [
+    {
+      "type": "dialogue",
+      "dialogue": "hush"
+    }
+  ]
+}

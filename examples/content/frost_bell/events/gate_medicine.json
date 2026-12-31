@@ -1,0 +1,25 @@
+{
+  "id": "gate_medicine",
+  "once": true,
+  "trigger": {
+    "type": "turn_start",
+    "turn": 3
+  },
+  "conditions": [
+    {
+      "type": "unit_alive",
+      "unit": "mira"
+    }
+  ],
+  "actions": [
+    {
+      "type": "dialogue",
+      "dialogue": "warmth"
+    },
+    {
+      "type": "give_item",
+      "unit": "mira",
+      "item": "elixir"
+    }
+  ]
+}

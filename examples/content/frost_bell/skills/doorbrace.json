@@ -1,0 +1,11 @@
+{
+  "id": "doorbrace",
+  "name": "抵门",
+  "description": "自身生命不超过一半时，守备＋３、力量＋１。",
+  "icon": "doorbrace",
+  "hp_threshold_percent": 50,
+  "stat_modifiers": {
+    "def_h": 3,
+    "str": 1
+  }
+}

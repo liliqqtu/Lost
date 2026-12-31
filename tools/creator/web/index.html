@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="lost" content="__TOKEN__">
+<title>Lost · 战役工坊</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/editor.css">
+<link rel="stylesheet" href="/media.css">
+<script src="/app.js" defer></script>
+<script src="/editor.js" defer></script>
+<script src="/media.js" defer></script>
+<body>
+<aside>
+  <div class="brand"><svg width="39" height="49" viewBox="0 0 32 40" fill="currentColor"><path d="M2 3h28v24L16 38 2 27zm2 2v21l12 9 12-9V5z" fill-rule="evenodd"/><path d="m16 7 3 6-2 10h5v2h-5v4l-1 2-1-2v-4h-5v-2h5l-2-10zM6 10l5 3 1 4-6-4zm20 0-5 3-1 4 6-4z"/></svg>
+    <div><b>LOST</b><div>战役工坊</div></div></div>
+  <button id="create">＋　新建战役</button>
+  <div class="label">我的战役 <button id="refresh" aria-label="刷新战役" title="重新读取本地文件">↻</button></div>
+  <nav></nav>
+  <button id="engine"><i></i><span></span><small>选择引擎　›</small></button>
+</aside>
+<main>
+  <header><div>战役库 <span> / </span> <b id="crumb"></b></div><button id="assets">美术与音频</button><button id="open">打开文件夹　↗</button></header>
+  <section class="hero">
+    <small id="key"></small><h1></h1><div id="stats"></div>
+    <div class="actions"><button class="primary" id="play">▶　启动战役</button><button id="test">◇　一键测试</button><button id="edit">▦　地图编辑</button></div>
+  </section>
+  <div class="columns">
+    <article><h2>章节目录 <small id="total"></small></h2><div id="chapters"></div></article>
+    <article><h2 id="status" aria-live="polite"></h2><div id="steps"></div><p id="detail"></p><button id="log">查看日志　↗</button></article>
+  </div>
+  <footer><div><b>用 AI 改写这场战役</b><p>复制指令，附上你的故事，发给能访问项目的 AI。</p></div><button id="copy">复制创作指令</button></footer>
+</main>
+<section id="editor" hidden>
+  <div class="editHead">
+    <button id="back">‹　战役库</button><b id="campaignName"></b>
+    <select id="chapter" aria-label="编辑章节"></select>
+    <span id="saveState" role="status"></span>
+    <button id="reload">重新加载</button><button id="save" class="primary">保存更改</button>
+  </div>
+  <div class="editBody">
+    <section class="desk">
+      <div class="tools">
+        <b id="boardName"></b>
+        <button id="undo" title="Ctrl + Z">↶ 撤销</button>
+        <button id="redo" title="Ctrl + Y">↷ 重做</button>
+        <button id="grid" aria-pressed="true">网格</button>
+        <button id="pieces" aria-pressed="true">单位</button>
+        <button id="minus" aria-label="缩小">−</button><button id="fit" title="适应窗口">适应</button><button id="plus" aria-label="放大">＋</button>
+      </div>
+      <div id="viewport"><canvas id="map" tabindex="0" aria-label="章节地图"></canvas></div>
+      <div id="readout"><span id="position"></span><span id="hint"></span></div>
+      <div class="rehearsal">
+        <button id="preview" aria-pressed="false">▷　回合预览</button>
+        <label for="turn">回合</label><input id="turn" type="number" min="1" max="9999" value="1">
+        <input aria-label="预览回合" id="timeline" type="range" min="1" max="5" value="1">
+        <span id="schedule"></span>
+      </div>
+    </section>
+    <section class="inspector">
+      <div class="tabs"><button data-mode="paint">地形</button><button data-mode="deploy">部署</button><button data-mode="events">事件</button></div>
+      <div id="panel"></div>
+    </section>
+  </div>
+  <div id="notice" role="alert" hidden></div>
+</section>
+<dialog id="media">
+  <div class="media-head"><div><small id="mediaCampaign"></small><h2>美术与音频</h2></div>
+    <button id="importMedia">导入资源包</button><button id="exportMedia">导出 ZIP</button>
+    <button id="closeMedia" aria-label="关闭资源管理">×</button>
+  </div>
+  <div class="media-body">
+    <section id="slots"></section>
+    <section id="binding">
+      <div class="media-meta"><h3 id="slotName"></h3><small id="slotSpec"></small></div>
+      <div id="sample"><span></span><img alt="当前图片预览" hidden><audio controls hidden></audio></div>
+      <p id="slotHint"></p>
+      <div class="media-meta"><button id="chooseMedia">选择文件</button><span id="fileName"></span></div>
+      <label>作者与授权说明　<span>选填</span><input id="credit" maxlength="180" placeholder="例如　原创 · 作者名 · CC BY 4.0"></label>
+      <p>请只使用自己创作或已获授权的素材。导出时会包含这些说明。</p>
+      <div class="media-meta"><button id="resetMedia">恢复默认</button><button id="applyMedia" class="primary">应用到战役</button></div>
+    </section>
+  </div>
+  <div class="media-meta media-foot"><span id="mediaStatus" role="status"></span><small id="usage"></small></div>
+  <input hidden type="file" id="mediaFile"><input hidden type="file" id="packFile" accept=".zip">
+</dialog>
+<dialog id="new"><form>
+  <h2>新建战役</h2><p>从可玩的第一章开始。你可以随时修改标题和剧情。</p>
+  <label>战役名称<input name="title" placeholder="例如　雾海来信" maxlength="120" autofocus required></label>
+  <label>战役 ID　<span>选填</span><input name="key" placeholder="留空自动生成" maxlength="64" autocapitalize="off" spellcheck="false"></label>
+  <p>用小写字母开头，可加数字和下划线。ID 用于目录和存档。</p>
+  <div class="actions"><button type="button" class="cancel">取消</button><button class="primary">创建战役</button></div>
+</form></dialog>
+<dialog id="logs"><h2>运行日志</h2><pre></pre><div class="actions"><button id="copylog">复制日志</button><button class="cancel">关闭</button></div></dialog>
+<div role="alert" id="toast" hidden></div>
+</body></html>

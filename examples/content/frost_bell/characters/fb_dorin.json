@@ -1,0 +1,33 @@
+{
+  "id": "fb_dorin",
+  "name": "铎林",
+  "description": "北驿骑士。随身带着一管装满黑线的针筒，缝过鞍子，也缝过伤口。",
+  "class": "rime_rider",
+  "level": 5,
+  "stats": {
+    "max_hp": 28,
+    "str": 8,
+    "mag": 0,
+    "skl": 10,
+    "spd": 8,
+    "def_h": 7,
+    "res": 3,
+    "luk": 5,
+    "con": 11,
+    "move": 7
+  },
+  "skills": [],
+  "inventory": [
+    "iron_lance",
+    "iron_sword",
+    "vulnerary"
+  ],
+  "weapon_ranks": {
+    "lance": "A",
+    "sword": "A"
+  },
+  "weapon_xp": {
+    "lance": 71,
+    "sword": 71
+  }
+}
