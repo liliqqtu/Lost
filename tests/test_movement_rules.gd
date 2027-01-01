@@ -101,6 +101,26 @@ func _ready() -> void:
 	var idle := _unit(0, 0)
 	idle.cell = Vector2i(-10, 0)
 	bm.units.append(idle)
+	actor.canto_remaining = 2
+	bm.canto.enter_phase(false)
+	check(bm.cursor.restrict_to.is_empty(), "焕发再移动可以查看剩余移动范围外的地图")
+	bm.cursor.set_cell(Vector2i(2, 0))
+	# 首个 process_frame 在本用例第一次 _process 前发出，等管理器实际刷新一轮。
+	await get_tree().process_frame
+	await get_tree().process_frame
+	check(bm.current_path.back() == Vector2i(2, 0), "再移动自动绘制剩余预算内的路径")
+	bm.cursor.set_cell(foe.cell)
+	await get_tree().process_frame
+	bm.handle_input(yes)
+	check(bm.state == BattleManager.State.CANTO_MOVING and bm.current_path.back() == Vector2i(2, 0)
+		and actor.cell == Vector2i.ZERO and actor.canto_remaining == 2, "再移动范围外确认不执行旧路径或消耗移动力")
+	bm.handle_input(r_key)
+	check(info_panel.visible and info_panel.current_unit == foe, "焕发时可查看远处敌方")
+	bm.handle_input(no_key)
+	check(bm.state == BattleManager.State.CANTO_MOVING and bm.cursor.is_processing(), "关闭信息后回到再移动")
+	bm.cursor.set_cell(Vector2i.RIGHT)
+	await get_tree().process_frame
+	check(bm.current_path == [actor.cell, Vector2i.RIGHT], "回到范围内再移动路径重新指向光标")
 	bm.fog.configure(true, 4, 0)
 	actor.canto_remaining = 6
 	bm.canto.enter_phase(false)
@@ -121,7 +141,9 @@ func _ready() -> void:
 	bm.fog.configure(true, 1, 0)
 	bm.tactical_skills.record_action_finished(actor, false)
 	await bm.tactical_skills.start_relay(issuer)
+	check(bm.cursor.restrict_to == bm.move_range and not bm.move_range.is_empty(), "递令保留受令者自己的选点范围")
 	bm.cursor.set_cell(foe.cell)
+	await get_tree().process_frame
 	bm.handle_input(yes)
 	await get_tree().create_timer(1.0).timeout
 	check(actor.cell == Vector2i.RIGHT and actor.canto_remaining == 2 and issuer.has_acted, "递令撞入伏兵停在前一格")

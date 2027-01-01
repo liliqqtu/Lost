@@ -37,7 +37,7 @@ func setup(manager: BattleManager, talk_hint: Callable) -> void:
 func _cursor_unit() -> Unit:
 	if not is_instance_valid(_bm) or _bm.phase != 0 or _bm.battle_over:
 		return null
-	if _bm.state not in [BattleManager.State.CURSOR, BattleManager.State.UNIT_SELECTED]:
+	if _bm.state not in [BattleManager.State.CURSOR, BattleManager.State.UNIT_SELECTED, BattleManager.State.CANTO_MOVING]:
 		return null
 	var cursor := _bm.cursor
 	if not is_instance_valid(cursor) or not cursor.is_processing() or not cursor.is_visible_in_tree():

@@ -529,9 +529,13 @@ func play_dialogue(lines: Array, portraits: Dictionary = {}, bg_texture: Texture
 	await interaction.play_dialogue(lines, portraits, bg_texture)
 
 func _process(_delta: float) -> void:
-	if state == State.UNIT_SELECTED and selected_unit != null:
+	if selected_unit == null:
+		return
+	# 递令借用再移动状态，但范围属于受令者。执行动画期间也不能按起点重新绘制路径。
+	if state == State.UNIT_SELECTED or (state == State.CANTO_MOVING
+			and not tactical_skills.is_active() and cursor.is_processing()):
 		_update_path_preview()
-	elif state == State.TARGET_SELECT and selected_unit != null:
+	elif state == State.TARGET_SELECT:
 		commands.update_forecast()
 
 func _update_path_preview() -> void:

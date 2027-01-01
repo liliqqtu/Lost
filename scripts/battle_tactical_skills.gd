@@ -296,6 +296,8 @@ func start_relay(unit: Unit) -> void:
 	_mode = Mode.RELAY_MOVE
 	_moving = false
 	bm.movement.begin_range(_relay_target, 2, true)
+	# 递令仍在受令者的独立两格范围内选点。
+	bm.cursor.restrict_to = bm.move_range
 
 
 func _start_candidate_select(unit: Unit, candidates: Array[Unit], next_mode: int) -> void:

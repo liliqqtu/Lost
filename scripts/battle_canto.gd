@@ -36,6 +36,7 @@ func _start_canto_move(destination: Vector2i) -> void:
 		return
 	var plan: Dictionary = bm.movement.plan_move(bm.selected_unit, destination)
 	if plan.is_empty():
+		AudioManager.play_se(AudioCatalog.UI_INVALID)
 		return
 	_moving = true
 	await bm.movement.travel(bm.selected_unit, plan)

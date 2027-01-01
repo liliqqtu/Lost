@@ -8,7 +8,8 @@ var _ambushed := false
 func begin_range(unit: Unit, budget: int, extra := false) -> void:
 	bm.move_range = Pathfinder.get_move_range(bm.tile_map, unit.cell, budget, unit.move_table, bm.get_blocked_cells(unit))
 	bm.cursor.set_cell(unit.cell)
-	bm.cursor.restrict_to = bm.move_range if extra else {}
+	# 普通移动和焕发都可自由查看。确认时仍须通过 plan_move 的范围与占格检查。
+	bm.cursor.restrict_to = {}
 	bm.cursor.set_process(true)
 	bm.last_path_cursor = unit.cell
 	bm.current_path = [unit.cell]
